@@ -53,8 +53,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
       {/* ── Main Sticky Header ── */}
       <header
-        className={`sticky top-0 z-40 bg-[#FFF9F2]/96 backdrop-blur-md border-b border-[#F3E6D5] transition-all duration-300 ${
-          scrolled ? 'shadow-[0_2px_24px_-4px_rgba(112,0,20,0.12)]' : ''
+        className={`sticky top-0 z-40 bg-white/96 backdrop-blur-md border-b border-[#D8D6D0] transition-all duration-300 ${
+          scrolled ? 'shadow-[0_2px_20px_-4px_rgba(20,20,19,0.08)]' : ''
         }`}
       >
         <div
@@ -65,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
           {/* Mobile hamburger */}
           <button
             type="button"
-            className="md:hidden tap-target p-2 text-[#332927] hover:text-[#800020] transition-colors"
+            className="md:hidden tap-target p-2 text-[#141413] hover:text-[#1B4332] transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
             <img
               src={logoUrl}
               alt="Sajavat — Decore For Every Celebration"
-              className={`object-contain rounded-xl shadow-md border border-[#D4AF37]/35 transition-all duration-300 group-hover:shadow-lg group-hover:border-[#D4AF37]/60 ${
+              className={`object-contain rounded-xl shadow-md border border-[#9A7B4F]/35 transition-all duration-300 group-hover:shadow-lg group-hover:border-[#9A7B4F]/60 ${
                 scrolled ? 'h-11 sm:h-12 w-11 sm:w-12' : 'h-14 sm:h-16 w-14 sm:w-16'
               }`}
               width="64"
@@ -94,12 +94,12 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
           </button>
 
           {/* ── Center Navigation ── */}
-          <nav className="hidden md:flex items-center space-x-7 text-xs font-medium tracking-[0.14em] uppercase text-[#332927]">
+          <nav className="hidden md:flex items-center space-x-7 text-xs font-medium tracking-[0.14em] uppercase text-[#141413]">
             <button
               type="button"
               onClick={() => setCurrentView('home')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'home' ? 'text-[#800020] font-semibold' : 'hover:text-[#800020]'
+                currentView === 'home' ? 'text-[#1B4332] font-semibold' : 'hover:text-[#1B4332]'
               }`}
             >
               Home
@@ -115,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                 type="button"
                 onClick={() => { setCurrentView('shop'); setShopMenuOpen(false); }}
                 className={`flex items-center gap-0.5 transition-colors duration-200 ${
-                  currentView === 'shop' ? 'text-[#800020] font-semibold' : 'hover:text-[#800020]'
+                  currentView === 'shop' ? 'text-[#1B4332] font-semibold' : 'hover:text-[#1B4332]'
                 }`}
               >
                 Shop &amp; Collections
@@ -126,14 +126,14 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
               {/* Mega-Menu panel */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 top-full w-[640px] bg-[#FFF9F2] shadow-2xl border border-[#F3E6D5] z-50 transition-all duration-200 ${
+                className={`absolute left-1/2 -translate-x-1/2 top-full w-[640px] bg-white shadow-2xl border border-[#D8D6D0] z-50 transition-all duration-200 ${
                   shopMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
                 }`}
               >
                 <div className="grid grid-cols-5">
                   {/* Left: Category list — 3 cols */}
-                  <div className="col-span-3 p-5 border-r border-[#F3E6D5]">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#800020] mb-3">
+                  <div className="col-span-3 p-5 border-r border-[#D8D6D0]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#1B4332] mb-3">
                       Browse Categories
                     </p>
                     <div className="grid grid-cols-1 gap-0.5">
@@ -142,15 +142,15 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                           key={cat.id}
                           type="button"
                           onClick={() => handleCategoryClick(cat.id)}
-                          className="group/item w-full text-left px-3 py-2.5 text-[11px] text-[#332927] hover:bg-[#F3E6D5] hover:text-[#800020] transition-colors tracking-[0.08em] flex items-center gap-3 rounded-sm"
+                          className="group/item w-full text-left px-3 py-2.5 text-[11px] text-[#141413] hover:bg-[#E8F0EC] hover:text-[#1B4332] transition-colors tracking-[0.08em] flex items-center gap-3 rounded-sm"
                           style={{ transitionDelay: shopMenuOpen ? `${idx * 18}ms` : '0ms' }}
                         >
-                          <span className="material-symbols-outlined text-[16px] text-[#800020]/60 group-hover/item:text-[#800020] transition-colors shrink-0">
+                          <span className="material-symbols-outlined text-[16px] text-[#1B4332]/60 group-hover/item:text-[#1B4332] transition-colors shrink-0">
                             {cat.icon}
                           </span>
                           <span className="flex flex-col">
                             <span className="font-semibold uppercase">{cat.label}</span>
-                            <span className="text-[10px] text-[#7A6B69] tracking-normal normal-case font-normal">{cat.desc}</span>
+                            <span className="text-[10px] text-[#595954] tracking-normal normal-case font-normal">{cat.desc}</span>
                           </span>
                           <span className="material-symbols-outlined text-[13px] ml-auto opacity-0 group-hover/item:opacity-50 transition-all -translate-x-1 group-hover/item:translate-x-0">
                             chevron_right
@@ -161,9 +161,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                   </div>
 
                   {/* Right: Trust panel — 2 cols */}
-                  <div className="col-span-2 p-5 bg-[#F3E6D5]/30 flex flex-col justify-between">
+                  <div className="col-span-2 p-5 bg-[#F6F5F1] flex flex-col justify-between">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#800020] mb-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#1B4332] mb-3">
                         Why Choose Sajavat
                       </p>
                       <div className="space-y-3">
@@ -176,16 +176,16 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                         ].map((item, i) => (
                           <div key={i} className="flex items-start gap-2">
                             <span className="material-symbols-outlined text-[15px] text-[#2D7A2D] shrink-0 mt-0.5">{item.icon}</span>
-                            <p className="text-[10px] text-[#554745] leading-relaxed tracking-normal normal-case font-normal">{item.text}</p>
+                            <p className="text-[10px] text-[#595954] leading-relaxed tracking-normal normal-case font-normal">{item.text}</p>
                           </div>
                         ))}
                       </div>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#E6D7C3]">
-                      <p className="text-[10px] text-[#7A6B69] mb-2 tracking-normal normal-case font-normal">We accept</p>
+                    <div className="mt-4 pt-3 border-t border-[#D8D6D0]">
+                      <p className="text-[10px] text-[#595954] mb-2 tracking-normal normal-case font-normal">We accept</p>
                       <div className="flex items-center gap-2 flex-wrap">
                         {['UPI', 'Visa', 'MC', 'NetBanking', 'COD'].map(m => (
-                          <span key={m} className="text-[9px] font-bold bg-white border border-[#E6D7C3] text-[#332927] px-2 py-0.5 rounded-sm shadow-sm">
+                          <span key={m} className="text-[9px] font-bold bg-white border border-[#D8D6D0] text-[#141413] px-2 py-0.5 rounded-sm shadow-sm">
                             {m}
                           </span>
                         ))}
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               onClick={() => setCurrentView('our-story')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'about' || currentView === 'our-story' ? 'text-[#800020] font-semibold' : 'hover:text-[#800020]'
+                currentView === 'about' || currentView === 'our-story' ? 'text-[#1B4332] font-semibold' : 'hover:text-[#1B4332]'
               }`}
             >
               Our Story
@@ -210,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               onClick={() => setCurrentView('journal')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'journal' ? 'text-[#800020] font-semibold' : 'hover:text-[#800020]'
+                currentView === 'journal' ? 'text-[#1B4332] font-semibold' : 'hover:text-[#1B4332]'
               }`}
             >
               The Journal
@@ -220,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               onClick={() => setCurrentView('contact')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'contact' || currentView === 'customer-care' ? 'text-[#800020] font-semibold' : 'hover:text-[#800020]'
+                currentView === 'contact' || currentView === 'customer-care' ? 'text-[#1B4332] font-semibold' : 'hover:text-[#1B4332]'
               }`}
             >
               Contact
@@ -228,12 +228,12 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
           </nav>
 
           {/* Right Utility Icons */}
-          <div className="flex items-center space-x-2 sm:space-x-3 text-[#332927]">
+          <div className="flex items-center space-x-2 sm:space-x-3 text-[#141413]">
             <button
               type="button"
               aria-label="Search Catalogue"
               onClick={() => setIsSearchOpen(true)}
-              className="tap-target hover:text-[#800020] transition-colors p-1.5 flex items-center btn-press"
+              className="tap-target hover:text-[#1B4332] transition-colors p-1.5 flex items-center btn-press"
             >
               <span className="material-symbols-outlined text-[22px]">search</span>
             </button>
@@ -242,11 +242,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               aria-label="Wishlist"
               onClick={() => setIsWishlistOpen(true)}
-              className="tap-target relative hover:text-[#800020] transition-colors p-1.5 flex items-center btn-press"
+              className="tap-target relative hover:text-[#1B4332] transition-colors p-1.5 flex items-center btn-press"
             >
               <span className="material-symbols-outlined text-[22px]">favorite</span>
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-[#F3E6D5] text-[#800020] text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold animate-scaleIn">
+                <span className="absolute -top-0.5 -right-0.5 bg-[#E8F0EC] text-[#1B4332] text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold animate-scaleIn">
                   {wishlist.length}
                 </span>
               )}
@@ -256,7 +256,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               aria-label={customer ? `Patron Account: ${customer.name}` : 'Sign in with Google'}
               onClick={() => setIsOrderLookupOpen(true)}
-              className="tap-target hover:text-[#800020] transition-colors p-1.5 hidden sm:flex items-center gap-1.5 btn-press"
+              className="tap-target hover:text-[#1B4332] transition-colors p-1.5 hidden sm:flex items-center gap-1.5 btn-press"
               title={customer ? `Signed in as ${customer.name}` : 'Patron Account & Google Sign-In'}
             >
               <div className="relative flex items-center">
@@ -264,17 +264,17 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                   <img
                     src={customer.avatar}
                     alt={customer.name}
-                    className="w-6 h-6 rounded-full object-cover border border-[#D4AF37]"
+                    className="w-6 h-6 rounded-full object-cover border border-[#9A7B4F]"
                   />
                 ) : (
                   <span className="material-symbols-outlined text-[22px]">person</span>
                 )}
                 {customer && (
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-[#FFF9F2]" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
                 )}
               </div>
               {customer && (
-                <span className="text-[11px] font-medium text-[#800020] max-w-[70px] truncate hidden md:inline">
+                <span className="text-[11px] font-medium text-[#1B4332] max-w-[70px] truncate hidden md:inline">
                   {customer.name.split(' ')[0]}
                 </span>
               )}
@@ -285,11 +285,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               aria-label="Shopping Bag"
               onClick={() => setIsCartOpen(true)}
-              className="tap-target relative hover:text-[#800020] transition-colors p-1.5 flex items-center btn-press"
+              className="tap-target relative hover:text-[#1B4332] transition-colors p-1.5 flex items-center btn-press"
             >
               <span className="material-symbols-outlined text-[22px]">shopping_bag</span>
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-[#800020] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold animate-scaleIn">
+                <span className="absolute -top-0.5 -right-0.5 bg-[#1B4332] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold animate-scaleIn">
                   {itemCount}
                 </span>
               )}
@@ -303,10 +303,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
             mobileMenuOpen ? 'max-h-[700px] opacity-100' : 'max-h-0 opacity-0'
           }`}
         >
-          <div className="bg-[#FFF9F2] border-b border-[#F3E6D5] px-5 py-4 flex flex-col space-y-0.5 uppercase text-xs tracking-wider">
+          <div className="bg-white border-b border-[#D8D6D0] px-5 py-4 flex flex-col space-y-0.5 uppercase text-xs tracking-wider">
             <button
               type="button"
-              className="tap-target text-left py-2.5 font-semibold text-[#800020] flex items-center gap-2"
+              className="tap-target text-left py-2.5 font-semibold text-[#1B4332] flex items-center gap-2"
               onClick={() => { setCurrentView('home'); setMobileMenuOpen(false); }}
             >
               <span className="material-symbols-outlined text-[16px]">home</span>
@@ -314,8 +314,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
             </button>
 
             {/* Mobile Category Grid */}
-            <div className="border-t border-[#F3E6D5] pt-3 pb-2">
-              <span className="text-[10px] text-[#7A6B69] font-semibold tracking-widest block mb-2.5">
+            <div className="border-t border-[#D8D6D0] pt-3 pb-2">
+              <span className="text-[10px] text-[#595954] font-semibold tracking-widest block mb-2.5">
                 Shop &amp; Collections
               </span>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1">
@@ -323,10 +323,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                   <button
                     key={cat.id}
                     type="button"
-                    className="tap-target text-left py-1.5 text-xs text-[#332927] hover:text-[#800020] transition-colors flex items-center gap-1.5"
+                    className="tap-target text-left py-1.5 text-xs text-[#141413] hover:text-[#1B4332] transition-colors flex items-center gap-1.5"
                     onClick={() => handleCategoryClick(cat.id)}
                   >
-                    <span className="material-symbols-outlined text-[13px] text-[#800020]/60">{cat.icon}</span>
+                    <span className="material-symbols-outlined text-[13px] text-[#1B4332]/60">{cat.icon}</span>
                     {cat.label}
                   </button>
                 ))}
@@ -334,14 +334,14 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
             </div>
 
             {/* Mobile Trust Badges */}
-            <div className="border-t border-[#F3E6D5] pt-3 pb-2 grid grid-cols-2 gap-2">
+            <div className="border-t border-[#D8D6D0] pt-3 pb-2 grid grid-cols-2 gap-2">
               {[
                 { icon: 'verified_user', text: 'Secure Checkout' },
                 { icon: 'inventory_2', text: 'Insured Transit' },
                 { icon: 'local_shipping', text: 'Free Ship ₹2999+' },
                 { icon: 'workspace_premium', text: '100% Genuine' },
               ].map((b, i) => (
-                <div key={i} className="flex items-center gap-1.5 text-[#554745] normal-case font-normal">
+                <div key={i} className="flex items-center gap-1.5 text-[#595954] normal-case font-normal">
                   <span className="material-symbols-outlined text-[13px] text-[#2D7A2D]">{b.icon}</span>
                   <span className="text-[10px]">{b.text}</span>
                 </div>
@@ -357,7 +357,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               <button
                 key={item.label}
                 type="button"
-                className="tap-target text-left py-2.5 border-t border-[#F3E6D5] flex items-center gap-2 text-[#332927] hover:text-[#800020] transition-colors"
+                className="tap-target text-left py-2.5 border-t border-[#D8D6D0] flex items-center gap-2 text-[#141413] hover:text-[#1B4332] transition-colors"
                 onClick={() => {
                   if (item.action) item.action();
                   else if (item.view) setCurrentView(item.view);

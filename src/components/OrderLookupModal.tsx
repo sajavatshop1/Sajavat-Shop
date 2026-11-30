@@ -389,30 +389,30 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
 
       {/* Main Order / Account Dialog */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-        <div className="bg-[#FFF9F2] border border-[#F3E6D5] rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-7 relative animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
+        <div className="bg-[#FFFFFF] border border-[#D8D6D0] rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-7 relative animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
           {/* Close button */}
           <button
             type="button"
             onClick={() => setIsOrderLookupOpen(false)}
             aria-label="Close"
-            className="absolute top-4 right-4 text-[#7A6B69] hover:text-[#800020] transition-colors p-1.5 rounded-full hover:bg-[#F3E6D5]/50"
+            className="absolute top-4 right-4 text-[#595954] hover:text-[#1B4332] transition-colors p-1.5 rounded-full hover:bg-[#ECEAE3]/50"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
 
           {/* Header Brand */}
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-5 h-[2px] bg-[#800020]" />
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#800020] font-semibold">
+            <span className="w-5 h-[2px] bg-[#1B4332]" />
+            <span className="text-[10px] uppercase tracking-[0.25em] text-[#1B4332] font-semibold">
               Sajavat Atelier
             </span>
           </div>
 
-          <h3 className="font-serif text-2xl text-[#332927] mb-1">
+          <h3 className="font-serif text-2xl text-[#141413] mb-1">
             {customer ? 'Your Atelier Orders' : 'Sign In with Google'}
           </h3>
 
-          <p className="text-xs text-[#7A6B69] mb-5 leading-relaxed">
+          <p className="text-xs text-[#595954] mb-5 leading-relaxed">
             {customer
               ? `Signed in as ${customer.email}. Only orders belonging to your account are displayed.`
               : 'Sign in with your Google account to access your personalized orders, live tracking, and festive deliveries.'}
@@ -423,29 +423,29 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
             {customer ? (
               <div className="space-y-4">
                 {/* User Info Bar */}
-                <div className="bg-white border border-[#E6D7C3] p-3 rounded-xl flex items-center justify-between shadow-sm">
+                <div className="bg-white border border-[#D8D6D0] p-3 rounded-xl flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-3">
                     {customer.avatar ? (
                       <img
                         src={customer.avatar}
                         alt={customer.name}
-                        className="w-10 h-10 rounded-full object-cover border border-[#D4AF37]"
+                        className="w-10 h-10 rounded-full object-cover border border-[#9A7B4F]"
                       />
                     ) : (
-                      <div className="w-10 h-10 rounded-full bg-[#800020] text-white flex items-center justify-center font-bold font-serif text-sm">
+                      <div className="w-10 h-10 rounded-full bg-[#1B4332] text-white flex items-center justify-center font-bold font-serif text-sm">
                         {customer.name?.charAt(0) || 'P'}
                       </div>
                     )}
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <p className="text-sm font-semibold text-[#332927] leading-tight">
+                        <p className="text-sm font-semibold text-[#141413] leading-tight">
                           {customer.name}
                         </p>
                         <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[9px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
                           <GoogleGIcon className="w-2.5 h-2.5" /> Google
                         </span>
                       </div>
-                      <p className="text-xs text-[#7A6B69]">{customer.email}</p>
+                      <p className="text-xs text-[#595954]">{customer.email}</p>
                     </div>
                   </div>
 
@@ -456,7 +456,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                       setPatronOrders([]);
                       showToast('Signed out of Google account.');
                     }}
-                    className="px-3 py-1.5 text-xs text-[#800020] hover:bg-[#800020]/10 font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 text-xs text-[#1B4332] hover:bg-[#1B4332]/10 font-semibold rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[14px]">logout</span>
                     <span>Sign Out</span>
@@ -465,8 +465,8 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
 
                 {/* Orders List */}
                 {loadingOrders ? (
-                  <div className="py-8 text-center text-[#7A6B69]">
-                    <span className="material-symbols-outlined text-[24px] animate-spin text-[#800020] block mb-2">
+                  <div className="py-8 text-center text-[#595954]">
+                    <span className="material-symbols-outlined text-[24px] animate-spin text-[#1B4332] block mb-2">
                       progress_activity
                     </span>
                     <span className="text-xs">Retrieving your orders...</span>
@@ -476,20 +476,20 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                     {ordersError}
                   </p>
                 ) : patronOrders.length === 0 ? (
-                  <div className="py-8 text-center bg-white border border-[#E6D7C3] rounded-xl p-5">
-                    <span className="material-symbols-outlined text-[32px] text-[#7A6B69]/50 block mb-1">
+                  <div className="py-8 text-center bg-white border border-[#D8D6D0] rounded-xl p-5">
+                    <span className="material-symbols-outlined text-[32px] text-[#595954]/50 block mb-1">
                       shopping_bag
                     </span>
-                    <h5 className="font-serif text-sm font-semibold text-[#332927] mb-1">
+                    <h5 className="font-serif text-sm font-semibold text-[#141413] mb-1">
                       No Orders Placed Yet
                     </h5>
-                    <p className="text-xs text-[#7A6B69] mb-3">
+                    <p className="text-xs text-[#595954] mb-3">
                       Orders placed with <strong>{customer.email}</strong> will automatically appear here with real-time courier tracking.
                     </p>
                     <button
                       type="button"
                       onClick={() => setIsOrderLookupOpen(false)}
-                      className="px-4 py-2 bg-[#800020] hover:bg-[#600018] text-white text-xs uppercase tracking-widest font-semibold rounded-lg transition-colors cursor-pointer"
+                      className="px-4 py-2 bg-[#1B4332] hover:bg-[#600018] text-white text-xs uppercase tracking-widest font-semibold rounded-lg transition-colors cursor-pointer"
                     >
                       Explore Collections
                     </button>
@@ -499,14 +499,14 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                     {patronOrders.map((order) => (
                       <div
                         key={order.id}
-                        className="bg-white border border-[#E6D7C3] hover:border-[#800020]/50 rounded-xl p-3.5 transition-all shadow-sm"
+                        className="bg-white border border-[#D8D6D0] hover:border-[#1B4332]/50 rounded-xl p-3.5 transition-all shadow-sm"
                       >
-                        <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#F3E6D5]">
+                        <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#D8D6D0]">
                           <div>
-                            <span className="font-mono text-xs font-bold text-[#800020]">
+                            <span className="font-mono text-xs font-bold text-[#1B4332]">
                               {order.orderNumber}
                             </span>
-                            <span className="text-[11px] text-[#7A6B69] block">
+                            <span className="text-[11px] text-[#595954] block">
                               {new Date(order.createdAt).toLocaleDateString('en-IN', {
                                 day: 'numeric',
                                 month: 'short',
@@ -519,7 +519,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 capitalize">
                               {order.status.replace('_', ' ')}
                             </span>
-                            <p className="font-serif text-sm font-bold text-[#332927] mt-0.5">
+                            <p className="font-serif text-sm font-bold text-[#141413] mt-0.5">
                               ₹{order.pricing.total.toLocaleString('en-IN')}
                             </p>
                           </div>
@@ -528,11 +528,11 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                         {/* Order Items preview */}
                         <div className="space-y-1.5 mb-2.5">
                           {order.items.map((item, idx) => (
-                            <div key={idx} className="flex items-center justify-between text-xs text-[#332927]">
+                            <div key={idx} className="flex items-center justify-between text-xs text-[#141413]">
                               <span className="truncate max-w-[240px]">
                                 {item.name} {item.finish ? `(${item.finish})` : ''}
                               </span>
-                              <span className="text-[#7A6B69] shrink-0">
+                              <span className="text-[#595954] shrink-0">
                                 Qty: {item.quantity}
                               </span>
                             </div>
@@ -540,9 +540,9 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                         </div>
 
                         {/* Courier Carrier & Tracking Button */}
-                        <div className="flex items-center justify-between pt-2 border-t border-[#F3E6D5] text-[11px]">
-                          <span className="text-[#7A6B69] flex items-center gap-1">
-                            <span className="material-symbols-outlined text-[14px] text-[#800020]">
+                        <div className="flex items-center justify-between pt-2 border-t border-[#D8D6D0] text-[11px]">
+                          <span className="text-[#595954] flex items-center gap-1">
+                            <span className="material-symbols-outlined text-[14px] text-[#1B4332]">
                               local_shipping
                             </span>
                             <span>{order.shipping.trackingCarrier}</span>
@@ -554,7 +554,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                               setIsOrderLookupOpen(false);
                               onViewOrderDetails(order);
                             }}
-                            className="px-3 py-1 bg-[#800020] text-[#FFF9F2] text-xs font-semibold rounded-md hover:bg-[#600018] transition-colors flex items-center gap-1 cursor-pointer shadow-xs"
+                            className="px-3 py-1 bg-[#1B4332] text-[#F6F5F1] text-xs font-semibold rounded-md hover:bg-[#600018] transition-colors flex items-center gap-1 cursor-pointer shadow-xs"
                           >
                             <span>Live Tracking</span>
                             <span className="material-symbols-outlined text-[13px]">arrow_forward</span>
@@ -569,16 +569,16 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
               /* ── CASE 2: NOT LOGGED IN — PROMINENT GOOGLE SIGN IN ── */
               <div className="space-y-5">
                 {/* Visual Google Card */}
-                <div className="bg-white border-2 border-[#E6D7C3] p-5 rounded-xl text-center space-y-4 shadow-sm">
-                  <div className="w-12 h-12 mx-auto rounded-full bg-[#FAF3EA] border border-[#D4AF37]/40 flex items-center justify-center">
+                <div className="bg-white border-2 border-[#D8D6D0] p-5 rounded-xl text-center space-y-4 shadow-sm">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-[#FAF3EA] border border-[#9A7B4F]/40 flex items-center justify-center">
                     <GoogleGIcon className="w-7 h-7" />
                   </div>
 
                   <div>
-                    <h4 className="font-serif text-base font-semibold text-[#332927] mb-1">
+                    <h4 className="font-serif text-base font-semibold text-[#141413] mb-1">
                       Access Your Patron Orders
                     </h4>
-                    <p className="text-xs text-[#7A6B69] max-w-xs mx-auto leading-relaxed">
+                    <p className="text-xs text-[#595954] max-w-xs mx-auto leading-relaxed">
                       Use your Google account to instantly see your placed orders, BlueDart waybill tracking, and invoices.
                     </p>
                   </div>
@@ -588,10 +588,10 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                     type="button"
                     onClick={() => setShowGoogleAuthPopup(true)}
                     disabled={authLoading}
-                    className="w-full bg-white hover:bg-[#F9F7F5] border-2 border-[#D4AF37] hover:border-[#800020] text-[#332927] py-3.5 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-3 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
+                    className="w-full bg-white hover:bg-[#F9F7F5] border-2 border-[#9A7B4F] hover:border-[#1B4332] text-[#141413] py-3.5 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-3 transition-all shadow-md active:scale-[0.99] cursor-pointer group"
                   >
                     <GoogleGIcon className="w-5 h-5 group-hover:scale-105 transition-transform" />
-                    <span className="font-semibold text-sm text-[#332927]">
+                    <span className="font-semibold text-sm text-[#141413]">
                       {authLoading ? 'Signing in with Google...' : 'Sign in with Google'}
                     </span>
                   </button>
@@ -608,7 +608,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                   <button
                     type="button"
                     onClick={() => setShowDirectLookup(!showDirectLookup)}
-                    className="text-xs text-[#7A6B69] hover:text-[#800020] underline transition-colors cursor-pointer"
+                    className="text-xs text-[#595954] hover:text-[#1B4332] underline transition-colors cursor-pointer"
                   >
                     {showDirectLookup ? 'Hide direct reference search' : 'Looking for a single order? Track by Order ID'}
                   </button>
@@ -621,7 +621,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                         onChange={(e) => setOrderQuery(e.target.value)}
                         placeholder="e.g. ORD-SJ-2026-4482"
                         required
-                        className="w-full px-3.5 py-2.5 bg-white border border-[#E6D7C3] rounded-lg text-sm text-[#332927] focus:outline-none focus:border-[#800020]"
+                        className="w-full px-3.5 py-2.5 bg-white border border-[#D8D6D0] rounded-lg text-sm text-[#141413] focus:outline-none focus:border-[#1B4332]"
                       />
                       {directError && (
                         <p className="text-xs text-red-700 bg-red-50 p-2 rounded">{directError}</p>
@@ -629,7 +629,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                       <button
                         type="submit"
                         disabled={directLoading}
-                        className="w-full bg-[#800020] hover:bg-[#600018] text-[#FFF9F2] py-2.5 rounded-lg text-xs uppercase tracking-widest font-semibold disabled:opacity-50 cursor-pointer"
+                        className="w-full bg-[#1B4332] hover:bg-[#600018] text-[#F6F5F1] py-2.5 rounded-lg text-xs uppercase tracking-widest font-semibold disabled:opacity-50 cursor-pointer"
                       >
                         {directLoading ? 'Searching...' : 'Track Direct Delivery'}
                       </button>

@@ -144,19 +144,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF9F2] pt-6 sm:pt-10 pb-24 text-[#332927]">
+    <div className="min-h-screen bg-[#FFFFFF] pt-6 sm:pt-10 pb-24 text-[#141413]">
       {/* Editorial Header Section */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8 sm:mb-12">
         <div className="mb-4 flex justify-center">
           <SajavatLogo variant="badge" size="md" showTagline={false} />
         </div>
-        <span className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#D4AF37] block mb-2">
+        <span className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#9A7B4F] block mb-2">
           Atelier Concierge
         </span>
-        <h1 className="font-serif text-3xl sm:text-5xl text-[#332927] mb-3 leading-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl text-[#141413] mb-3 leading-tight">
           We Are Here to Assist You
         </h1>
-        <p className="text-sm sm:text-base text-[#6E615D] max-w-xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-base text-[#595954] max-w-xl mx-auto leading-relaxed">
           For styling guidance, festive curations, custom gifting, or order inquiries, reach out to our team.
         </p>
       </div>
@@ -177,8 +177,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               onClick={() => setActiveTab(tab.id as 'form' | 'care' | 'shipping' | 'returns' | 'faqs')}
               className={`px-4 sm:px-5 py-2 rounded-full text-xs font-medium tracking-wide transition-all whitespace-nowrap cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-[#800020] text-white shadow-sm'
-                  : 'text-[#6E615D] hover:text-[#332927] hover:bg-white/60'
+                  ? 'bg-[#1B4332] text-white shadow-sm'
+                  : 'text-[#595954] hover:text-[#141413] hover:bg-white/60'
               }`}
             >
               {tab.label}
@@ -198,30 +198,30 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               {submittedReference && submittedData ? (
                 /* SUCCESS STATE */
                 <div className="text-center py-6 sm:py-8">
-                  <div className="w-14 h-14 rounded-full bg-[#FFF5E6] border border-[#D4AF37] flex items-center justify-center mx-auto mb-4 text-[#800020]">
+                  <div className="w-14 h-14 rounded-full bg-[#FFF5E6] border border-[#9A7B4F] flex items-center justify-center mx-auto mb-4 text-[#1B4332]">
                     <span className="material-symbols-outlined text-2xl">check</span>
                   </div>
 
-                  <span className="text-[11px] font-semibold tracking-widest uppercase text-[#D4AF37] block mb-1">
+                  <span className="text-[11px] font-semibold tracking-widest uppercase text-[#9A7B4F] block mb-1">
                     Message Received
                   </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#332927] mb-2">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] mb-2">
                     Thank You, {submittedData.name}
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#6E615D] max-w-md mx-auto mb-6 leading-relaxed">
-                    Your inquiry has been received. Our concierge team will review your message and reply to <strong className="text-[#332927]">{submittedData.email}</strong> shortly.
+                  <p className="text-xs sm:text-sm text-[#595954] max-w-md mx-auto mb-6 leading-relaxed">
+                    Your inquiry has been received. Our concierge team will review your message and reply to <strong className="text-[#141413]">{submittedData.email}</strong> shortly.
                   </p>
 
                   {/* Reference Badge Card */}
                   <div className="bg-[#FAF7F2] border border-[#EADBCC] rounded-2xl p-4 mb-8 max-w-sm mx-auto flex items-center justify-between text-xs">
                     <div>
                       <span className="text-[11px] text-[#8C7E7A] block">Reference Number</span>
-                      <span className="font-mono font-semibold text-[#800020] text-sm">{submittedReference}</span>
+                      <span className="font-mono font-semibold text-[#1B4332] text-sm">{submittedReference}</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleCopyReference}
-                      className="px-3 py-1.5 rounded-lg border border-[#D4AF37] text-[#800020] hover:bg-white text-xs font-medium transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg border border-[#9A7B4F] text-[#1B4332] hover:bg-white text-xs font-medium transition-colors cursor-pointer"
                     >
                       {copiedRef ? 'Copied' : 'Copy'}
                     </button>
@@ -232,7 +232,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <button
                       type="button"
                       onClick={handleResetForm}
-                      className="w-full sm:w-auto px-6 py-2.5 border border-[#800020] text-[#800020] hover:bg-[#800020]/5 rounded-xl text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-2.5 border border-[#1B4332] text-[#1B4332] hover:bg-[#1B4332]/5 rounded-xl text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       Send Another Message
                     </button>
@@ -242,7 +242,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         if (onSelectCategory) onSelectCategory('all');
                         setCurrentView('shop');
                       }}
-                      className="w-full sm:w-auto px-6 py-2.5 bg-[#800020] text-[#FFF9F2] hover:bg-[#600018] rounded-xl text-xs font-medium uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-2.5 bg-[#1B4332] text-[#F6F5F1] hover:bg-[#600018] rounded-xl text-xs font-medium uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                     >
                       Return to Shop
                     </button>
@@ -252,7 +252,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 /* CLEAN, PREMIUM INQUIRY FORM */
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="mb-6">
-                    <h2 className="font-serif text-2xl text-[#332927] mb-1.5">
+                    <h2 className="font-serif text-2xl text-[#141413] mb-1.5">
                       Send a Message
                     </h2>
                     <p className="text-xs sm:text-sm text-[#7A6E6A]">
@@ -274,7 +274,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-xs font-medium text-[#4A3E3B] mb-1.5">
-                        Full Name <span className="text-[#800020]">*</span>
+                        Full Name <span className="text-[#1B4332]">*</span>
                       </label>
                       <input
                         id="name"
@@ -288,7 +288,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         className={`w-full px-4 py-2.5 text-xs sm:text-sm bg-[#FCFBF9] border rounded-xl outline-none transition-all ${
                           errors.name
                             ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-400'
-                            : 'border-[#E6DDD3] focus:border-[#800020] focus:bg-white focus:ring-2 focus:ring-[#800020]/10'
+                            : 'border-[#E6DDD3] focus:border-[#1B4332] focus:bg-white focus:ring-2 focus:ring-[#1B4332]/10'
                         }`}
                       />
                       {errors.name && (
@@ -298,7 +298,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                     <div>
                       <label htmlFor="email" className="block text-xs font-medium text-[#4A3E3B] mb-1.5">
-                        Email Address <span className="text-[#800020]">*</span>
+                        Email Address <span className="text-[#1B4332]">*</span>
                       </label>
                       <input
                         id="email"
@@ -312,7 +312,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         className={`w-full px-4 py-2.5 text-xs sm:text-sm bg-[#FCFBF9] border rounded-xl outline-none transition-all ${
                           errors.email
                             ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-400'
-                            : 'border-[#E6DDD3] focus:border-[#800020] focus:bg-white focus:ring-2 focus:ring-[#800020]/10'
+                            : 'border-[#E6DDD3] focus:border-[#1B4332] focus:bg-white focus:ring-2 focus:ring-[#1B4332]/10'
                         }`}
                       />
                       {errors.email && (
@@ -338,7 +338,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       className={`w-full px-4 py-2.5 text-xs sm:text-sm bg-[#FCFBF9] border rounded-xl outline-none transition-all ${
                         errors.phone
                           ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-400'
-                          : 'border-[#E6DDD3] focus:border-[#800020] focus:bg-white focus:ring-2 focus:ring-[#800020]/10'
+                          : 'border-[#E6DDD3] focus:border-[#1B4332] focus:bg-white focus:ring-2 focus:ring-[#1B4332]/10'
                       }`}
                     />
                     {errors.phone && (
@@ -349,7 +349,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   {/* Row 3: Message */}
                   <div>
                     <label htmlFor="message" className="block text-xs font-medium text-[#4A3E3B] mb-1.5">
-                      Your Message <span className="text-[#800020]">*</span>
+                      Your Message <span className="text-[#1B4332]">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -362,7 +362,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       className={`w-full p-4 text-xs sm:text-sm bg-[#FCFBF9] border rounded-xl outline-none transition-all resize-y leading-relaxed ${
                         errors.message
                           ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-400'
-                          : 'border-[#E6DDD3] focus:border-[#800020] focus:bg-white focus:ring-2 focus:ring-[#800020]/10'
+                          : 'border-[#E6DDD3] focus:border-[#1B4332] focus:bg-white focus:ring-2 focus:ring-[#1B4332]/10'
                       }`}
                     />
                     {errors.message && (
@@ -375,7 +375,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="py-3 px-8 bg-[#800020] hover:bg-[#600018] text-[#FFF9F2] rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                      className="py-3 px-8 bg-[#1B4332] hover:bg-[#600018] text-[#F6F5F1] rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>
@@ -404,10 +404,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white rounded-3xl border border-[#EDE3D6] p-7 sm:p-8 shadow-sm space-y-6">
                 <div>
-                  <span className="text-[10px] font-semibold tracking-widest uppercase text-[#D4AF37] block mb-1">
+                  <span className="text-[10px] font-semibold tracking-widest uppercase text-[#9A7B4F] block mb-1">
                     Direct Assistance
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl text-[#332927]">
+                  <h3 className="font-serif text-xl sm:text-2xl text-[#141413]">
                     Atelier Concierge
                   </h3>
                   <p className="text-xs text-[#7A6E6A] mt-1 leading-relaxed">
@@ -427,7 +427,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       <span className="material-symbols-outlined text-[20px]">chat</span>
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-[#332927] block group-hover:text-[#800020] transition-colors">
+                      <span className="text-xs font-semibold text-[#141413] block group-hover:text-[#1B4332] transition-colors">
                         WhatsApp Concierge
                       </span>
                       <span className="text-[11px] text-[#7A6E6A]">
@@ -444,7 +444,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div className="space-y-4 pt-2 border-t border-[#F0E6D8]">
                   {/* Email */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-[#FFF9F2] border border-[#EADBCC] flex items-center justify-center text-[#800020] shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#EADBCC] flex items-center justify-center text-[#1B4332] shrink-0 mt-0.5">
                       <span className="material-symbols-outlined text-[18px]">mail</span>
                     </div>
                     <div>
@@ -453,7 +453,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       </span>
                       <a
                         href={`mailto:${siteSettings?.contactEmail || 'concierge@sajavat.com'}`}
-                        className="text-xs sm:text-sm font-medium text-[#800020] hover:underline"
+                        className="text-xs sm:text-sm font-medium text-[#1B4332] hover:underline"
                       >
                         {siteSettings?.contactEmail || 'concierge@sajavat.com'}
                       </a>
@@ -462,7 +462,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                   {/* Phone */}
                   <div className="flex items-start gap-3.5">
-                    <div className="w-9 h-9 rounded-xl bg-[#FFF9F2] border border-[#EADBCC] flex items-center justify-center text-[#800020] shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#EADBCC] flex items-center justify-center text-[#1B4332] shrink-0 mt-0.5">
                       <span className="material-symbols-outlined text-[18px]">call</span>
                     </div>
                     <div>
@@ -471,7 +471,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       </span>
                       <a
                         href={`tel:${(siteSettings?.contactPhone || '+91 98112 34567').replace(/[^0-9+]/g, '')}`}
-                        className="text-xs sm:text-sm font-medium text-[#332927] hover:text-[#800020]"
+                        className="text-xs sm:text-sm font-medium text-[#141413] hover:text-[#1B4332]"
                       >
                         {siteSettings?.contactPhone || '+91 98112 34567'}
                       </a>
@@ -483,11 +483,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                   {/* Address */}
                   <div className="flex items-start gap-3.5 pt-2 border-t border-[#F0E6D8]">
-                    <div className="w-9 h-9 rounded-xl bg-[#FFF9F2] border border-[#EADBCC] flex items-center justify-center text-[#800020] shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#EADBCC] flex items-center justify-center text-[#1B4332] shrink-0 mt-0.5">
                       <span className="material-symbols-outlined text-[18px]">location_on</span>
                     </div>
                     <div className="text-xs text-[#7A6E6A]">
-                      <strong className="text-[#332927] block font-medium">Flagship Atelier &amp; Foundry</strong>
+                      <strong className="text-[#141413] block font-medium">Flagship Atelier &amp; Foundry</strong>
                       <span>{siteSettings?.contactAddress || 'Sajavat Atelier, 14 Heritage Lane, Moradabad, UP 244001'}</span>
                     </div>
                   </div>
@@ -496,13 +496,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 {/* Subtle Order Track Action */}
                 <div className="pt-4 border-t border-[#F0E6D8] flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-medium text-[#332927] block">Have an active order?</span>
+                    <span className="text-xs font-medium text-[#141413] block">Have an active order?</span>
                     <span className="text-[11px] text-[#8C7E7A]">Check live dispatch checkpoints</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsOrderLookupOpen(true)}
-                    className="px-3.5 py-1.5 rounded-xl border border-[#800020] text-[#800020] hover:bg-[#800020]/5 text-xs font-medium transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl border border-[#1B4332] text-[#1B4332] hover:bg-[#1B4332]/5 text-xs font-medium transition-colors cursor-pointer"
                   >
                     Track Order
                   </button>
@@ -515,34 +515,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* TAB 2: BRASS & CANDLE CARE GUIDE */}
         {activeTab === 'care' && (
           <div className="max-w-4xl mx-auto space-y-8">
-            <div className="bg-white rounded-3xl border border-[#F2E8DC] p-8 sm:p-12 shadow-sm">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#800020] block mb-2">
+            <div className="bg-white rounded-3xl border border-[#D8D6D0] p-8 sm:p-12 shadow-sm">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#1B4332] block mb-2">
                 Heirloom Longevity
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#332927] mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] mb-4">
                 The Sacred Care of Virgin Bell-Metal &amp; Cast Brass
               </h2>
-              <p className="text-sm text-[#6E615D] leading-relaxed mb-8">
+              <p className="text-sm text-[#595954] leading-relaxed mb-8">
                 Pure Indian brass is alive. Over weeks of burning oils and exposure to festive air, it naturally gathers a gentle golden oxidation known as patina. To preserve or revive its mirror-gold brilliance, we honor ancient organic rituals rather than abrasive synthetic chemicals.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#F2E8DC]">
-                <div className="bg-[#FFF9F2] p-5 rounded-2xl border border-[#F2E8DC]">
-                  <div className="flex items-center gap-2 mb-2 text-[#800020] font-semibold text-sm">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#D8D6D0]">
+                <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#D8D6D0]">
+                  <div className="flex items-center gap-2 mb-2 text-[#1B4332] font-semibold text-sm">
                     <span className="material-symbols-outlined text-[20px]">spa</span>
                     <span>The Organic Tamarind Ritual</span>
                   </div>
-                  <p className="text-xs text-[#6E615D] leading-relaxed">
+                  <p className="text-xs text-[#595954] leading-relaxed">
                     Knead soaked wet tamarind pulp with a pinch of rock salt. Gently rub across the chiseled engravings of your urli or diya. Allow it to sit for 3 minutes, then rinse with lukewarm water and buff dry immediately with a clean flannel cloth.
                   </p>
                 </div>
 
-                <div className="bg-[#FFF9F2] p-5 rounded-2xl border border-[#F2E8DC]">
-                  <div className="flex items-center gap-2 mb-2 text-[#800020] font-semibold text-sm">
+                <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#D8D6D0]">
+                  <div className="flex items-center gap-2 mb-2 text-[#1B4332] font-semibold text-sm">
                     <span className="material-symbols-outlined text-[20px]">warning</span>
                     <span>What to Strictly Avoid</span>
                   </div>
-                  <p className="text-xs text-[#6E615D] leading-relaxed">
+                  <p className="text-xs text-[#595954] leading-relaxed">
                     Never use steel wool, abrasive scouring pads, or dishwasher cycles. Avoid chlorine bleach or harsh industrial toilet cleaners, which cause irreversible pitting and strip the protective lacquer finish.
                   </p>
                 </div>
@@ -550,26 +550,26 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
             {/* Candle Care */}
-            <div className="bg-white rounded-3xl border border-[#F2E8DC] p-8 sm:p-12 shadow-sm">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#D4AF37] block mb-2">
+            <div className="bg-white rounded-3xl border border-[#D8D6D0] p-8 sm:p-12 shadow-sm">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#9A7B4F] block mb-2">
                 Botanical Living
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#332927] mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] mb-4">
                 Memory Burn &amp; Candle Care
               </h2>
-              <div className="space-y-4 text-sm text-[#6E615D] leading-relaxed">
+              <div className="space-y-4 text-sm text-[#595954] leading-relaxed">
                 <p>
                   Our candles are poured with 100% farm-sourced cold-pressed soy wax and unbleached cotton wicks. Soy wax has a &ldquo;memory&rdquo; that dictates every subsequent burn.
                 </p>
-                <ul className="space-y-3 list-disc pl-5 text-xs text-[#6E615D]">
+                <ul className="space-y-3 list-disc pl-5 text-xs text-[#595954]">
                   <li>
-                    <strong className="text-[#332927]">The First Burn is Crucial:</strong> On your first lighting, allow the candle to burn for 2 to 3 consecutive hours until the wax pool liquefies completely to the edges of the jar. This prevents tunneling.
+                    <strong className="text-[#141413]">The First Burn is Crucial:</strong> On your first lighting, allow the candle to burn for 2 to 3 consecutive hours until the wax pool liquefies completely to the edges of the jar. This prevents tunneling.
                   </li>
                   <li>
-                    <strong className="text-[#332927]">Trim the Wick:</strong> Always trim the charred wick tip to approximately 5mm before re-lighting. This ensures a clean, steady flame and zero dark soot on your walls or brass lanterns.
+                    <strong className="text-[#141413]">Trim the Wick:</strong> Always trim the charred wick tip to approximately 5mm before re-lighting. This ensures a clean, steady flame and zero dark soot on your walls or brass lanterns.
                   </li>
                   <li>
-                    <strong className="text-[#332927]">Extinguishing with Dignity:</strong> Snuff the flame using a bell snuffer or dip the wick gently into the liquid wax pool with a tool before straightening it, preventing lingering smoke in your sacred prayer room.
+                    <strong className="text-[#141413]">Extinguishing with Dignity:</strong> Snuff the flame using a bell snuffer or dip the wick gently into the liquid wax pool with a tool before straightening it, preventing lingering smoke in your sacred prayer room.
                   </li>
                 </ul>
               </div>
@@ -580,34 +580,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* TAB 3: SHIPPING & DELIVERY */}
         {activeTab === 'shipping' && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white rounded-3xl border border-[#F2E8DC] p-8 sm:p-12 shadow-sm">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#800020] block mb-2">
+            <div className="bg-white rounded-3xl border border-[#D8D6D0] p-8 sm:p-12 shadow-sm">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#1B4332] block mb-2">
                 Pan-India Logistics
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#332927] mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] mb-4">
                 Festive Shipping &amp; White-Glove Packaging
               </h2>
-              <p className="text-sm text-[#6E615D] leading-relaxed mb-6">
+              <p className="text-sm text-[#595954] leading-relaxed mb-6">
                 We understand the reverence of festive preparations. Every heirloom parcel leaves our Jaipur and Moradabad studios cushioned in 5-ply shock-absorbing honeycomb Kraft paper and biodegradable cornstarch peanuts.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-[#F2E8DC]">
-                <div className="p-4 bg-[#FFF9F2] rounded-2xl border border-[#F2E8DC]">
-                  <strong className="text-[#332927] font-serif block text-sm mb-1">Metros &amp; Tier 1</strong>
-                  <span className="text-xs text-[#800020] font-semibold block mb-2">2 – 4 Business Days</span>
-                  <p className="text-[11px] text-[#6E615D]">Delhi NCR, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad.</p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-[#D8D6D0]">
+                <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#D8D6D0]">
+                  <strong className="text-[#141413] font-serif block text-sm mb-1">Metros &amp; Tier 1</strong>
+                  <span className="text-xs text-[#1B4332] font-semibold block mb-2">2 – 4 Business Days</span>
+                  <p className="text-[11px] text-[#595954]">Delhi NCR, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad.</p>
                 </div>
 
-                <div className="p-4 bg-[#FFF9F2] rounded-2xl border border-[#F2E8DC]">
-                  <strong className="text-[#332927] font-serif block text-sm mb-1">Rest of India</strong>
-                  <span className="text-xs text-[#800020] font-semibold block mb-2">4 – 6 Business Days</span>
-                  <p className="text-[11px] text-[#6E615D]">Covering over 28,000 PIN codes via Bluedart Apex and Delhivery Priority Surface.</p>
+                <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#D8D6D0]">
+                  <strong className="text-[#141413] font-serif block text-sm mb-1">Rest of India</strong>
+                  <span className="text-xs text-[#1B4332] font-semibold block mb-2">4 – 6 Business Days</span>
+                  <p className="text-[11px] text-[#595954]">Covering over 28,000 PIN codes via Bluedart Apex and Delhivery Priority Surface.</p>
                 </div>
 
-                <div className="p-4 bg-[#FFF9F2] rounded-2xl border border-[#F2E8DC]">
-                  <strong className="text-[#332927] font-serif block text-sm mb-1">Complimentary Shipping</strong>
-                  <span className="text-xs text-[#800020] font-semibold block mb-2">All Orders Over ₹2,999</span>
-                  <p className="text-[11px] text-[#6E615D]">Orders under ₹2,999 incur a flat nominal courier charge of ₹150 pan-India.</p>
+                <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#D8D6D0]">
+                  <strong className="text-[#141413] font-serif block text-sm mb-1">Complimentary Shipping</strong>
+                  <span className="text-xs text-[#1B4332] font-semibold block mb-2">All Orders Over ₹2,999</span>
+                  <p className="text-[11px] text-[#595954]">Orders under ₹2,999 incur a flat nominal courier charge of ₹150 pan-India.</p>
                 </div>
               </div>
             </div>
@@ -617,34 +617,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* TAB 4: RETURNS & EXCHANGES */}
         {activeTab === 'returns' && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white rounded-3xl border border-[#F2E8DC] p-8 sm:p-12 shadow-sm">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#800020] block mb-2">
+            <div className="bg-white rounded-3xl border border-[#D8D6D0] p-8 sm:p-12 shadow-sm">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#1B4332] block mb-2">
                 Peace of Mind
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#332927] mb-4">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] mb-4">
                 Transit Safety &amp; Damage Protection
               </h2>
-              <p className="text-sm text-[#6E615D] leading-relaxed mb-6">
+              <p className="text-sm text-[#595954] leading-relaxed mb-6">
                 Every artisanal brass urli, diya, and handcrafted décor heirloom is securely packed in reinforced, damage-resistant materials. In the rare event of transit mishandling, our concierge handles it with immediate priority.
               </p>
 
-              <div className="space-y-4 text-xs sm:text-sm text-[#6E615D]">
-                <div className="p-4 bg-[#FFF9F2] rounded-2xl border border-[#F2E8DC]">
-                  <strong className="text-[#332927] block mb-1">1. Transit Damage or Breakage Assistance</strong>
+              <div className="space-y-4 text-xs sm:text-sm text-[#595954]">
+                <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#D8D6D0]">
+                  <strong className="text-[#141413] block mb-1">1. Transit Damage or Breakage Assistance</strong>
                   <p className="text-xs leading-relaxed">
                     If any artifact arrives with transit damage, simply WhatsApp or email our concierge upon delivery with photographs of the packaging and affected piece. Our team will verify and resolve it promptly with white-glove support.
                   </p>
                 </div>
 
-                <div className="p-4 bg-[#FFF9F2] rounded-2xl border border-[#F2E8DC]">
-                  <strong className="text-[#332927] block mb-1">2. Handcrafted Variations are Natural</strong>
+                <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#D8D6D0]">
+                  <strong className="text-[#141413] block mb-1">2. Handcrafted Variations are Natural</strong>
                   <p className="text-xs leading-relaxed">
                     Please note that slight hammer marks, chiseled indentations, and subtle tonal nuances on virgin brass are the authentic signatures of hand-casting by our master guild craftsmen, rather than industrial defects.
                   </p>
                 </div>
 
-                <div className="p-4 bg-[#FFF9F2] rounded-2xl border border-[#F2E8DC]">
-                  <strong className="text-[#332927] block mb-1">3. Custom &amp; Bespoke Engravings</strong>
+                <div className="p-4 bg-[#FFFFFF] rounded-2xl border border-[#D8D6D0]">
+                  <strong className="text-[#141413] block mb-1">3. Custom &amp; Bespoke Engravings</strong>
                   <p className="text-xs leading-relaxed">
                     Customized bulk orders, corporate engraved pieces, or bespoke wedding favors are non-returnable once crafted, except in cases of transit damage.
                   </p>
@@ -681,15 +681,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             ].map((faq, i) => (
               <details
                 key={i}
-                className="group bg-white rounded-2xl border border-[#F2E8DC] p-5 shadow-sm transition-all"
+                className="group bg-white rounded-2xl border border-[#D8D6D0] p-5 shadow-sm transition-all"
               >
-                <summary className="font-serif text-base text-[#332927] cursor-pointer flex items-center justify-between list-none font-medium">
+                <summary className="font-serif text-base text-[#141413] cursor-pointer flex items-center justify-between list-none font-medium">
                   <span>{faq.q}</span>
-                  <span className="material-symbols-outlined text-[20px] text-[#800020] group-open:rotate-180 transition-transform">
+                  <span className="material-symbols-outlined text-[20px] text-[#1B4332] group-open:rotate-180 transition-transform">
                     expand_more
                   </span>
                 </summary>
-                <p className="text-xs sm:text-sm text-[#6E615D] mt-3 pt-3 border-t border-[#F2E8DC] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#595954] mt-3 pt-3 border-t border-[#D8D6D0] leading-relaxed">
                   {faq.a}
                 </p>
               </details>

@@ -42,29 +42,29 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
   };
 
   return (
-    <footer className="w-full bg-[#800020] text-[#FFF9F2] border-t border-[#600018]">
+    <footer className="w-full bg-[#141413] text-[#F6F5F1] border-t border-[#2A2A28]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         {/* 4 Column Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#FFF9F2]/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
           {/* Col 1: Official Brand Logo & Statement */}
           <div className="flex flex-col space-y-4">
             <div>
               <SajavatLogo variant="on-burgundy" size="lg" showTagline={true} />
             </div>
-            <p className="text-xs text-[#FFF9F2]/80 leading-relaxed pr-4 pt-1">
+            <p className="text-xs text-[#F6F5F1]/80 leading-relaxed pr-4 pt-1">
               An artisanal boutique curating timeless Indian festive heritage and refined home decor. Mindfully crafted brass, terracotta, and hand-poured fragrances to illuminate your cherished rituals.
             </p>
-            <div className="text-[11px] text-[#F3E6D5] italic pt-1">
+            <div className="text-[11px] text-[#C6A97D] italic pt-1">
               Handcrafted with love across Jaipur & Moradabad ateliers.
             </div>
           </div>
 
           {/* Col 2: Shop Links */}
           <div className="flex flex-col space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3E6D5]">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C6A97D]">
               Shop
             </h3>
-            <ul className="space-y-2 text-xs text-[#FFF9F2]/85">
+            <ul className="space-y-2 text-xs text-[#F6F5F1]/85">
               <li>
                 <button
                   type="button"
@@ -124,15 +124,15 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
 
           {/* Col 3: Customer Care */}
           <div className="flex flex-col space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3E6D5]">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C6A97D]">
               Customer Care
             </h3>
-            <ul className="space-y-2 text-xs text-[#FFF9F2]/85">
+            <ul className="space-y-2 text-xs text-[#F6F5F1]/85">
               <li>
                 <button
                   type="button"
                   onClick={() => setIsOrderLookupOpen(true)}
-                  className="hover:text-white hover:underline transition-colors text-left font-medium text-[#F3E6D5]"
+                  className="hover:text-white hover:underline transition-colors text-left font-medium text-[#C6A97D]"
                 >
                   Track Order
                 </button>
@@ -177,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
                 <button
                   type="button"
                   onClick={() => setCurrentView('contact')}
-                  className="hover:text-white hover:underline transition-colors text-left font-medium text-[#F3E6D5]"
+                  className="hover:text-white hover:underline transition-colors text-left font-medium text-[#C6A97D]"
                 >
                   Contact Concierge
                 </button>
@@ -197,10 +197,10 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
 
           {/* Col 4: Newsletter & Socials */}
           <div className="flex flex-col space-y-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3E6D5]">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C6A97D]">
               Stay Connected
             </h3>
-            <p className="text-xs text-[#FFF9F2]/85 leading-relaxed">
+            <p className="text-xs text-[#F6F5F1]/85 leading-relaxed">
               Follow our seasonal décor journals and behind-the-scenes glimpses with our artisan coppersmiths.
             </p>
 
@@ -212,23 +212,23 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
                   onChange={e => setEmail(e.target.value)}
                   placeholder="Your email address"
                   required
-                  className="bg-[#FFF9F2]/10 border border-[#FFF9F2]/30 px-3 py-2 text-xs text-white placeholder:text-[#FFF9F2]/50 focus:outline-none focus:border-[#F3E6D5] rounded-l-sm flex-1"
+                  className="bg-white/10 border border-white/25 px-3 py-2 text-xs text-white placeholder:text-[#F6F5F1]/50 focus:outline-none focus:border-[#9A7B4F] rounded-l-sm flex-1"
                 />
                 <button
                   type="submit"
-                  className="bg-[#F3E6D5] text-[#800020] px-4 py-2 text-[11px] uppercase tracking-wider font-semibold rounded-r-sm hover:bg-white transition-colors"
+                  className="bg-[#1B4332] text-white hover:bg-[#2D6A4F] px-4 py-2 text-[11px] uppercase tracking-wider font-semibold rounded-r-sm hover:bg-white transition-colors"
                 >
                   Join
                 </button>
               </div>
               {subscribed && (
-                <span className="text-[10px] text-[#F3E6D5]">
+                <span className="text-[10px] text-[#C6A97D]">
                   ✓ Welcome privilege code sent to your inbox.
                 </span>
               )}
             </form>
 
-            <div className="flex items-center space-x-4 pt-2 text-[#F3E6D5]">
+            <div className="flex items-center space-x-4 pt-2 text-[#C6A97D]">
               <a
                 href="https://instagram.com/sajavatatelier"
                 target="_blank"
@@ -270,12 +270,12 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
             </div>
 
             <div className="pt-2">
-              <span className="text-[11px] text-[#F3E6D5]/80 block">Concierge Hours:</span>
+              <span className="text-[11px] text-[#C6A97D]/80 block">Concierge Hours:</span>
               <span className="text-xs text-white font-medium">Mon — Sat, 10:00 AM — 7:00 PM IST</span>
             </div>
 
             {/* NAP for Local SEO — structured address */}
-            <address className="not-italic pt-2 text-[11px] text-[#F3E6D5]/70 leading-relaxed">
+            <address className="not-italic pt-2 text-[11px] text-[#C6A97D]/70 leading-relaxed">
               <span className="block">Craft Heritage District, Moradabad</span>
               <span className="block">Uttar Pradesh — 244 001, India</span>
               <a
@@ -297,8 +297,8 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
         </div>
 
         {/* ── Trust & Security Badges ── */}
-        <div className="mt-8 pt-8 border-t border-[#FFF9F2]/15">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#F3E6D5]/60 text-center mb-5">
+        <div className="mt-8 pt-8 border-t border-white/15">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#C6A97D]/60 text-center mb-5">
             Your Privacy &amp; Security, Guaranteed
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -310,17 +310,17 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
               { icon: 'workspace_premium', title: '100% Authentic', sub: 'Hand-inspected before dispatch' },
               { icon: 'support_agent', title: 'Concierge Support', sub: 'Mon–Sat 10am–7pm IST' },
             ].map((badge, i) => (
-              <div key={i} className="flex flex-col items-center text-center gap-1.5 p-3 rounded-sm border border-[#FFF9F2]/10 bg-[#600018]/30 hover:bg-[#600018]/50 transition-colors">
-                <span className="material-symbols-outlined text-[22px] text-[#F3E6D5]">{badge.icon}</span>
-                <span className="text-[11px] font-semibold text-[#F3E6D5] tracking-wide">{badge.title}</span>
-                <span className="text-[9px] text-[#FFF9F2]/60 leading-snug">{badge.sub}</span>
+              <div key={i} className="flex flex-col items-center text-center gap-1.5 p-3 rounded-sm border border-white/15 bg-white/5 hover:bg-white/10 transition-colors">
+                <span className="material-symbols-outlined text-[22px] text-[#C6A97D]">{badge.icon}</span>
+                <span className="text-[11px] font-semibold text-[#C6A97D] tracking-wide">{badge.title}</span>
+                <span className="text-[9px] text-[#F6F5F1]/60 leading-snug">{badge.sub}</span>
               </div>
             ))}
           </div>
 
           {/* Payment Methods Row */}
           <div className="flex flex-col items-center gap-3 mt-6">
-            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#F3E6D5]/60">
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#C6A97D]/60">
               Accepted Payment Methods
             </p>
             <div className="flex items-center gap-2 flex-wrap justify-center">
@@ -333,9 +333,9 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
                 { label: 'EMI', sub: '0% on ₹5,000+' },
                 { label: 'COD', sub: 'Cash on Delivery' },
               ].map(m => (
-                <div key={m.label} className="flex flex-col items-center bg-[#FFF9F2]/10 border border-[#FFF9F2]/20 rounded-sm px-3 py-1.5">
+                <div key={m.label} className="flex flex-col items-center bg-[#FFF9F2]/10 border border-white/15 rounded-sm px-3 py-1.5">
                   <span className="text-[10px] font-bold text-white tracking-wider">{m.label}</span>
-                  <span className="text-[8px] text-[#FFF9F2]/50">{m.sub}</span>
+                  <span className="text-[8px] text-[#F6F5F1]/50">{m.sub}</span>
                 </div>
               ))}
             </div>
@@ -343,7 +343,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="pt-8 mt-4 border-t border-[#FFF9F2]/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#FFF9F2]/65">
+        <div className="pt-8 mt-4 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#F6F5F1]/65">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span>
               <span
@@ -377,7 +377,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-[#F3E6D5]/60 text-[10px]">
+          <div className="flex items-center gap-2 text-[#C6A97D]/60 text-[10px]">
             <span className="material-symbols-outlined text-[14px] text-[#2D7A2D]">verified_user</span>
             <span>SSL Secured</span>
             <span className="opacity-40">·</span>
