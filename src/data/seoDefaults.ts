@@ -15,19 +15,19 @@ import {
 } from '../types';
 
 export const DEFAULT_GLOBAL_SEO: GlobalSeoSettings = {
-  siteName: 'Sajavat Atelier',
+  siteName: 'Sajavat',
   titleSeparator: ' | ',
-  defaultTitle: 'Sajavat — Luxury Artisanal Home Décor & Handcrafted Brassware',
-  defaultDescription: 'Discover handcrafted brass urlis, festive diyas, scented soy candles & heirloom gifts. Decore For Every Celebration with insured nationwide delivery.',
+  defaultTitle: 'Sajavat – Home Décor & Festive Decoration Items Online',
+  defaultDescription: 'Shop handcrafted home décor, festive decoration items, brass diyas, scented candles, marble platters, and celebration gift boxes online at Sajavat. Pan-India delivery.',
   defaultOgImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
   twitterHandle: '@sajavatatelier',
-  googleSiteVerification: 'google-site-verification=sajavat_atelier_seo_auth_2026',
-  bingSiteVerification: 'bing-site-verification=sajavat_bing_webmaster_2026',
+  googleSiteVerification: '',
+  bingSiteVerification: '',
   organizationSchema: {
-    name: 'Sajavat Atelier',
-    legalName: 'Sajavat Luxury Crafts Private Limited',
-    url: 'https://sajavat.atelier.com',
-    logo: 'https://sajavat.atelier.com/Sajavat.svg',
+    name: 'Sajavat',
+    legalName: 'Sajavat Decor LLP',
+    url: 'https://sajavat.shop',
+    logo: 'https://sajavat.shop/Sajavat.svg',
     contactEmail: 'concierge@sajavat.com',
     contactPhone: '+91 98112 34567',
     addressCountry: 'India',
@@ -43,14 +43,14 @@ export const DEFAULT_PAGES_SEO: Record<string, PageSeoConfig> = {
   home: {
     pageId: 'home',
     pageLabel: 'Homepage (Storefront)',
-    title: 'Sajavat — Luxury Artisanal Home Décor & Handcrafted Brassware',
-    description: 'Discover handcrafted brass urlis, festive diyas, scented soy candles & heirloom gifts. Decore For Every Celebration with insured nationwide delivery.',
-    focusKeyword: 'festive home decor brassware',
-    secondaryKeywords: ['handcrafted brass urli', 'moradabad brassware', 'diwali festive gifts', 'luxury indian home decor'],
+    title: 'Sajavat – Home Décor & Festive Decoration Items Online',
+    description: 'Shop handcrafted home décor, festive decoration items, brass diyas, scented soy & beeswax candles, and celebration gifts online at Sajavat. Free shipping above ₹2,999 across India.',
+    focusKeyword: 'home decor items online',
+    secondaryKeywords: ['festive decoration items', 'diwali decoration items', 'decorative diyas', 'decorative candles', 'home decor gifting'],
     slug: '',
-    canonicalUrl: 'https://sajavat.atelier.com/',
-    ogTitle: 'Sajavat — Handcrafted Brassware & Festive Décor',
-    ogDescription: 'Decore For Every Celebration. Pure brass urlis, temple bells, and botanical soy candles crafted by master artisans.',
+    canonicalUrl: 'https://sajavat.shop/',
+    ogTitle: 'Sajavat – Home Décor & Festive Decoration Items Online',
+    ogDescription: 'Thoughtfully crafted brass diyas, decorative candles, festive torans, and home accents delivered across India.',
     ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
     ogType: 'website',
     twitterCard: 'summary_large_image',
@@ -63,14 +63,14 @@ export const DEFAULT_PAGES_SEO: Record<string, PageSeoConfig> = {
   shop: {
     pageId: 'shop',
     pageLabel: 'Shop Catalogue & Collections',
-    title: 'Shop Handcrafted Brass Urlis, Diyas & Festive Décor | Sajavat',
-    description: 'Explore heirloom brassware, sand-cast urlis, aromatic pillar candles & festive hampers. Complimentary nationwide delivery on orders over ₹2,999.',
-    focusKeyword: 'buy brass home decor online',
-    secondaryKeywords: ['handcrafted brass diyas', 'luxury gift hampers', 'festive table decor'],
+    title: 'Shop Home Décor, Brass Diyas, Candles & Festive Items Online | Sajavat',
+    description: 'Browse Sajavat’s curated collection of handcrafted brass diyas, scented soy and beeswax candles, marble platters, festive torans, and gift boxes. Free shipping above ₹2,999.',
+    focusKeyword: 'home decoration items',
+    secondaryKeywords: ['decorative items for home', 'modern home decor accessories', 'traditional home decor', 'festive home decoration'],
     slug: 'shop',
-    canonicalUrl: 'https://sajavat.atelier.com/shop',
-    ogTitle: 'Shop Curated Festive Décor & Artisanal Brassware | Sajavat',
-    ogDescription: 'Browse heirloom brass urlis, temple lamps, scented soy candles, and luxury festive hampers.',
+    canonicalUrl: 'https://sajavat.shop/shop',
+    ogTitle: 'Shop Home Décor & Festive Decoration Items | Sajavat',
+    ogDescription: 'Explore handcrafted brass diyas, botanical candles, festive door torans, and celebration gifts.',
     ogImage: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=80',
     ogType: 'website',
     twitterCard: 'summary_large_image',
@@ -83,14 +83,14 @@ export const DEFAULT_PAGES_SEO: Record<string, PageSeoConfig> = {
   about: {
     pageId: 'about',
     pageLabel: 'Our Story & Moradabad Guild',
-    title: 'Our Heritage & 400-Year Moradabad Artisan Guild | Sajavat',
-    description: 'Learn how Sajavat preserves the sacred crafts of Moradabad bell-metal casting and chiseling. Handcrafted by multigenerational artisan families.',
-    focusKeyword: 'moradabad artisan heritage',
-    secondaryKeywords: ['indian brass craft history', 'sand casting brass', 'ethical luxury decor'],
+    title: 'Our Heritage – Handcrafted Indian Home Décor Artisans | Sajavat',
+    description: 'Learn how Sajavat works with skilled brass, terracotta, marble, and candle artisans in Moradabad and across India to craft timeless home décor and festive decorations.',
+    focusKeyword: 'indian artisanal home decor brand',
+    secondaryKeywords: ['moradabad brass craft', 'handcrafted home decor india', 'sajavat story'],
     slug: 'about',
-    canonicalUrl: 'https://sajavat.atelier.com/about',
-    ogTitle: 'Our Heritage & 400-Year Moradabad Artisan Guild',
-    ogDescription: 'Preserving ancient sand-casting and hand-chiseling heritage in Moradabad, Uttar Pradesh.',
+    canonicalUrl: 'https://sajavat.shop/about',
+    ogTitle: 'Our Heritage – Handcrafted Indian Home Décor | Sajavat',
+    ogDescription: 'Preserving authentic Indian brassware, terracotta, and botanical candle craft for modern homes.',
     ogImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80',
     ogType: 'website',
     twitterCard: 'summary_large_image',
@@ -102,15 +102,15 @@ export const DEFAULT_PAGES_SEO: Record<string, PageSeoConfig> = {
   },
   journal: {
     pageId: 'journal',
-    pageLabel: 'The Atelier Journal',
-    title: 'The Sajavat Journal — Festive Styling, Ritual Care & Artisan Notes',
-    description: 'Curated essays on foyer styling, brass ritual care, botanical fragrances, and festive entertaining traditions.',
-    focusKeyword: 'festive home styling guide',
-    secondaryKeywords: ['brass care tips', 'urli decoration ideas', 'botanical candle guide'],
+    pageLabel: 'The Sajavat Journal',
+    title: 'Home Décor & Festive Styling Guides – The Sajavat Journal',
+    description: 'Practical guides on festive home decoration, living room styling on a budget, choosing decorative candles, brass care, and celebration gifting ideas.',
+    focusKeyword: 'festive home decoration ideas',
+    secondaryKeywords: ['home decor ideas', 'diwali decoration ideas', 'how to decorate a living room on a budget'],
     slug: 'journal',
-    canonicalUrl: 'https://sajavat.atelier.com/journal',
-    ogTitle: 'The Sajavat Journal — Curated Festive Living',
-    ogDescription: 'Step inside our ateliers. Styling guides, artisan memoirs, and festive decor inspiration.',
+    canonicalUrl: 'https://sajavat.shop/journal',
+    ogTitle: 'The Sajavat Journal – Home Décor & Festive Styling Guides',
+    ogDescription: 'Inspiration, buying guides, and step-by-step styling ideas for Indian homes.',
     ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
     ogType: 'website',
     twitterCard: 'summary_large_image',
@@ -122,15 +122,15 @@ export const DEFAULT_PAGES_SEO: Record<string, PageSeoConfig> = {
   },
   contact: {
     pageId: 'contact',
-    pageLabel: 'Concierge & Customer Care',
-    title: 'Concierge & Customer Care — Bespoke Festive Styling | Sajavat',
-    description: 'Connect with our Moradabad concierge for bespoke gifting, bulk festive hampers, order tracking, and artisan inquiries.',
-    focusKeyword: 'sajavat concierge contact',
-    secondaryKeywords: ['custom brassware orders', 'corporate diwali hampers', 'customer care'],
+    pageLabel: 'Contact & Concierge',
+    title: 'Contact Sajavat – Order Support & Corporate Gifting | India',
+    description: 'Reach Sajavat concierge for order assistance, custom festive gifting, or home décor guidance. Available Mon–Sat, 10:00 AM–7:00 PM IST.',
+    focusKeyword: 'contact sajavat india',
+    secondaryKeywords: ['sajavat customer care', 'corporate festive gifting india', 'home decor support'],
     slug: 'contact',
-    canonicalUrl: 'https://sajavat.atelier.com/contact',
-    ogTitle: 'Connect With Our Concierge | Sajavat Atelier',
-    ogDescription: 'Bespoke styling consultations, bulk gifting concierge, and order assistance.',
+    canonicalUrl: 'https://sajavat.shop/contact',
+    ogTitle: 'Contact Sajavat Concierge',
+    ogDescription: 'Order assistance, bulk festive gifting inquiries, and décor support across India.',
     ogImage: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80',
     ogType: 'website',
     twitterCard: 'summary_large_image',
@@ -142,21 +142,121 @@ export const DEFAULT_PAGES_SEO: Record<string, PageSeoConfig> = {
   },
   'care-guide': {
     pageId: 'care-guide',
-    pageLabel: 'Ritual Care & Cleaning Guide',
-    title: 'Brass Ritual Care, Patina Maintenance & Cleaning Guide | Sajavat',
-    description: 'Step-by-step master guide for preserving solid brass heirlooms. Cleaning with pitambari, tamarind, and microfiber to maintain eternal radiance.',
-    focusKeyword: 'how to clean brass diyas',
-    secondaryKeywords: ['brass patina care', 'pitambari cleaning brass urli', 'heirloom metal maintenance'],
+    pageLabel: 'Brass & Candle Care Guide',
+    title: 'How to Clean Brass Diyas & Care for Soy Candles | Sajavat',
+    description: 'Step-by-step guide to cleaning handcrafted brass diyas, censers, and marble platters at home, plus soy and beeswax candle burning tips.',
+    focusKeyword: 'how to clean brass diyas at home',
+    secondaryKeywords: ['brass care guide', 'soy candle care tips', 'pitambari brass cleaning'],
     slug: 'care-guide',
-    canonicalUrl: 'https://sajavat.atelier.com/care-guide',
-    ogTitle: 'Heirloom Brass Ritual Care Guide | Sajavat',
-    ogDescription: 'Preserve the eternal golden luster of your Moradabad brassware across generations.',
+    canonicalUrl: 'https://sajavat.shop/care-guide',
+    ogTitle: 'Brass & Candle Care Guide | Sajavat',
+    ogDescription: 'Keep your brass diyas, marble trays, and botanical candles looking luminous.',
     ogImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80',
     ogType: 'website',
     twitterCard: 'summary_large_image',
     metaRobots: 'index, follow',
     schemaType: 'FAQPage',
     priority: 0.7,
+    changefreq: 'monthly',
+    lastModified: new Date().toISOString()
+  },
+  'shipping-policy': {
+    pageId: 'shipping-policy',
+    pageLabel: 'Shipping & Delivery Policy',
+    title: 'Shipping & Delivery Policy – Pan-India Delivery | Sajavat',
+    description: 'Free shipping across India on orders above ₹2,999. Standard delivery in 2–6 business days with protective multi-layer packaging.',
+    focusKeyword: 'sajavat shipping policy india',
+    secondaryKeywords: ['home decor delivery india', 'free shipping threshold'],
+    slug: 'shipping-policy',
+    canonicalUrl: 'https://sajavat.shop/shipping-policy',
+    ogTitle: 'Shipping & Delivery Policy | Sajavat',
+    ogDescription: 'Pan-India delivery timelines, protective packaging, and shipping charges.',
+    ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    metaRobots: 'index, follow',
+    schemaType: 'WebPage',
+    priority: 0.5,
+    changefreq: 'monthly',
+    lastModified: new Date().toISOString()
+  },
+  'return-policy': {
+    pageId: 'return-policy',
+    pageLabel: 'Return & Refund Policy',
+    title: 'Return, Exchange & Transit Damage Policy | Sajavat',
+    description: 'Read Sajavat’s return, exchange, and transit damage replacement policy for handcrafted home décor, brassware, and candles.',
+    focusKeyword: 'sajavat return refund policy',
+    secondaryKeywords: ['transit damage replacement', 'home decor exchange policy'],
+    slug: 'return-policy',
+    canonicalUrl: 'https://sajavat.shop/return-policy',
+    ogTitle: 'Return & Refund Policy | Sajavat',
+    ogDescription: 'Transparent return, exchange, and transit damage support.',
+    ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    metaRobots: 'index, follow',
+    schemaType: 'WebPage',
+    priority: 0.5,
+    changefreq: 'monthly',
+    lastModified: new Date().toISOString()
+  },
+  'privacy-policy': {
+    pageId: 'privacy-policy',
+    pageLabel: 'Privacy Policy',
+    title: 'Privacy Policy – Data Protection & Cookies | Sajavat',
+    description: 'Learn how Sajavat collects, uses, and protects your personal information, order details, and payment privacy.',
+    focusKeyword: 'sajavat privacy policy',
+    secondaryKeywords: ['data privacy india ecommerce', 'cookie policy'],
+    slug: 'privacy-policy',
+    canonicalUrl: 'https://sajavat.shop/privacy-policy',
+    ogTitle: 'Privacy Policy | Sajavat',
+    ogDescription: 'How Sajavat protects your personal information and privacy.',
+    ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    metaRobots: 'index, follow',
+    schemaType: 'WebPage',
+    priority: 0.4,
+    changefreq: 'yearly',
+    lastModified: new Date().toISOString()
+  },
+  'terms-and-conditions': {
+    pageId: 'terms-and-conditions',
+    pageLabel: 'Terms & Conditions',
+    title: 'Terms & Conditions of Use | Sajavat',
+    description: 'Terms and conditions governing purchases, pricing, handcrafted product variations, and website usage on sajavat.shop.',
+    focusKeyword: 'sajavat terms and conditions',
+    secondaryKeywords: ['ecommerce terms of service india'],
+    slug: 'terms-and-conditions',
+    canonicalUrl: 'https://sajavat.shop/terms-and-conditions',
+    ogTitle: 'Terms & Conditions | Sajavat',
+    ogDescription: 'Terms of sale and website usage for Sajavat.',
+    ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    metaRobots: 'index, follow',
+    schemaType: 'WebPage',
+    priority: 0.4,
+    changefreq: 'yearly',
+    lastModified: new Date().toISOString()
+  },
+  faqs: {
+    pageId: 'faqs',
+    pageLabel: 'Frequently Asked Questions',
+    title: 'FAQs – Home Décor, Brass Care, Shipping & Gifting | Sajavat',
+    description: 'Answers to common questions about Sajavat home décor, brass diyas, soy candles, India shipping, returns, and festive gifting.',
+    focusKeyword: 'sajavat faqs home decor',
+    secondaryKeywords: ['brass diya care faq', 'festive decor questions'],
+    slug: 'faqs',
+    canonicalUrl: 'https://sajavat.shop/faqs',
+    ogTitle: 'Frequently Asked Questions | Sajavat',
+    ogDescription: 'Quick answers on products, brass care, shipping, and gifting.',
+    ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
+    ogType: 'website',
+    twitterCard: 'summary_large_image',
+    metaRobots: 'index, follow',
+    schemaType: 'FAQPage',
+    priority: 0.6,
     changefreq: 'monthly',
     lastModified: new Date().toISOString()
   }
@@ -172,7 +272,7 @@ export const DEFAULT_CATEGORIES_SEO: Record<string, CategorySeoConfig> = {
     h1Override: 'Handcrafted Brass Diyas & Temple Candle Holders',
     seoContentIntro: 'Bring divine illumination into your sacred living spaces with our Moradabad sand-cast brass lamps and akhand jyoti vessels.',
     slug: 'diyas-candle-holders',
-    canonicalUrl: 'https://sajavat.atelier.com/shop?category=diyas-candle-holders',
+    canonicalUrl: 'https://sajavat.shop/shop?category=diyas-candle-holders',
     ogImage: 'https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80',
     metaRobots: 'index, follow',
     priority: 0.85,
@@ -187,7 +287,7 @@ export const DEFAULT_CATEGORIES_SEO: Record<string, CategorySeoConfig> = {
     h1Override: 'Botanical Soy Candles & Scented Aromatics',
     seoContentIntro: 'Transform your home into a sanctuary of peace with non-toxic, soot-free soy wax candles scented with natural Indian botanicals.',
     slug: 'candles-fragrance',
-    canonicalUrl: 'https://sajavat.atelier.com/shop?category=candles-fragrance',
+    canonicalUrl: 'https://sajavat.shop/shop?category=candles-fragrance',
     ogImage: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1200&q=80',
     metaRobots: 'index, follow',
     priority: 0.85,
@@ -202,7 +302,7 @@ export const DEFAULT_CATEGORIES_SEO: Record<string, CategorySeoConfig> = {
     h1Override: 'Artisanal Festive Garlands & Doorway Décor',
     seoContentIntro: 'Welcome Lakshmi and auspicious beginnings with melodious brass bell drapes and artisan-strung festive garlands.',
     slug: 'festive-decorations',
-    canonicalUrl: 'https://sajavat.atelier.com/shop?category=festive-decorations',
+    canonicalUrl: 'https://sajavat.shop/shop?category=festive-decorations',
     ogImage: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80',
     metaRobots: 'index, follow',
     priority: 0.85,
@@ -217,7 +317,7 @@ export const DEFAULT_CATEGORIES_SEO: Record<string, CategorySeoConfig> = {
     h1Override: 'Handcrafted Brass Urlis & Sculptural Centerpieces',
     seoContentIntro: 'Command visual reverence in your foyer or coffee table with our signature hand-hammered and peacock-chiseled brass urlis.',
     slug: 'home-accents',
-    canonicalUrl: 'https://sajavat.atelier.com/shop?category=home-accents',
+    canonicalUrl: 'https://sajavat.shop/shop?category=home-accents',
     ogImage: 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=80',
     metaRobots: 'index, follow',
     priority: 0.85,
@@ -232,7 +332,7 @@ export const DEFAULT_CATEGORIES_SEO: Record<string, CategorySeoConfig> = {
     h1Override: 'Festive Tableware & Artisanal Dining Accents',
     seoContentIntro: 'Impart imperial grace to Diwali feasts and festive gatherings with hand-beaten bronze and brass tableware.',
     slug: 'table-decor',
-    canonicalUrl: 'https://sajavat.atelier.com/shop?category=table-decor',
+    canonicalUrl: 'https://sajavat.shop/shop?category=table-decor',
     ogImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80',
     metaRobots: 'index, follow',
     priority: 0.85,
@@ -247,7 +347,7 @@ export const DEFAULT_CATEGORIES_SEO: Record<string, CategorySeoConfig> = {
     h1Override: 'Royal Festive Hampers & Curated Gift Trunks',
     seoContentIntro: 'Presented in keepsake wine-burgundy velvet trunks with brass hardware and personalized wax seals for royal gifting.',
     slug: 'gifts-hampers',
-    canonicalUrl: 'https://sajavat.atelier.com/shop?category=gifts-hampers',
+    canonicalUrl: 'https://sajavat.shop/shop?category=gifts-hampers',
     ogImage: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=80',
     metaRobots: 'index, follow',
     priority: 0.85,
@@ -256,84 +356,174 @@ export const DEFAULT_CATEGORIES_SEO: Record<string, CategorySeoConfig> = {
 };
 
 export const DEFAULT_PRODUCTS_SEO: Record<string, ProductSeoConfig> = {
-  'saj-01': {
-    productId: 'saj-01',
-    title: 'Mayura Brass Urli with Floating Diya Set | Sajavat',
-    description: 'Sand-cast solid brass urli hand-etched with peacock feather motifs. Includes 5 floating diyas. Free shipping across India.',
-    focusKeyword: 'mayura brass urli floating diya',
-    slug: 'mayura-brass-urli',
-    imageAlt: 'Mayura hand-chiseled brass urli with peacock motifs and floating diyas',
-    canonicalUrl: 'https://sajavat.atelier.com/products/mayura-brass-urli',
+  'kashi-temple-diya': {
+    productId: 'kashi-temple-diya',
+    title: 'Kashi Temple Brass Handcrafted Diya (Pair) | Sajavat',
+    description: 'Handcrafted solid brass Kashi temple diya pair with traditional engravings for puja rooms, Diwali decoration, and festive lighting. Ships across India.',
+    focusKeyword: 'brass temple diya pair',
+    slug: 'kashi-temple-diya',
+    imageAlt: 'Kashi Temple Brass Handcrafted Diya pair by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/kashi-temple-diya',
     metaRobots: 'index, follow'
   },
-  'saj-02': {
-    productId: 'saj-02',
-    title: 'Kashmiri Saffron & Sandalwood Soy Pillar Candle | Sajavat',
-    description: 'Pure cold-pressed botanical soy wax pillar infused with Mysore sandalwood and Kashmiri saffron. 65 hours soot-free burn time.',
-    focusKeyword: 'kashmiri sandalwood soy candle',
-    slug: 'kashmiri-saffron-sandalwood-candle',
-    imageAlt: 'Pure cold-pressed soy wax pillar candle scented with natural mysore sandalwood',
-    canonicalUrl: 'https://sajavat.atelier.com/products/kashmiri-saffron-sandalwood-candle',
+  'gulab-chandan-candle': {
+    productId: 'gulab-chandan-candle',
+    title: 'Gulab & Chandan Artisanal Ceramic Candle | Sajavat',
+    description: 'Hand-poured botanical soy candle scented with rose and sandalwood in a reusable ceramic vessel for calm living rooms and gifting.',
+    focusKeyword: 'gulab chandan ceramic candle',
+    slug: 'gulab-chandan-candle',
+    imageAlt: 'Gulab and Chandan artisanal ceramic scented candle by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/gulab-chandan-candle',
     metaRobots: 'index, follow'
   },
-  'saj-03': {
-    productId: 'saj-03',
-    title: 'Ashtalakshmi Tiered Brass Akhand Diya | Sajavat',
-    description: 'Traditional eight-form Lakshmi tiered bell-metal oil lamp for festive mandir sanctums. Hand-polished heirloom finish.',
-    focusKeyword: 'ashtalakshmi brass akhand diya',
-    slug: 'ashtalakshmi-tiered-brass-diya',
-    imageAlt: 'Traditional eight-form lakshmi brass tiered oil lamp for festive mandir',
-    canonicalUrl: 'https://sajavat.atelier.com/products/ashtalakshmi-tiered-brass-diya',
+  'padma-marble-platter': {
+    productId: 'padma-marble-platter',
+    title: 'Padma Marble & Brass Inlay Serving Platter | Sajavat',
+    description: 'Hand-crafted white marble serving platter with brass inlay for coffee tables, festive entertaining, and modern home décor.',
+    focusKeyword: 'marble brass inlay serving platter',
+    slug: 'padma-marble-platter',
+    imageAlt: 'Padma marble and brass inlay serving platter by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/padma-marble-platter',
     metaRobots: 'index, follow'
   },
-  'saj-04': {
-    productId: 'saj-04',
-    title: 'Royal Jaipur Meenakari Brass Incense Burner | Sajavat',
-    description: 'Hand-enameled brass dhoop holder with vibrant Jaipur meenakari art and lid lattice for serene fragrant ventilation.',
-    focusKeyword: 'jaipur meenakari brass incense burner',
-    slug: 'royal-jaipur-meenakari-burner',
-    imageAlt: 'Enamelled brass dhoop holder with hand painted jaipur meenakari motifs',
-    canonicalUrl: 'https://sajavat.atelier.com/products/royal-jaipur-meenakari-burner',
+  'hastakala-brass-coasters': {
+    productId: 'hastakala-brass-coasters',
+    title: 'Hastakala Hand-Beaten Brass Coasters (Set of 4) | Sajavat',
+    description: 'Set of 4 hand-hammered solid brass coasters to elevate dining tables, festive hosting, and housewarming gift hampers.',
+    focusKeyword: 'hand beaten brass coasters set',
+    slug: 'hastakala-brass-coasters',
+    imageAlt: 'Hastakala hand-beaten brass coasters set of 4 by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/hastakala-brass-coasters',
     metaRobots: 'index, follow'
   },
-  'saj-05': {
-    productId: 'saj-05',
-    title: 'Kansa Hand-Hammered Festive Serving Thali Set | Sajavat',
-    description: 'Ayurvedic bell metal bronze dinner thali hand-beaten by master metal smiths. Elevate auspicious festive dining.',
-    focusKeyword: 'kansa bronze serving thali',
-    slug: 'kansa-hand-hammered-serving-thali',
-    imageAlt: 'Pure ayurvedic bell metal kansa thali for festive dining and prasad offerings',
-    canonicalUrl: 'https://sajavat.atelier.com/products/kansa-hand-hammered-serving-thali',
+  'ananda-gift-box': {
+    productId: 'ananda-gift-box',
+    title: 'The Ananda Celebration Gift Box – Festive Décor Hamper | Sajavat',
+    description: 'Curated celebration gift box with handcrafted brassware and artisanal festive accents for Diwali, weddings, and corporate gifting.',
+    focusKeyword: 'festive celebration gift box india',
+    slug: 'ananda-gift-box',
+    imageAlt: 'The Ananda Celebration Gift Box with brass decor by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/ananda-gift-box',
     metaRobots: 'index, follow'
   },
-  'saj-06': {
-    productId: 'saj-06',
-    title: 'Gilded Kamal Lotus Brass Tealight Pair | Sajavat',
-    description: 'Set of two blooming lotus candle holders hand-cast in Moradabad brass. Beautiful layered petals reflect glowing candlelight.',
-    focusKeyword: 'lotus brass tealight holder pair',
-    slug: 'gilded-kamal-lotus-tealight-pair',
-    imageAlt: 'Double tiered blooming lotus candle holder in solid antique brass finish',
-    canonicalUrl: 'https://sajavat.atelier.com/products/gilded-kamal-lotus-tealight-pair',
+  'mitti-tamra-diya-set': {
+    productId: 'mitti-tamra-diya-set',
+    title: 'Mitti & Tamra Diya Set of 4 – Terracotta & Copper Diyas | Sajavat',
+    description: 'Set of 4 handcrafted terracotta and copper-lined diyas for Diwali doorway lighting, balcony décor, and eco-friendly celebrations.',
+    focusKeyword: 'terracotta copper diya set diwali',
+    slug: 'mitti-tamra-diya-set',
+    imageAlt: 'Mitti and Tamra terracotta and copper diya set of 4 by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/mitti-tamra-diya-set',
     metaRobots: 'index, follow'
   },
-  'saj-07': {
-    productId: 'saj-07',
-    title: 'Sajavat Shahi Royal Diwali Gift Hamper | Sajavat',
-    description: 'Luxury velvet trunk hamper with brass diya, Kashmiri saffron, wild honey, and botanical soy candle. Personalized wax-sealed card.',
-    focusKeyword: 'royal diwali gift hamper luxury',
-    slug: 'sajavat-shahi-royal-gift-hamper',
-    imageAlt: 'Imperial wine velvet trunk containing brass diya honey saffron and soy candle',
-    canonicalUrl: 'https://sajavat.atelier.com/products/sajavat-shahi-royal-gift-hamper',
+  'madhu-beeswax-votive': {
+    productId: 'madhu-beeswax-votive',
+    title: 'Madhu Beeswax Votive Triad – Natural Decorative Candles | Sajavat',
+    description: 'Trio of clean-burning pure beeswax votive candles with warm honey aroma for dining tables, festive corners, and mindful gifting.',
+    focusKeyword: 'pure beeswax votive candles india',
+    slug: 'madhu-beeswax-votive',
+    imageAlt: 'Madhu pure beeswax votive candle triad by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/madhu-beeswax-votive',
     metaRobots: 'index, follow'
   },
-  'saj-08': {
-    productId: 'saj-08',
-    title: 'Chanderi Marigold Floral Garland with Brass Bells | Sajavat',
-    description: 'Five-foot organza marigold garland strand finished with melodic solid brass temple bells. Ideal for entryways and mandirs.',
-    focusKeyword: 'chanderi marigold brass bell garland',
-    slug: 'chanderi-marigold-brass-garland',
-    imageAlt: 'Tactile spun organza marigold garland with melodious solid brass temple bells',
-    canonicalUrl: 'https://sajavat.atelier.com/products/chanderi-marigold-brass-garland',
+  'nazakat-brass-napkin-rings': {
+    productId: 'nazakat-brass-napkin-rings',
+    title: 'Nazakat Brass Napkin Rings (Set of 6) – Table Décor | Sajavat',
+    description: 'Set of 6 handcrafted solid brass napkin rings designed for festive dinner tables, celebratory hosting, and dining décor.',
+    focusKeyword: 'brass napkin rings set india',
+    slug: 'nazakat-brass-napkin-rings',
+    imageAlt: 'Nazakat handcrafted brass napkin rings set of 6 by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/nazakat-brass-napkin-rings',
+    metaRobots: 'index, follow'
+  },
+  'surya-brass-bell': {
+    productId: 'surya-brass-bell',
+    title: 'Surya Carved Brass Hanging Bell & Diya | Sajavat',
+    description: 'Traditional carved brass hanging bell with integrated diya for mandirs, foyers, and auspicious festive entrance decoration.',
+    focusKeyword: 'brass hanging bell diya',
+    slug: 'surya-brass-bell',
+    imageAlt: 'Surya carved brass hanging bell and diya by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/surya-brass-bell',
+    metaRobots: 'index, follow'
+  },
+  'mogra-midnight-candle': {
+    productId: 'mogra-midnight-candle',
+    title: 'Mogra Midnight Soy Candle in Fluted Amber Glass | Sajavat',
+    description: 'Hand-poured soy wax candle infused with night-blooming mogra jasmine in a fluted amber glass jar for serene home ambience.',
+    focusKeyword: 'mogra soy candle amber glass',
+    slug: 'mogra-midnight-candle',
+    imageAlt: 'Mogra Midnight soy candle in fluted amber glass by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/mogra-midnight-candle',
+    metaRobots: 'index, follow'
+  },
+  'royal-marigold-toran': {
+    productId: 'royal-marigold-toran',
+    title: 'Royal Marigold & Brass Festive Door Toran | Sajavat',
+    description: 'Reusable handcrafted marigold and brass bell doorway toran for Diwali entrance decoration, housewarmings, and weddings.',
+    focusKeyword: 'marigold brass festive door toran',
+    slug: 'royal-marigold-toran',
+    imageAlt: 'Royal Marigold and brass festive doorway toran by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/royal-marigold-toran',
+    metaRobots: 'index, follow'
+  },
+  'sandalwood-soy-tealights': {
+    productId: 'sandalwood-soy-tealights',
+    title: 'Sandalwood Soy Tealights (Set of 12) | Sajavat',
+    description: 'Set of 12 soot-free sandalwood scented soy tealights for urlis, candle holders, Diwali lanterns, and evening table settings.',
+    focusKeyword: 'sandalwood soy tealights set',
+    slug: 'sandalwood-soy-tealights',
+    imageAlt: 'Sandalwood scented soy tealights set of 12 by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/sandalwood-soy-tealights',
+    metaRobots: 'index, follow'
+  },
+  'padma-marble-serving-tray': {
+    productId: 'padma-marble-serving-tray',
+    title: 'Padma Marble Serving Tray with Brass Handles | Sajavat',
+    description: 'Polished white marble tray fitted with handcrafted brass handles for coffee table styling, tea service, and luxury gifting.',
+    focusKeyword: 'marble serving tray brass handles',
+    slug: 'padma-marble-serving-tray',
+    imageAlt: 'Padma white marble serving tray with brass handles by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/padma-marble-serving-tray',
+    metaRobots: 'index, follow'
+  },
+  'ghee-phool-wicks': {
+    productId: 'ghee-phool-wicks',
+    title: 'Hand-Twisted Ghee Phool Wicks (Pack of 60) | Sajavat',
+    description: 'Pack of 60 ready-to-light hand-twisted cotton phool batti wicks infused with pure cow ghee for daily aarti and festive diyas.',
+    focusKeyword: 'ghee phool batti wicks diya',
+    slug: 'ghee-phool-wicks',
+    imageAlt: 'Hand-twisted ghee phool wicks pack of 60 for diyas by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/ghee-phool-wicks',
+    metaRobots: 'index, follow'
+  },
+  'kannauj-mogra-mist': {
+    productId: 'kannauj-mogra-mist',
+    title: 'Kannauj Mogra Sacred Living Mist (100ml) | Sajavat',
+    description: 'Natural Kannauj mogra floral room and linen mist crafted to refresh living rooms, prayer corners, and festive guest spaces.',
+    focusKeyword: 'kannauj mogra room mist india',
+    slug: 'kannauj-mogra-mist',
+    imageAlt: 'Kannauj Mogra sacred living room mist 100ml by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/kannauj-mogra-mist',
+    metaRobots: 'index, follow'
+  },
+  'brass-matchbox-sleeve': {
+    productId: 'brass-matchbox-sleeve',
+    title: 'Engraved Brass Long Matchbox Sleeve | Sajavat',
+    description: 'Hand-engraved solid brass matchbox cover designed to pair with scented candles, brass diyas, and coffee table décor.',
+    focusKeyword: 'engraved brass matchbox sleeve',
+    slug: 'brass-matchbox-sleeve',
+    imageAlt: 'Engraved solid brass long matchbox sleeve by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/brass-matchbox-sleeve',
+    metaRobots: 'index, follow'
+  },
+  'dhoop-daan-censer': {
+    productId: 'dhoop-daan-censer',
+    title: 'Dhoop Daan Hand-Hammered Brass Censer | Sajavat',
+    description: 'Traditional hand-hammered brass dhoop daan censer with heat-safe handle for sambrani, loban, and daily puja rituals.',
+    focusKeyword: 'hand hammered brass dhoop daan',
+    slug: 'dhoop-daan-censer',
+    imageAlt: 'Dhoop Daan hand-hammered brass censer by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/products/dhoop-daan-censer',
     metaRobots: 'index, follow'
   }
 };
@@ -346,7 +536,7 @@ export const DEFAULT_ARTICLES_SEO: Record<string, ArticleSeoConfig> = {
     focusKeyword: 'festive foyer urli styling guide',
     slug: 'festive-foyer-styling-guide',
     imageAlt: 'Handcrafted solid brass urli with floating marigolds and glowing brass diyas in festive foyer',
-    canonicalUrl: 'https://sajavat.atelier.com/journal/festive-foyer-styling-guide',
+    canonicalUrl: 'https://sajavat.shop/journal/festive-foyer-styling-guide',
     metaRobots: 'index, follow'
   },
   'art-02': {
@@ -356,7 +546,7 @@ export const DEFAULT_ARTICLES_SEO: Record<string, ArticleSeoConfig> = {
     focusKeyword: 'vastu brass urli placement',
     slug: 'vastu-brass-urli-placement-guide',
     imageAlt: 'Traditional brass urli placed in North-East corner with floating marigolds and serene reflection',
-    canonicalUrl: 'https://sajavat.atelier.com/journal/vastu-brass-urli-placement-guide',
+    canonicalUrl: 'https://sajavat.shop/journal/vastu-brass-urli-placement-guide',
     metaRobots: 'index, follow'
   },
   'art-03': {
@@ -366,7 +556,7 @@ export const DEFAULT_ARTICLES_SEO: Record<string, ArticleSeoConfig> = {
     focusKeyword: 'moradabad brass foundry history',
     slug: 'moradabad-brass-heritage',
     imageAlt: 'Moradabad brass artisan chiseling intricate patterns on solid brass vessel in historic atelier',
-    canonicalUrl: 'https://sajavat.atelier.com/journal/moradabad-brass-heritage',
+    canonicalUrl: 'https://sajavat.shop/journal/moradabad-brass-heritage',
     metaRobots: 'index, follow'
   },
   'art-04': {
@@ -376,7 +566,7 @@ export const DEFAULT_ARTICLES_SEO: Record<string, ArticleSeoConfig> = {
     focusKeyword: 'how to clean brass diyas patina care',
     slug: 'brass-patina-care-restoration-guide',
     imageAlt: 'Traditional brass deepam being gently polished with natural paste to restore golden luster',
-    canonicalUrl: 'https://sajavat.atelier.com/journal/brass-patina-care-restoration-guide',
+    canonicalUrl: 'https://sajavat.shop/journal/brass-patina-care-restoration-guide',
     metaRobots: 'index, follow'
   },
   'art-05': {
@@ -386,7 +576,7 @@ export const DEFAULT_ARTICLES_SEO: Record<string, ArticleSeoConfig> = {
     focusKeyword: 'clean botanical soy candles sandalwood',
     slug: 'botanical-fragrance-clean-lighting',
     imageAlt: 'Clean burning botanical soy candle in hand-hammered brass vessel with natural sandalwood notes',
-    canonicalUrl: 'https://sajavat.atelier.com/journal/botanical-fragrance-clean-lighting',
+    canonicalUrl: 'https://sajavat.shop/journal/botanical-fragrance-clean-lighting',
     metaRobots: 'index, follow'
   },
   'art-06': {
@@ -396,7 +586,7 @@ export const DEFAULT_ARTICLES_SEO: Record<string, ArticleSeoConfig> = {
     focusKeyword: 'luxury festive table decor brassware kansa',
     slug: 'setting-the-festive-feast',
     imageAlt: 'Imperial festive dining tablescape with raw linen runners, solid brass tableware and glowing candles',
-    canonicalUrl: 'https://sajavat.atelier.com/journal/setting-the-festive-feast',
+    canonicalUrl: 'https://sajavat.shop/journal/setting-the-festive-feast',
     metaRobots: 'index, follow'
   },
   'art-07': {
@@ -406,7 +596,47 @@ export const DEFAULT_ARTICLES_SEO: Record<string, ArticleSeoConfig> = {
     focusKeyword: 'luxury diwali gift hamper corporate gifting',
     slug: 'art-of-the-thoughtful-keepsake',
     imageAlt: 'Luxury velvet keepsake gift hamper with solid brass diya, botanical soy candle, and wax sealed card',
-    canonicalUrl: 'https://sajavat.atelier.com/journal/art-of-the-thoughtful-keepsake',
+    canonicalUrl: 'https://sajavat.shop/journal/art-of-the-thoughtful-keepsake',
+    metaRobots: 'index, follow'
+  },
+  'art-08': {
+    articleId: 'art-08',
+    title: 'How to Decorate a Living Room on a Budget | Sajavat',
+    description: '7 high-impact Indian home décor ideas to refresh your living room on a budget using marble trays, brass coasters, and warm candle lighting.',
+    focusKeyword: 'how to decorate a living room on a budget',
+    slug: 'how-to-decorate-living-room-on-a-budget',
+    imageAlt: 'Budget-friendly Indian living room styling with marble tray, candle, and brass accents',
+    canonicalUrl: 'https://sajavat.shop/journal/how-to-decorate-living-room-on-a-budget',
+    metaRobots: 'index, follow'
+  },
+  'art-09': {
+    articleId: 'art-09',
+    title: 'How to Choose Decorative Candles: Soy vs Beeswax Guide | Sajavat',
+    description: 'Compare soy wax, pure beeswax, cotton wicks, and Indian botanical fragrances like gulab, chandan, and mogra to choose the best decorative candles.',
+    focusKeyword: 'how to choose decorative candles',
+    slug: 'how-to-choose-decorative-candles',
+    imageAlt: 'Botanical soy and beeswax decorative candles in ceramic and amber glass vessels',
+    canonicalUrl: 'https://sajavat.shop/journal/how-to-choose-decorative-candles',
+    metaRobots: 'index, follow'
+  },
+  'art-10': {
+    articleId: 'art-10',
+    title: 'Festive Home Decoration Ideas for Indian Homes | Sajavat',
+    description: 'Practical festive decoration ideas for Diwali and celebrations across your main entrance, mandir, and dining table using torans, diyas, and candles.',
+    focusKeyword: 'festive home decoration ideas',
+    slug: 'festive-home-decoration-ideas-indian-homes',
+    imageAlt: 'Festive Indian home entrance and mandir styled with marigold toran and brass diyas',
+    canonicalUrl: 'https://sajavat.shop/journal/festive-home-decoration-ideas-indian-homes',
+    metaRobots: 'index, follow'
+  },
+  'art-11': {
+    articleId: 'art-11',
+    title: 'Decorative Gift Ideas for Diwali, Weddings & Housewarmings | Sajavat',
+    description: 'Meaningful home décor gifting ideas including brass coasters, marble platters, scented candles, and curated celebration gift boxes across India.',
+    focusKeyword: 'decorative gift ideas home decor gifting',
+    slug: 'decorative-gift-ideas-every-occasion',
+    imageAlt: 'Curated home decor gift box with brassware and scented candles by Sajavat',
+    canonicalUrl: 'https://sajavat.shop/journal/decorative-gift-ideas-every-occasion',
     metaRobots: 'index, follow'
   }
 };
@@ -459,22 +689,30 @@ export const DEFAULT_ROBOTS: RobotsConfig = {
 Allow: /
 Disallow: /cms
 Disallow: /admin
-Disallow: /api/cms
+Disallow: /login
+Disallow: /api/
 Disallow: /checkout
+Disallow: /order-confirmation
 
-# Crawler rules for major search engines
 User-agent: Googlebot
 Allow: /
 Disallow: /cms
 Disallow: /admin
+Disallow: /login
+Disallow: /checkout
+Disallow: /order-confirmation
 
 User-agent: Bingbot
 Allow: /
 Disallow: /cms
+Disallow: /admin
+Disallow: /login
+Disallow: /checkout
+Disallow: /order-confirmation
 
-Sitemap: https://sajavat.atelier.com/sitemap.xml`,
+Sitemap: https://sajavat.shop/sitemap.xml`,
   sitemapUrl: '/sitemap.xml',
-  disallowPaths: ['/cms', '/admin', '/api/cms', '/checkout'],
+  disallowPaths: ['/cms', '/admin', '/login', '/api/', '/checkout', '/order-confirmation'],
   allowPaths: ['/'],
   crawlDelay: 0
 };

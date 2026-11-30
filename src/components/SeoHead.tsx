@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Product, JournalArticle, SiteSettings, FullSeoData } from '../types';
+import { Product, JournalArticle, SiteSettings, FullSeoData, Review } from '../types';
 import {
   DEFAULT_GLOBAL_SEO,
   DEFAULT_PAGES_SEO,
@@ -16,6 +16,7 @@ interface SeoHeadProps {
   selectedCategory?: string;
   siteSettings?: SiteSettings;
   seoDataOverride?: FullSeoData;
+  productReviews?: Review[];
 }
 
 export function SeoHead({
@@ -24,7 +25,8 @@ export function SeoHead({
   selectedArticle,
   selectedCategory = 'all',
   siteSettings,
-  seoDataOverride
+  seoDataOverride,
+  productReviews
 }: SeoHeadProps) {
   const [seoConfig, setSeoConfig] = useState<FullSeoData>(seoDataOverride || INITIAL_FULL_SEO_DATA);
 
@@ -61,7 +63,7 @@ export function SeoHead({
     const productsSeo = seoConfig.products || DEFAULT_PRODUCTS_SEO;
     const articlesSeo = seoConfig.articles || DEFAULT_ARTICLES_SEO;
 
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sajavat.atelier.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://sajavat.shop';
     let title = global.defaultTitle;
     let description = global.defaultDescription;
     let canonicalUrl = `${origin}/`;
@@ -78,6 +80,7 @@ export function SeoHead({
       url: origin,
       name: global.siteName,
       description: global.defaultDescription,
+      inLanguage: 'en-IN',
       potentialAction: {
         '@type': 'SearchAction',
         target: {
@@ -88,12 +91,52 @@ export function SeoHead({
       }
     };
 
+    // LocalBusiness schema for GEO & local SEO
+    const localBusinessSchema = {
+      '@type': 'Store',
+      '@id': `${origin}/#localbusiness`,
+      name: global.siteName,
+      description: 'Luxury handcrafted brass urlis, festive diyas, botanical soy candles, and heirloom Indian gifting. Crafted in Moradabad, delivered across India.',
+      url: origin,
+      telephone: global.organizationSchema.contactPhone,
+      email: global.organizationSchema.contactEmail,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Craft Heritage District',
+        addressLocality: 'Moradabad',
+        addressRegion: 'Uttar Pradesh',
+        postalCode: '244001',
+        addressCountry: 'IN'
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 28.8386,
+        longitude: 78.7733
+      },
+      areaServed: { '@type': 'Country', name: 'India' },
+      priceRange: '₹₹₹',
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+          opens: '10:00',
+          closes: '19:00'
+        }
+      ],
+      hasMap: `${origin}/store-map`,
+      image: global.defaultOgImage,
+      logo: { '@type': 'ImageObject', url: global.organizationSchema.logo },
+      sameAs: global.organizationSchema.sameAs
+    };
+
     const organizationSchema = {
       '@type': 'Organization',
       '@id': `${origin}/#organization`,
       name: global.organizationSchema.name,
       legalName: global.organizationSchema.legalName,
       url: origin,
+      foundingDate: '2020',
+      foundingLocation: { '@type': 'Place', name: 'Moradabad, Uttar Pradesh, India' },
       logo: {
         '@type': 'ImageObject',
         url: global.organizationSchema.logo.startsWith('http')
@@ -107,6 +150,10 @@ export function SeoHead({
         areaServed: 'IN',
         availableLanguage: ['en', 'hi']
       },
+      knowsAbout: [
+        'Moradabad brassware', 'Sand-cast brass urli', 'Handcrafted festive diyas',
+        'Botanical soy candles', 'Indian festive home decor', 'Heirloom gifting'
+      ],
       sameAs: global.organizationSchema.sameAs
     };
 
@@ -121,6 +168,70 @@ export function SeoHead({
       canonicalUrl = homePage.canonicalUrl || `${origin}/`;
       ogImage = homePage.ogImage || global.defaultOgImage;
       metaRobots = homePage.metaRobots || 'index, follow';
+
+      // AEO: ItemList schema for product categories
+      const itemListSchema = {
+        '@type': 'ItemList',
+        name: 'Sajavat Home Décor & Festive Decoration Collections',
+        description: 'Curated home décor, brass diyas, scented candles, festive decorations, and celebration gift boxes.',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Diyas & Candle Holders', url: `${origin}/shop?category=diyas-candle-holders`, description: 'Handcrafted brass diyas, terracotta-copper diyas, and hammered dhoop censers' },
+          { '@type': 'ListItem', position: 2, name: 'Candles & Fragrance', url: `${origin}/shop?category=candles-fragrance`, description: 'Artisanal ceramic, soy, and beeswax candles plus sacred living room mists' },
+          { '@type': 'ListItem', position: 3, name: 'Festive Decorations', url: `${origin}/shop?category=festive-decorations`, description: 'Carved brass hanging bells and marigold festive door torans' },
+          { '@type': 'ListItem', position: 4, name: 'Home Accents', url: `${origin}/shop?category=home-accents`, description: 'Marble and brass inlay serving platters, trays, and engraved brass accents' },
+          { '@type': 'ListItem', position: 5, name: 'Table Décor', url: `${origin}/shop?category=table-decor`, description: 'Hand-beaten brass coasters and artisanal brass napkin rings' },
+          { '@type': 'ListItem', position: 6, name: 'Gifts & Hampers', url: `${origin}/shop?category=gifts-hampers`, description: 'Curated celebration gift boxes for Diwali, weddings, and housewarmings' }
+        ]
+      };
+      schemaGraph.push(itemListSchema);
+
+      // AEO: FAQPage schema for homepage FAQ section (matches visible FAQ on HomePage)
+      const homeFaqSchema = {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What are the best home decoration items for a festive Indian home?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'The most versatile festive home decoration items include handcrafted brass diyas for entryways and mandirs, scented soy or beeswax candles for living rooms, marigold and brass torans for doorways, and marble or brass serving accents for coffee tables.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I clean and maintain handcrafted brass diyas and home accents?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Clean brass diyas, platters, and accents with a natural paste of tamarind pulp and fine salt or Pitambari powder, buff gently with a soft microfiber cloth, rinse with lukewarm water, and pat completely dry. Avoid steel wool or harsh chemical cleaners.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I choose decorative candles for my living room or puja space?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Choose clean-burning soy wax or pure beeswax candles with unbleached cotton wicks for minimal soot. Warm notes like Mysore sandalwood, gulab, and mogra suit evening living spaces and meditation corners.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What decorative items make thoughtful gifts for Diwali and housewarmings?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Curated celebration gift boxes such as The Ananda Celebration Gift Box, brass diya pairs, hand-beaten brass coaster sets, and artisanal scented candles make practical, long-lasting gifts for Diwali, weddings, and housewarmings.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'Does Sajavat offer free shipping across India?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes, Sajavat offers complimentary pan-India shipping on orders above ₹2,999. Orders under ₹2,999 carry a flat ₹150 shipping fee, with dispatch in protective multi-layer packaging.'
+            }
+          }
+        ]
+      };
+      schemaGraph.push(homeFaqSchema);
     } else if (currentView === 'shop') {
       const isFiltered = selectedCategory && selectedCategory !== 'all' && categories[selectedCategory];
       if (isFiltered) {
@@ -133,6 +244,13 @@ export function SeoHead({
         metaRobots = cat.metaRobots || 'index, follow';
         breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}/shop` });
         breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: cat.categoryLabel, item: canonicalUrl });
+        schemaGraph.push({
+          '@type': 'CollectionPage',
+          name: cat.h1Override || cat.categoryLabel,
+          description: cat.description,
+          url: canonicalUrl,
+          isPartOf: { '@id': `${origin}/#website` }
+        });
       } else {
         const shopPage = pages.shop || DEFAULT_PAGES_SEO.shop;
         title = shopPage.title;
@@ -142,16 +260,23 @@ export function SeoHead({
         ogImage = shopPage.ogImage || global.defaultOgImage;
         metaRobots = shopPage.metaRobots || 'index, follow';
         breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Shop Catalogue', item: canonicalUrl });
+        schemaGraph.push({
+          '@type': 'CollectionPage',
+          name: 'Shop All Home Décor & Festive Decorations',
+          description: shopPage.description,
+          url: canonicalUrl,
+          isPartOf: { '@id': `${origin}/#website` }
+        });
       }
     } else if (currentView === 'product-detail' && selectedProduct) {
       const prodSeo = productsSeo[selectedProduct.id];
-      const prodTitle = prodSeo?.title || `${selectedProduct.name} — Handcrafted Brassware | Sajavat`;
+      const prodTitle = prodSeo?.title || `${selectedProduct.name} | Sajavat`;
       const prodDesc = prodSeo?.description || selectedProduct.description;
       const prodSlug = prodSeo?.slug || selectedProduct.id;
 
       title = prodTitle;
       description = prodDesc.length > 160 ? `${prodDesc.slice(0, 157)}...` : prodDesc;
-      focusKeywords = `${prodSeo?.focusKeyword || selectedProduct.name}, brass decor, moradabad craft, festive gift`;
+      focusKeywords = `${prodSeo?.focusKeyword || selectedProduct.name}, home decor, festive decoration, sajavat`;
       canonicalUrl = prodSeo?.canonicalUrl || `${origin}/products/${prodSlug}`;
       ogImage = selectedProduct.images.main || global.defaultOgImage;
       ogType = 'product';
@@ -166,8 +291,8 @@ export function SeoHead({
       });
       breadcrumbItems.push({ '@type': 'ListItem', position: 4, name: selectedProduct.name, item: canonicalUrl });
 
-      // Schema.org Product item
-      const productSchema = {
+      // Schema.org Product item (AggregateRating/Review ONLY when backed by genuine visible reviews)
+      const productSchema: Record<string, any> = {
         '@type': 'Product',
         name: selectedProduct.name,
         image: [
@@ -177,10 +302,9 @@ export function SeoHead({
         ].filter(Boolean),
         description: selectedProduct.description,
         sku: selectedProduct.sku,
-        mpn: selectedProduct.sku,
         brand: {
           '@type': 'Brand',
-          name: global.siteName
+          name: 'Sajavat'
         },
         material: selectedProduct.material,
         offers: {
@@ -194,17 +318,27 @@ export function SeoHead({
             selectedProduct.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
           seller: {
             '@type': 'Organization',
-            name: global.siteName
+            name: 'Sajavat'
           }
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: selectedProduct.rating,
-          reviewCount: selectedProduct.reviewsCount || 1,
-          bestRating: '5',
-          worstRating: '1'
         }
       };
+      if (productReviews && productReviews.length > 0) {
+        const avg = productReviews.reduce((sum, r) => sum + r.rating, 0) / productReviews.length;
+        productSchema.aggregateRating = {
+          '@type': 'AggregateRating',
+          ratingValue: Number(avg.toFixed(1)),
+          reviewCount: productReviews.length,
+          bestRating: '5',
+          worstRating: '1'
+        };
+        productSchema.review = productReviews.slice(0, 5).map(r => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.author },
+          reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: '5', worstRating: '1' },
+          reviewBody: r.comment,
+          name: r.title
+        }));
+      }
       schemaGraph.push(productSchema);
     } else if (currentView === 'journal') {
       const artSeo = selectedArticle ? articlesSeo[selectedArticle.id] : null;
@@ -345,10 +479,40 @@ export function SeoHead({
         ]
       };
       schemaGraph.push(faqSchema);
+    } else if (
+      currentView === 'shipping-policy' ||
+      currentView === 'return-policy' ||
+      currentView === 'privacy-policy' ||
+      currentView === 'terms-and-conditions' ||
+      currentView === 'faqs' ||
+      currentView === 'store-map'
+    ) {
+      const pageCfg = pages[currentView] || DEFAULT_PAGES_SEO[currentView];
+      if (pageCfg) {
+        title = pageCfg.title;
+        description = pageCfg.description;
+        focusKeywords = [pageCfg.focusKeyword, ...(pageCfg.secondaryKeywords || [])].filter(Boolean).join(', ');
+        canonicalUrl = pageCfg.canonicalUrl || `${origin}/${currentView}`;
+        ogImage = pageCfg.ogImage || global.defaultOgImage;
+        metaRobots = pageCfg.metaRobots || 'index, follow';
+        breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: pageCfg.pageLabel, item: canonicalUrl });
+      }
+    } else if (currentView === 'checkout' || currentView === 'order-confirmation' || currentView === 'not-found') {
+      title =
+        currentView === 'checkout'
+          ? 'Secure Checkout | Sajavat'
+          : currentView === 'order-confirmation'
+          ? 'Order Confirmation | Sajavat'
+          : 'Page Not Found | Sajavat';
+      description = 'Sajavat — Home Décor & Festive Decoration Items Online.';
+      metaRobots = 'noindex, nofollow, noarchive, nosnippet';
+      canonicalUrl = `${origin}/${currentView}`;
     } else if (currentView === 'cms' || currentView === 'admin') {
       title = 'Sajavat Atelier CMS — Live Curatorial, Inventory & SEO Suite';
       description = 'Administrative portal for managing products, editorial journal, orders, fulfillment, and SEO optimization.';
-      metaRobots = 'noindex, nofollow';
+      // Strongest possible noindex — noindex prevents indexing, nofollow stops link equity passing,
+      // noarchive prevents cached copy, nosnippet stops AI overviews from showing admin content
+      metaRobots = 'noindex, nofollow, noarchive, nosnippet, noimageindex';
       canonicalUrl = `${origin}/#cms`;
     }
 
@@ -359,6 +523,7 @@ export function SeoHead({
     };
 
     schemaGraph.unshift(breadcrumbSchema);
+    schemaGraph.unshift(localBusinessSchema);
     schemaGraph.unshift(organizationSchema);
     schemaGraph.unshift(websiteSchema);
 
@@ -379,7 +544,11 @@ export function SeoHead({
     // 2. Standard Search Meta
     setMetaTag('name', 'description', description);
     setMetaTag('name', 'keywords', focusKeywords);
-    setMetaTag('name', 'robots', metaRobots);
+    // Use extended robots directives for public pages to maximize indexing
+    const extendedRobots = metaRobots === 'index, follow'
+      ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      : metaRobots;
+    setMetaTag('name', 'robots', extendedRobots);
 
     // 3. Canonical Tag
     let canonicalTag = document.querySelector('link[rel="canonical"]');
@@ -390,6 +559,20 @@ export function SeoHead({
     }
     canonicalTag.setAttribute('href', canonicalUrl);
 
+    // 3b. Hreflang for Indian audience (GEO signal)
+    const setHreflang = (hreflang: string, href: string) => {
+      let el = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+      if (!el) {
+        el = document.createElement('link');
+        el.setAttribute('rel', 'alternate');
+        el.setAttribute('hreflang', hreflang);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('href', href);
+    };
+    setHreflang('en-IN', canonicalUrl);
+    setHreflang('en', canonicalUrl);
+
     // 4. OpenGraph Social Cards
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', description);
@@ -397,6 +580,9 @@ export function SeoHead({
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:site_name', global.siteName);
+
+    // OG Locale for GEO signal
+    setMetaTag('property', 'og:locale', 'en_IN');
 
     // Article Specific OpenGraph Metadata
     if (ogType === 'article' && selectedArticle) {

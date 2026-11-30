@@ -125,7 +125,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <button
               onClick={() => {
                 if (onSelectCategory) onSelectCategory('all');
-                setCurrentView('shop');
+                else setCurrentView('shop');
               }}
               className="px-8 py-3.5 bg-[#D4AF37] text-[#332927] rounded-full font-semibold text-xs tracking-wider uppercase hover:bg-[#E5C158] transition-all shadow-md"
             >

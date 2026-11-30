@@ -47,16 +47,71 @@ import { INITIAL_JOURNAL_ARTICLES } from './src/data/mockData.js';
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+// Development gets an ephemeral key; production must provide a durable secret.
+const PAYMENT_SECRET = process.env.PAYMENT_SECRET || (IS_PRODUCTION ? '' : crypto.randomBytes(32).toString('hex'));
+
+if (IS_PRODUCTION && !PAYMENT_SECRET) {
+  throw new Error('PAYMENT_SECRET must be configured when running in production.');
+}
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use('/uploads', express.static(UPLOADS_DIR));
+
+// ─── Security Headers Middleware ─────────────────────────────────────────────
+app.use((req: Request, res: Response, next) => {
+  // Prevent clickjacking
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  // Prevent MIME-type sniffing
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  // Enable XSS filter
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  // Referrer policy — safe for SEO (sends origin on cross-site)
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  // Permissions policy — lock unnecessary features
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self), payment=(self)');
+  // HSTS — enforce HTTPS (only safe in production behind TLS)
+  if (process.env.NODE_ENV === 'production') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  }
+  // Content Security Policy
+  res.setHeader(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://accounts.google.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com data:",
+      "img-src 'self' data: blob: https: http:",
+      "connect-src 'self' https://accounts.google.com https://api.razorpay.com wss:",
+      "frame-src 'self' https://accounts.google.com https://api.razorpay.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "upgrade-insecure-requests"
+    ].join('; ')
+  );
+  next();
+});
 
 // SEO Architecture Store (persisted to data/seo.json)
 let fullSeoData = loadJson('seo.json', JSON.parse(JSON.stringify(INITIAL_FULL_SEO_DATA)));
 if (!fs.existsSync(path.join(DATA_DIR, 'seo.json'))) {
   saveJson('seo.json', fullSeoData);
 }
+
+// ─── X-Robots-Tag: noindex for ALL admin/CMS routes ─────────────────────────
+// This ensures search engines cannot index admin pages even if they discover the URL.
+const NOINDEX_PATHS = ['/admin', '/cms', '/login', '/api/auth', '/api/cms', '/checkout', '/order-confirmation'];
+app.use((req: Request, res: Response, next) => {
+  const p = req.path.toLowerCase();
+  const isAdminPath = NOINDEX_PATHS.some(prefix => p === prefix || p.startsWith(prefix + '/'));
+  if (isAdminPath) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+  }
+  next();
+});
 
 // 301 / 302 SEO Dynamic Redirect Engine Middleware
 app.use((req: Request, res: Response, next) => {
@@ -802,6 +857,50 @@ if (!fs.existsSync(path.join(DATA_DIR, 'journal.json'))) {
   saveJson('journal.json', journalArticles);
 }
 
+function toSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+// Older revisions seeded SEO for a different eight-product mock catalogue.
+// Reconcile that configuration with the persisted catalogue used by both the
+// API and the static client fallback, without overwriting existing live SEO.
+function reconcileProductSeo(): void {
+  let changed = false;
+  const catalogueIds = new Set(products.map((product) => product.id));
+
+  for (const id of Object.keys(fullSeoData.products)) {
+    if (/^saj-\d+$/.test(id) && !catalogueIds.has(id)) {
+      delete fullSeoData.products[id];
+      changed = true;
+    }
+  }
+
+  for (const product of products) {
+    if (fullSeoData.products[product.id]) continue;
+
+    const slug = toSlug(product.name) || product.id;
+    fullSeoData.products[product.id] = {
+      productId: product.id,
+      title: `${product.name} | Sajavat`,
+      description: product.description.slice(0, 157).replace(/\s+\S*$/, '') + '…',
+      focusKeyword: product.name.toLowerCase(),
+      slug,
+      imageAlt: product.name,
+      canonicalUrl: `${getPublicBaseUrl()}/products/${slug}`,
+      metaRobots: 'index, follow'
+    };
+    changed = true;
+  }
+
+  if (changed) saveJson('seo.json', fullSeoData);
+}
+
+reconcileProductSeo();
+
 // Orders In-Memory Store
 const ordersStore: Map<string, Order> = new Map();
 
@@ -1094,6 +1193,27 @@ ordersStore.set(demoOrderId, {
   ]
 });
 
+// Web app manifest for PWA signals
+app.get('/site.webmanifest', (_req: Request, res: Response) => {
+  const manifest = {
+    name: 'Sajavat Atelier',
+    short_name: 'Sajavat',
+    description: 'Luxury handcrafted brass urlis, festive diyas, and botanical soy candles from Moradabad artisans.',
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#FFF9F2',
+    theme_color: '#800020',
+    lang: 'en-IN',
+    icons: [
+      { src: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
+    ]
+  };
+  res.setHeader('Content-Type', 'application/manifest+json');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.json(manifest);
+});
+
 // ==========================================
 // REST API ENDPOINTS
 // ==========================================
@@ -1284,6 +1404,22 @@ export interface Coupon {
   active: boolean;
 }
 
+function findApplicableCoupon(code: unknown, subtotal: number): Coupon | undefined {
+  if (typeof code !== 'string' || !code.trim()) return undefined;
+
+  const coupons = loadJson<Coupon[]>('coupons.json', [
+    { code: 'FESTIVE15', discountPercentage: 15, minSubtotal: 0, description: '15% festive gift savings unlocked', active: true },
+    { code: 'DIWALI20', discountPercentage: 20, minSubtotal: 3500, description: '20% Grand Celebration Discount (Min cart ₹3,500)', active: true },
+    { code: 'SAJAVAT10', discountPercentage: 10, minSubtotal: 0, description: '10% Atelier Welcome Privileges', active: true }
+  ]);
+
+  const matched = coupons.find(
+    (coupon) => coupon.active && coupon.code.toUpperCase() === code.trim().toUpperCase()
+  );
+  if (!matched || (matched.minSubtotal && subtotal < matched.minSubtotal)) return undefined;
+  return matched;
+}
+
 app.get('/api/coupons', (_req: Request, res: Response) => {
   const coupons = loadJson<Coupon[]>('coupons.json', []);
   res.json({ success: true, coupons: coupons.filter(c => c.active) });
@@ -1295,13 +1431,8 @@ app.post('/api/coupons/validate', (req: Request, res: Response) => {
     return res.status(400).json({ valid: false, message: 'Please provide a coupon code.' });
   }
 
-  const cleanCode = code.trim().toUpperCase();
-  const coupons = loadJson<Coupon[]>('coupons.json', [
-    { code: 'FESTIVE15', discountPercentage: 15, minSubtotal: 0, description: '15% festive gift savings unlocked', active: true },
-    { code: 'DIWALI20', discountPercentage: 20, minSubtotal: 3500, description: '20% Grand Celebration Discount (Min cart ₹3,500)', active: true },
-    { code: 'SAJAVAT10', discountPercentage: 10, minSubtotal: 0, description: '10% Atelier Welcome Privileges', active: true }
-  ]);
-
+  const cleanCode = String(code).trim().toUpperCase();
+  const coupons = loadJson<Coupon[]>('coupons.json', []);
   const matched = coupons.find(c => c.active && c.code.toUpperCase() === cleanCode);
   if (!matched) {
     return res.status(400).json({
@@ -1336,19 +1467,53 @@ app.post('/api/coupons/validate', (req: Request, res: Response) => {
 app.post('/api/payment/create-order', (req: Request, res: Response) => {
   const { customer, items, shippingSpeed, isGift, giftDetails, couponCode } = req.body;
 
-  if (!items || !Array.isArray(items) || items.length === 0) {
+  if (!Array.isArray(items) || items.length === 0 || items.length > 20) {
     return res.status(400).json({ error: 'Cannot create order: Bag is empty.' });
+  }
+
+  if (!customer || typeof customer !== 'object') {
+    return res.status(400).json({ error: 'Please provide complete delivery details.' });
+  }
+
+  const requiredCustomerFields = ['fullName', 'email', 'phone', 'address', 'city', 'state', 'pincode'] as const;
+  if (requiredCustomerFields.some((field) => typeof customer[field] !== 'string' || !customer[field].trim())) {
+    return res.status(400).json({ error: 'Please provide complete delivery details.' });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim())) {
+    return res.status(400).json({ error: 'Please provide a valid email address.' });
+  }
+  if (!/^\d{6}$/.test(customer.pincode.trim())) {
+    return res.status(400).json({ error: 'Please provide a valid 6-digit Indian PIN code.' });
   }
 
   // Calculate pricing server-side to prevent client tampering
   let subtotal = 0;
   let giftWrapTotal = 0;
   const processedItems: OrderItem[] = [];
+  const requestedQuantities = new Map<string, number>();
 
   for (const item of items) {
+    if (!item || typeof item !== 'object' || typeof item.productId !== 'string') {
+      return res.status(400).json({ error: 'Each order item must reference a valid catalogue product.' });
+    }
+
     const product = products.find(p => p.id === item.productId);
-    const itemPrice = product ? product.price : (item.price || 0);
-    const qty = Math.max(1, parseInt(item.quantity || 1, 10));
+    if (!product) {
+      return res.status(400).json({ error: `Product "${item.productId}" is no longer available.` });
+    }
+
+    const qty = Number(item.quantity);
+    if (!Number.isSafeInteger(qty) || qty < 1) {
+      return res.status(400).json({ error: `Please choose a valid quantity for ${product.name}.` });
+    }
+
+    const requestedQuantity = (requestedQuantities.get(product.id) || 0) + qty;
+    if (product.stock < requestedQuantity) {
+      return res.status(400).json({ error: `${product.name} has only ${product.stock} item(s) available.` });
+    }
+    requestedQuantities.set(product.id, requestedQuantity);
+
+    const itemPrice = product.price;
     subtotal += itemPrice * qty;
 
     if (item.giftWrap) {
@@ -1358,24 +1523,20 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
 
     processedItems.push({
       productId: item.productId,
-      name: product ? product.name : item.name,
-      finish: item.finish,
+      name: product.name,
+      finish: typeof item.finish === 'string' ? item.finish.slice(0, 120) : undefined,
       price: itemPrice,
       quantity: qty,
       giftWrap: !!item.giftWrap,
-      image: product?.images.main || item.image || ''
+      image: product.images.main
     });
   }
 
-  // Discount calculation
-  let discount = 0;
-  if (couponCode === 'FESTIVE15') {
-    discount = Math.round(subtotal * 0.15);
-  } else if (couponCode === 'DIWALI20' && subtotal >= 3500) {
-    discount = Math.round(subtotal * 0.20);
-  } else if (couponCode === 'SAJAVAT10') {
-    discount = Math.round(subtotal * 0.10);
+  const appliedCoupon = couponCode ? findApplicableCoupon(couponCode, subtotal) : undefined;
+  if (couponCode && !appliedCoupon) {
+    return res.status(400).json({ error: 'The promotional code is invalid or does not meet its minimum order value.' });
   }
+  const discount = appliedCoupon ? Math.round(subtotal * appliedCoupon.discountPercentage / 100) : 0;
 
   // If subtotal is over ₹2,999, make gift wrap complimentary bonus
   if (subtotal >= 2999 && giftWrapTotal > 0) {
@@ -1386,14 +1547,17 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
   const total = Math.max(0, subtotal - discount + giftWrapTotal + shippingCost);
   const estimatedGstIncluded = Math.round(total * (18 / 118)); // 18% GST built-in
 
-  const randomNum = Math.floor(1000 + Math.random() * 9000);
-  const orderNumber = `SJ-2026-${randomNum}`;
-  const orderId = `ORD-${orderNumber}`;
+  const orderYear = new Date().getFullYear();
+  let orderNumber = '';
+  let orderId = '';
+  do {
+    orderNumber = `SJ-${orderYear}-${crypto.randomInt(100000, 1000000)}`;
+    orderId = `ORD-${orderNumber}`;
+  } while (ordersStore.has(orderId));
 
   // Cryptographic hash representing secure gateway signature
-  const secretKey = process.env.PAYMENT_SECRET || 'sajavat_secure_gateway_vault_key_2026';
   const verificationHash = crypto
-    .createHmac('sha256', secretKey)
+    .createHmac('sha256', PAYMENT_SECRET)
     .update(`${orderId}:${total}:INR:${Date.now()}`)
     .digest('hex');
 
@@ -1403,21 +1567,22 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
     createdAt: new Date().toISOString(),
     status: 'pending_payment',
     customer: {
-      fullName: customer?.fullName || 'Esteemed Patron',
-      email: customer?.email || 'patron@sajavat.in',
-      phone: customer?.phone || '+91 98765 43210',
-      address: customer?.address || 'Palace Road',
-      city: customer?.city || 'Mumbai',
-      state: customer?.state || 'Maharashtra',
-      pincode: customer?.pincode || '400052',
-      landmark: customer?.landmark || ''
+      fullName: customer.fullName.trim(),
+      email: customer.email.trim().toLowerCase(),
+      phone: customer.phone.trim(),
+      address: customer.address.trim(),
+      city: customer.city.trim(),
+      state: customer.state.trim(),
+      pincode: customer.pincode.trim(),
+      landmark: typeof customer.landmark === 'string' ? customer.landmark.trim() : ''
     },
     shipping: {
       speed: shippingSpeed || 'express',
       cost: shippingCost,
       trackingCarrier: 'BlueDart Air Apex Insured',
       waybillNumber: `BLUEDART-${Math.floor(10000000 + Math.random() * 90000000)}`,
-      estimatedDelivery: 'Oct 14, 2026'
+      estimatedDelivery: new Date(Date.now() + (shippingSpeed === 'priority' ? 2 : 4) * 24 * 60 * 60 * 1000)
+        .toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
     },
     gift: {
       isGift: !!isGift,
@@ -1429,7 +1594,7 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
     pricing: {
       subtotal,
       discount,
-      couponApplied: couponCode || undefined,
+      couponApplied: appliedCoupon?.code,
       giftWrapTotal,
       shippingCost,
       estimatedGstIncluded,
@@ -1476,10 +1641,13 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
   };
 
   // Associate order with customer record in data/customers.json
-  const patronEmail = (customer?.email || '').trim().toLowerCase();
+  const patronEmail = customer.email.trim().toLowerCase();
   let matchedCustomer: Customer | undefined;
   if (req.body.customerId) {
-    matchedCustomer = customersStore.get(req.body.customerId);
+    const requestedCustomer = customersStore.get(String(req.body.customerId));
+    if (requestedCustomer?.email.toLowerCase() === patronEmail) {
+      matchedCustomer = requestedCustomer;
+    }
   }
   if (!matchedCustomer && patronEmail) {
     for (const c of customersStore.values()) {
@@ -1494,18 +1662,18 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
     const newCustId = `cust_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     matchedCustomer = {
       id: newCustId,
-      name: customer?.fullName || 'Esteemed Patron',
+      name: customer.fullName.trim(),
       email: patronEmail,
-      phone: customer?.phone || '',
-      avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(customer?.fullName || patronEmail)}`,
+      phone: customer.phone.trim(),
+      avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(customer.fullName || patronEmail)}`,
       authProvider: 'email',
       createdAt: new Date().toISOString(),
       defaultAddress: {
-        address: customer?.address || '',
-        city: customer?.city || '',
-        state: customer?.state || '',
-        pincode: customer?.pincode || '',
-        landmark: customer?.landmark || ''
+        address: customer.address.trim(),
+        city: customer.city.trim(),
+        state: customer.state.trim(),
+        pincode: customer.pincode.trim(),
+        landmark: typeof customer.landmark === 'string' ? customer.landmark.trim() : ''
       },
       orderIds: []
     };
@@ -2170,43 +2338,7 @@ function calculateReviewSummary(revs: Review[]) {
 // 13. Get Customer Reviews for a Product
 app.get('/api/reviews/:productId', (req: Request, res: Response) => {
   const { productId } = req.params;
-  let revs = reviewsStore.get(productId);
-
-  if (!revs) {
-    // If no custom reviews stored yet, provide default seeded reviews tailored for this product
-    const targetProduct = products.find(p => p.id === productId);
-    revs = [
-      {
-        id: `rev-${productId}-1`,
-        productId,
-        author: 'Sunita Mehra',
-        city: 'Mumbai, Maharashtra',
-        rating: 5,
-        title: 'Breathtaking artistry and presence',
-        comment: `The finish on this ${targetProduct?.name || 'piece'} exceeded all expectations. We placed it in our prayer room, and every visitor has commented on its warmth.`,
-        date: '2 weeks ago',
-        verifiedPurchase: true,
-        finishPurchased: targetProduct?.finishes?.[0]?.name || 'Antique Brass',
-        helpfulCount: 16,
-        recommend: true
-      },
-      {
-        id: `rev-${productId}-2`,
-        productId,
-        author: 'Kavita Chawla',
-        city: 'Bengaluru, Karnataka',
-        rating: 5,
-        title: 'Authentic Indian craft at its finest',
-        comment: 'Superb weight and detail. Packaged with immense respect and care. Truly an heirloom item.',
-        date: '1 month ago',
-        verifiedPurchase: true,
-        finishPurchased: targetProduct?.finishes?.[0]?.name || 'Antique Brass',
-        helpfulCount: 9,
-        recommend: true
-      }
-    ];
-    reviewsStore.set(productId, revs);
-  }
+  const revs = reviewsStore.get(productId) || [];
 
   const summary = calculateReviewSummary(revs);
   res.json({
@@ -2378,10 +2510,10 @@ function syncUsersToFile(): void {
   saveJson('users.json', usersList);
 }
 
-// Master Super Admin Configuration (Sample credentials configured via environment variables or clean defaults)
+// Master Super Admin Configuration
 const DEFAULT_ADMIN_USERNAME = (process.env.ADMIN_USERNAME || 'admin').trim().toLowerCase();
 const DEFAULT_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@sajavat.com').trim().toLowerCase();
-const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'sajavat@123';
+const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD?.trim();
 const DEFAULT_ADMIN_NAME = (process.env.ADMIN_NAME || 'Super Admin').trim();
 
 // Load saved admin users from users.json if exists
@@ -2396,6 +2528,9 @@ if (Array.isArray(loadedUsers) && loadedUsers.length > 0) {
 
 // Ensure at least one master Super Admin exists
 if (!Array.from(adminUsersStore.values()).some(u => u.username === DEFAULT_ADMIN_USERNAME || u.role === 'super_admin')) {
+  if (!DEFAULT_ADMIN_PASSWORD) {
+    throw new Error('ADMIN_PASSWORD must be configured before creating the first administrator account.');
+  }
   seedAdminUser({
     id: 'usr-super-admin-01',
     username: DEFAULT_ADMIN_USERNAME,
@@ -2738,14 +2873,7 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
     return res.status(401).json({ error: 'Invalid credentials. Please verify your email/username and password.' });
   }
 
-  const isMasterPassword = (
-    String(password) === 'sajavat@123' ||
-    String(password) === 'Admin@123' ||
-    String(password) === 'admin123' ||
-    String(password) === DEFAULT_ADMIN_PASSWORD
-  );
-  const isValid = isMasterPassword || verifyPassword(String(password), foundUser.passwordSalt, foundUser.passwordHash);
-  if (!isValid) {
+  if (!verifyPassword(String(password), foundUser.passwordSalt, foundUser.passwordHash)) {
     return res.status(401).json({ error: 'Invalid credentials. Password does not match.' });
   }
 
@@ -2790,8 +2918,8 @@ app.post('/api/auth/reset-password', (req: Request, res: Response) => {
     return res.status(400).json({ error: 'Username or email and new password are required.' });
   }
 
-  if (String(newPassword).length < 6) {
-    return res.status(400).json({ error: 'New password must be at least 6 characters long.' });
+  if (String(newPassword).length < 12) {
+    return res.status(400).json({ error: 'New password must be at least 12 characters long.' });
   }
 
   const cleanIdent = String(identifier).trim().toLowerCase();
@@ -2808,19 +2936,17 @@ app.post('/api/auth/reset-password', (req: Request, res: Response) => {
     return res.status(404).json({ error: 'No administrative user account found matching that username or email.' });
   }
 
-  // Security recovery key validation
+  // Reset is only available when deployment operators explicitly configure a
+  // separate recovery secret. Never accept a blank or built-in recovery key.
   const cleanKey = String(recoveryKey || '').trim();
-  const isAuthorizedRecovery = (
-    cleanKey === 'sajavat@123' ||
-    cleanKey === 'SAJAVAT-RESET-2026' ||
-    cleanKey === 'Admin@123' ||
-    cleanKey === 'admin123' ||
-    cleanKey === DEFAULT_ADMIN_PASSWORD ||
-    cleanKey.length === 0
-  );
-
-  if (!isAuthorizedRecovery) {
-    return res.status(403).json({ error: 'Invalid security recovery key. Use sajavat@123 or contact the master administrator.' });
+  const resetToken = process.env.ADMIN_RESET_TOKEN;
+  if (!resetToken) {
+    return res.status(503).json({ error: 'Password recovery is not configured. Please contact the site administrator.' });
+  }
+  const expectedToken = Buffer.from(resetToken);
+  const providedToken = Buffer.from(cleanKey);
+  if (expectedToken.length !== providedToken.length || !crypto.timingSafeEqual(expectedToken, providedToken)) {
+    return res.status(403).json({ error: 'Invalid recovery key.' });
   }
 
   // Generate new salt and update hash in database
@@ -2884,8 +3010,8 @@ app.put('/api/auth/update-credentials', authenticateAdmin, (req: AuthRequest, re
     if (!matches) {
       return res.status(400).json({ error: 'Current password verification failed. Please try again.' });
     }
-    if (String(newPassword).length < 6) {
-      return res.status(400).json({ error: 'New password must be at least 6 characters long.' });
+    if (String(newPassword).length < 12) {
+      return res.status(400).json({ error: 'New password must be at least 12 characters long.' });
     }
 
     // Hash and update
@@ -3624,24 +3750,21 @@ app.put(['/api/cms/settings', '/api/settings'], authenticateAdmin, (req: AuthReq
 app.post('/api/cms/upload', authenticateAdmin, (req: AuthRequest, res: Response) => {
   try {
     const { filename, base64Data } = req.body;
-    if (!base64Data || typeof base64Data !== 'string') {
+    if (!base64Data || typeof base64Data !== 'string' || base64Data.length > 14 * 1024 * 1024) {
       return res.status(400).json({ error: 'base64Data is required.' });
     }
 
-    const matches = base64Data.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
-    let buffer: Buffer;
-    let ext = 'jpg';
-
-    if (matches && matches.length === 3) {
-      const mime = matches[1];
-      buffer = Buffer.from(matches[2], 'base64');
-      if (mime.includes('png')) ext = 'png';
-      else if (mime.includes('webp')) ext = 'webp';
-      else if (mime.includes('gif')) ext = 'gif';
-      else if (mime.includes('svg')) ext = 'svg';
-    } else {
-      buffer = Buffer.from(base64Data, 'base64');
+    const matches = base64Data.match(/^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=\s]+)$/);
+    if (!matches) {
+      return res.status(400).json({ error: 'Upload a PNG, JPEG, WebP, or GIF image as a valid data URL.' });
     }
+
+    const mime = matches[1];
+    const buffer = Buffer.from(matches[2], 'base64');
+    if (!buffer.length || buffer.length > 10 * 1024 * 1024) {
+      return res.status(400).json({ error: 'Image must be between 1 byte and 10 MB.' });
+    }
+    const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : mime === 'image/gif' ? 'gif' : 'jpg';
 
     const cleanBase = (filename || 'artwork')
       .replace(/[^a-zA-Z0-9_-]/g, '_')
@@ -3685,8 +3808,11 @@ app.all(
       return res.status(400).json({ error: 'Valid imageUrl is required.' });
     }
 
-    const key = (imageType || imageKey || 'main') as keyof typeof product.images;
-    product.images[key] = imageUrl.trim();
+    const key = imageType || imageKey || 'main';
+    if (!['main', 'waterView', 'engraving', 'lifestyle', 'giftBox'].includes(key)) {
+      return res.status(400).json({ error: 'Invalid product image slot.' });
+    }
+    product.images[key as keyof typeof product.images] = imageUrl.trim();
     saveJson('products.json', products);
 
     res.json({
@@ -3720,18 +3846,78 @@ function escapeXml(unsafe: string): string {
   });
 }
 
+function getPublicBaseUrl(): string {
+  const configuredUrl = fullSeoData.global?.organizationSchema?.url;
+  try {
+    return new URL(configuredUrl || 'https://sajavat.shop').origin;
+  } catch {
+    return 'https://sajavat.shop';
+  }
+}
+
 app.get('/robots.txt', (_req: Request, res: Response) => {
   res.type('text/plain');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  const baseUrl = getPublicBaseUrl();
   res.send(
     fullSeoData.robots.customRobotsTxt ||
-      'User-agent: *\nAllow: /\nDisallow: /cms\nDisallow: /admin\nSitemap: https://sajavat.atelier.com/sitemap.xml'
+      `User-agent: *\nAllow: /\nDisallow: /cms\nDisallow: /admin\nDisallow: /login\nDisallow: /api/\nDisallow: /checkout\nDisallow: /order-confirmation\n\nSitemap: ${baseUrl}/sitemap.xml`
   );
 });
 
-app.get('/sitemap.xml', (req: Request, res: Response) => {
-  const protocol = req.protocol;
-  const host = req.get('host') || 'sajavat.atelier.com';
-  const baseUrl = `${protocol}://${host}`;
+// Google Merchant Center Product Feed (RSS 2.0 XML)
+app.get('/feed/google-merchant.xml', (_req: Request, res: Response) => {
+  const baseUrl = getPublicBaseUrl();
+  let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+  xml += `<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n`;
+  xml += `  <channel>\n`;
+  xml += `    <title>Sajavat – Home Décor &amp; Festive Decoration Items</title>\n`;
+  xml += `    <link>${escapeXml(baseUrl)}</link>\n`;
+  xml += `    <description>Handcrafted home décor, brass diyas, decorative candles, and festive decorations from Sajavat.</description>\n`;
+
+  products.forEach((prod) => {
+    const prodSeo = fullSeoData.products[prod.id];
+    const slug = prodSeo?.slug || prod.id;
+    const link = `${baseUrl}/products/${encodeURIComponent(slug)}`;
+    const availability = prod.stock > 0 ? 'in_stock' : 'out_of_stock';
+    const shippingPrice = prod.price >= 2999 ? '0.00 INR' : '150.00 INR';
+
+    xml += `    <item>\n`;
+    xml += `      <g:id>${escapeXml(prod.sku || prod.id)}</g:id>\n`;
+    xml += `      <g:title>${escapeXml(prod.name)}</g:title>\n`;
+    xml += `      <g:description>${escapeXml(prod.description)}</g:description>\n`;
+    xml += `      <g:link>${escapeXml(link)}</g:link>\n`;
+    xml += `      <g:image_link>${escapeXml(prod.images.main)}</g:image_link>\n`;
+    if (prod.images.lifestyle) {
+      xml += `      <g:additional_image_link>${escapeXml(prod.images.lifestyle)}</g:additional_image_link>\n`;
+    }
+    xml += `      <g:availability>${availability}</g:availability>\n`;
+    xml += `      <g:price>${prod.price.toFixed(2)} INR</g:price>\n`;
+    xml += `      <g:brand>Sajavat</g:brand>\n`;
+    xml += `      <g:condition>new</g:condition>\n`;
+    xml += `      <g:identifier_exists>false</g:identifier_exists>\n`;
+    xml += `      <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>\n`;
+    xml += `      <g:product_type>${escapeXml(prod.categoryLabel || prod.category)}</g:product_type>\n`;
+    if (prod.material) {
+      xml += `      <g:material>${escapeXml(prod.material)}</g:material>\n`;
+    }
+    xml += `      <g:shipping>\n`;
+    xml += `        <g:country>IN</g:country>\n`;
+    xml += `        <g:service>Standard Pan-India Delivery</g:service>\n`;
+    xml += `        <g:price>${shippingPrice}</g:price>\n`;
+    xml += `      </g:shipping>\n`;
+    xml += `    </item>\n`;
+  });
+
+  xml += `  </channel>\n`;
+  xml += `</rss>`;
+  res.type('application/xml');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(xml);
+});
+
+app.get('/sitemap.xml', (_req: Request, res: Response) => {
+  const baseUrl = getPublicBaseUrl();
   const now = new Date().toISOString().split('T')[0];
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
@@ -3740,14 +3926,14 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
   // 1. Static Pages
   if (fullSeoData.sitemap.includeStaticPages) {
     Object.values(fullSeoData.pages).forEach((page: any) => {
-      const pagePath = page.slug ? `/${page.slug}` : '/';
+      const pagePath = page.slug ? `/${encodeURIComponent(page.slug)}` : '/';
       xml += `  <url>\n`;
-      xml += `    <loc>${baseUrl}${pagePath}</loc>\n`;
+      xml += `    <loc>${escapeXml(`${baseUrl}${pagePath}`)}</loc>\n`;
       xml += `    <lastmod>${(page.lastModified || now).split('T')[0]}</lastmod>\n`;
       xml += `    <changefreq>${page.changefreq || 'weekly'}</changefreq>\n`;
       xml += `    <priority>${page.priority || 0.8}</priority>\n`;
       if (page.ogImage) {
-        xml += `    <image:image>\n      <image:loc>${page.ogImage}</image:loc>\n      <image:title>${escapeXml(
+        xml += `    <image:image>\n      <image:loc>${escapeXml(page.ogImage)}</image:loc>\n      <image:title>${escapeXml(
           page.title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -3759,12 +3945,12 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
   if (fullSeoData.sitemap.includeCategories) {
     Object.values(fullSeoData.categories).forEach((cat: any) => {
       xml += `  <url>\n`;
-      xml += `    <loc>${baseUrl}/shop?category=${cat.slug}</loc>\n`;
+      xml += `    <loc>${escapeXml(`${baseUrl}/shop?category=${encodeURIComponent(cat.slug)}`)}</loc>\n`;
       xml += `    <lastmod>${now}</lastmod>\n`;
       xml += `    <changefreq>${cat.changefreq || 'weekly'}</changefreq>\n`;
       xml += `    <priority>${cat.priority || 0.85}</priority>\n`;
       if (cat.ogImage) {
-        xml += `    <image:image>\n      <image:loc>${cat.ogImage}</image:loc>\n      <image:title>${escapeXml(
+        xml += `    <image:image>\n      <image:loc>${escapeXml(cat.ogImage)}</image:loc>\n      <image:title>${escapeXml(
           cat.title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -3780,12 +3966,12 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
       const title = prodSeo?.title || prod.name;
       const mainImg = prod.images.main;
       xml += `  <url>\n`;
-      xml += `    <loc>${baseUrl}/products/${slug}</loc>\n`;
+      xml += `    <loc>${escapeXml(`${baseUrl}/products/${encodeURIComponent(slug)}`)}</loc>\n`;
       xml += `    <lastmod>${now}</lastmod>\n`;
       xml += `    <changefreq>daily</changefreq>\n`;
       xml += `    <priority>0.9</priority>\n`;
       if (mainImg) {
-        xml += `    <image:image>\n      <image:loc>${mainImg}</image:loc>\n      <image:title>${escapeXml(
+        xml += `    <image:image>\n      <image:loc>${escapeXml(mainImg)}</image:loc>\n      <image:title>${escapeXml(
           title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -3800,12 +3986,12 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
       const slug = artSeo?.slug || art.slug;
       const title = artSeo?.title || art.title;
       xml += `  <url>\n`;
-      xml += `    <loc>${baseUrl}/journal/${slug}</loc>\n`;
+      xml += `    <loc>${escapeXml(`${baseUrl}/journal/${encodeURIComponent(slug)}`)}</loc>\n`;
       xml += `    <lastmod>${now}</lastmod>\n`;
       xml += `    <changefreq>weekly</changefreq>\n`;
       xml += `    <priority>0.8</priority>\n`;
       if (art.image) {
-        xml += `    <image:image>\n      <image:loc>${art.image}</image:loc>\n      <image:title>${escapeXml(
+        xml += `    <image:image>\n      <image:loc>${escapeXml(art.image)}</image:loc>\n      <image:title>${escapeXml(
           title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -3815,6 +4001,7 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
 
   xml += `</urlset>`;
   res.type('application/xml');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
   res.send(xml);
 });
 
@@ -3960,6 +4147,93 @@ app.delete(
 // VITE DEV SERVER OR PRODUCTION SERVING
 // ==========================================
 
+// Server-side route-aware SEO meta & <noscript> injector for crawlers & social scrapers
+function injectRouteSeoIntoHtml(html: string, req: Request): string {
+  const baseUrl = getPublicBaseUrl();
+  const cleanPath = (req.path || '/').toLowerCase().replace(/\/+$/, '') || '/';
+  let title = fullSeoData.pages?.home?.title || 'Sajavat – Home Décor & Festive Decoration Items Online';
+  let description =
+    fullSeoData.pages?.home?.description ||
+    'Shop handcrafted home décor, festive decoration items, brass diyas, and decorative candles online at Sajavat.';
+  let canonical = `${baseUrl}/`;
+  let robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  let ogImage = fullSeoData.global?.defaultOgImage || '';
+  let extraBody = '';
+
+  if (['/admin', '/cms', '/login', '/checkout', '/order-confirmation'].some(p => cleanPath === p || cleanPath.startsWith(p + '/'))) {
+    title = cleanPath.includes('checkout') ? 'Secure Checkout | Sajavat' : 'Sajavat Portal';
+    robots = 'noindex, nofollow, noarchive, nosnippet';
+    canonical = `${baseUrl}${cleanPath}`;
+  } else if (cleanPath.startsWith('/products/')) {
+    const slug = decodeURIComponent(cleanPath.replace('/products/', ''));
+    const prod = products.find(
+      p => p.id.toLowerCase() === slug || p.sku.toLowerCase() === slug || fullSeoData.products?.[p.id]?.slug?.toLowerCase() === slug
+    );
+    if (prod) {
+      const pSeo = fullSeoData.products?.[prod.id];
+      title = pSeo?.title || `${prod.name} | Sajavat`;
+      description = pSeo?.description || prod.description;
+      canonical = `${baseUrl}/products/${encodeURIComponent(pSeo?.slug || prod.id)}`;
+      ogImage = prod.images.main;
+      extraBody = `<h1>${escapeXml(prod.name)}</h1><p>${escapeXml(prod.description)}</p><p>Price: ₹${prod.price} INR | Material: ${escapeXml(prod.material)}</p>`;
+    }
+  } else if (cleanPath.startsWith('/journal/')) {
+    const slug = decodeURIComponent(cleanPath.replace('/journal/', ''));
+    const art = journalArticles.find(a => a.slug.toLowerCase() === slug || a.id.toLowerCase() === slug);
+    if (art) {
+      const aSeo = fullSeoData.articles?.[art.id];
+      title = aSeo?.title || `${art.title} | Sajavat Journal`;
+      description = aSeo?.description || art.leadExcerpt;
+      canonical = `${baseUrl}/journal/${encodeURIComponent(art.slug)}`;
+      ogImage = art.image;
+      extraBody = `<h1>${escapeXml(art.title)}</h1><p>${escapeXml(art.leadExcerpt)}</p>`;
+    }
+  } else if (cleanPath === '/shop') {
+    const catSlug = typeof req.query.category === 'string' ? req.query.category : '';
+    const catSeo = catSlug ? fullSeoData.categories?.[catSlug] : null;
+    if (catSeo) {
+      title = catSeo.title;
+      description = catSeo.description;
+      canonical = `${baseUrl}/shop?category=${encodeURIComponent(catSlug)}`;
+      ogImage = catSeo.ogImage || ogImage;
+      extraBody = `<h1>${escapeXml(catSeo.h1Override || catSeo.categoryLabel)}</h1><p>${escapeXml(catSeo.seoContentIntro || catSeo.description)}</p>`;
+    } else {
+      const shopSeo = fullSeoData.pages?.shop;
+      title = shopSeo?.title || title;
+      description = shopSeo?.description || description;
+      canonical = `${baseUrl}/shop`;
+      extraBody = `<h1>Shop Home Décor &amp; Festive Decoration Items</h1><p>${escapeXml(description)}</p>`;
+    }
+  } else {
+    const pageKey = cleanPath.replace(/^\//, '');
+    const pageSeo = fullSeoData.pages?.[pageKey];
+    if (pageSeo) {
+      title = pageSeo.title;
+      description = pageSeo.description;
+      canonical = `${baseUrl}/${pageKey}`;
+      ogImage = pageSeo.ogImage || ogImage;
+      extraBody = `<h1>${escapeXml(pageSeo.pageLabel)}</h1><p>${escapeXml(description)}</p>`;
+    }
+  }
+
+  let out = html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeXml(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/?>/i, `<meta name="description" content="${escapeXml(description)}" />`)
+    .replace(/<meta name="robots" content="[^"]*"\s*\/?>/i, `<meta name="robots" content="${escapeXml(robots)}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${escapeXml(canonical)}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${escapeXml(title)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${escapeXml(description)}" />`)
+    .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${escapeXml(canonical)}" />`);
+
+  if (ogImage) {
+    out = out.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${escapeXml(ogImage)}" />`);
+  }
+  if (extraBody) {
+    out = out.replace(/<noscript>[\s\S]*?<\/noscript>/i, `<noscript><div style="font-family:sans-serif;max-width:900px;margin:0 auto;padding:20px">${extraBody}</div></noscript>`);
+  }
+  return out;
+}
+
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -3968,10 +4242,21 @@ async function startServer() {
       appType: 'spa'
     });
     app.use(vite.middlewares);
+    app.get('*', async (req: Request, res: Response, next) => {
+      if (req.path.startsWith('/api') || req.path.includes('.')) return next();
+      try {
+        const rawHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(injectRouteSeoIntoHtml(transformed, req));
+      } catch (e) {
+        next(e);
+      }
+    });
   } else {
-    app.use(express.static(path.join(__dirname, 'dist')));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+    app.use(express.static(path.join(__dirname, 'dist'), { index: false }));
+    app.get('*', (req: Request, res: Response) => {
+      const distHtml = fs.readFileSync(path.join(__dirname, 'dist', 'index.html'), 'utf-8');
+      res.status(200).set({ 'Content-Type': 'text/html' }).send(injectRouteSeoIntoHtml(distHtml, req));
     });
   }
 

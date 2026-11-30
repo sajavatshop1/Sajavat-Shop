@@ -289,7 +289,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
               <button
                 onClick={() => {
                   if (onSelectCategory) onSelectCategory('all');
-                  setCurrentView('shop');
+                  else setCurrentView('shop');
                 }}
                 className="w-full py-3.5 px-4 bg-[#800020] text-white rounded-2xl font-semibold text-xs tracking-wider uppercase hover:bg-[#600018] transition-colors shadow-md"
               >

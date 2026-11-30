@@ -36,14 +36,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   } = useCart();
 
   // Recipient & Address Details form state
-  const [fullName, setFullName] = useState(customer?.name || 'Aarav Mehra');
-  const [email, setEmail] = useState(customer?.email || 'aarav.mehra@atelier-studio.in');
-  const [phone, setPhone] = useState(customer?.phone || '+91 98201 44829');
-  const [address, setAddress] = useState(customer?.defaultAddress?.address || 'Flat 402, Mayfair Palms, 18th Road, Khar West');
-  const [city, setCity] = useState(customer?.defaultAddress?.city || 'Mumbai');
-  const [state, setState] = useState(customer?.defaultAddress?.state || 'Maharashtra');
-  const [pincode, setPincode] = useState(customer?.defaultAddress?.pincode || '400052');
-  const [landmark, setLandmark] = useState(customer?.defaultAddress?.landmark || 'Near Khar Gymkhana');
+  const [fullName, setFullName] = useState(customer?.name || '');
+  const [email, setEmail] = useState(customer?.email || '');
+  const [phone, setPhone] = useState(customer?.phone || '');
+  const [address, setAddress] = useState(customer?.defaultAddress?.address || '');
+  const [city, setCity] = useState(customer?.defaultAddress?.city || '');
+  const [state, setState] = useState(customer?.defaultAddress?.state || '');
+  const [pincode, setPincode] = useState(customer?.defaultAddress?.pincode || '');
+  const [landmark, setLandmark] = useState(customer?.defaultAddress?.landmark || '');
 
   React.useEffect(() => {
     if (customer) {
@@ -61,15 +61,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   }, [customer]);
 
   // Gift options
-  const [isGift, setIsGift] = useState(true);
-  const [giftRecipient, setGiftRecipient] = useState('Rohit & Ananya Verma');
-  const [giftOccasion, setGiftOccasion] = useState('Housewarming & Deepotsav Blessings');
-  const [handwrittenNote, setHandwrittenNote] = useState(
-    'May your lovely new abode shine with joy, serenity, and golden warmth! With all our affection, Aarav & Meera.'
-  );
+  const [isGift, setIsGift] = useState(false);
+  const [giftRecipient, setGiftRecipient] = useState('');
+  const [giftOccasion, setGiftOccasion] = useState('');
+  const [handwrittenNote, setHandwrittenNote] = useState('');
 
   // Promo code
-  const [promoInput, setPromoInput] = useState('FESTIVE15');
+  const [promoInput, setPromoInput] = useState('');
   const [applyingPromo, setApplyingPromo] = useState(false);
 
   // Payment Method
@@ -86,10 +84,10 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const [upiTimer, setUpiTimer] = useState(300); // 5 min countdown
 
   // Card Inputs
-  const [cardNumber, setCardNumber] = useState('4532 8920 1840 9204');
-  const [cardExpiry, setCardExpiry] = useState('08/29');
-  const [cardCvv, setCardCvv] = useState('842');
-  const [cardHolder, setCardHolder] = useState('Aarav Mehra');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
+  const [cardHolder, setCardHolder] = useState('');
   const [cardChallengeId, setCardChallengeId] = useState<string | null>(null);
   const [card3dsOtp, setCard3dsOtp] = useState('');
   const [cardBankName, setCardBankName] = useState('HDFC Bank');

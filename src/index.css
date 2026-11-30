@@ -7,8 +7,11 @@
   --sajavat-gold: #D4AF37;
   --sajavat-gold-bright: #E5C365;
   --sajavat-gold-light: #F9E8B2;
-  --sajavat-cream: #FFF9F2;
-  --sajavat-sand: #F3E6D5;
+  --sajavat-cream: #FFFFFF;
+  --sajavat-sand: #F5F5F5;
+  --sajavat-black: #0D0D0D;
+  --sajavat-gray: #737373;
+  --sajavat-border: #E5E5E5;
 
   /* Animation timing tokens */
   --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -18,8 +21,8 @@
 
 @layer base {
   body {
-    background-color: #FFF9F2;
-    color: #332927;
+    background-color: #FFFFFF;
+    color: #0D0D0D;
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -31,8 +34,8 @@
   }
 
   ::selection {
-    background-color: #700014;
-    color: #F9E8B2;
+    background-color: #800020;
+    color: #FFFFFF;
   }
 
   /* Respect reduced motion preferences */
@@ -45,11 +48,11 @@
   }
 }
 
-/* ─── Elegant luxury scrollbar ─── */
+/* ─── Minimal scrollbar ─── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #FFF9F2; }
-::-webkit-scrollbar-thumb { background: #E3D2C0; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #700014; }
+::-webkit-scrollbar-track { background: #F5F5F5; }
+::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #800020; }
 
 /* ─── Core entrance animations ─── */
 @keyframes fadeIn {
@@ -89,7 +92,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #F3E6D5 25%, #FFF9F2 50%, #F3E6D5 75%);
+  background: linear-gradient(90deg, #F5F5F5 25%, #FFFFFF 50%, #F5F5F5 75%);
   background-size: 800px 100%;
   animation: shimmer 1.6s ease-in-out infinite;
 }
@@ -179,14 +182,14 @@
   animation: scaleIn 0.4s var(--ease-spring) forwards;
 }
 
-/* ─── Premium card hover lift ─── */
+/* ─── Premium card hover lift — subtle, no colored shadow ─── */
 .card-lift {
   transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
 }
 
 .card-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 48px -12px rgba(112, 0, 20, 0.14), 0 4px 16px -4px rgba(112, 0, 20, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.10), 0 2px 8px -2px rgba(0, 0, 0, 0.06);
 }
 
 /* ─── Image zoom container ─── */
@@ -252,7 +255,7 @@
 
 /* ─── Focus visible ring (accessibility) ─── */
 *:focus-visible {
-  outline: 2px solid #700014;
+  outline: 2px solid #800020;
   outline-offset: 2px;
   border-radius: 2px;
 }

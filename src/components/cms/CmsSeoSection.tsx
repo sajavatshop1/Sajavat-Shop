@@ -1020,7 +1020,7 @@ export function CmsSeoSection({
                       type="text"
                       value={currentPage.canonicalUrl || ''}
                       onChange={(e) => updatePageSeo('canonicalUrl', e.target.value)}
-                      placeholder="https://sajavat.atelier.com/..."
+                      placeholder="https://sajavat.shop/..."
                       className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                     />
                   </div>
@@ -1116,7 +1116,7 @@ export function CmsSeoSection({
                     <div className="leading-tight">
                       <p className="font-semibold text-stone-800 text-[11px]">Sajavat Atelier</p>
                       <p className="text-[10px] text-stone-500 truncate">
-                        https://sajavat.atelier.com {currentPage.slug ? `› ${currentPage.slug}` : ''}
+                        https://sajavat.shop {currentPage.slug ? `› ${currentPage.slug}` : ''}
                       </p>
                     </div>
                   </div>
@@ -1197,7 +1197,7 @@ export function CmsSeoSection({
                   focusKeyword: prod.name.toLowerCase(),
                   slug: prod.id,
                   imageAlt: `Handcrafted ${prod.name} in Moradabad brass`,
-                  canonicalUrl: `https://sajavat.atelier.com/products/${prod.id}`,
+                  canonicalUrl: `https://sajavat.shop/products/${prod.id}`,
                   metaRobots: 'index, follow'
                 };
 
@@ -1351,7 +1351,7 @@ export function CmsSeoSection({
                   focusKeyword: art.title.toLowerCase().slice(0, 25),
                   slug: art.slug,
                   imageAlt: art.imageAlt,
-                  canonicalUrl: `https://sajavat.atelier.com/journal/${art.slug}`,
+                  canonicalUrl: `https://sajavat.shop/journal/${art.slug}`,
                   metaRobots: 'index, follow'
                 };
 
@@ -1387,7 +1387,7 @@ export function CmsSeoSection({
                 focusKeyword: '',
                 slug: activeArt.slug,
                 imageAlt: activeArt.imageAlt,
-                canonicalUrl: `https://sajavat.atelier.com/journal/${activeArt.slug}`,
+                canonicalUrl: `https://sajavat.shop/journal/${activeArt.slug}`,
                 metaRobots: 'index, follow'
               };
 
@@ -1861,10 +1861,10 @@ export function CmsSeoSection({
                     {
                       '@type': 'WebSite',
                       name: seoData.global.siteName,
-                      url: 'https://sajavat.atelier.com',
+                      url: 'https://sajavat.shop',
                       potentialAction: {
                         '@type': 'SearchAction',
-                        target: 'https://sajavat.atelier.com/shop?search={search_term_string}'
+                        target: 'https://sajavat.shop/shop?search={search_term_string}'
                       }
                     },
                     {

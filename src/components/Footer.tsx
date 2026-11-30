@@ -34,9 +34,11 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
   };
 
   const handleCategory = (cat: string) => {
-    if (onSelectCategory) onSelectCategory(cat);
-    setCurrentView('shop');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (onSelectCategory) {
+      onSelectCategory(cat);
+    } else {
+      setCurrentView('shop');
+    }
   };
 
   return (
@@ -138,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
               <li>
                 <button
                   type="button"
-                  onClick={() => setCurrentView('customer-care')}
+                  onClick={() => setCurrentView('shipping-guide')}
                   className="hover:text-white hover:underline transition-colors text-left"
                 >
                   Shipping & Delivery
@@ -227,24 +229,70 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
             </form>
 
             <div className="flex items-center space-x-4 pt-2 text-[#F3E6D5]">
-              <span className="material-symbols-outlined text-[20px] cursor-pointer hover:text-white transition-colors" title="Instagram">
-                photo_camera
-              </span>
-              <span className="material-symbols-outlined text-[20px] cursor-pointer hover:text-white transition-colors" title="Pinterest">
-                push_pin
-              </span>
-              <span className="material-symbols-outlined text-[20px] cursor-pointer hover:text-white transition-colors" title="Facebook">
-                public
-              </span>
-              <span className="material-symbols-outlined text-[20px] cursor-pointer hover:text-white transition-colors" title="Email Concierge">
-                mail
-              </span>
+              <a
+                href="https://instagram.com/sajavatatelier"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sajavat on Instagram"
+                title="Follow Sajavat on Instagram"
+                className="hover:text-white transition-colors"
+              >
+                <span className="material-symbols-outlined text-[20px]">photo_camera</span>
+              </a>
+              <a
+                href="https://pinterest.com/sajavatatelier"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sajavat on Pinterest"
+                title="Follow Sajavat on Pinterest"
+                className="hover:text-white transition-colors"
+              >
+                <span className="material-symbols-outlined text-[20px]">push_pin</span>
+              </a>
+              <a
+                href="https://wa.me/919811234567"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact Sajavat on WhatsApp"
+                title="Chat on WhatsApp"
+                className="hover:text-white transition-colors"
+              >
+                <span className="material-symbols-outlined text-[20px]">public</span>
+              </a>
+              <a
+                href="mailto:concierge@sajavat.com"
+                aria-label="Email Sajavat Concierge"
+                title="Email our concierge"
+                className="hover:text-white transition-colors"
+              >
+                <span className="material-symbols-outlined text-[20px]">mail</span>
+              </a>
             </div>
 
             <div className="pt-2">
               <span className="text-[11px] text-[#F3E6D5]/80 block">Concierge Hours:</span>
               <span className="text-xs text-white font-medium">Mon — Sat, 10:00 AM — 7:00 PM IST</span>
             </div>
+
+            {/* NAP for Local SEO — structured address */}
+            <address className="not-italic pt-2 text-[11px] text-[#F3E6D5]/70 leading-relaxed">
+              <span className="block">Craft Heritage District, Moradabad</span>
+              <span className="block">Uttar Pradesh — 244 001, India</span>
+              <a
+                href="tel:+919811234567"
+                className="hover:text-white transition-colors block mt-0.5"
+                aria-label="Call Sajavat concierge"
+              >
+                +91 98112 34567
+              </a>
+              <a
+                href="mailto:concierge@sajavat.com"
+                className="hover:text-white transition-colors block"
+                aria-label="Email Sajavat concierge"
+              >
+                concierge@sajavat.com
+              </a>
+            </address>
           </div>
         </div>
 
@@ -298,26 +346,24 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
         <div className="pt-8 mt-4 border-t border-[#FFF9F2]/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#FFF9F2]/65">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span>
-              <button
-                type="button"
+              <span
                 onClick={() => { window.location.hash = '#admin'; setCurrentView('cms'); }}
-                className="text-inherit hover:text-white cursor-default focus:outline-none transition-colors"
+                className="text-inherit cursor-default focus:outline-none"
                 title="Sajavat Decor"
                 aria-label="Staff Portal Access"
               >
                 ©
-              </button>{' '}
+              </span>{' '}
               {new Date().getFullYear()} Sajavat Decor LLP. All rights reserved.
             </span>
             <span className="hidden sm:inline opacity-40">·</span>
             <div className="flex items-center flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1">
               {[
-                { label: 'Privacy Policy', view: 'customer-care' },
-                { label: 'Terms & Conditions', view: 'customer-care' },
-                { label: 'Shipping Policy', view: 'customer-care' },
-                { label: 'Return Policy', view: 'returns-policy' },
-                { label: 'Cookie Policy', view: 'customer-care' },
-                { label: 'Sitemap', view: 'home' },
+                { label: 'Privacy Policy', view: 'privacy-policy' },
+                { label: 'Terms & Conditions', view: 'terms-and-conditions' },
+                { label: 'Shipping Policy', view: 'shipping-policy' },
+                { label: 'Return Policy', view: 'return-policy' },
+                { label: 'FAQs', view: 'faqs' },
               ].map(link => (
                 <button
                   key={link.label}

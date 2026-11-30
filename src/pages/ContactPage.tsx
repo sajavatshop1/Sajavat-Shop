@@ -606,8 +606,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                 <div className="p-4 bg-[#FFF9F2] rounded-2xl border border-[#F2E8DC]">
                   <strong className="text-[#332927] font-serif block text-sm mb-1">Complimentary Shipping</strong>
-                  <span className="text-xs text-[#800020] font-semibold block mb-2">All Orders Over ₹1,999</span>
-                  <p className="text-[11px] text-[#6E615D]">Orders under ₹1,999 incur a flat nominal courier charge of ₹150 pan-India.</p>
+                  <span className="text-xs text-[#800020] font-semibold block mb-2">All Orders Over ₹2,999</span>
+                  <p className="text-[11px] text-[#6E615D]">Orders under ₹2,999 incur a flat nominal courier charge of ₹150 pan-India.</p>
                 </div>
               </div>
             </div>

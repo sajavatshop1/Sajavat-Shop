@@ -37,8 +37,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
   ];
 
   const handleCategoryClick = (catId: string) => {
-    if (onSelectCategory) onSelectCategory(catId);
-    setCurrentView('shop');
+    if (onSelectCategory) {
+      onSelectCategory(catId);
+    } else {
+      setCurrentView('shop');
+    }
     setShopMenuOpen(false);
     setMobileMenuOpen(false);
   };

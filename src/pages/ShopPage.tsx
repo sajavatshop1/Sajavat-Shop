@@ -610,6 +610,54 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         </div>
       </section>
 
+      {/* 4b. Category AEO Questions & Buying Guidance */}
+      <section className="w-full bg-[#FFFFFF] px-4 sm:px-6 lg:px-8 py-12 border-t border-[#E6D7C3]">
+        <div className="max-w-5xl mx-auto">
+          <div className="mb-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#800020] block mb-1">
+              Buyer’s Guide &amp; FAQs
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#332927]">
+              Common Questions About {categories.find(c => c.id === selectedCategory)?.label || 'Home Décor & Festive Items'}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div className="p-5 border border-[#E6D7C3] bg-[#FFF9F2]/60">
+              <h3 className="font-serif text-base text-[#332927] font-semibold mb-1.5">
+                How should I style these pieces in a modern or small apartment?
+              </h3>
+              <p className="text-xs text-[#554745] leading-relaxed">
+                Group items in odd numbers (such as two brass diyas with one scented candle on a marble tray) to create a clean focal point without crowding coffee tables or shelves.
+              </p>
+            </div>
+            <div className="p-5 border border-[#E6D7C3] bg-[#FFF9F2]/60">
+              <h3 className="font-serif text-base text-[#332927] font-semibold mb-1.5">
+                What are the shipping &amp; return terms for India orders?
+              </h3>
+              <p className="text-xs text-[#554745] leading-relaxed">
+                Orders above ₹2,999 ship free across India (₹150 flat below ₹2,999). All parcels are packed in multi-layer cushioning with 7-day transit damage replacement support.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-wider text-[#800020]">
+            <button type="button" onClick={() => setCurrentView('care-guide')} className="hover:underline">
+              Brass &amp; Candle Care Guide →
+            </button>
+            <button type="button" onClick={() => setCurrentView('shipping-policy')} className="hover:underline">
+              Shipping Policy →
+            </button>
+            <button type="button" onClick={() => setCurrentView('return-policy')} className="hover:underline">
+              Return &amp; Replacement Policy →
+            </button>
+            <button type="button" onClick={() => setCurrentView('journal')} className="hover:underline">
+              Read Styling Guides →
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* 5. Bottom Brand Promise Banner */}
       <section className="w-full bg-[#FFF9F2] px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

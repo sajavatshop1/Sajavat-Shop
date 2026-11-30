@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, CartItem, Customer } from '../types';
+import { CATALOGUE_PRODUCTS } from '../data/catalogue';
 
 interface CouponState {
   code: string;
@@ -55,82 +56,34 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Pre-seed with the initial 2 items shown in Image 5 (Mayura Urli + Gulab Candle) so the experience feels immediately rich
+  // Start a new visitor with an empty bag. Catalogue records, rather than duplicated
+  // snapshots, are the single source of truth for any items subsequently added.
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('sajavat_cart');
-      if (saved) return JSON.parse(saved);
-    } catch {
-      // fallback to initial default
-    }
-    return [
-      {
-        product: {
-          id: 'mayura-brass-urli',
-          name: 'Mayura Brass Urli with Floating Diya Set',
-          sku: 'SJ-URL-048',
-          category: 'diyas-candle-holders',
-          categoryLabel: 'Diyas & Candle Holders',
-          price: 3450,
-          originalPrice: 4200,
-          material: 'Pure Brass',
-          craftHeritage: 'Moradabad Sand-Cast Brass Guild',
-          weight: '1.85 kg',
-          dimensions: '12" Diameter × 3.5" Height',
-          stock: 7,
-          featured: true,
-          bestseller: true,
-          rating: 4.9,
-          reviewsCount: 42,
-          images: {
-            main: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwqaCtGR5f2YGRZ0vFu29AI8sdvNknypepJqIDvsmW6kFGrXZ77COgEPFQgapONq6KWf5zNIubYRDzCOEhen7aOVw47TjjSJdtE77ugBGQcWbEYr11c4AUK5UJbt-ywkbYBCWgPnlIm42QPJ8yFRNbFeiQxinvll3eh5CmSTTptDuD08RzhCSn2NLKItYjsFaTox2O4fRFOn4I4Kqg5lPlTLaB0dBHhU2Z5U0nEW9yBMsu2ORspEQcZg'
-          },
-          description: 'An ode to timeless hospitality. Molded from solid heavy-gauge bell brass with peacock feather filigree, paired with six weighted lotus floating diyas crafted to dance atop water.',
-          specifications: {
-            materialCraft: 'Solid bell-metal brass',
-            dimensionsWeight: '12" dia · 1.85 kg',
-            ritualCare: 'Dry thoroughly after use',
-            inTheBox: '1 × Urli, 6 × Diyas'
-          }
-        },
-        quantity: 1,
-        finish: 'Hand-Aged Patina Brass',
-        giftWrap: true
-      },
-      {
-        product: {
-          id: 'gulab-chandan-candle',
-          name: 'Gulab & Chandan Artisanal Ceramic Candle',
-          sku: 'SJ-CND-031',
-          category: 'candles-fragrance',
-          categoryLabel: 'Candles & Fragrance',
-          price: 1299,
-          originalPrice: 1599,
-          material: 'Soy Wax',
-          craftHeritage: 'Khurja Hand-thrown Ceramics',
-          weight: '450g',
-          dimensions: '3.8" × 3.5"',
-          stock: 22,
-          featured: true,
-          bestseller: true,
-          rating: 4.9,
-          reviewsCount: 36,
-          images: {
-            main: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCEaBzhxpGSwDS9OrmUCVBXnnpDi6yNdu5mlsGyIGWO29pE-aZAa_9cRbJGUWBBpdDFd-kOWesq8KNuJogn86UGwZl0c19QcKHOX0uC-98ZV3pZb0ezyasLhThluyZp-NyEKuXplMAzaD1fM4omv5J5c9_u4ss45QeDjTc6YpHIsMV9F7gFSqfi9xLBi0YeroR_wKLT7swoP2UcZRerxIFCa4qfOg4EJlZkGud4w7TMkxyyCZIx2wvYOg'
-          },
-          description: 'Hand-thrown stoneware jar filled with pure non-GMO soy wax infused with Mysore red sandalwood and steam-distilled Damascus rose.',
-          specifications: {
-            materialCraft: 'Stoneware pot & pure soy wax',
-            dimensionsWeight: '250g wax · 55 hrs',
-            ritualCare: 'Trim wick to 5mm',
-            inTheBox: '1 × Ceramic Candle'
-          }
-        },
-        quantity: 2,
-        finish: 'Indian Rose & Sandalwood (250g)',
-        giftWrap: false
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const catalogueById = new Map(CATALOGUE_PRODUCTS.map((product) => [product.id, product]));
+          return parsed
+            .map((item): CartItem | null => {
+              const product = catalogueById.get(item?.product?.id);
+              const quantity = Number(item?.quantity);
+              if (!product || !Number.isSafeInteger(quantity) || quantity < 1) return null;
+              return {
+                product,
+                quantity: Math.min(quantity, product.stock),
+                ...(typeof item.finish === 'string' ? { finish: item.finish } : {}),
+                giftWrap: Boolean(item.giftWrap)
+              };
+            })
+            .filter((item): item is CartItem => item !== null);
+        }
       }
-    ];
+    } catch {
+      // Start with an empty bag if a cached value is malformed.
+    }
+    return [];
   });
 
   const [wishlist, setWishlist] = useState<string[]>(() => {
@@ -143,12 +96,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return [];
   });
 
-  const [coupon, setCoupon] = useState<CouponState | null>({
-    code: 'FESTIVE15',
-    discountPercentage: 15,
-    discountAmount: 750,
-    message: 'FESTIVE15 applied (15% festive gift savings)'
-  });
+  const [coupon, setCoupon] = useState<CouponState | null>(null);
 
   const [shippingSpeed, setShippingSpeed] = useState<'express' | 'priority'>('express');
   const [isCartOpen, setIsCartOpen] = useState(false);

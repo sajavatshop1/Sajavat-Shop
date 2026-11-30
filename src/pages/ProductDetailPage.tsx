@@ -10,13 +10,15 @@ interface ProductDetailPageProps {
   onInstantUpiCheckout?: () => void;
   journalArticles?: any[];
   onSelectArticle?: (article: any) => void;
+  onReviewsLoaded?: (reviews: Review[]) => void;
 }
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   product,
   allProducts,
   onSelectProduct,
-  setCurrentView
+  setCurrentView,
+  onReviewsLoaded
 }) => {
   const { addToCart, toggleWishlist, isWishlisted, setIsCartOpen, showToast } = useCart();
 
@@ -48,12 +50,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   // Accordions
   const [expandedAccordion, setExpandedAccordion] = useState<string | null>('spec1');
 
-  // Customer Reviews & Star Ratings state
+  // Customer Reviews & Star Ratings state (populated only from genuine stored reviews)
   const [reviews, setReviews] = useState<Review[]>([]);
   const [summary, setSummary] = useState<ReviewsSummary>({
-    averageRating: product.rating || 4.9,
-    totalReviews: product.reviewsCount || 42,
-    distribution: { 5: 38, 4: 4, 3: 0, 2: 0, 1: 0 }
+    averageRating: 0,
+    totalReviews: 0,
+    distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
   });
   const [selectedStarFilter, setSelectedStarFilter] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<'recent' | 'highest' | 'lowest' | 'helpful'>('recent');
@@ -86,63 +88,20 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       .then(data => {
         if (isMounted && data.reviews) {
           setReviews(data.reviews);
+          if (onReviewsLoaded) onReviewsLoaded(data.reviews);
           if (data.summary) {
             setSummary(data.summary);
           }
         }
       })
-      .catch(err => {
-        console.warn('Using client-side fallback reviews:', err);
+      .catch(() => {
         if (isMounted) {
-          const fallbackList: Review[] = [
-            {
-              id: `rev-${product.id}-1`,
-              productId: product.id,
-              author: 'Aparna Sengupta',
-              city: 'Kolkata, West Bengal',
-              rating: 5,
-              title: 'The heft and engraving are exceptional',
-              comment: 'When you pick it up, you instantly feel the sheer weight of genuine bell brass. The floating lotus diyas balance effortlessly without capsizing, and the water stays crystal clear. Arrived impeccably boxed with zero tarnishing.',
-              date: '3 weeks ago',
-              verifiedPurchase: true,
-              finishPurchased: product.finishes?.[0]?.name || 'Antique Heirloom Brass',
-              helpfulCount: 24,
-              recommend: true
-            },
-            {
-              id: `rev-${product.id}-2`,
-              productId: product.id,
-              author: 'Vikramaditya K.',
-              city: 'New Delhi',
-              rating: 5,
-              title: 'The centerpiece of our Diwali celebration',
-              comment: 'We paired it with red rose petals and Mogra flowers as guests entered our foyer. The compliment after compliment made this purchase so worth it. The packaging was so exquisite I didn\'t even have to gift wrap it.',
-              date: '1 month ago',
-              verifiedPurchase: true,
-              finishPurchased: product.finishes?.[0]?.name || 'Antique Heirloom Brass',
-              helpfulCount: 18,
-              recommend: true
-            },
-            {
-              id: `rev-${product.id}-3`,
-              productId: product.id,
-              author: 'Radhika Sharma',
-              city: 'Bengaluru, Karnataka',
-              rating: 5,
-              title: 'Heirloom quality that will last generations',
-              comment: 'I was hesitant about buying brass online, but the artisanal detailing around the peacock plumage is truly hand-chiseled. Solid craftsmanship, authentic bell sound when tapped.',
-              date: '2 months ago',
-              verifiedPurchase: true,
-              finishPurchased: product.finishes?.[1]?.name || 'Raw Chiseled Matte Brass',
-              helpfulCount: 11,
-              recommend: true
-            }
-          ];
-          setReviews(fallbackList);
+          setReviews([]);
+          if (onReviewsLoaded) onReviewsLoaded([]);
           setSummary({
-            averageRating: product.rating || 4.9,
-            totalReviews: product.reviewsCount || fallbackList.length,
-            distribution: { 5: 38, 4: 4, 3: 0, 2: 0, 1: 0 }
+            averageRating: 0,
+            totalReviews: 0,
+            distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
           });
         }
       })
@@ -431,39 +390,52 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               {/* Star Rating & Review Meta */}
               <div className="flex items-center gap-2 pt-1 text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const el = document.getElementById('patron-reviews');
-                    el?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="flex items-center gap-1.5 text-left group"
-                >
-                  <div className="flex items-center text-[#D4AF37]">
-                    {[1, 2, 3, 4, 5].map(s => (
-                      <svg
-                        key={s}
-                        className={`w-3.5 h-3.5 ${s <= Math.round(summary.averageRating) ? 'text-[#D4AF37] fill-[#D4AF37]' : 'text-[#E6D7C3] fill-transparent'}`}
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span className="font-semibold text-[#332927] group-hover:text-[#800020] transition-colors">
-                    {summary.averageRating.toFixed(1)}
-                  </span>
-                  <span className="text-[#7A6B69]/60">·</span>
-                  <span className="text-[#800020] underline font-medium">
-                    {summary.totalReviews} verified reviews
-                  </span>
-                </button>
+                {summary.totalReviews > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('patron-reviews');
+                      el?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="flex items-center gap-1.5 text-left group"
+                  >
+                    <div className="flex items-center text-[#D4AF37]">
+                      {[1, 2, 3, 4, 5].map(s => (
+                        <svg
+                          key={s}
+                          className={`w-3.5 h-3.5 ${s <= Math.round(summary.averageRating) ? 'text-[#D4AF37] fill-[#D4AF37]' : 'text-[#E6D7C3] fill-transparent'}`}
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <span className="font-semibold text-[#332927] group-hover:text-[#800020] transition-colors">
+                      {summary.averageRating.toFixed(1)}
+                    </span>
+                    <span className="text-[#7A6B69]/60">·</span>
+                    <span className="text-[#800020] underline font-medium">
+                      {summary.totalReviews} {summary.totalReviews === 1 ? 'review' : 'reviews'}
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById('patron-reviews');
+                      el?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="text-[#800020] underline font-medium"
+                  >
+                    Be the first to review
+                  </button>
+                )}
                 <span className="text-[#7A6B69]/60">·</span>
                 <span className="text-emerald-700 font-medium flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-                  Ships in 24 hrs
+                  {product.stock > 0 ? 'In Stock · Ships in 24–48 hrs' : 'Currently Out of Stock'}
                 </span>
               </div>
             </div>

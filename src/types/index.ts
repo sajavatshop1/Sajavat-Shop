@@ -268,7 +268,7 @@ export interface PageSeoConfig {
   ogType: string;
   twitterCard: 'summary_large_image' | 'summary';
   metaRobots: 'index, follow' | 'noindex, follow' | 'noindex, nofollow' | 'index, nofollow';
-  schemaType: 'Store' | 'CollectionPage' | 'AboutPage' | 'Blog' | 'ContactPage' | 'FAQPage';
+  schemaType: 'Store' | 'CollectionPage' | 'AboutPage' | 'Blog' | 'ContactPage' | 'FAQPage' | 'WebPage';
   customStructuredData?: string;
   priority: number;
   changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';

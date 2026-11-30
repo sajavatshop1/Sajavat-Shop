@@ -111,16 +111,17 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* ─── 1. HERO SECTION (MODERN, HIGH-CONVERTING, PREMIUM) ─── */}
       <section className="relative w-full min-h-[520px] lg:min-h-[640px] flex items-center overflow-hidden bg-[#1A1A1A]">
-        {/* Full-bleed Background Image with subtle float */}
+        {/* Full-bleed Background Image — LCP optimised (no continuous scale animation, high priority) */}
         <div className="absolute inset-0 z-0">
           <img
-            alt="Warm ambient luxury Indian home with handcrafted brass diyas and botanical candles"
-            className="w-full h-full object-cover object-center hero-float opacity-85"
+            alt="Handcrafted brass diyas, scented candles, and festive home decor by Sajavat"
+            className="w-full h-full object-cover object-center opacity-85"
             src={
               siteSettings?.heroImage ||
               "https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA"
             }
             fetchPriority="high"
+            decoding="sync"
             width="1920"
             height="640"
           />
@@ -141,9 +142,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Main Headline */}
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal leading-[1.1] mb-4 text-[#FFF9F2] tracking-tight">
-              {siteSettings?.heroHeading || 'Handcrafted Luxury For'}{' '}
+              {siteSettings?.heroHeading || 'Beautiful Home Décor & Festive Decorations'}{' '}
               <span className="italic font-light text-[#F9E8B2] block sm:inline">
-                {siteSettings?.heroItalicWord || 'Every Celebration.'}
+                {siteSettings?.heroItalicWord || 'for Every Celebration'}
               </span>
             </h1>
 
@@ -173,7 +174,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
-                onClick={() => { onSelectCategory('all'); setCurrentView('shop'); }}
+                onClick={() => onSelectCategory('all')}
                 className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-[#800020] text-[#FFF9F2] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#9B0028] shadow-lg hover:shadow-xl transition-all duration-300 btn-press border border-[#D4AF37]/30"
               >
                 <span>{siteSettings?.heroPrimaryBtnText || 'Shop All Products'}</span>
@@ -182,22 +183,17 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <button
                 type="button"
-                onClick={() => { onSelectCategory('diyas-candle-holders'); setCurrentView('shop'); }}
+                onClick={() => onSelectCategory('diyas-candle-holders')}
                 className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-white/10 backdrop-blur-md text-[#FFF9F2] border border-white/30 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-[#800020] transition-all duration-300 btn-press"
               >
                 <span>{siteSettings?.heroSecondaryBtnText || 'Explore Diyas & Urlis'}</span>
               </button>
             </div>
 
-            {/* Social Proof Metric */}
-            <div className="mt-8 pt-4 border-t border-white/15 flex items-center gap-3">
-              <div className="flex text-[#D4AF37] text-sm">
-                {'★★★★★'.split('').map((s, i) => (
-                  <span key={i}>{s}</span>
-                ))}
-              </div>
-              <span className="text-xs text-[#FFF9F2]/75 tracking-wide">
-                <strong>4.9 / 5.0</strong> rating from over 18,500+ Indian homes
+            {/* Verified Store Trust Metric */}
+            <div className="mt-8 pt-4 border-t border-white/15 flex flex-wrap items-center gap-3">
+              <span className="text-xs text-[#FFF9F2]/85 tracking-wide">
+                Handcrafted Brassware, Marble Accents &amp; Soy Candles · Tracked Pan-India Delivery
               </span>
             </div>
           </div>
@@ -213,7 +209,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </span>
             <button
               type="button"
-              onClick={() => { onSelectCategory('all'); setCurrentView('shop'); }}
+              onClick={() => onSelectCategory('all')}
               className="text-xs font-semibold text-[#800020] hover:underline uppercase tracking-wider flex items-center gap-1"
             >
               <span>View All</span>
@@ -227,7 +223,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => { onSelectCategory(cat.id); setCurrentView('shop'); }}
+                onClick={() => onSelectCategory(cat.id)}
                 className="group flex flex-col items-center gap-2 shrink-0 cursor-pointer focus:outline-none"
               >
                 <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[#D4AF37]/40 group-hover:border-[#800020] group-hover:scale-105 transition-all duration-300 shadow-sm">
@@ -391,7 +387,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="mt-10 text-center">
             <button
               type="button"
-              onClick={() => { onSelectCategory('all'); setCurrentView('shop'); }}
+              onClick={() => onSelectCategory('all')}
               className="inline-flex items-center gap-2 px-8 py-3 bg-white text-[#800020] border-2 border-[#800020] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#800020] hover:text-[#FFF9F2] shadow-sm transition-all duration-300 btn-press"
             >
               <span>Explore All Products</span>
@@ -510,7 +506,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {categoryTiles.map(tile => (
               <div
                 key={tile.id}
-                onClick={() => { onSelectCategory(tile.id); setCurrentView('shop'); }}
+                onClick={() => onSelectCategory(tile.id)}
                 className="group relative aspect-[4/5] overflow-hidden rounded-sm border border-[#E6D7C3] cursor-pointer card-lift"
               >
                 <img
@@ -545,73 +541,52 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* ─── 7. SOCIAL PROOF / VERIFIED PATRON REVIEWS ─── */}
+      {/* ─── 7. AEO MATERIAL & BUYING COMPARISON GUIDE ─── */}
       <section className="w-full py-16 bg-[#F3E6D5]/40 border-y border-[#E6D7C3]" ref={reviewsRef as React.RefObject<HTMLElement>}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-lg mx-auto mb-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#800020] block mb-1">
-              Patron Reviews
+              Material &amp; Buying Guide
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#800020]">
-              Loved In Over 18,500+ Homes
+              How to Choose Quality Home Décor &amp; Festive Pieces
             </h2>
+            <p className="text-xs sm:text-sm text-[#554745] mt-2">
+              Understanding materials helps you invest in decorative items that last across seasons. Here is how Sajavat’s core materials compare.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                name: 'Meera Sengupta',
-                location: 'Mumbai',
-                item: 'Mayura Brass Urli Set',
-                review: 'The urli is astonishingly heavy and authentic. Floating fresh marigolds and candles inside made our entrance look like a palace sanctuary.',
-                rating: 5
-              },
-              {
-                name: 'Vikram & Ananya Singhal',
-                location: 'Bengaluru',
-                item: 'Kashi Temple Diya Pair',
-                review: 'Unbelievable brass finish and weight. Arrived in pristine triple-layer packing within 48 hours. Truly heirloom quality.',
-                rating: 5
-              },
-              {
-                name: 'Priyanka Nambiar',
-                location: 'New Delhi',
-                item: 'Mysore Sandalwood Soy Candle',
-                review: 'The scent throw is pure and peaceful without being cloying. Zero black smoke. Sajavat is our permanent festive store now.',
-                rating: 5
-              }
-            ].map((rev, idx) => (
-              <div
-                key={idx}
-                className="p-6 bg-white border border-[#E6D7C3] rounded shadow-xs flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex text-[#D4AF37] text-sm">
-                      {'★★★★★'.split('').map((s, i) => (
-                        <span key={i}>{s}</span>
-                      ))}
-                    </div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2D7A2D] bg-green-50 px-2 py-0.5 rounded">
-                      ✓ Verified Buyer
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#332927] leading-relaxed mb-4 italic">
-                    "{rev.review}"
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-[#F3E6D5] flex items-center justify-between text-xs">
-                  <div>
-                    <span className="font-bold text-[#800020] block">{rev.name}</span>
-                    <span className="text-[11px] text-[#7A6B69]">{rev.location}</span>
-                  </div>
-                  <span className="text-[10px] text-[#7A6B69] max-w-[120px] text-right truncate">
-                    {rev.item}
-                  </span>
-                </div>
-              </div>
-            ))}
+          <div className="overflow-x-auto bg-white border border-[#E6D7C3] rounded-sm">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-[#E6D7C3] bg-[#FFF9F2]">
+                  <th className="py-3.5 px-4 font-serif text-[#800020] font-semibold">Feature</th>
+                  <th className="py-3.5 px-4 font-serif text-[#332927] font-semibold">Handcrafted Solid Brass</th>
+                  <th className="py-3.5 px-4 font-serif text-[#332927] font-semibold">Soy &amp; Beeswax Candles</th>
+                  <th className="py-3.5 px-4 font-serif text-[#332927] font-semibold">Marble &amp; Brass Inlay</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E6D7C3]/70 text-[#554745]">
+                <tr>
+                  <td className="py-3 px-4 font-medium text-[#332927]">Best Used For</td>
+                  <td className="py-3 px-4">Puja rooms, Diwali diyas, door bells &amp; coasters</td>
+                  <td className="py-3 px-4">Living rooms, dining tables &amp; evening relaxation</td>
+                  <td className="py-3 px-4">Coffee table centrepieces &amp; festive serving</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-medium text-[#332927]">Care &amp; Longevity</td>
+                  <td className="py-3 px-4">Polishes easily with tamarind or Pitambari; lasts decades</td>
+                  <td className="py-3 px-4">Clean-burning with cotton wicks; minimal soot</td>
+                  <td className="py-3 px-4">Wipe with damp soft cloth; seal-friendly</td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-4 font-medium text-[#332927]">Gifting Appeal</td>
+                  <td className="py-3 px-4">Traditional &amp; auspicious for weddings and Diwali</td>
+                  <td className="py-3 px-4">Universal housewarming &amp; corporate gift choice</td>
+                  <td className="py-3 px-4">Modern statement piece for new homes</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -661,7 +636,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div
                 key={i}
                 className="group relative aspect-square overflow-hidden rounded-sm border border-[#E6D7C3] img-zoom cursor-pointer"
-                onClick={() => { onSelectCategory('all'); setCurrentView('shop'); }}
+                onClick={() => onSelectCategory('all')}
               >
                 <img
                   src={item.img}
@@ -682,7 +657,77 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* ─── 9. HIGH-CONVERSION VIP NEWSLETTER STRIP ─── */}
+      {/* ─── 9. AEO FAQ SECTION — Voice & AI Search Optimized ─── */}
+      <section className="w-full py-14 bg-[#FFF9F2] border-t border-[#E6D7C3]" aria-label="Frequently Asked Questions about Sajavat Brassware">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#800020] block mb-1">
+              Expert Answers
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#800020]">
+              Your Brass Décor Questions, Answered
+            </h2>
+            <p className="text-xs sm:text-sm text-[#554745] mt-2 max-w-xl mx-auto">
+              From caring for heirloom brass urlis to choosing the right Diwali gift, our artisan experts answer your most common questions.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              {
+                q: 'What are the best home decoration items for a festive Indian home?',
+                a: 'The most versatile festive home decoration items include handcrafted brass diyas for entryways and mandirs, scented soy or beeswax candles for living rooms, marigold and brass torans for doorways, and marble or brass serving accents for coffee tables.'
+              },
+              {
+                q: 'How do I clean and maintain handcrafted brass diyas and home accents?',
+                a: 'Clean brass diyas, platters, and accents with a natural paste of tamarind pulp and fine salt or Pitambari powder, buff gently with a soft microfiber cloth, rinse with lukewarm water, and pat completely dry. Avoid steel wool or harsh chemical cleaners.'
+              },
+              {
+                q: 'How do I choose decorative candles for my living room or puja space?',
+                a: 'Choose clean-burning soy wax or pure beeswax candles with unbleached cotton wicks for minimal soot. Warm notes like Mysore sandalwood, gulab, and mogra suit evening living spaces and meditation corners.'
+              },
+              {
+                q: 'What decorative items make thoughtful gifts for Diwali and housewarmings?',
+                a: 'Curated celebration gift boxes such as The Ananda Celebration Gift Box, brass diya pairs, hand-beaten brass coaster sets, and artisanal scented candles make practical, long-lasting gifts for Diwali, weddings, and housewarmings.'
+              },
+              {
+                q: 'Does Sajavat offer free shipping across India?',
+                a: 'Yes, Sajavat offers complimentary pan-India shipping on orders above ₹2,999. Orders under ₹2,999 carry a flat ₹150 shipping fee, with dispatch in protective multi-layer packaging.'
+              }
+            ].map((faq, i) => (
+              <details
+                key={i}
+                className="group bg-white border border-[#E6D7C3] rounded-sm shadow-xs open:shadow-sm"
+              >
+                <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none gap-3 group-open:border-b group-open:border-[#E6D7C3]">
+                  <h3 className="font-serif text-sm sm:text-base text-[#332927] group-open:text-[#800020] font-normal leading-snug transition-colors">
+                    {faq.q}
+                  </h3>
+                  <span className="material-symbols-outlined text-[18px] text-[#800020] shrink-0 transition-transform duration-300 group-open:rotate-180">
+                    expand_more
+                  </span>
+                </summary>
+                <div className="px-5 py-4">
+                  <p className="text-xs sm:text-sm text-[#554745] leading-relaxed">{faq.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setCurrentView('care-guide')}
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#800020] hover:text-[#9B0028] btn-press"
+            >
+              <span>Read Our Complete Care Guide</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 10. HIGH-CONVERSION VIP NEWSLETTER STRIP ─── */}
       <section className="w-full py-16 bg-[#700014] text-[#FFF9F2] border-t border-[#55000E]" ref={newsletterRef as React.RefObject<HTMLElement>}>
         <div className="max-w-xl mx-auto px-4 sm:px-6 text-center reveal">
           <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D4AF37] block mb-1">
@@ -692,7 +737,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             Unlock 10% Off Your First Order
           </h2>
           <p className="text-xs sm:text-sm text-[#FFF9F2]/80 leading-relaxed mb-6">
-            Join 24,000+ patrons receiving private festive previews and member privileges.
+            Receive seasonal home décor guides, new festive arrivals, and member privileges.
           </p>
 
           <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto mb-3">

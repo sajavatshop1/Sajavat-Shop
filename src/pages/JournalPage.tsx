@@ -697,7 +697,6 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      window.location.hash = '#/shop';
                       setCurrentView('shop');
                     }}
                     className="text-xs text-[#800020] font-semibold hover:underline"

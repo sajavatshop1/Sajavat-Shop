@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { CartProvider, useCart } from './context/CartContext';
-import { Product, JournalArticle, Order, SiteSettings } from './types';
-import { INITIAL_PRODUCTS, INITIAL_JOURNAL_ARTICLES } from './data/mockData';
+import { Product, JournalArticle, Order, SiteSettings, Review } from './types';
+import { INITIAL_JOURNAL_ARTICLES } from './data/mockData';
+import { CATALOGUE_PRODUCTS } from './data/catalogue';
+import { DEFAULT_PRODUCTS_SEO } from './data/seoDefaults';
 
 // Components
 import { Header } from './components/Header';
@@ -24,6 +26,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CmsPage } from './pages/CmsPage';
 import { StoreMapPage } from './pages/StoreMapPage';
+import { PolicyPage } from './pages/PolicyPage';
 
 
 
@@ -37,12 +40,27 @@ function getStoredProducts(): Product[] {
   } catch (e) {
     // ignore
   }
-  return INITIAL_PRODUCTS;
+  return CATALOGUE_PRODUCTS;
+}
+
+function getFallbackProductSlug(product: Product): string {
+  return product.name
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
 }
 
 function AppContent() {
   const [products, setProducts] = useState<Product[]>(getStoredProducts);
   const [journalArticles, setJournalArticles] = useState<JournalArticle[]>(INITIAL_JOURNAL_ARTICLES);
+  const [productSlugs, setProductSlugs] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      Object.entries(DEFAULT_PRODUCTS_SEO)
+        .filter(([, config]) => Boolean(config.slug))
+        .map(([productId, config]) => [productId, config.slug])
+    )
+  );
   const [currentView, setCurrentView] = useState<string>(() => {
     if (typeof window === 'undefined') return 'home';
     const h = (window.location.hash || '').toLowerCase();
@@ -66,9 +84,10 @@ function AppContent() {
   });
   const [contactTab, setContactTab] = useState<'form' | 'care' | 'shipping' | 'returns' | 'faqs'>('form');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedProduct, setSelectedProduct] = useState<Product>(() => getStoredProducts()[0] || INITIAL_PRODUCTS[0]);
-  const [selectedArticle, setSelectedArticle] = useState<JournalArticle>(INITIAL_JOURNAL_ARTICLES[0]);
+  const [selectedProduct, setSelectedProduct] = useState<Product>(() => getStoredProducts()[0] || CATALOGUE_PRODUCTS[0]);
+  const [selectedArticle, setSelectedArticle] = useState<JournalArticle | undefined>(INITIAL_JOURNAL_ARTICLES[0]);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+  const [activeProductReviews, setActiveProductReviews] = useState<Review[]>([]);
   const [siteSettings, setSiteSettings] = useState<SiteSettings | undefined>(() => {
     try {
       const saved = localStorage.getItem('sajavat_site_settings');
@@ -127,6 +146,24 @@ function AppContent() {
     refreshProducts();
     refreshSettings();
 
+    fetch('/api/seo')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('SEO configuration unavailable'))))
+      .then((data) => {
+        if (!data?.seo?.products || typeof data.seo.products !== 'object') return;
+        setProductSlugs((current) => {
+          const next = { ...current };
+          Object.entries(data.seo.products as Record<string, { slug?: unknown }>).forEach(([productId, config]) => {
+            if (typeof config.slug === 'string' && config.slug.trim()) {
+              next[productId] = config.slug.trim();
+            }
+          });
+          return next;
+        });
+      })
+      .catch(() => {
+        // Static SEO defaults remain available when the API is not running.
+      });
+
     fetch('/api/journal')
       .then((res) => {
         const ct = (res.headers.get('content-type') || '').toLowerCase();
@@ -153,7 +190,18 @@ function AppContent() {
     const checkHashAndRoute = () => {
       const rawHash = window.location.hash || '';
       const h = rawHash.toLowerCase();
-      const p = window.location.pathname.toLowerCase();
+      const p = (window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/');
+      const searchParams = new URLSearchParams(window.location.search);
+      const findProduct = (routeValue: string) => {
+        const identifier = decodeURIComponent(routeValue).toLowerCase();
+        return products.find(
+          (product) =>
+            product.id.toLowerCase() === identifier ||
+            product.sku.toLowerCase() === identifier ||
+            productSlugs[product.id]?.toLowerCase() === identifier ||
+            getFallbackProductSlug(product) === identifier
+        );
+      };
 
       // Separate / hidden login for backend admin & CMS portal
       if (
@@ -173,11 +221,104 @@ function AppContent() {
         return;
       }
 
+      // ── Pathname-based routing (SEO-friendly, crawlable) ──
+      if (p.startsWith('/products/')) {
+        const slugOrId = p.replace('/products/', '').split('?')[0];
+        const match = findProduct(slugOrId);
+        if (match) {
+          setSelectedProduct(match);
+          setCurrentView('product-detail');
+          return;
+        }
+      }
+
+      if (p.startsWith('/journal/')) {
+        const slug = p.replace('/journal/', '').split('?')[0];
+        const match = journalArticles.find(
+          (a) => a.slug.toLowerCase() === slug.toLowerCase() || a.id.toLowerCase() === slug.toLowerCase()
+        );
+        setSelectedArticle(match);
+        setCurrentView('journal');
+        return;
+      }
+
+      if (p === '/journal') {
+        setSelectedArticle(undefined);
+        setCurrentView('journal');
+        return;
+      }
+
+      if (p === '/shop') {
+        const cat = searchParams.get('category');
+        setSelectedCategory(cat || 'all');
+        setCurrentView('shop');
+        return;
+      }
+
+      if (p === '/about' || p === '/our-story') {
+        setCurrentView('about');
+        return;
+      }
+
+      if (p === '/contact') {
+        const tab = searchParams.get('tab');
+        setContactTab(
+          tab === 'care' || tab === 'shipping' || tab === 'returns' || tab === 'faqs' ? tab : 'form'
+        );
+        setCurrentView('contact');
+        return;
+      }
+
+      if (p === '/care-guide') {
+        setContactTab('care');
+        setCurrentView('contact');
+        return;
+      }
+
+      if (p === '/store-map') {
+        setCurrentView('store-map');
+        return;
+      }
+
+      if (p === '/shipping-policy') {
+        setCurrentView('shipping-policy');
+        return;
+      }
+
+      if (p === '/return-policy' || p === '/returns-policy') {
+        setCurrentView('return-policy');
+        return;
+      }
+
+      if (p === '/privacy-policy') {
+        setCurrentView('privacy-policy');
+        return;
+      }
+
+      if (p === '/terms-and-conditions' || p === '/terms') {
+        setCurrentView('terms-and-conditions');
+        return;
+      }
+
+      if (p === '/faqs') {
+        setCurrentView('faqs');
+        return;
+      }
+
+      if (p === '/checkout') {
+        setCurrentView('checkout');
+        return;
+      }
+
+      if (p === '/' || p === '') {
+        setCurrentView('home');
+        return;
+      }
+
+      // ── Hash-based routing (legacy / SPA fallback) ──
       if (h.startsWith('#/products/') || h.startsWith('#/product/')) {
         const slugOrId = rawHash.replace(/^#\/(products|product)\//, '').split('?')[0];
-        const match = products.find(
-          (p) => p.id.toLowerCase() === slugOrId.toLowerCase() || p.sku.toLowerCase() === slugOrId.toLowerCase()
-        );
+        const match = findProduct(slugOrId);
         if (match) {
           setSelectedProduct(match);
           setCurrentView('product-detail');
@@ -246,13 +387,15 @@ function AppContent() {
 
     checkHashAndRoute();
     window.addEventListener('hashchange', checkHashAndRoute);
+    window.addEventListener('popstate', checkHashAndRoute);
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       window.removeEventListener('hashchange', checkHashAndRoute);
+      window.removeEventListener('popstate', checkHashAndRoute);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [products, journalArticles]);
+  }, [products, journalArticles, productSlugs]);
 
 
   // View navigation helper that ensures top scroll and seamless routing
@@ -278,38 +421,48 @@ function AppContent() {
       if (view === 'contact' || view === 'customer-care') {
         setContactTab('form');
         setCurrentView('contact');
-        window.location.hash = '#/contact';
+        history.pushState(null, '', '/contact');
       } else if (view === 'care-guide') {
         setContactTab('care');
         setCurrentView('contact');
-        window.location.hash = '#/care-guide';
-      } else if (view === 'shipping-guide') {
-        setContactTab('shipping');
-        setCurrentView('contact');
-      } else if (view === 'returns-policy' || view === 'returns') {
-        setContactTab('returns');
-        setCurrentView('contact');
+        history.pushState(null, '', '/care-guide');
+      } else if (view === 'shipping-guide' || view === 'shipping-policy') {
+        setCurrentView('shipping-policy');
+        history.pushState(null, '', '/shipping-policy');
+      } else if (view === 'returns-policy' || view === 'returns' || view === 'return-policy') {
+        setCurrentView('return-policy');
+        history.pushState(null, '', '/return-policy');
+      } else if (view === 'privacy-policy') {
+        setCurrentView('privacy-policy');
+        history.pushState(null, '', '/privacy-policy');
+      } else if (view === 'terms-and-conditions') {
+        setCurrentView('terms-and-conditions');
+        history.pushState(null, '', '/terms-and-conditions');
       } else if (view === 'faqs') {
-        setContactTab('faqs');
-        setCurrentView('contact');
+        setCurrentView('faqs');
+        history.pushState(null, '', '/faqs');
+      } else if (view === 'checkout') {
+        setCurrentView('checkout');
+        history.pushState(null, '', '/checkout');
       } else if (view === 'our-story') {
         setCurrentView('about');
-        window.location.hash = '#/about';
+        history.pushState(null, '', '/about');
       } else if (view === 'about') {
         setCurrentView('about');
-        window.location.hash = '#/about';
+        history.pushState(null, '', '/about');
       } else if (view === 'shop') {
         setCurrentView('shop');
-        window.location.hash = '#/shop';
+        history.pushState(null, '', '/shop');
       } else if (view === 'journal') {
         setSelectedArticle(undefined);
         setCurrentView('journal');
-        window.location.hash = '#/journal';
+        history.pushState(null, '', '/journal');
+      } else if (view === 'store-map') {
+        setCurrentView('store-map');
+        history.pushState(null, '', '/store-map');
       } else if (view === 'home') {
         setCurrentView('home');
-        if (window.location.hash) {
-          history.replaceState(null, '', window.location.pathname);
-        }
+        history.pushState(null, '', '/');
       } else {
         setCurrentView(view);
       }
@@ -320,7 +473,8 @@ function AppContent() {
   const handleSelectProduct = (product: Product) => {
     setSelectedProduct(product);
     setCurrentView('product-detail');
-    window.location.hash = `#/products/${product.id}`;
+    const productSlug = productSlugs[product.id] || getFallbackProductSlug(product) || product.id;
+    history.pushState(null, '', `/products/${productSlug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -328,9 +482,9 @@ function AppContent() {
     setSelectedArticle(article);
     setCurrentView('journal');
     if (article) {
-      window.location.hash = `#/journal/${article.slug}`;
+      history.pushState(null, '', `/journal/${article.slug}`);
     } else {
-      window.location.hash = '#/journal';
+      history.pushState(null, '', '/journal');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -338,7 +492,11 @@ function AppContent() {
   const handleSelectCategory = (category: string) => {
     setSelectedCategory(category);
     setCurrentView('shop');
-    window.location.hash = `#/shop?category=${category}`;
+    if (category && category !== 'all') {
+      history.pushState(null, '', `/shop?category=${category}`);
+    } else {
+      history.pushState(null, '', '/shop');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -376,6 +534,7 @@ function AppContent() {
         selectedArticle={selectedArticle}
         selectedCategory={selectedCategory}
         siteSettings={siteSettings}
+        productReviews={activeProductReviews}
       />
 
       {/* Global Navigation Header */}
@@ -405,7 +564,7 @@ function AppContent() {
           <ShopPage
             products={products}
             selectedCategory={selectedCategory}
-            setSelectedCategory={setSelectedCategory}
+            setSelectedCategory={handleSelectCategory}
             onSelectProduct={handleSelectProduct}
             setCurrentView={navigateToView}
           />
@@ -419,6 +578,7 @@ function AppContent() {
             setCurrentView={navigateToView}
             journalArticles={journalArticles}
             onSelectArticle={handleSelectArticle}
+            onReviewsLoaded={setActiveProductReviews}
           />
         )}
 
@@ -441,7 +601,7 @@ function AppContent() {
             <ShopPage
               products={products}
               selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
+              setSelectedCategory={handleSelectCategory}
               onSelectProduct={handleSelectProduct}
               setCurrentView={navigateToView}
             />
@@ -477,6 +637,44 @@ function AppContent() {
 
         {currentView === 'store-map' && (
           <StoreMapPage setCurrentView={navigateToView} />
+        )}
+
+        {(currentView === 'shipping-policy' ||
+          currentView === 'return-policy' ||
+          currentView === 'privacy-policy' ||
+          currentView === 'terms-and-conditions' ||
+          currentView === 'faqs') && (
+          <PolicyPage
+            type={currentView}
+            setCurrentView={navigateToView}
+            onSelectCategory={handleSelectCategory}
+            freeShippingThreshold={siteSettings?.freeShippingThreshold || 2999}
+          />
+        )}
+
+        {currentView === 'not-found' && (
+          <div className="max-w-3xl mx-auto px-4 py-20 text-center">
+            <h1 className="font-serif text-4xl text-[#0D0D0D] mb-4">Page Not Found</h1>
+            <p className="text-sm text-[#525252] mb-8">
+              The page you are looking for may have moved or no longer exists. Explore our curated home décor and festive decoration collections below.
+            </p>
+            <div className="flex justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigateToView('home')}
+                className="px-6 py-3 bg-[#800020] text-white text-xs uppercase tracking-wider font-semibold"
+              >
+                Return Home
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectCategory('all')}
+                className="px-6 py-3 border border-[#0D0D0D] text-[#0D0D0D] text-xs uppercase tracking-wider font-semibold"
+              >
+                Browse Shop
+              </button>
+            </div>
+          </div>
         )}
       </main>
 
