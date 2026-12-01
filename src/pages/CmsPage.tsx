@@ -338,18 +338,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         return;
       }
 
-      // Check for client-side fallback session
+      // Reject legacy offline-only tokens so admin authenticates against live backend
       if (authToken.startsWith('saj_tok_client_')) {
-        const savedUser = localStorage.getItem('sajavat_cms_user');
-        if (savedUser) {
-          try {
-            const u = JSON.parse(savedUser);
-            setCurrentUser(u);
-            loadDashboardData(authToken);
-            setAuthChecking(false);
-            return;
-          } catch {}
-        }
+        handleLogout();
+        setAuthChecking(false);
+        return;
       }
 
       try {
@@ -937,6 +930,9 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         onUploaded(res.data.url);
         showNotification('Image uploaded successfully to backend.');
       } else {
+        if (res.status === 401) {
+          handleLogout();
+        }
         throw new Error(res.error || 'Failed to upload image file');
       }
     } catch (err: any) {

@@ -3129,6 +3129,29 @@ interface AuthRequest extends Request {
   adminUser?: SessionRecord;
 }
 
+function signAdminSessionToken(session: Omit<SessionRecord, 'token'>): string {
+  const payload = Buffer.from(JSON.stringify(session), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', PAYMENT_SECRET).update(payload).digest('base64url');
+  return `saj_v1.${payload}.${sig}`;
+}
+
+function verifyStatelessAdminToken(token: string): SessionRecord | null {
+  if (!token.startsWith('saj_v1.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [, payload, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', PAYMENT_SECRET).update(payload).digest('base64url');
+  if (sig.length !== expectedSig.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!parsed || typeof parsed.expiresAt !== 'number' || Date.now() > parsed.expiresAt) return null;
+    return { ...parsed, token } as SessionRecord;
+  } catch {
+    return null;
+  }
+}
+
 // Authentication Middleware
 function authenticateAdmin(req: AuthRequest, res: Response, next: () => void) {
   const authHeader = req.headers.authorization;
@@ -3137,7 +3160,7 @@ function authenticateAdmin(req: AuthRequest, res: Response, next: () => void) {
   }
 
   const token = authHeader.substring(7).trim();
-  const session = activeSessionsStore.get(token);
+  const session = activeSessionsStore.get(token) || verifyStatelessAdminToken(token);
 
   if (!session) {
     return res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
@@ -3217,10 +3240,8 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
 
   loginAttemptTracker.delete(clientIp);
 
-  // Create active session token (valid 24 hours)
-  const token = `saj_tok_${crypto.randomBytes(32).toString('hex')}`;
-  const session: SessionRecord = {
-    token,
+  // Create stateless HMAC-signed session token (valid 24 hours across all serverless instances)
+  const sessionBase = {
     userId: foundUser.id,
     username: foundUser.username,
     email: foundUser.email,
@@ -3228,6 +3249,11 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
     role: foundUser.role,
     createdAt: now,
     expiresAt: now + 24 * 60 * 60 * 1000
+  };
+  const token = signAdminSessionToken(sessionBase);
+  const session: SessionRecord = {
+    token,
+    ...sessionBase
   };
 
   activeSessionsStore.set(token, session);
