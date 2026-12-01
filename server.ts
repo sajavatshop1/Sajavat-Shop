@@ -4081,6 +4081,14 @@ app.get('/feed/google-merchant.xml', (_req: Request, res: Response) => {
   res.send(xml);
 });
 
+function toAbsoluteSitemapImageUrl(baseUrl: string, rawUrl?: string): string | null {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith('data:')) return null;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `${baseUrl}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+}
+
 app.get('/sitemap.xml', (_req: Request, res: Response) => {
   const baseUrl = getPublicBaseUrl();
   const now = new Date().toISOString().split('T')[0];
@@ -4092,13 +4100,14 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
   if (fullSeoData.sitemap.includeStaticPages) {
     Object.values(fullSeoData.pages).forEach((page: any) => {
       const pagePath = page.slug ? `/${encodeURIComponent(page.slug)}` : '/';
+      const absImg = toAbsoluteSitemapImageUrl(baseUrl, page.ogImage);
       xml += `  <url>\n`;
       xml += `    <loc>${escapeXml(`${baseUrl}${pagePath}`)}</loc>\n`;
       xml += `    <lastmod>${(page.lastModified || now).split('T')[0]}</lastmod>\n`;
       xml += `    <changefreq>${page.changefreq || 'weekly'}</changefreq>\n`;
       xml += `    <priority>${page.priority || 0.8}</priority>\n`;
-      if (page.ogImage) {
-        xml += `    <image:image>\n      <image:loc>${escapeXml(page.ogImage)}</image:loc>\n      <image:title>${escapeXml(
+      if (absImg) {
+        xml += `    <image:image>\n      <image:loc>${escapeXml(absImg)}</image:loc>\n      <image:title>${escapeXml(
           page.title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -4109,13 +4118,14 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
   // 2. Categories
   if (fullSeoData.sitemap.includeCategories) {
     Object.values(fullSeoData.categories).forEach((cat: any) => {
+      const absImg = toAbsoluteSitemapImageUrl(baseUrl, cat.ogImage);
       xml += `  <url>\n`;
       xml += `    <loc>${escapeXml(`${baseUrl}/shop?category=${encodeURIComponent(cat.slug)}`)}</loc>\n`;
       xml += `    <lastmod>${now}</lastmod>\n`;
       xml += `    <changefreq>${cat.changefreq || 'weekly'}</changefreq>\n`;
       xml += `    <priority>${cat.priority || 0.85}</priority>\n`;
-      if (cat.ogImage) {
-        xml += `    <image:image>\n      <image:loc>${escapeXml(cat.ogImage)}</image:loc>\n      <image:title>${escapeXml(
+      if (absImg) {
+        xml += `    <image:image>\n      <image:loc>${escapeXml(absImg)}</image:loc>\n      <image:title>${escapeXml(
           cat.title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -4129,14 +4139,14 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
       const prodSeo = fullSeoData.products[prod.id];
       const slug = prodSeo?.slug || prod.id;
       const title = prodSeo?.title || prod.name;
-      const mainImg = prod.images.main;
+      const absImg = toAbsoluteSitemapImageUrl(baseUrl, prod.images.main);
       xml += `  <url>\n`;
       xml += `    <loc>${escapeXml(`${baseUrl}/products/${encodeURIComponent(slug)}`)}</loc>\n`;
       xml += `    <lastmod>${now}</lastmod>\n`;
       xml += `    <changefreq>daily</changefreq>\n`;
       xml += `    <priority>0.9</priority>\n`;
-      if (mainImg) {
-        xml += `    <image:image>\n      <image:loc>${escapeXml(mainImg)}</image:loc>\n      <image:title>${escapeXml(
+      if (absImg) {
+        xml += `    <image:image>\n      <image:loc>${escapeXml(absImg)}</image:loc>\n      <image:title>${escapeXml(
           title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -4150,13 +4160,14 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
       const artSeo = fullSeoData.articles[art.id];
       const slug = artSeo?.slug || art.slug;
       const title = artSeo?.title || art.title;
+      const absImg = toAbsoluteSitemapImageUrl(baseUrl, art.image);
       xml += `  <url>\n`;
       xml += `    <loc>${escapeXml(`${baseUrl}/journal/${encodeURIComponent(slug)}`)}</loc>\n`;
       xml += `    <lastmod>${now}</lastmod>\n`;
       xml += `    <changefreq>weekly</changefreq>\n`;
       xml += `    <priority>0.8</priority>\n`;
-      if (art.image) {
-        xml += `    <image:image>\n      <image:loc>${escapeXml(art.image)}</image:loc>\n      <image:title>${escapeXml(
+      if (absImg) {
+        xml += `    <image:image>\n      <image:loc>${escapeXml(absImg)}</image:loc>\n      <image:title>${escapeXml(
           title
         )}</image:title>\n    </image:image>\n`;
       }
@@ -4165,7 +4176,7 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
   }
 
   xml += `</urlset>`;
-  res.type('application/xml');
+  res.type('application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.send(xml);
 });
