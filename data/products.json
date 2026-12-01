@@ -1,1 +1,277 @@
-[]
+[
+  {
+    "id": "mayura-peacock-brass-urli",
+    "name": "Mayura Peacock Brass Urli with 9 Tealight Holders",
+    "sku": "SAJ-URL-001",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 2499,
+    "originalPrice": 2999,
+    "material": "Hand-Hammered Brass",
+    "craftHeritage": "Moradabad Brassware Guild",
+    "weight": "1.65 kg",
+    "dimensions": "14 in Diameter × 3.5 in Height",
+    "stock": 18,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "urlis",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/mayura-brass-urli-main.jpg",
+      "lifestyle": "/uploads/products/mayura-brass-urli-lifestyle.jpg",
+      "waterView": "/uploads/products/mayura-brass-urli-overhead.jpg"
+    },
+    "finishes": [
+      { "id": "antique-brass", "name": "Antique Hammered Brass", "hex": "#B8860B" }
+    ],
+    "description": "A statement festive centerpiece featuring a hand-dimpled brass urli bowl flanked by sculpted twin peacock motifs and nine integrated outer tealight diya cups. Designed to hold fresh marigold, jasmine, and rose petals on water while framing the arrangement in warm candlelight.",
+    "specifications": {
+      "materialCraft": "Heavy-gauge hammered brass with twin cast-brass peacock side accents and 9 welded tealight cups.",
+      "dimensionsWeight": "14 inch outer span (10 inch inner bowl) × 3.5 inch height · Weight: 1.65 kg.",
+      "ritualCare": "Empty water and wipe dry with a soft cotton cloth after use. Polish occasionally with mild brass cleaner or lemon and salt.",
+      "inTheBox": "1 × Mayura Peacock Brass Urli with 9 Integrated Tealight Holders."
+    },
+    "pairings": ["kamal-ceramic-lotus-tealights", "morpankh-tin-soy-candle"]
+  },
+  {
+    "id": "morpankh-tin-soy-candle",
+    "name": "Morpankh Hand-Painted Botanical Soy Candle — Peacock Teal",
+    "sku": "SAJ-CND-001",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 899,
+    "originalPrice": 1150,
+    "material": "Soy Wax & Painted Tin",
+    "craftHeritage": "Jaipur Folk Motif Artisans",
+    "weight": "320 g",
+    "dimensions": "4 in Diameter × 2.8 in Height",
+    "stock": 30,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/morpankh-botanical-candle-teal-main.jpg",
+      "lifestyle": "/uploads/products/morpankh-botanical-candle-teal-open.jpg",
+      "waterView": "/uploads/products/morpankh-botanical-candle-teal-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "peacock-teal", "name": "Peacock Teal & Magenta", "hex": "#1B6B7A" }
+    ],
+    "description": "Hand-poured natural soy wax topped with dried botanical florals inside a reusable domed metal tin finished in vibrant peacock teal, magenta, and mustard folk artwork. Burns cleanly with a warm festive aroma and doubles as a keepsake trinket box.",
+    "specifications": {
+      "materialCraft": "100% botanical soy wax with cotton wick, dried flower petals, and hand-illustrated enamel-coated tin vessel.",
+      "dimensionsWeight": "4 inch diameter × 2.8 inch height · Net Wax Weight: 200 g (320 g total) · ~35 hr burn time.",
+      "ritualCare": "Trim cotton wick to 5 mm before each lighting. Once finished, wash tin with warm soapy water and reuse for keepsakes.",
+      "inTheBox": "1 × Morpankh Botanical Soy Candle in Fitted Printed Tin."
+    },
+    "pairings": ["surya-mandala-tin-candle", "padma-mandala-tin-candle"]
+  },
+  {
+    "id": "surya-mandala-tin-candle",
+    "name": "Surya Mandala Hand-Painted Botanical Soy Candle — Mustard Gold",
+    "sku": "SAJ-CND-002",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 899,
+    "originalPrice": 1150,
+    "material": "Soy Wax & Painted Tin",
+    "craftHeritage": "Jaipur Folk Motif Artisans",
+    "weight": "320 g",
+    "dimensions": "4 in Diameter × 2.8 in Height",
+    "stock": 26,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/surya-mandala-candle-mustard-main.jpg",
+      "lifestyle": "/uploads/products/surya-mandala-candle-mustard-lifestyle.jpg",
+      "waterView": "/uploads/products/surya-mandala-candle-mustard-open.jpg"
+    },
+    "finishes": [
+      { "id": "mustard-teal", "name": "Mustard Gold & Turquoise", "hex": "#D4A024" }
+    ],
+    "description": "A warm ochre-yellow and turquoise mandala tin candle infused with natural soy wax and pressed marigold and wildflower botanicals. Its intricate concentric lid artwork brings sunlit Rajasthani colour to coffee tables, puja corners, and gift hampers.",
+    "specifications": {
+      "materialCraft": "Clean-burning soy wax with single braided cotton wick and botanical floral topping in a reusable printed metal tin.",
+      "dimensionsWeight": "4 inch diameter × 2.8 inch height · Net Wax Weight: 200 g (320 g total) · ~35 hr burn time.",
+      "ritualCare": "Keep away from drafts while burning. Wipe tin exterior with a dry soft cloth.",
+      "inTheBox": "1 × Surya Mandala Botanical Soy Candle with Matching Lid."
+    },
+    "pairings": ["morpankh-tin-soy-candle", "zari-filigree-mirror-hamper"]
+  },
+  {
+    "id": "padma-mandala-tin-candle",
+    "name": "Padma Mandala Hand-Painted Tin Candle — Ivory & Rose",
+    "sku": "SAJ-CND-003",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 899,
+    "originalPrice": 1150,
+    "material": "Soy Wax & Painted Tin",
+    "craftHeritage": "Jaipur Folk Motif Artisans",
+    "weight": "320 g",
+    "dimensions": "4 in Diameter × 2.8 in Height",
+    "stock": 24,
+    "featured": false,
+    "bestseller": false,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/padma-mandala-candle-ivory-main.jpg",
+      "lifestyle": "/uploads/products/padma-mandala-candle-ivory-main.jpg"
+    },
+    "finishes": [
+      { "id": "ivory-rose", "name": "Ivory, Rose & Lime", "hex": "#E8DFD1" }
+    ],
+    "description": "Delicate lotus-petal motifs in rose pink, saffron yellow, and leafy green wrap an ivory-ground lidded tin filled with aromatic soy wax. Ideal as a wedding favour, housewarming accent, or tranquil bedside candle.",
+    "specifications": {
+      "materialCraft": "Natural soy wax candle poured into a decorative lotus-mandala painted metal jar with snug lid.",
+      "dimensionsWeight": "4 inch diameter × 2.8 inch height · Net Wax Weight: 200 g · ~35 hr burn time.",
+      "ritualCare": "Allow wax pool to reach edges on first burn for an even finish. Reuse jar for dry fruits or jewellery.",
+      "inTheBox": "1 × Padma Mandala Tin Candle."
+    },
+    "pairings": ["morpankh-tin-soy-candle", "surya-mandala-tin-candle"]
+  },
+  {
+    "id": "zari-filigree-mirror-hamper",
+    "name": "Zari Filigree Gold Mirror-Base Hamper & Serving Basket",
+    "sku": "SAJ-GFT-001",
+    "category": "gifts-hampers",
+    "categoryLabel": "Gifts & Hampers",
+    "price": 1799,
+    "originalPrice": 2199,
+    "material": "Gold-Finish Iron & Mirror Glass",
+    "craftHeritage": "Moradabad Metalwork Studio",
+    "weight": "980 g",
+    "dimensions": "12 in Diameter × 11 in Handle Height",
+    "stock": 15,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "pairs",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/zari-filigree-mirror-hamper-main.jpg",
+      "lifestyle": "/uploads/products/zari-filigree-mirror-hamper-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "royal-gold", "name": "Electroplated Royal Gold", "hex": "#D4AF37" }
+    ],
+    "description": "An ornate round metal hamper basket featuring pierced filigree sidewalls, a reflective bevelled mirror base, and an arched twisted-rope carry handle. Crafted for festive dry-fruit gifting, wedding trousseau presentations, or luxury vanity and perfume organisation.",
+    "specifications": {
+      "materialCraft": "Electroplated gold-finish metal lattice rim with twisted arch handle and recessed mirror glass base.",
+      "dimensionsWeight": "12 inch diameter × 2.75 inch rim depth (11 inch overall height with handle) · Weight: 980 g.",
+      "ritualCare": "Clean mirror base with a microfibre cloth; avoid abrasive scrubbers on the gold-plated filigree.",
+      "inTheBox": "1 × Zari Filigree Gold Mirror-Base Hamper Basket."
+    },
+    "pairings": ["morpankh-tin-soy-candle", "surya-mandala-tin-candle"]
+  },
+  {
+    "id": "kamal-ceramic-lotus-tealights",
+    "name": "Kamal Ceramic Lotus Tealight Holders (Set of 5)",
+    "sku": "SAJ-DYA-001",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 1199,
+    "originalPrice": 1499,
+    "material": "Glazed Ivory Ceramic",
+    "craftHeritage": "Khurja Ceramic Atelier",
+    "weight": "1.1 kg (Set of 5)",
+    "dimensions": "4 in Diameter × 2 in Height each",
+    "stock": 22,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/kamal-ceramic-lotus-tealight-set.jpg",
+      "lifestyle": "/uploads/products/kamal-ceramic-lotus-tealight-set.jpg"
+    },
+    "finishes": [
+      { "id": "warm-ivory", "name": "Warm Satin Ivory", "hex": "#F5EFE6" }
+    ],
+    "description": "A serene set of five sculpted lotus-bloom tealight holders crafted in smooth satin-glazed ivory ceramic with fine petal veining. When lit, the cupped petals glow softly, making them effortless for mandir shelves, dining runners, and staircase accents.",
+    "specifications": {
+      "materialCraft": "High-fired stoneware ceramic with ribbed lotus petal sculpting and matte-satin ivory glaze.",
+      "dimensionsWeight": "Set of 5 pieces · Each 4 inch diameter × 2 inch height · Fits standard tealights.",
+      "ritualCare": "Wipe with a damp cloth; dishwasher-safe on gentle cycle once wax is removed.",
+      "inTheBox": "5 × Kamal Ceramic Lotus Tealight Holders (tealights included)."
+    },
+    "pairings": ["mayura-peacock-brass-urli", "neelkanth-teal-pedestal-urli"]
+  },
+  {
+    "id": "neelkanth-teal-pedestal-urli",
+    "name": "Neelkanth Peacock Teal & Gold Cutout Pedestal Urli",
+    "sku": "SAJ-ACC-001",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 1999,
+    "originalPrice": 2499,
+    "material": "Powder-Coated Iron & Gold Leaf Finish",
+    "craftHeritage": "Moradabad Artisan Collective",
+    "weight": "1.35 kg",
+    "dimensions": "11 in Diameter × 9 in Total Height",
+    "stock": 14,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "urlis",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/neelkanth-teal-gold-pedestal-urli.jpg",
+      "lifestyle": "/uploads/products/neelkanth-teal-gold-pedestal-urli.jpg"
+    },
+    "finishes": [
+      { "id": "peacock-teal-gold", "name": "Peacock Teal & Gold Interior", "hex": "#0F5B68" }
+    ],
+    "description": "An architectural pedestal urli pairing a scalloped peacock-teal bowl with laser-cut floral jaali borders and a warm gold interior, elevated on a sleek cylindrical gold stand. Fill with floating blooms and candles for foyers, consoles, and festive dining tables.",
+    "specifications": {
+      "materialCraft": "Hand-formed iron bowl with exterior peacock-teal enamel, metallic gold interior, and detached cylindrical gold stand.",
+      "dimensionsWeight": "11 inch bowl diameter × 9 inch total height on stand · Weight: 1.35 kg.",
+      "ritualCare": "Wipe dry after water use to preserve interior gold lustre. Clean exterior with a soft dry cloth.",
+      "inTheBox": "1 × Cutout Metal Urli Bowl, 1 × Gold Pedestal Stand."
+    },
+    "pairings": ["kamal-ceramic-lotus-tealights", "mayura-peacock-brass-urli"]
+  },
+  {
+    "id": "deer-crystal-globe-lamp",
+    "name": "3D Laser-Engraved Deer Crystal Globe Night Lamp",
+    "sku": "SAJ-ACC-002",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 799,
+    "originalPrice": 1099,
+    "material": "K9 Optical Crystal & Beechwood",
+    "craftHeritage": "Sajavat Contemporary Lighting",
+    "weight": "480 g",
+    "dimensions": "3.15 in Sphere on 2.75 in Wood Base",
+    "stock": 32,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/engraved-deer-crystal-globe-lamp.jpg",
+      "lifestyle": "/uploads/products/engraved-deer-crystal-globe-lamp.jpg"
+    },
+    "finishes": [
+      { "id": "warm-beechwood", "name": "Clear Crystal & Natural Beechwood", "hex": "#D8B384" }
+    ],
+    "description": "A luminous 3D laser-engraved woodland stag and starry forest scene suspended inside a solid K9 crystal sphere, resting on a warm-glow LED beechwood pedestal. USB-powered for effortless ambience on bedside tables, study desks, and thoughtful gift boxes.",
+    "specifications": {
+      "materialCraft": "80 mm optical K9 crystal sphere with internal 3D laser engraving and solid natural wood warm-LED base.",
+      "dimensionsWeight": "3.15 inch (80 mm) crystal ball · Base: 2.75 in diameter × 0.8 in height · USB cable powered · Weight: 480 g.",
+      "ritualCare": "Dust crystal sphere with a soft lint-free cloth. Connect to any 5V USB adapter or power bank.",
+      "inTheBox": "1 × 3D Engraved Crystal Globe, 1 × Warm LED Wood Base with USB Cable."
+    },
+    "pairings": ["zari-filigree-mirror-hamper", "kamal-ceramic-lotus-tealights"]
+  }
+]
