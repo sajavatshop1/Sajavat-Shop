@@ -146,19 +146,19 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
             gift: { isGift: false },
             items: [
               {
-                productId: 'pr-01',
-                name: 'The Mayura Royal Brass Urli with Bell Pillars',
+                productId: 'kashi-temple-diya',
+                name: 'Kashi Temple Brass Handcrafted Diya (Pair)',
                 finish: 'Antique Brass',
-                price: 3499,
+                price: 1850,
                 quantity: 1,
                 giftWrap: true,
                 image: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=400&q=80'
               },
               {
-                productId: 'pr-02',
-                name: 'Kashi Temple Bell Pure Brass Diya Pair',
-                finish: 'Temple Antique',
-                price: 1799,
+                productId: 'gulab-chandan-candle',
+                name: 'Gulab & Chandan Artisanal Ceramic Candle',
+                finish: 'Ceramic Jar',
+                price: 1299,
                 quantity: 1,
                 giftWrap: false,
                 image: 'https://images.unsplash.com/photo-1514517521153-1be72277b32f?auto=format&fit=crop&w=400&q=80'
@@ -336,10 +336,10 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
         gift: { isGift: false },
         items: [
           {
-            productId: 'pr-01',
-            name: 'The Mayura Royal Brass Urli with Bell Pillars',
+            productId: 'kashi-temple-diya',
+            name: 'Kashi Temple Brass Handcrafted Diya (Pair)',
             finish: 'Antique Brass',
-            price: 3499,
+            price: 1850,
             quantity: 1,
             giftWrap: true,
             image: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=400&q=80'

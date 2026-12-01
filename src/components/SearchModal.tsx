@@ -78,7 +78,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 Curated Suggestions
               </span>
               <div className="flex flex-wrap gap-2">
-                {['Mayura Urli', 'Kashi Diya', 'Rose & Sandalwood', 'Brass Coasters', 'Beeswax Votive', 'Diwali Toran', 'Gifting Boxes'].map(tag => (
+                {['Kashi Diya', 'Gulab & Chandan', 'Marble Platter', 'Brass Coasters', 'Beeswax Votive', 'Marigold Toran', 'Ananda Gift Box'].map(tag => (
                   <button
                     key={tag}
                     type="button"

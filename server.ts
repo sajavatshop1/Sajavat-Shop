@@ -38,10 +38,121 @@ function loadJson<T>(filename: string, fallback: T): T {
   return fallback;
 }
 
+function syncTableToSupabase(filename: string, data: unknown): void {
+  const admin = createSupabaseAdmin();
+  const client = admin || (filename === 'inquiries.json' ? createSupabasePublic() : null);
+  if (!client) return;
+
+  void (async () => {
+    try {
+      if (filename === 'products.json' && Array.isArray(data)) {
+        const rows = data.map((p: any) => ({
+          id: p.id,
+          name: p.name,
+          sku: p.sku,
+          category: p.category,
+          category_label: p.categoryLabel,
+          price: p.price,
+          original_price: p.originalPrice ?? null,
+          material: p.material || '',
+          craft_heritage: p.craftHeritage || '',
+          weight: p.weight || '',
+          dimensions: p.dimensions || '',
+          stock: p.stock ?? 0,
+          featured: Boolean(p.featured),
+          bestseller: Boolean(p.bestseller),
+          highlight_category: p.highlightCategory ?? null,
+          rating: p.rating ?? 5.0,
+          reviews_count: p.reviewsCount ?? 0,
+          images: p.images || {},
+          description: p.description || '',
+          specifications: p.specifications || [],
+          pairings: p.pairings || [],
+          finishes: p.finishes || [],
+          updated_at: new Date().toISOString()
+        }));
+        if (rows.length > 0) await client.from('products').upsert(rows, { onConflict: 'id' });
+      } else if (filename === 'journal.json' && Array.isArray(data)) {
+        const rows = data.map((a: any) => ({
+          id: a.id,
+          title: a.title,
+          subtitle: a.subtitle || '',
+          slug: a.slug,
+          category: a.category,
+          category_label: a.categoryLabel,
+          read_time: a.readTime || '5 min read',
+          author: a.author,
+          author_title: a.authorTitle || '',
+          author_bio: a.authorBio || '',
+          date_label: a.date || '',
+          published_iso_date: a.publishedIsoDate || null,
+          modified_iso_date: a.modifiedIsoDate || null,
+          image: a.image || '',
+          lead_excerpt: a.leadExcerpt || '',
+          key_takeaways: a.keyTakeaways || [],
+          content: a.content || [],
+          tags: a.tags || [],
+          featured_product_ids: a.featuredProductIds || [],
+          faqs: a.faqs || [],
+          updated_at: new Date().toISOString()
+        }));
+        if (rows.length > 0) await client.from('journal_articles').upsert(rows, { onConflict: 'id' });
+      } else if (filename === 'settings.json' && data && typeof data === 'object') {
+        await client.from('site_settings').upsert({ id: 'default', data, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+      } else if (filename === 'seo.json' && data && typeof data === 'object') {
+        await client.from('seo_config').upsert({ id: 'default', data, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+      } else if (filename === 'orders.json' && Array.isArray(data) && admin) {
+        const rows = data.map((o: any) => ({
+          id: o.id,
+          order_number: o.orderNumber,
+          status: o.status || 'pending',
+          total_amount: o.pricing?.total ?? o.totalAmount ?? 0,
+          customer: o.customer || {},
+          shipping: o.shipping || {},
+          items: o.items || [],
+          payment: o.payment || {},
+          updated_at: new Date().toISOString()
+        }));
+        if (rows.length > 0) await admin.from('orders').upsert(rows, { onConflict: 'id' });
+      } else if (filename === 'inquiries.json' && Array.isArray(data) && admin) {
+        const rows = data.map((i: any) => ({
+          id: i.id,
+          name: i.name,
+          email: i.email,
+          phone: i.phone || '',
+          subject: i.subject || '',
+          message: i.message,
+          status: i.status || 'new'
+        }));
+        if (rows.length > 0) await admin.from('inquiries').upsert(rows, { onConflict: 'id' });
+      } else if (filename === 'reviews.json' && data && typeof data === 'object' && admin) {
+        const rows = Object.values(data as Record<string, any[]>).flat().map((r: any) => ({
+          id: r.id,
+          product_id: r.productId,
+          author: r.author,
+          city: r.city || '',
+          rating: r.rating,
+          title: r.title || '',
+          comment: r.comment,
+          date_label: r.date || '',
+          verified_purchase: Boolean(r.verifiedPurchase),
+          finish_purchased: r.finishPurchased || '',
+          helpful_count: r.helpfulCount ?? 0,
+          recommend: r.recommend !== false
+        }));
+        if (rows.length > 0) await admin.from('reviews').upsert(rows, { onConflict: 'id' });
+      }
+    } catch (err) {
+      console.warn(`[Supabase] Background sync warning for ${filename}:`, (err as Error).message);
+    }
+  })();
+}
+
 function saveJson<T>(filename: string, data: T): void {
   try {
     const filePath = path.join(DATA_DIR, filename);
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+    syncTableToSupabase(filename, data);
   } catch (err) {
     console.error(`Error saving JSON ${filename}:`, err);
   }
@@ -2341,15 +2452,22 @@ app.get('/api/orders/:orderId', (req: Request, res: Response) => {
 });
 
 // 12. Newsletter Subscription
-app.post('/api/newsletter', (req: Request, res: Response) => {
+app.post('/api/newsletter', async (req: Request, res: Response) => {
   const { email } = req.body;
   if (!email || !email.includes('@')) {
     return res.status(400).json({ error: 'Please provide a valid email address.' });
   }
 
+  try {
+    const sb = createSupabaseAdmin() || createSupabasePublic();
+    await sb.from('newsletter_subscribers').upsert({ email: String(email).trim().toLowerCase() }, { onConflict: 'email' });
+  } catch {
+    // non-fatal if table not yet migrated
+  }
+
   res.json({
     success: true,
-    message: 'Welcome to the Sajavat Atelier Circle. We have sent a private 10% privilege invitation to your inbox (Code: SAJAVAT10).'
+    message: 'Welcome to the Sajavat Circle. Thank you for subscribing.'
   });
 });
 
@@ -2368,23 +2486,7 @@ export interface ContactInquiry {
   status: 'new' | 'in_progress' | 'resolved';
 }
 
-const SEED_INQUIRIES: ContactInquiry[] = [
-  {
-    id: 'inq-01',
-    referenceId: 'SJV-CARE-829104',
-    name: 'Meera Chawla',
-    email: 'meera.chawla@example.com',
-    phone: '+91 98201 54321',
-    subject: 'Bespoke Corporate Gifting & Bulk Hampers',
-    orderNumber: '',
-    message: 'We are planning 45 festive brass urli & hand-poured soy candle sets for our annual Diwali patrons gift box. Could you share customization details?',
-    preferredMethod: 'whatsapp',
-    createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
-    status: 'in_progress'
-  }
-];
-
-let contactInquiries: ContactInquiry[] = loadJson<ContactInquiry[]>('inquiries.json', SEED_INQUIRIES);
+let contactInquiries: ContactInquiry[] = loadJson<ContactInquiry[]>('inquiries.json', []);
 if (!fs.existsSync(path.join(DATA_DIR, 'inquiries.json'))) {
   saveJson('inquiries.json', contactInquiries);
 }
@@ -2425,6 +2527,23 @@ app.post('/api/contact', (req: Request, res: Response) => {
 
   contactInquiries.unshift(newInquiry);
   saveJson('inquiries.json', contactInquiries);
+
+  void (async () => {
+    try {
+      const sb = createSupabaseAdmin() || createSupabasePublic();
+      await sb.from('inquiries').insert({
+        id: newInquiry.id,
+        name: newInquiry.name,
+        email: newInquiry.email,
+        phone: newInquiry.phone || '',
+        subject: newInquiry.subject,
+        message: newInquiry.message,
+        status: newInquiry.status
+      });
+    } catch {
+      // non-fatal
+    }
+  })();
 
   res.status(201).json({
     success: true,
@@ -2951,17 +3070,13 @@ const seedAdditionalOrders = () => {
   ordersStore.set(ord4.id, ord4);
 };
 
-seedAdditionalOrders();
-
-// Load orders from data/orders.json if available, or sync seeded orders to disk
+// Load orders from data/orders.json if available
 const loadedOrders = loadJson<Order[]>('orders.json', []);
 if (loadedOrders && loadedOrders.length > 0) {
   ordersStore.clear();
   loadedOrders.forEach((o) => {
     if (o && o.id) ordersStore.set(o.id, o);
   });
-} else {
-  syncOrdersToFile();
 }
 
 // Load customers from data/customers.json if available, or sync initial customer to disk
@@ -3562,6 +3677,7 @@ app.delete(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, re
 
   const removed = products.splice(index, 1)[0];
   saveJson('products.json', products);
+  void createSupabaseAdmin()?.from('products').delete().eq('id', id);
   res.json({
     success: true,
     message: `Removed ${removed.name} from catalog.`,
@@ -3776,6 +3892,7 @@ app.delete(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, (req
 
   journalArticles.splice(index, 1);
   saveJson('journal.json', journalArticles);
+  void createSupabaseAdmin()?.from('journal_articles').delete().eq('id', id);
   res.json({ success: true, message: 'Article deleted.' });
 });
 

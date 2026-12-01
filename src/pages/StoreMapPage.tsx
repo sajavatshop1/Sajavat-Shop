@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-const MAPS_API_KEY = (import.meta as any).env?.VITE_GOOGLE_MAPS_API_KEY || 'YOUR_API_KEY_HERE';
+const MAPS_API_KEY = (import.meta as any).env?.VITE_GOOGLE_MAPS_API_KEY || '';
 const STORE_LOCATION = { lat: 28.8386, lng: 78.7733 };
 
 export const StoreMapPage: React.FC<StoreMapPageProps> = ({ setCurrentView }) => {
@@ -322,7 +322,7 @@ export const StoreMapPage: React.FC<StoreMapPageProps> = ({ setCurrentView }) =>
       {/* Hint strip */}
       <div className="bg-[#FAF8F5] border-b border-[#D8D1C7] px-4 py-2.5 text-center text-[11px] text-[#5E5852] tracking-wide">
         Click <strong>Add destination</strong> → search your address → choose travel mode → get live ETA
-        {MAPS_API_KEY === 'YOUR_API_KEY_HERE' && (
+        {(!MAPS_API_KEY || MAPS_API_KEY === 'YOUR_API_KEY_HERE') && (
           <span className="ml-3 inline-block px-2 py-0.5 bg-amber-100 text-amber-800 border border-amber-300 rounded normal-case font-semibold">
             ⚠ Set VITE_GOOGLE_MAPS_API_KEY in .env to activate the map
           </span>
