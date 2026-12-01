@@ -466,7 +466,7 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/sindoor-crimson-pillar-candles-set.jpg",
-      "lifestyle": "/uploads/products/sindoor-crimson-pillar-candles-set.jpg"
+      "lifestyle": "/uploads/products/sindoor-crimson-pillar-candles-festive.jpg"
     },
     "finishes": [
       { "id": "sindoor-crimson", "name": "Deep Sindoor Crimson", "hex": "#991B1B" }
@@ -491,7 +491,7 @@
     "material": "Hand-Painted Polyresin & Gold Steel Tray",
     "craftHeritage": "Sajavat Contemporary Studio",
     "weight": "1.55 kg",
-    "dimensions": "10 in Tray Dia × 14.5 in Height",
+    "dimensions": "10 in Height × 4 in Base",
     "stock": 14,
     "featured": true,
     "bestseller": true,
@@ -500,7 +500,7 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/dapper-bulldog-butler-tray.jpg",
-      "lifestyle": "/uploads/products/dapper-bulldog-butler-tray.jpg"
+      "lifestyle": "/uploads/products/dapper-bulldog-butler-tray-dimensions.jpg"
     },
     "finishes": [
       { "id": "matte-noir-gold", "name": "Matte Noir, Crimson Bow & Gold", "hex": "#1F1D1B" }
@@ -508,7 +508,7 @@
     "description": "A conversation-starting matte-black French Bulldog butler dressed in a tailored tuxedo, crimson bow tie, and gold-rimmed shades, leaning on a golden umbrella while holding aloft a polished gold serving platter for chocolates, keys, or dry fruits.",
     "specifications": {
       "materialCraft": "Cast high-density matte polyresin sculpture with brushed gold-finish stainless steel removable tray.",
-      "dimensionsWeight": "14.5 inch overall height · 10 inch serving tray diameter · Weight: 1.55 kg.",
+      "dimensionsWeight": "10 inch overall height × 4 inch base diameter · Weight: 1.55 kg.",
       "ritualCare": "Wipe sculpture with a dry soft cloth; clean gold tray with a damp microfibre cloth.",
       "inTheBox": "1 × French Bulldog Butler Sculpture, 1 × Gold Serving Tray."
     },
@@ -995,5 +995,244 @@
       "inTheBox": "1 × Moti Pearl-Bordered Gold Filigree Tealight Diya."
     },
     "pairings": ["gulabi-hanging-lotus-diya", "kamal-ceramic-lotus-tealights"]
+  },
+  {
+    "id": "sona-ombre-gold-pillars",
+    "name": "Sona Metallic Gold-Dipped Ivory Pillar Candles (Set of 3)",
+    "sku": "SAJ-CND-008",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 999,
+    "originalPrice": 1299,
+    "material": "Refined Ivory Wax & Gold Shimmer Dip",
+    "craftHeritage": "Sajavat Candle Atelier",
+    "weight": "1.05 kg (Set of 3)",
+    "dimensions": "3 in Dia × 4 in, 5 in & 6 in Heights",
+    "stock": 24,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/sona-ombre-gold-pillars-main.jpg",
+      "lifestyle": "/uploads/products/sona-ombre-gold-pillars-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "ivory-gold-ombre", "name": "Cream Ivory & Metallic Gold", "hex": "#D4AF37" }
+    ],
+    "description": "A refined trio of cream-ivory pillar candles finished with a brushed metallic-gold ombre base. Elevates marble trays, brass pedestals, and wedding or festive dinner tables with understated glamour.",
+    "specifications": {
+      "materialCraft": "Clean-burning ivory soy-blend wax with hand-finished metallic gold lower gradient and cotton wicks.",
+      "dimensionsWeight": "Set of 3 (3 in diameter × 4 in, 5 in, and 6 in heights) · Combined Burn Time: ~100 hours.",
+      "ritualCare": "Place on a heat-safe tray or pedestal stand. Trim wick to 5 mm before lighting.",
+      "inTheBox": "3 × Sona Metallic Gold-Dipped Ivory Pillar Candles."
+    },
+    "pairings": ["arched-brass-tripod-stands", "zari-filigree-mirror-hamper"]
+  },
+  {
+    "id": "arched-brass-tripod-stands",
+    "name": "Arched Brass Tripod Candle Pedestal Stands (Set of 2)",
+    "sku": "SAJ-DYA-012",
+    "category": "table-decor",
+    "categoryLabel": "Table Décor",
+    "price": 1499,
+    "originalPrice": 1899,
+    "material": "Brushed Gold-Finish Iron",
+    "craftHeritage": "Moradabad Metalwork Studio",
+    "weight": "820 g (Pair)",
+    "dimensions": "5.5 in Plate Dia × 3.5 in & 4.5 in Heights",
+    "stock": 18,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "pairs",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/arched-brass-tripod-stands-main.jpg",
+      "lifestyle": "/uploads/products/arched-brass-tripod-stands-empty.jpg",
+      "waterView": "/uploads/products/arched-brass-tripod-stands-votive.jpg"
+    },
+    "finishes": [
+      { "id": "satin-gold", "name": "Satin Brushed Gold", "hex": "#C89B3C" }
+    ],
+    "description": "A sleek pair of arched tripod candle risers with ball-tipped legs and satin-gold circular plates. Effortlessly elevates pillar candles, glass votives, festive pine wreaths, or small urlis across dining tables and consoles.",
+    "specifications": {
+      "materialCraft": "Powder-coated and electroplated satin-gold iron plates supported on curved tripod legs with sphere feet.",
+      "dimensionsWeight": "Set of 2 · 5.5 inch plate diameter · Heights: 3.5 in and 4.5 in · Weight: 820 g.",
+      "ritualCare": "Wipe with a soft dry cloth. Avoid abrasive cleaners.",
+      "inTheBox": "2 × Arched Brass Tripod Candle Pedestal Stands (candles & wreaths shown for styling)."
+    },
+    "pairings": ["sona-ombre-gold-pillars", "sindoor-crimson-pillar-candles"]
+  },
+  {
+    "id": "loop-gold-taper-holders",
+    "name": "Minimalist Loop-Base Gold Taper Candle Holders (Set of 5)",
+    "sku": "SAJ-TBL-001",
+    "category": "table-decor",
+    "categoryLabel": "Table Décor",
+    "price": 1899,
+    "originalPrice": 2399,
+    "material": "Brushed Gold-Finish Iron",
+    "craftHeritage": "Sajavat Contemporary Tableware",
+    "weight": "1.15 kg (Set of 5)",
+    "dimensions": "Graduated 6 in to 11.5 in Heights",
+    "stock": 16,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/loop-gold-taper-holders-main.jpg",
+      "lifestyle": "/uploads/products/loop-gold-taper-holders-empty.jpg"
+    },
+    "finishes": [
+      { "id": "brushed-gold", "name": "Architectural Brushed Gold", "hex": "#C89B3C" }
+    ],
+    "description": "An architectural five-piece ensemble of slender brushed-gold taper candle stands anchored by continuous circular loop bases in staggered heights. Creates an effortless modern dining runner or mantel focal point.",
+    "specifications": {
+      "materialCraft": "Bent steel rod with continuous ring base and precision-machined taper cups in satin gold finish.",
+      "dimensionsWeight": "Set of 5 graduated heights (6 in, 7.5 in, 9 in, 10.5 in, and 11.5 in) · Fits standard 7/8 in taper candles.",
+      "ritualCare": "Wipe gently with a soft dry cloth. Remove cooled wax drips by warming slightly.",
+      "inTheBox": "5 × Graduated Loop-Base Gold Taper Candle Holders."
+    },
+    "pairings": ["arched-brass-tripod-stands", "sindoor-crimson-pillar-candles"]
+  },
+  {
+    "id": "dhokra-tribal-boatmen-showpiece",
+    "name": "Dhokra Tribal Brass Boatmen & Tea-Light Pen Stand Showpiece",
+    "sku": "SAJ-ACC-006",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 2399,
+    "originalPrice": 2899,
+    "material": "Hand-Painted Antique Gold Iron & Brass Accent",
+    "craftHeritage": "Bastar & Moradabad Folk Craft",
+    "weight": "1.2 kg",
+    "dimensions": "12 in Length × 8.5 in Height",
+    "stock": 12,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/dhokra-tribal-boatmen-showpiece-main.jpg",
+      "lifestyle": "/uploads/products/dhokra-tribal-boatmen-showpiece-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "tribal-antique-gold", "name": "Antique Gold & Folk Enamel", "hex": "#9C6B3F" }
+    ],
+    "description": "Inspired by traditional Dhokra folk storytelling, this handcrafted sculpture depicts four tribal oarsmen rowing a hand-painted boat fitted with a perforated jaali cylinder that doubles as a pen holder or votive cup. Brings warm heritage character to study desks and living consoles.",
+    "specifications": {
+      "materialCraft": "Hand-welded wrought iron and brass-tone figures with hand-painted tribal enamel detailing and perforated votive/pen cup.",
+      "dimensionsWeight": "12 inch length × 4 inch depth × 8.5 inch height · Weight: 1.2 kg.",
+      "ritualCare": "Dust with a soft dry cloth or brush; avoid water immersion to preserve hand-painted motifs.",
+      "inTheBox": "1 × Dhokra Tribal Boatmen & Jaali Cup Showpiece."
+    },
+    "pairings": ["jharokha-brass-amber-lantern", "dapper-bulldog-butler-tray"]
+  },
+  {
+    "id": "zari-kalash-wire-lantern",
+    "name": "Zari Woven Gold Wire Kalash Tealight Lantern with Tassel",
+    "sku": "SAJ-FES-003",
+    "category": "festive-decorations",
+    "categoryLabel": "Festive Decorations",
+    "price": 1199,
+    "originalPrice": 1499,
+    "material": "Woven Gold Wire & Brass Collar",
+    "craftHeritage": "Jaipur Festive Decor Artisans",
+    "weight": "390 g",
+    "dimensions": "6.5 in Dia × 15 in Hanging Height",
+    "stock": 22,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/zari-kalash-wire-lantern-main.jpg",
+      "lifestyle": "/uploads/products/zari-kalash-wire-lantern-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "woven-zari-gold", "name": "Woven Zari Gold", "hex": "#D4AF37" }
+    ],
+    "description": "A luminous kalash-shaped tealight lantern hand-spun from golden metallic wire with a twisted wire arch handle, brass collar, and delicate beaded tassel drop. Hang from doorways or rest on festive consoles for shimmering light.",
+    "specifications": {
+      "materialCraft": "Hand-woven golden wire lattice body with brass-finish top ring, twisted arch handle, and hanging wire tassel.",
+      "dimensionsWeight": "6.5 inch belly diameter × 15 inch total height · Weight: 390 g.",
+      "ritualCare": "Use with wax tealights or warm LED candles. Dust gently with a dry brush.",
+      "inTheBox": "1 × Zari Woven Gold Wire Kalash Lantern."
+    },
+    "pairings": ["zari-teardrop-hanging-diya", "zari-hanging-lotus-lamp"]
+  },
+  {
+    "id": "gta-vi-wall-scroll-poster",
+    "name": "Vice City Collector Edition Vertical Wall Scroll Tapestry (30 × 12 in)",
+    "sku": "SAJ-DEC-001",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 599,
+    "originalPrice": 899,
+    "material": "Matte Canvas & Solid Hanging Rods",
+    "craftHeritage": "Sajavat Print Studio",
+    "weight": "260 g",
+    "dimensions": "30 in Height × 12 in Width",
+    "stock": 30,
+    "featured": false,
+    "bestseller": false,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/gta-vi-wall-scroll-poster-main.jpg",
+      "lifestyle": "/uploads/products/gta-vi-wall-scroll-poster-main.jpg"
+    },
+    "finishes": [
+      { "id": "vibrant-matte", "name": "Vibrant Matte Canvas & Black Rods", "hex": "#1F1D1B" }
+    ],
+    "description": "A ready-to-hang vertical gaming wall scroll printed on tear-resistant matte canvas with weighted top and bottom black wooden rods and hanging cord. Ideal for gaming setups, studio desks, and bedroom accent walls.",
+    "specifications": {
+      "materialCraft": "High-definition archival ink print on textured matte canvas fitted with sleek black hanging dowels and cord.",
+      "dimensionsWeight": "30 inches height × 12 inches width · Weight: 260 g.",
+      "ritualCare": "Wipe gently with a dry soft cloth. Ready to hang out of the tube.",
+      "inTheBox": "1 × 30×12 inch Vertical Wall Scroll with Top & Bottom Rods."
+    },
+    "pairings": ["deer-crystal-globe-lamp", "dapper-bulldog-butler-tray"]
+  },
+  {
+    "id": "zari-teardrop-hanging-diya",
+    "name": "Zari Woven Gold Wire Teardrop Hanging Diya Lantern with Tassel",
+    "sku": "SAJ-FES-004",
+    "category": "festive-decorations",
+    "categoryLabel": "Festive Decorations",
+    "price": 1249,
+    "originalPrice": 1599,
+    "material": "Woven Gold Wire & Brass Beaded Chain",
+    "craftHeritage": "Jaipur Festive Decor Artisans",
+    "weight": "380 g",
+    "dimensions": "6 in Width × 18 in Drop",
+    "stock": 20,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/zari-teardrop-hanging-diya-main.jpg",
+      "lifestyle": "/uploads/products/zari-teardrop-hanging-diya-main.jpg"
+    },
+    "finishes": [
+      { "id": "woven-zari-gold", "name": "Woven Zari Gold", "hex": "#D4AF37" }
+    ],
+    "description": "An elongated teardrop hanging diya lantern hand-woven in golden metallic wire with an open circular window cradling a brass tealight cup, finished with a beaded suspension chain and flowing golden tassel.",
+    "specifications": {
+      "materialCraft": "Hand-spun golden wire teardrop cage with open diya window, inner brass tealight cup, and beaded hanging chain.",
+      "dimensionsWeight": "6 inch width × 18 inch drop · Weight: 380 g.",
+      "ritualCare": "Dust gently with a dry brush. Compatible with standard tealights or LED votives.",
+      "inTheBox": "1 × Zari Teardrop Hanging Diya Lantern with Chain."
+    },
+    "pairings": ["zari-kalash-wire-lantern", "gulabi-hanging-lotus-diya"]
   }
 ]
