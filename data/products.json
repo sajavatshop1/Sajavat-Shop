@@ -158,7 +158,8 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/zari-filigree-mirror-hamper-main.jpg",
-      "lifestyle": "/uploads/products/zari-filigree-mirror-hamper-lifestyle.jpg"
+      "lifestyle": "/uploads/products/zari-filigree-mirror-hamper-lifestyle.jpg",
+      "waterView": "/uploads/products/zari-filigree-mirror-hamper-angle.jpg"
     },
     "finishes": [
       { "id": "royal-gold", "name": "Electroplated Royal Gold", "hex": "#D4AF37" }
@@ -226,7 +227,7 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/neelkanth-teal-gold-pedestal-urli.jpg",
-      "lifestyle": "/uploads/products/neelkanth-teal-gold-pedestal-urli.jpg"
+      "lifestyle": "/uploads/products/neelkanth-teal-gold-pedestal-urli-lifestyle.jpg"
     },
     "finishes": [
       { "id": "peacock-teal-gold", "name": "Peacock Teal & Gold Interior", "hex": "#0F5B68" }
@@ -396,7 +397,7 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/chandrakala-crescent-tealight-pair.jpg",
-      "lifestyle": "/uploads/products/chandrakala-crescent-tealight-pair.jpg"
+      "lifestyle": "/uploads/products/chandrakala-crescent-tealight-lifestyle.jpg"
     },
     "finishes": [
       { "id": "gold-crystal", "name": "Warm Gold & Clear Crystal", "hex": "#D4AF37" }
@@ -547,5 +548,278 @@
       "inTheBox": "1 × Tara Faceted Crystal Tea Light Lantern with Handle."
     },
     "pairings": ["noor-crystal-stemmed-holder", "chandrakala-crescent-tealights"]
+  },
+  {
+    "id": "flameless-ivory-led-pillars",
+    "name": "Flameless Ivory Melted-Edge LED Pillar Candles (Set of 3)",
+    "sku": "SAJ-CND-005",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 1099,
+    "originalPrice": 1399,
+    "material": "Real Wax Shell & Warm LED",
+    "craftHeritage": "Sajavat Contemporary Lighting",
+    "weight": "680 g (Set of 3)",
+    "dimensions": "3 in Dia × 4 in, 5 in & 6 in Heights",
+    "stock": 24,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/flameless-ivory-led-pillars-main.jpg",
+      "lifestyle": "/uploads/products/flameless-ivory-led-pillars-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "warm-ivory", "name": "Warm Ivory Wax", "hex": "#F5EFE6" }
+    ],
+    "description": "A smoke-free, child- and pet-safe trio of real-wax ivory pillar candles with sculpted melted-wave rims and warm flickering LED flames. Perfect for curtains, wooden bookshelves, brass trays, and effortless festive evenings.",
+    "specifications": {
+      "materialCraft": "Genuine poured ivory paraffin shell housing warm-amber flickering LED wicks with bottom on/off switch.",
+      "dimensionsWeight": "Set of 3 (3 in diameter × 4 in, 5 in, and 6 in heights) · Combined Weight: 680 g.",
+      "ritualCare": "Dust gently with a dry cloth. Keep out of direct afternoon heat to preserve the real-wax shell.",
+      "inTheBox": "3 × Graduated Flameless Ivory LED Pillar Candles."
+    },
+    "pairings": ["amber-glass-hurricane-candles", "zari-filigree-mirror-hamper"]
+  },
+  {
+    "id": "amber-glass-hurricane-candles",
+    "name": "Amber Glass Hurricane Pillar Candles (Set of 3)",
+    "sku": "SAJ-CND-006",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 1599,
+    "originalPrice": 1999,
+    "material": "Tinted Borosilicate Glass & Wax",
+    "craftHeritage": "Firozabad Glass & Wax Atelier",
+    "weight": "1.25 kg (Set of 3)",
+    "dimensions": "3.2 in Dia × 4 in, 5 in & 6 in Heights",
+    "stock": 20,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/amber-glass-hurricane-candles-main.jpg",
+      "lifestyle": "/uploads/products/amber-glass-hurricane-candles-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "honey-amber", "name": "Honey Amber Glass", "hex": "#D99B38" }
+    ],
+    "description": "Three graduated pillar candles poured inside sleek smoked-amber glass hurricane cylinders that amplify the golden flame while shielding it from indoor drafts. Effortless luxury on coffee tables, dining consoles, and brass serving trays.",
+    "specifications": {
+      "materialCraft": "Clean-burning ivory wax poured inside tinted honey-amber borosilicate glass hurricane vessels.",
+      "dimensionsWeight": "Set of 3 (3.2 in diameter × 4 in, 5 in, and 6 in heights) · Combined Weight: 1.25 kg.",
+      "ritualCare": "Trim cotton wicks to 5 mm before each lighting. Wipe glass rims with a damp cloth once cool.",
+      "inTheBox": "3 × Amber Glass Hurricane Pillar Candles."
+    },
+    "pairings": ["flameless-ivory-led-pillars", "zari-filigree-mirror-hamper"]
+  },
+  {
+    "id": "jharokha-brass-crimson-lantern",
+    "name": "Jharokha Filigree Brass & Crimson Glass Hurricane Lantern",
+    "sku": "SAJ-DYA-006",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 1699,
+    "originalPrice": 2099,
+    "material": "Pierced Brass-Finish Iron & Crimson Glass",
+    "craftHeritage": "Moradabad Jaali Lantern Artisans",
+    "weight": "860 g",
+    "dimensions": "5.5 in Base × 12 in Height",
+    "stock": 16,
+    "featured": false,
+    "bestseller": false,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/jharokha-brass-crimson-lantern-main.jpg",
+      "lifestyle": "/uploads/products/jharokha-brass-lantern-trio-main.jpg"
+    },
+    "finishes": [
+      { "id": "antique-gold-crimson", "name": "Antique Gold & Ruby Crimson Glass", "hex": "#991B1B" }
+    ],
+    "description": "A hexagonal Moradabad jaali lantern featuring floral filigree dome cutouts and rich ruby-crimson stained glass panels that bathe patios, balconies, and festive entryways in a warm celebratory glow.",
+    "specifications": {
+      "materialCraft": "Laser-pierced antique gold metal body with hanging ring and 6 ruby-crimson stained glass panes.",
+      "dimensionsWeight": "5.5 inch hexagonal base × 12 inch height · Weight: 860 g.",
+      "ritualCare": "Wipe glass panels with a soft dry cloth. Allow top dome to cool before lifting after candle use.",
+      "inTheBox": "1 × Jharokha Filigree Brass & Crimson Glass Lantern."
+    },
+    "pairings": ["jharokha-brass-cobalt-lantern", "jharokha-brass-amber-lantern"]
+  },
+  {
+    "id": "jharokha-brass-cobalt-lantern",
+    "name": "Jharokha Filigree Brass & Royal Cobalt Glass Hurricane Lantern",
+    "sku": "SAJ-DYA-007",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 1699,
+    "originalPrice": 2099,
+    "material": "Pierced Brass-Finish Iron & Cobalt Glass",
+    "craftHeritage": "Moradabad Jaali Lantern Artisans",
+    "weight": "860 g",
+    "dimensions": "5.5 in Base × 12 in Height",
+    "stock": 16,
+    "featured": false,
+    "bestseller": false,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/jharokha-brass-cobalt-lantern-main.jpg",
+      "lifestyle": "/uploads/products/jharokha-brass-lantern-trio-main.jpg"
+    },
+    "finishes": [
+      { "id": "antique-gold-cobalt", "name": "Antique Gold & Royal Cobalt Glass", "hex": "#1E40AF" }
+    ],
+    "description": "Hand-pierced antique gold metalwork paired with deep sapphire-cobalt glass panes, evoking classic Moroccan and Rajasthani courtyard lanterns. Hang from verandahs or cluster with amber and crimson lanterns on stone steps.",
+    "specifications": {
+      "materialCraft": "Pierced antique gold-finish iron body with hinged door, hanging loop, and 6 cobalt-blue glass panes.",
+      "dimensionsWeight": "5.5 inch hexagonal base × 12 inch height · Weight: 860 g.",
+      "ritualCare": "Wipe gently with a dry microfibre cloth. Suitable for wax tealights or LED pillars.",
+      "inTheBox": "1 × Jharokha Filigree Brass & Royal Cobalt Glass Lantern."
+    },
+    "pairings": ["jharokha-brass-crimson-lantern", "jharokha-brass-amber-lantern"]
+  },
+  {
+    "id": "jharokha-brass-lantern-trio",
+    "name": "Jharokha Filigree Brass & Stained Glass Lanterns (Set of 3)",
+    "sku": "SAJ-DYA-008",
+    "category": "gifts-hampers",
+    "categoryLabel": "Gifts & Hampers",
+    "price": 4499,
+    "originalPrice": 5499,
+    "material": "Pierced Brass-Finish Iron & Stained Glass",
+    "craftHeritage": "Moradabad Jaali Lantern Artisans",
+    "weight": "2.58 kg (Set of 3)",
+    "dimensions": "5.5 in Base × 12 in Height each",
+    "stock": 10,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "pairs",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/jharokha-brass-lantern-trio-main.jpg",
+      "lifestyle": "/uploads/products/jharokha-brass-lantern-trio-main.jpg"
+    },
+    "finishes": [
+      { "id": "jewel-trio", "name": "Crimson, Cobalt & Amber Trio", "hex": "#C59430" }
+    ],
+    "description": "The complete jewel-toned Jharokha lantern trio — pairing Ruby Crimson, Royal Cobalt, and Honey Amber stained-glass filigree lanterns for grand foyer steps, balcony corners, and luxury Diwali gifting.",
+    "specifications": {
+      "materialCraft": "3 pierced antique gold metal lanterns with crimson, cobalt, and amber stained glass panes.",
+      "dimensionsWeight": "Set of 3 · Each 5.5 in base × 12 in height · Combined Weight: 2.58 kg.",
+      "ritualCare": "Clean glass with a soft dry cloth. Compatible with wax tealights, votives, or LED candles.",
+      "inTheBox": "3 × Jharokha Filigree Lanterns (1 Crimson, 1 Cobalt, 1 Amber)."
+    },
+    "pairings": ["sindoor-crimson-pillar-candles", "hammered-brass-floating-urli"]
+  },
+  {
+    "id": "kamal-brass-amber-votives",
+    "name": "Kamal Brass Lotus Petal & Amber Glass Votive Holders (Set of 2)",
+    "sku": "SAJ-DYA-009",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 1399,
+    "originalPrice": 1750,
+    "material": "Sculpted Brass-Finish Iron & Amber Glass",
+    "craftHeritage": "Moradabad Metalwork Studio",
+    "weight": "760 g (Pair)",
+    "dimensions": "5.5 in Diameter × 4.5 in Height each",
+    "stock": 20,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "pairs",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/kamal-brass-amber-votive-pair-main.jpg",
+      "lifestyle": "/uploads/products/kamal-brass-amber-votive-pair-lifestyle.jpg",
+      "waterView": "/uploads/products/kamal-brass-amber-votive-single.jpg"
+    },
+    "finishes": [
+      { "id": "antique-brass-amber", "name": "Antique Brass & Honey Amber Glass", "hex": "#C89B3C" }
+    ],
+    "description": "A luminous pair of blooming lotus votive holders with layered satin-brass petals cradling removable honey-amber glass hurricane bowls on delicate ball feet. Casts warm lotus-petal reflections across dining tables and mandir consoles.",
+    "specifications": {
+      "materialCraft": "Hand-shaped antique brass-finish metal lotus petals with ball feet and removable amber glass votive bowls.",
+      "dimensionsWeight": "Set of 2 pieces · Each 5.5 in diameter × 4.5 in height · Combined Weight: 760 g.",
+      "ritualCare": "Lift out glass bowls to wash with mild soap; wipe brass petals with a dry soft cloth.",
+      "inTheBox": "2 × Kamal Brass Lotus Bases, 2 × Removable Amber Glass Votive Bowls."
+    },
+    "pairings": ["mayura-peacock-brass-urli", "hammered-brass-floating-urli"]
+  },
+  {
+    "id": "marigold-saffron-pedestal-urli",
+    "name": "Kesari Saffron & Gold Cutout Pedestal Urli",
+    "sku": "SAJ-ACC-004",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 1999,
+    "originalPrice": 2499,
+    "material": "Powder-Coated Iron & Gold Finish",
+    "craftHeritage": "Moradabad Artisan Collective",
+    "weight": "1.35 kg",
+    "dimensions": "11 in Diameter × 9 in Total Height",
+    "stock": 14,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "urlis",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/marigold-saffron-pedestal-urli-main.jpg",
+      "lifestyle": "/uploads/products/marigold-saffron-pedestal-urli-main.jpg"
+    },
+    "finishes": [
+      { "id": "kesari-saffron-gold", "name": "Kesari Saffron & Gold", "hex": "#D96B27" }
+    ],
+    "description": "Vibrant marigold-saffron enamel meets laser-cut floral jaali borders and a warm gold interior in this elevated pedestal urli. Ideal for auspicious housewarmings, Haldi and Mehendi decor, and festive foyers.",
+    "specifications": {
+      "materialCraft": "Hand-formed iron bowl with exterior saffron enamel, metallic gold interior, and matching cylindrical gold stand.",
+      "dimensionsWeight": "11 inch bowl diameter × 9 inch total height on stand · Weight: 1.35 kg.",
+      "ritualCare": "Empty water and dry with a soft cloth after use to keep the interior gold finish bright.",
+      "inTheBox": "1 × Kesari Saffron Cutout Urli Bowl, 1 × Gold Pedestal Stand."
+    },
+    "pairings": ["neelkanth-teal-pedestal-urli", "kamal-ceramic-lotus-tealights"]
+  },
+  {
+    "id": "zari-hanging-lotus-lamp",
+    "name": "Zari Golden Mesh Hanging Lotus Lamp with Beaded Tassel",
+    "sku": "SAJ-FES-001",
+    "category": "festive-decorations",
+    "categoryLabel": "Festive Decorations",
+    "price": 1299,
+    "originalPrice": 1650,
+    "material": "Woven Gold Wire Mesh & Beaded Chain",
+    "craftHeritage": "Jaipur Festive Decor Artisans",
+    "weight": "420 g",
+    "dimensions": "8 in Lotus Dia × 28 in Hanging Drop",
+    "stock": 20,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/zari-golden-mesh-hanging-lotus-lamp.jpg",
+      "lifestyle": "/uploads/products/zari-golden-mesh-hanging-lotus-lamp.jpg"
+    },
+    "finishes": [
+      { "id": "woven-gold", "name": "Shimmery Woven Zari Gold", "hex": "#D4AF37" }
+    ],
+    "description": "A delicate hanging lotus lantern sculpted from shimmering golden wire mesh with layered upright petals, a long flowing zari tassel, and a brass-beaded suspension chain. Illuminates mandirs, doorways, and balcony corners with a soft golden halo.",
+    "specifications": {
+      "materialCraft": "Hand-shaped golden metallic mesh petals with internal warm fairy-LED/bulb socket, zari tassel, and beaded brass chain.",
+      "dimensionsWeight": "8 inch open petal span × 28 inch total hanging drop · Weight: 420 g.",
+      "ritualCare": "Dust lightly with a dry soft brush. Hang indoors or under covered verandahs.",
+      "inTheBox": "1 × Zari Golden Mesh Hanging Lotus Lamp with Beaded Chain."
+    },
+    "pairings": ["kamal-brass-amber-votives", "jharokha-brass-amber-lantern"]
   }
 ]
