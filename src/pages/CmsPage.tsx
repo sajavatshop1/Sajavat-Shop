@@ -334,15 +334,15 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         setDashboardMetrics(m.metrics || m);
       } else {
         setDashboardMetrics({
-          totalRevenue: 284500,
-          totalOrders: 64,
-          pendingOrders: 5,
-          deliveredOrders: 59,
+          totalRevenue: 0,
+          totalOrders: 0,
+          pendingOrders: 0,
+          deliveredOrders: 0,
           lowStockCount: fallbackProds.filter((p) => (p.stock || 0) > 0 && (p.stock || 0) <= 5).length,
           outOfStockCount: fallbackProds.filter((p) => (p.stock || 0) <= 0).length,
           totalProducts: fallbackProds.length,
-          totalInquiries: 3,
-          unresolvedInquiries: 1,
+          totalInquiries: 0,
+          unresolvedInquiries: 0,
           recentOrders: []
         });
       }
@@ -1763,30 +1763,6 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 Security & Staff
               </p>
 
-              {currentUser.role === 'super_admin' && (
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('staff')}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === 'staff'
-                      ? 'bg-[#991B1B] text-white shadow-sm border border-[#D4AF37]'
-                      : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Users className={`w-4 h-4 ${activeTab === 'staff' ? 'text-[#D4AF37]' : 'text-stone-500'}`} />
-                    <span>Staff Accounts</span>
-                  </div>
-                  <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                    activeTab === 'staff'
-                      ? 'bg-white text-[#991B1B]'
-                      : 'bg-stone-100 text-stone-700 border border-stone-200'
-                  }`}>
-                    {staffUsers.length}
-                  </span>
-                </button>
-              )}
-
               <button
                 type="button"
                 onClick={() => setActiveTab('credentials')}
@@ -1887,7 +1863,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     <p className="text-xs text-stone-500">Fast shortcuts to update catalog and website components</p>
                   </div>
                   <span className="text-xs px-2.5 py-1 rounded-full bg-[#FFF8EA] text-[#8C6B1C] border border-[#E5C378] font-semibold">
-                    Super Admin Active
+                    Admin Active
                   </span>
                 </div>
 
@@ -2056,7 +2032,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     type="text"
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
-                    placeholder="Search by name, SKU, or alloy..."
+                    placeholder="Search products by name or material..."
                     className="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-4 py-2 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#991B1B] focus:ring-1 focus:ring-[#D4AF37]/30 transition-all"
                   />
                 </div>
@@ -2096,7 +2072,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     <thead>
                       <tr className="bg-stone-50 border-b border-stone-200 text-stone-600 uppercase tracking-wider font-bold">
                         <th className="py-3 px-4">Product Visual</th>
-                        <th className="py-3 px-4">Name & SKU</th>
+                        <th className="py-3 px-4">Product</th>
                         <th className="py-3 px-4">Category</th>
                         <th className="py-3 px-4">Price</th>
                         <th className="py-3 px-4">Stock</th>
@@ -2128,7 +2104,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                           </td>
                           <td className="py-3 px-4 max-w-xs">
                             <p className="font-bold text-stone-900 line-clamp-1">{p.name}</p>
-                            <p className="font-mono text-[10px] text-stone-500 mt-0.5">{p.sku}</p>
+                            
                           </td>
                           <td className="py-3 px-4 text-stone-600">
                             <span className="px-2 py-0.5 rounded-full bg-stone-100 border border-stone-200 text-[10px] font-medium">
@@ -3088,7 +3064,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
           )}
 
           {/* ================= TAB 9: STAFF ACCESS ================= */}
-          {activeTab === 'staff' && currentUser.role === 'super_admin' && (
+          {activeTab === 'staff' && true && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -3112,7 +3088,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       required
                       value={newStaffUser.fullName}
                       onChange={(e) => setNewStaffUser({ ...newStaffUser, fullName: e.target.value })}
-                      placeholder="e.g. Radhika Sharma"
+                      placeholder="Full name"
                       className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                     />
                   </div>
@@ -3126,7 +3102,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       required
                       value={newStaffUser.email}
                       onChange={(e) => setNewStaffUser({ ...newStaffUser, email: e.target.value })}
-                      placeholder="radhika@sajavat.com"
+                      placeholder="admin@sajavat.com"
                       className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                     />
                   </div>
@@ -3140,7 +3116,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       required
                       value={newStaffUser.username}
                       onChange={(e) => setNewStaffUser({ ...newStaffUser, username: e.target.value })}
-                      placeholder="radhika_ops"
+                      placeholder="username"
                       className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                     />
                   </div>
@@ -3361,21 +3337,20 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     required
                     value={newProd.name}
                     onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-                    placeholder="e.g. Royal Mayur Diya"
+                    placeholder="Enter product name"
                     className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Unique SKU *
+                    SKU (Optional)
                   </label>
                   <input
                     type="text"
-                    required
                     value={newProd.sku}
                     onChange={(e) => setNewProd({ ...newProd, sku: e.target.value })}
-                    placeholder="SJ-BR-DIY-009"
+                    placeholder="Auto-generated if left blank"
                     className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 font-mono focus:outline-none focus:border-[#991B1B]"
                   />
                 </div>
@@ -3586,7 +3561,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 </div>
                 <div>
                   <h3 className="font-serif text-lg text-stone-900 font-medium">Edit Product: {editingProduct.name}</h3>
-                  <p className="text-xs text-stone-500 font-mono">SKU: {editingProduct.sku}</p>
+                  
                 </div>
               </div>
               <button
@@ -4012,7 +3987,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   onChange={(e) =>
                     setOrderStatusModal({ ...orderStatusModal, carrier: e.target.value })
                   }
-                  placeholder="e.g. Blue Dart Express, Delhivery"
+                  placeholder="Courier partner name"
                   className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                 />
               </div>
@@ -4027,7 +4002,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   onChange={(e) =>
                     setOrderStatusModal({ ...orderStatusModal, waybill: e.target.value })
                   }
-                  placeholder="e.g. BD-8837194"
+                  placeholder="Tracking / waybill number"
                   className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 font-mono focus:outline-none focus:border-[#991B1B]"
                 />
               </div>
@@ -4042,7 +4017,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   onChange={(e) =>
                     setOrderStatusModal({ ...orderStatusModal, note: e.target.value })
                   }
-                  placeholder="e.g. Dispatched from Moradabad Atelier Facility"
+                  placeholder="Shipping location or note"
                   className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                 />
               </div>
@@ -4097,7 +4072,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   required
                   value={newBlog.title}
                   onChange={(e) => setNewBlog({ ...newBlog, title: e.target.value })}
-                  placeholder="e.g. The Sacred Art of Brass: Moradabad’s Living Tradition"
+                  placeholder="Enter article title"
                   className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                 />
               </div>

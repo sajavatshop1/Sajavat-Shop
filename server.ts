@@ -3121,16 +3121,16 @@ function authenticateAdmin(req: AuthRequest, res: Response, next: () => void) {
 }
 
 function requireSuperAdmin(req: AuthRequest, res: Response, next: () => void) {
-  if (!req.adminUser || req.adminUser.role !== 'super_admin') {
-    return res.status(403).json({ error: 'Access denied: Super Admin authority is strictly required to make changes in the backend.' });
+  if (!req.adminUser) {
+    return res.status(401).json({ error: 'Unauthorized: Admin authentication required.' });
   }
   next();
 }
 
-function requireRoles(allowedRoles: AdminRole[]) {
+function requireRoles(_allowedRoles: AdminRole[]) {
   return (req: AuthRequest, res: Response, next: () => void) => {
-    if (!req.adminUser || !allowedRoles.includes(req.adminUser.role)) {
-      return res.status(403).json({ error: 'Access denied: Insufficient atelier permissions.' });
+    if (!req.adminUser) {
+      return res.status(401).json({ error: 'Unauthorized: Admin authentication required.' });
     }
     next();
   };

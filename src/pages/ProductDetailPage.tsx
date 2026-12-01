@@ -380,8 +380,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <div className="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-28">
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-[#5E5852]">
-                <span>Festive Edition</span>
-                <span>{product.sku}</span>
+                <span>{product.categoryLabel || 'Home Décor'}</span>
               </div>
 
               <h1 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] font-normal leading-tight">
