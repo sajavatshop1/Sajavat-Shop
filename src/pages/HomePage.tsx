@@ -254,7 +254,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setHighlightTab(tab.id as any)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap ${
                     highlightTab === tab.id
-                      ? 'bg-[#1F1D1B] text-[#FAF8F5] shadow-sm'
+                      ? 'bg-[#1F1D1B] text-[#FAF8F5] '
                       : 'bg-[#FAF8F5] text-[#5E5852] hover:bg-[#EFEBE4]'
                   }`}
                 >
@@ -269,7 +269,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {highlightProducts.map(p => (
               <div
                 key={p.id}
-                className="group flex flex-col bg-white rounded-sm border border-[#D8D1C7] card-lift overflow-hidden shadow-xs"
+                className="group flex flex-col bg-white rounded-sm border border-[#D8D1C7] card-lift overflow-hidden "
               >
                 {/* Product Image Box */}
                 <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden img-zoom">
@@ -287,12 +287,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {/* Discount / Bestseller Badge */}
                   <div className="absolute top-2 left-2 flex flex-col gap-1">
                     {p.originalPrice && p.originalPrice > p.price && (
-                      <span className="bg-[#1F1D1B] text-[#FAF8F5] text-[10px] font-bold px-2 py-0.5 rounded-xs tracking-wider uppercase shadow-xs">
+                      <span className="bg-[#1F1D1B] text-[#FAF8F5] text-[10px] font-bold px-2 py-0.5 rounded-xs tracking-wider uppercase ">
                         {Math.round((1 - p.price / p.originalPrice) * 100)}% OFF
                       </span>
                     )}
                     {p.bestseller && (
-                      <span className="bg-[#D4AF37] text-[#1A1A1A] text-[9px] font-bold px-1.5 py-0.5 rounded-xs tracking-wider uppercase shadow-xs">
+                      <span className="bg-[#FFFFFF] text-[#1A1A1A] text-[9px] font-bold px-1.5 py-0.5 rounded-xs tracking-wider uppercase ">
                         BESTSELLER
                       </span>
                     )}
@@ -303,7 +303,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     type="button"
                     aria-label="Save to Wishlist"
                     onClick={() => toggleWishlist(p.id)}
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-[#5E5852] hover:text-[#1F1D1B] transition-colors shadow-xs btn-press"
+                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-[#5E5852] hover:text-[#1F1D1B] transition-colors  btn-press"
                   >
                     <span
                       className={`material-symbols-outlined text-[17px] ${
@@ -320,7 +320,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <button
                       type="button"
                       onClick={() => addToCart(p, 1)}
-                      className="w-full py-2 bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] text-xs font-semibold uppercase tracking-wider shadow-md transition-colors btn-press flex items-center justify-center gap-1.5"
+                      className="w-full py-2 bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] text-xs font-semibold uppercase tracking-wider  transition-colors btn-press flex items-center justify-center gap-1.5"
                     >
                       <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
                       <span>Quick Add</span>
@@ -364,7 +364,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className="inline-flex items-center gap-2 px-8 py-3 bg-white text-[#1F1D1B] border-2 border-[#1F1D1B] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#1F1D1B] hover:text-[#FAF8F5] shadow-sm transition-all duration-300 btn-press"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-white text-[#1F1D1B] border-2 border-[#1F1D1B] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#1F1D1B] hover:text-[#FAF8F5]  transition-all duration-300 btn-press"
             >
               <span>Explore All Products</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -378,7 +378,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             ref={spotlightRef as React.RefObject<HTMLDivElement>}
-            className="bg-white border border-[#D8D1C7] rounded-sm overflow-hidden shadow-sm reveal"
+            className="bg-white border border-[#D8D1C7] rounded-sm overflow-hidden  reveal"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               {/* Left: Lifestyle ambient room image */}
@@ -415,7 +415,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {spotlightProducts.map(p => (
                       <div
                         key={p.id}
-                        className="flex items-center gap-3 p-2.5 bg-white border border-[#D8D1C7] rounded shadow-xs"
+                        className="flex items-center gap-3 p-2.5 bg-white border border-[#D8D1C7] rounded "
                       >
                         <img
                           src={p.images.main}
@@ -437,7 +437,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <button
                           type="button"
                           onClick={() => addToCart(p, 1)}
-                          className="px-3 py-1.5 bg-[#1F1D1B] hover:bg-[#600018] text-white text-[11px] font-semibold uppercase tracking-wider rounded btn-press shrink-0"
+                          className="px-3 py-1.5 bg-[#1F1D1B] hover:bg-[#383430] text-white text-[11px] font-semibold uppercase tracking-wider rounded btn-press shrink-0"
                         >
                           Add
                         </button>
@@ -673,7 +673,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             ].map((faq, i) => (
               <details
                 key={i}
-                className="group bg-white border border-[#D8D1C7] rounded-sm shadow-xs open:shadow-sm"
+                className="group bg-white border border-[#D8D1C7] rounded-sm  open:"
               >
                 <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none gap-3 group-open:border-b group-open:border-[#D8D1C7]">
                   <h3 className="font-serif text-sm sm:text-base text-[#1F1D1B] group-open:text-[#1F1D1B] font-normal leading-snug transition-colors">

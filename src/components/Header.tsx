@@ -97,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
             <img
               src={logoUrl}
               alt="Sajavat — Decore For Every Celebration"
-              className={`object-contain rounded-xl shadow-md border border-[#9C6B3F]/35 transition-all duration-300 group-hover:shadow-lg group-hover:border-[#9C6B3F]/60 ${
+              className={`object-contain rounded-none  border border-[#9C6B3F]/35 transition-all duration-300 group- group-hover:border-[#9C6B3F]/60 ${
                 scrolled ? 'h-11 sm:h-12 w-11 sm:w-12' : 'h-14 sm:h-16 w-14 sm:w-16'
               }`}
               width="64"
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
               {/* Mega-Menu panel */}
               <div
-                className={`absolute left-1/2 -translate-x-1/2 top-full w-[640px] bg-white shadow-2xl border border-[#D8D1C7] z-50 transition-all duration-200 ${
+                className={`absolute left-1/2 -translate-x-1/2 top-full w-[640px] bg-white  border border-[#D8D1C7] z-50 transition-all duration-200 ${
                   shopMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
                 }`}
               >
@@ -197,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                       <p className="text-[10px] text-[#5E5852] mb-2 tracking-normal normal-case font-normal">We accept</p>
                       <div className="flex items-center gap-2 flex-wrap">
                         {['UPI', 'Visa', 'MC', 'NetBanking', 'COD'].map(m => (
-                          <span key={m} className="text-[9px] font-bold bg-white border border-[#D8D1C7] text-[#1F1D1B] px-2 py-0.5 rounded-sm shadow-sm">
+                          <span key={m} className="text-[9px] font-bold bg-white border border-[#D8D1C7] text-[#1F1D1B] px-2 py-0.5 rounded-sm ">
                             {m}
                           </span>
                         ))}

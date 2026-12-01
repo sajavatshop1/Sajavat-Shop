@@ -23,7 +23,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({ products, onSele
 
       <aside
         aria-label="Festive Wishlist Drawer"
-        className="fixed inset-y-0 right-0 w-full max-w-md bg-[#FFFFFF] shadow-2xl z-50 flex flex-col justify-between border-l border-[#D8D1C7] animate-in slide-in-from-right duration-300"
+        className="fixed inset-y-0 right-0 w-full max-w-md bg-[#FFFFFF]  z-50 flex flex-col justify-between border-l border-[#D8D1C7] animate-in slide-in-from-right duration-300"
       >
         <div className="p-5 border-b border-[#D8D1C7] flex items-center justify-between">
           <div className="flex items-baseline gap-2">

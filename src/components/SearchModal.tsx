@@ -51,7 +51,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       />
 
       <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
-        <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-lg shadow-2xl max-w-2xl w-full p-6 relative animate-in slide-in-from-top-4 duration-200">
+        <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none  max-w-2xl w-full p-6 relative animate-in slide-in-from-top-4 duration-200">
           <div className="flex items-center gap-3 border-b border-[#D8D1C7] pb-3 mb-4">
             <span className="material-symbols-outlined text-[24px] text-[#1F1D1B]">search</span>
             <input

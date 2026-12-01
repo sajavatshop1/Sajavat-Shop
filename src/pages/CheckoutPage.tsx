@@ -821,7 +821,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           </div>
 
           {/* Right Column (4-5 cols, sticky): Order Summary & Payment Gateway Selector */}
-          <aside className="lg:col-span-5 xl:col-span-4 flex flex-col gap-6 sticky top-28 bg-[#FFFFFF] p-6 rounded border border-[#D8D1C7] shadow-sm">
+          <aside className="lg:col-span-5 xl:col-span-4 flex flex-col gap-6 sticky top-28 bg-[#FFFFFF] p-6 rounded border border-[#D8D1C7] ">
             <div className="border-b border-[#D8D1C7] pb-2">
               <h2 className="font-serif text-xl text-[#1F1D1B]">Order Summary</h2>
             </div>
@@ -998,7 +998,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               type="button"
               disabled={processingOrder || cart.length === 0}
               onClick={handleInitiatePayment}
-              className="w-full bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] py-3.5 px-6 rounded text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50"
+              className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] py-3.5 px-6 rounded text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2  transition-all disabled:opacity-50"
             >
               {processingOrder ? (
                 <span>Opening Gateway...</span>
@@ -1061,7 +1061,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             {pairedSuggestions.map(pair => (
               <div
                 key={pair.id}
-                className="bg-white p-3.5 rounded border border-[#D8D1C7] flex flex-col justify-between group shadow-sm hover:shadow-md transition-all"
+                className="bg-white p-3.5 rounded border border-[#D8D1C7] flex flex-col justify-between group   transition-all"
               >
                 <div>
                   <div className="aspect-square w-full rounded overflow-hidden bg-[#EFEBE4] relative mb-2.5">
@@ -1074,7 +1074,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                       type="button"
                       aria-label="Add to bag"
                       onClick={() => addToCart(pair, 1)}
-                      className="absolute bottom-2 right-2 w-8 h-8 bg-white text-[#1F1D1B] rounded-full shadow-md flex items-center justify-center hover:bg-[#1F1D1B] hover:text-white transition-colors"
+                      className="absolute bottom-2 right-2 w-8 h-8 bg-white text-[#1F1D1B] rounded-full  flex items-center justify-center hover:bg-[#1F1D1B] hover:text-white transition-colors"
                     >
                       <span className="material-symbols-outlined text-[16px]">add</span>
                     </button>
@@ -1106,7 +1106,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       {/* MODAL 1: UPI & QR Code Instant Gateway */}
       {activeGatewayModal === 'upi' && (
         <div className="fixed inset-0 z-50 bg-[#1F1D1B]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-xl shadow-2xl max-w-md w-full p-6 relative animate-in zoom-in-95 duration-200">
+          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none  max-w-md w-full p-6 relative animate-in zoom-in-95 duration-200">
             <button
               type="button"
               onClick={() => setActiveGatewayModal(null)}
@@ -1130,7 +1130,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </p>
 
               {/* Dynamic QR Display */}
-              <div className="w-52 h-52 mx-auto bg-white p-3 rounded-lg border-2 border-[#1F1D1B] shadow-md flex flex-col items-center justify-center relative">
+              <div className="w-52 h-52 mx-auto bg-white p-3 rounded-none border-2 border-[#1F1D1B]  flex flex-col items-center justify-center relative">
                 {/* SVG QR Visual */}
                 <svg className="w-full h-full text-[#1F1D1B]" viewBox="0 0 100 100" fill="currentColor">
                   {/* Outer Frame & Corner Eyes */}
@@ -1206,7 +1206,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleConfirmUpi('Instant QR Scan')}
-                  className="w-full bg-[#1F1D1B] hover:bg-[#600018] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors flex items-center justify-center gap-2"
+                  className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors flex items-center justify-center gap-2"
                 >
                   <span className="material-symbols-outlined text-[16px]">check_circle</span>
                   <span>Simulate Payment Approval</span>
@@ -1223,7 +1223,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       {/* MODAL 2: Credit / Debit Card Gateway */}
       {activeGatewayModal === 'card' && (
         <div className="fixed inset-0 z-50 bg-[#1F1D1B]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-xl shadow-2xl max-w-md w-full p-6 relative animate-in zoom-in-95 duration-200">
+          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none  max-w-md w-full p-6 relative animate-in zoom-in-95 duration-200">
             <button
               type="button"
               onClick={() => setActiveGatewayModal(null)}
@@ -1347,7 +1347,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
               <button
                 type="submit"
-                className="mt-3 w-full bg-[#1F1D1B] hover:bg-[#600018] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors flex items-center justify-center gap-2"
+                className="mt-3 w-full bg-[#1F1D1B] hover:bg-[#383430] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors flex items-center justify-center gap-2"
               >
                 <span>Authorize &amp; Proceed to 3D Secure</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -1360,7 +1360,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       {/* MODAL 3: 3D Secure 2.0 Challenge (OTP Simulation) */}
       {activeGatewayModal === 'card3ds' && (
         <div className="fixed inset-0 z-50 bg-[#1F1D1B]/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 relative border-t-4 border-[#1F1D1B]">
+          <div className="bg-white rounded-none  max-w-md w-full p-6 relative border-t-4 border-[#1F1D1B]">
             <div className="flex items-center justify-between pb-3 border-b border-gray-200 mb-4">
               <div className="flex items-center gap-2">
                 <span className="font-serif font-bold text-lg text-[#1F1D1B]">{cardBankName}</span>
@@ -1402,7 +1402,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  className="flex-1 bg-[#1F1D1B] hover:bg-[#600018] text-white py-2.5 rounded text-xs uppercase tracking-wider font-semibold transition-colors"
+                  className="flex-1 bg-[#1F1D1B] hover:bg-[#383430] text-white py-2.5 rounded text-xs uppercase tracking-wider font-semibold transition-colors"
                 >
                   Verify &amp; Confirm
                 </button>
@@ -1422,7 +1422,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       {/* MODAL 4: Net Banking Simulation */}
       {activeGatewayModal === 'netbanking' && (
         <div className="fixed inset-0 z-50 bg-[#1F1D1B]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-xl shadow-2xl max-w-md w-full p-6 relative">
+          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none  max-w-md w-full p-6 relative">
             <button
               type="button"
               onClick={() => setActiveGatewayModal(null)}
@@ -1467,7 +1467,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             <button
               type="button"
               onClick={handleCompleteNetBanking}
-              className="w-full bg-[#1F1D1B] hover:bg-[#600018] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors"
+              className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors"
             >
               Login to {selectedBank} Net Banking &amp; Pay
             </button>
@@ -1478,7 +1478,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       {/* MODAL 5: Cash on Delivery Mobile OTP Verification */}
       {activeGatewayModal === 'codOtp' && (
         <div className="fixed inset-0 z-50 bg-[#1F1D1B]/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-xl shadow-2xl max-w-md w-full p-6 relative">
+          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none  max-w-md w-full p-6 relative">
             <button
               type="button"
               onClick={() => setActiveGatewayModal(null)}
@@ -1521,7 +1521,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
               <button
                 type="submit"
-                className="mt-2 w-full bg-[#1F1D1B] hover:bg-[#600018] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors"
+                className="mt-2 w-full bg-[#1F1D1B] hover:bg-[#383430] text-white py-3 rounded text-xs uppercase tracking-wider font-semibold shadow transition-colors"
               >
                 Verify &amp; Confirm COD Order
               </button>

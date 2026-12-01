@@ -306,7 +306,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           {/* Left Column: Gallery (7 cols) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             {/* Main Stage */}
-            <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] rounded overflow-hidden group shadow-sm">
+            <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] rounded overflow-hidden group ">
               <img
                 src={galleryViews[activeImageIndex].url}
                 alt={`${product.name} — Handcrafted ${product.material} (${galleryViews[activeImageIndex].label}) by Sajavat Atelier`}
@@ -325,7 +325,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 type="button"
                 onClick={() => setZoomModalOpen(true)}
                 aria-label="Enlarge View"
-                className="absolute bottom-4 right-4 w-10 h-10 bg-[#FFFFFF]/90 hover:bg-white text-[#1F1D1B] rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110"
+                className="absolute bottom-4 right-4 w-10 h-10 bg-[#FFFFFF]/90 hover:bg-white text-[#1F1D1B] rounded-full flex items-center justify-center  transition-transform hover:scale-110"
               >
                 <span className="material-symbols-outlined text-[20px]">zoom_in</span>
               </button>
@@ -529,7 +529,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={handleAddToBag}
-                  className="flex-1 bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] text-xs uppercase tracking-[0.15em] font-semibold h-12 rounded-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                  className="flex-1 bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] text-xs uppercase tracking-[0.15em] font-semibold h-12 rounded-sm flex items-center justify-center gap-2  transition-all"
                 >
                   <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
                   <span>Add to Bag — ₹{(product.price * quantity).toLocaleString('en-IN')}</span>
@@ -701,7 +701,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             {pairedItems.map(pair => (
               <div
                 key={pair.id}
-                className="bg-[#FFFFFF] p-4 rounded border border-[#D8D1C7] flex flex-col justify-between group shadow-sm hover:shadow-md transition-all"
+                className="bg-[#FFFFFF] p-4 rounded border border-[#D8D1C7] flex flex-col justify-between group   transition-all"
               >
                 <div>
                   <div
@@ -797,7 +797,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <button
                 type="button"
                 onClick={() => setReviewModalOpen(true)}
-                className="bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] text-xs uppercase tracking-wider font-semibold px-6 py-2.5 rounded-full transition-all shadow-sm hover:shadow"
+                className="bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] text-xs uppercase tracking-wider font-semibold px-6 py-2.5 rounded-full transition-all  hover:shadow"
               >
                 + Leave Your Review
               </button>
@@ -805,7 +805,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
 
           {/* Review Score Summary Box */}
-          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-sm">
+          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-8 ">
             {/* Overall Rating & Big Stars */}
             <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
               <div>
@@ -852,7 +852,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       <div className="flex-1 h-2 bg-[#E6D7C3] rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
-                            isSelected ? 'bg-[#1F1D1B]' : 'bg-[#D4AF37] group-hover:bg-[#1F1D1B]'
+                            isSelected ? 'bg-[#1F1D1B]' : 'bg-[#FFFFFF] group-hover:bg-[#1F1D1B]'
                           }`}
                           style={{ width: `${pct}%` }}
                         />
@@ -867,7 +867,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </div>
 
             {/* Recommendation Metric */}
-            <div className="flex flex-col items-center lg:items-end text-center lg:text-right p-4 bg-white/70 border border-[#D8D1C7] rounded-xl">
+            <div className="flex flex-col items-center lg:items-end text-center lg:text-right p-4 bg-white/70 border border-[#D8D1C7] rounded-none">
               <div className="flex items-center gap-2 text-emerald-700 font-semibold text-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 98% of Patrons Recommend
@@ -889,7 +889,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
           {/* Inline Review Form (Toggled or Directly Accessible) */}
           {isWritingInline && (
-            <div className="bg-[#FFFFFF] border-2 border-[#9C6B3F]/50 rounded-2xl p-6 sm:p-8 shadow-md relative animate-fadeIn">
+            <div className="bg-[#FFFFFF] border-2 border-[#9C6B3F]/50 rounded-none p-6 sm:p-8  relative animate-fadeIn">
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#D8D1C7]">
                 <div>
                   <span className="text-[10px] uppercase tracking-widest text-[#1F1D1B] font-bold block mb-1">
@@ -941,7 +941,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         );
                       })}
                     </div>
-                    <span className="text-xs font-semibold text-[#1F1D1B] bg-[#FFF5E6] px-3 py-1 rounded-full border border-[#9C6B3F]/30">
+                    <span className="text-xs font-semibold text-[#1F1D1B] bg-[#FAF8F5] px-3 py-1 rounded-full border border-[#9C6B3F]/30">
                       {(hoverRating || reviewRating) === 5 && '★★★★★ 5 — Exceptional Heirloom Quality'}
                       {(hoverRating || reviewRating) === 4 && '★★★★☆ 4 — Very Pleased & Beautiful'}
                       {(hoverRating || reviewRating) === 3 && '★★★☆☆ 3 — Good / Acceptable Craft'}
@@ -963,7 +963,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     value={reviewTitle}
                     onChange={e => setReviewTitle(e.target.value)}
                     placeholder="e.g. The centerpiece of our Diwali celebration / Flawless heavy brass"
-                    className="w-full px-4 py-2.5 bg-white border border-[#D8D1C7] rounded-xl text-xs sm:text-sm text-[#1F1D1B] outline-none focus:border-[#1F1D1B] focus:ring-1 focus:ring-[#1F1D1B]"
+                    className="w-full px-4 py-2.5 bg-white border border-[#D8D1C7] rounded-none text-xs sm:text-sm text-[#1F1D1B] outline-none focus:border-[#1F1D1B] focus:ring-1 focus:ring-[#1F1D1B]"
                   />
                 </div>
 
@@ -979,7 +979,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     value={reviewText}
                     onChange={e => setReviewText(e.target.value)}
                     placeholder="How does it feel in hand? Describe the heft, metalcraft detailing, floral floating balance, or the reaction of festive guests..."
-                    className="w-full px-4 py-3 bg-white border border-[#D8D1C7] rounded-xl text-xs sm:text-sm text-[#1F1D1B] outline-none focus:border-[#1F1D1B] focus:ring-1 focus:ring-[#1F1D1B] resize-y"
+                    className="w-full px-4 py-3 bg-white border border-[#D8D1C7] rounded-none text-xs sm:text-sm text-[#1F1D1B] outline-none focus:border-[#1F1D1B] focus:ring-1 focus:ring-[#1F1D1B] resize-y"
                   />
                 </div>
 
@@ -996,7 +996,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       value={reviewAuthor}
                       onChange={e => setReviewAuthor(e.target.value)}
                       placeholder="e.g. Radhika Sharma"
-                      className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                      className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
                     />
                   </div>
                   <div>
@@ -1010,7 +1010,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       value={reviewCity}
                       onChange={e => setReviewCity(e.target.value)}
                       placeholder="e.g. Bengaluru, Karnataka"
-                      className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                      className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
                     />
                   </div>
                   <div>
@@ -1021,7 +1021,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       id="inline-finish"
                       value={reviewFinish}
                       onChange={e => setReviewFinish(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                      className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
                     >
                       {product.finishes?.map(f => (
                         <option key={f.id} value={f.name}>
@@ -1058,7 +1058,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   <button
                     type="submit"
                     disabled={isSubmittingReview}
-                    className="px-8 py-3 bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] text-xs uppercase tracking-wider font-bold rounded-xl transition-colors shadow-md disabled:opacity-50"
+                    className="px-8 py-3 bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] text-xs uppercase tracking-wider font-bold rounded-none transition-colors  disabled:opacity-50"
                   >
                     {isSubmittingReview ? 'Publishing Review...' : 'Publish Verified Review'}
                   </button>
@@ -1110,7 +1110,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 id="sort-reviews"
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as 'recent' | 'highest' | 'lowest' | 'helpful')}
-                className="bg-white border border-[#D8D1C7] text-[#1F1D1B] rounded-lg px-2.5 py-1 text-xs outline-none focus:border-[#1F1D1B]"
+                className="bg-white border border-[#D8D1C7] text-[#1F1D1B] rounded-none px-2.5 py-1 text-xs outline-none focus:border-[#1F1D1B]"
               >
                 <option value="recent">Most Recent First</option>
                 <option value="highest">Highest Rating (5★ to 1★)</option>
@@ -1122,7 +1122,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
           {/* Reviews List */}
           {filteredAndSortedReviews.length === 0 ? (
-            <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-2xl p-12 text-center text-[#5E5852]">
+            <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none p-12 text-center text-[#5E5852]">
               <p className="font-serif text-lg text-[#1F1D1B] mb-2">No reviews match the selected filter.</p>
               <p className="text-xs mb-4">Be the first to share your thoughts for this star rating!</p>
               <button
@@ -1138,7 +1138,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {filteredAndSortedReviews.map(rev => (
                 <div
                   key={rev.id}
-                  className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 shadow-sm hover:border-[#9C6B3F] transition-all"
+                  className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none p-6 sm:p-7 flex flex-col justify-between gap-4  hover:border-[#9C6B3F] transition-all"
                 >
                   <div className="flex flex-col gap-3">
                     {/* Header: Stars + Date + Verified Badge */}
@@ -1195,7 +1195,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   {/* Footer: Reviewer Info + Helpful Vote */}
                   <div className="flex items-center justify-between pt-4 border-t border-[#D8D1C7] text-xs">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-[#1F1D1B] text-white text-xs font-semibold flex items-center justify-center shrink-0 shadow-sm">
+                      <div className="w-8 h-8 rounded-full bg-[#1F1D1B] text-white text-xs font-semibold flex items-center justify-center shrink-0 ">
                         {rev.author.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'P'}
                       </div>
                       <div className="flex flex-col">
@@ -1284,7 +1284,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <img
             src={galleryViews[activeImageIndex].url}
             alt={product.name}
-            className="max-h-[90vh] max-w-[90vw] object-contain rounded shadow-2xl"
+            className="max-h-[90vh] max-w-[90vw] object-contain rounded "
           />
         </div>
       )}
@@ -1292,7 +1292,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       {/* Review Submission Modal */}
       {reviewModalOpen && (
         <div className="fixed inset-0 z-50 bg-[#1F1D1B]/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative my-8">
+          <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none  max-w-lg w-full p-6 sm:p-8 relative my-8">
             <button
               type="button"
               onClick={() => setReviewModalOpen(false)}
@@ -1361,7 +1361,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   value={reviewTitle}
                   onChange={e => setReviewTitle(e.target.value)}
                   placeholder="e.g. Unbelievable weight and gorgeous glow"
-                  className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                  className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
                 />
               </div>
 
@@ -1377,7 +1377,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   value={reviewText}
                   onChange={e => setReviewText(e.target.value)}
                   placeholder="Describe the craft quality, weight, ceremonial lighting, or gift reaction..."
-                  className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B] resize-none"
+                  className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B] resize-none"
                 />
               </div>
 
@@ -1393,7 +1393,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     value={reviewAuthor}
                     onChange={e => setReviewAuthor(e.target.value)}
                     placeholder="e.g. Radhika Sharma"
-                    className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                    className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
                   />
                 </div>
                 <div>
@@ -1407,7 +1407,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     value={reviewCity}
                     onChange={e => setReviewCity(e.target.value)}
                     placeholder="e.g. Mumbai, MH"
-                    className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                    className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
                   />
                 </div>
               </div>
@@ -1420,7 +1420,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   id="modal-finish"
                   value={reviewFinish}
                   onChange={e => setReviewFinish(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-xl text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                  className="w-full px-3 py-2 bg-white border border-[#D8D1C7] rounded-none text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
                 >
                   {product.finishes?.map(f => (
                     <option key={f.id} value={f.name}>
@@ -1446,7 +1446,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <button
                 type="submit"
                 disabled={isSubmittingReview}
-                className="mt-2 w-full bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] py-3.5 rounded-xl text-xs uppercase tracking-widest font-bold transition-colors shadow-md disabled:opacity-50"
+                className="mt-2 w-full bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] py-3.5 rounded-none text-xs uppercase tracking-widest font-bold transition-colors  disabled:opacity-50"
               >
                 {isSubmittingReview ? 'Publishing Review...' : 'Submit Verified Review'}
               </button>

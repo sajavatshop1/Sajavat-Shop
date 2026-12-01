@@ -157,7 +157,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             </div>
 
             <div className="lg:col-span-4 flex lg:justify-end items-center text-[#5E5852]">
-              <div className="bg-[#FFFFFF] px-4 py-3 rounded border border-[#D8D1C7] flex items-center gap-3 shadow-sm">
+              <div className="bg-[#FFFFFF] px-4 py-3 rounded border border-[#D8D1C7] flex items-center gap-3 ">
                 <span className="material-symbols-outlined text-[#1F1D1B] text-[24px]">
                   workspace_premium
                 </span>
@@ -194,7 +194,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       </section>
 
       {/* 2. Toolbar (Sticky top) */}
-      <section className="w-full bg-[#FFFFFF] px-4 sm:px-6 lg:px-8 py-3.5 shadow-sm sticky top-20 z-30 border-b border-[#D8D1C7]">
+      <section className="w-full bg-[#FFFFFF] px-4 sm:px-6 lg:px-8 py-3.5  sticky top-20 z-30 border-b border-[#D8D1C7]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
             <span className="text-xs text-[#5E5852]">
@@ -466,7 +466,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         type="button"
                         aria-label="Add to Wishlist"
                         onClick={() => toggleWishlist(p.id)}
-                        className="absolute top-2 right-2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-white text-[#5E5852] hover:text-[#1F1D1B] flex items-center justify-center transition-all shadow-sm hover:shadow-md btn-press"
+                        className="absolute top-2 right-2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-white text-[#5E5852] hover:text-[#1F1D1B] flex items-center justify-center transition-all   btn-press"
                       >
                         <span
                           className={`material-symbols-outlined text-[18px] transition-all ${
@@ -483,7 +483,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         <button
                           type="button"
                           onClick={() => addToCart(p, 1)}
-                          className="w-full py-2.5 px-3 bg-[#FFFFFF] text-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-[#FAF8F5] rounded-sm text-xs uppercase tracking-wider font-semibold shadow-md transition-colors flex items-center justify-center gap-1.5 btn-press"
+                          className="w-full py-2.5 px-3 bg-[#FFFFFF] text-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-[#FAF8F5] rounded-sm text-xs uppercase tracking-wider font-semibold  transition-colors flex items-center justify-center gap-1.5 btn-press"
                         >
                           <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
                           <span>Quick Add</span>
@@ -592,14 +592,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-2 gap-4">
-            <div className="aspect-[3/4] bg-[#EFEBE4] rounded overflow-hidden shadow-md">
+            <div className="aspect-[3/4] bg-[#EFEBE4] rounded overflow-hidden ">
               <img
                 className="w-full h-full object-cover"
                 alt="Indian artisan shaping brass"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbGFP8GJzhu5oB77xJBD0M414D3UcHZTQcLySZvBShAXeJrkJbP_vd9a4IdoB-I2j1f90QLNHt7_ThLB-fb63qUI8NQwMNh6df6evIr-Yf5MEo4Ck_Tytnz2bryx67wwJJaAAhfMHiYpj3y5Z_K1g2TDbvaRLwyfwPNP0pUh1MW_y6uugdawSr9AB65t8lEaUGw4ZMCyWWZgNS80m85ypn00WPhBjDHRavmwIPV5wR_2WrHhZDG5apww"
               />
             </div>
-            <div className="aspect-[3/4] bg-[#EFEBE4] rounded overflow-hidden shadow-md mt-6">
+            <div className="aspect-[3/4] bg-[#EFEBE4] rounded overflow-hidden  mt-6">
               <img
                 className="w-full h-full object-cover"
                 alt="Table setting at twilight"

@@ -1,5 +1,4 @@
 import React from 'react';
-import { SajavatLogo } from '../components/SajavatLogo';
 
 interface AboutPageProps {
   setCurrentView: (view: string) => void;
@@ -11,129 +10,126 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onSelectCategory,
 }) => {
   return (
-    <div className="min-h-screen bg-[#FFFFFF] pt-8 pb-24">
-      {/* Brand Hero */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-16">
-        <div className="mb-6 flex justify-center">
-          <SajavatLogo variant="badge" size="lg" showTagline={true} />
-        </div>
-        <span className="text-xs font-semibold tracking-widest uppercase text-[#9C6B3F] mb-3 block">
-          Our Atelier &amp; Lineage
+    <div className="min-h-screen bg-[#FFFFFF] pt-12 pb-20">
+      {/* Minimal Editorial Header */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center mb-16">
+        <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9C6B3F] mb-3 block">
+          Our Story
         </span>
-        <h1 className="font-serif text-3xl sm:text-5xl text-[#1F1D1B] mb-6 leading-tight">
-          Decore For Every Celebration, Handcrafted for Generations
+        <h1 className="font-serif text-3xl sm:text-5xl text-[#1F1D1B] mb-5 leading-tight">
+          Handcrafted Home Décor for Every Celebration
         </h1>
-        <p className="text-[#5E5852] text-lg sm:text-xl font-serif italic max-w-2xl mx-auto leading-relaxed">
-          &ldquo;We believe a home during festivities should smell of pure sandalwood, glow with living candlelight on beaten brass, and welcome guests with timeless warmth.&rdquo;
+        <p className="text-[#5E5852] text-base sm:text-lg font-serif italic max-w-2xl mx-auto leading-relaxed">
+          &ldquo;We believe a home should feel calm in its everyday quiet and radiant when gathered in celebration.&rdquo;
         </p>
       </div>
 
       {/* Main Story Grid */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-16">
-        {/* Story Section 1: The Founders & Moradabad */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-white rounded-3xl border border-[#D8D1C7] p-8 sm:p-12 shadow-sm">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+        {/* Story Section 1 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center border border-[#D8D1C7] p-8 sm:p-10 bg-[#FAF8F5]">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] mb-2 block">
-              Chapter I • The Forgotten Foundry
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9C6B3F] mb-2 block">
+              01 · Brass &amp; Stone Craft
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-4">
-              Restoring Honor to Indian Bell-Metal Craft
+              Grounded in Indian Material Heritage
             </h2>
             <p className="text-sm text-[#5E5852] leading-relaxed mb-4">
-              Sajavat was founded with a singular conviction: to bridge India's master metalcraft guilds directly to contemporary homes. In an era dominated by hollow pressed metals and toxic gold paint, we returned to 400-year-old foundries in Moradabad and Kumbakonam.
+              Sajavat brings together handcrafted brass diyas, carved marble platters, terracotta vessels, and festive accents designed for contemporary Indian homes.
             </p>
             <p className="text-sm text-[#5E5852] leading-relaxed">
-              Every urli, thali, and diya bearing our stamp is cast from heavy virgin brass, chiseled by hand by artisans whose families have practiced the art for five generations, and finished with organic tamarind polishing.
+              Every piece is inspected before dispatch and finished to age gracefully—whether displayed on a living room coffee table, foyer console, or puja altar.
             </p>
           </div>
-          <div className="rounded-2xl overflow-hidden border border-[#D8D1C7] shadow-sm aspect-square bg-[#FFFFFF]">
+          <div className="overflow-hidden border border-[#D8D1C7] aspect-square bg-[#FFFFFF]">
             <img
               src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80"
-              alt="Master craftsman chiseling virgin bell-metal brass in Moradabad atelier"
+              alt="Handcrafted solid brassware and festive home decor by Sajavat"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
         </div>
 
-        {/* Story Section 2: Pure Botanicals */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-white rounded-3xl border border-[#D8D1C7] p-8 sm:p-12 shadow-sm">
-          <div className="order-2 md:order-1 rounded-2xl overflow-hidden border border-[#D8D1C7] shadow-sm aspect-square bg-[#FFFFFF]">
+        {/* Story Section 2 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center border border-[#D8D1C7] p-8 sm:p-10 bg-[#FFFFFF]">
+          <div className="order-2 md:order-1 overflow-hidden border border-[#D8D1C7] aspect-square bg-[#FAF8F5]">
             <img
               src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1200&q=80"
-              alt="Hand-pouring pure botanical soy wax infused with Mysore sandalwood and Kashmiri saffron"
+              alt="Hand-poured soy and beeswax candles by Sajavat"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="order-1 md:order-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] mb-2 block">
-              Chapter II • Pure Air & Flame
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9C6B3F] mb-2 block">
+              02 · Clean Wax &amp; Botanicals
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-4">
-              Zero Paraffin. Zero Lead. True Botanicals.
+              Clean-Burning Soy &amp; Beeswax Candles
             </h2>
             <p className="text-sm text-[#5E5852] leading-relaxed mb-4">
-              Festive evenings should purify the sanctuary, not pollute it. We refuse petroleum-derived paraffin and synthetic fixatives.
+              Our candles are poured using soy wax and pure beeswax with cotton wicks for a clean, low-soot burn suitable for indoor living and dining spaces.
             </p>
             <p className="text-sm text-[#5E5852] leading-relaxed">
-              Our candles are slow-poured in micro-batches using 100% farm-sourced cold-pressed soy wax, unbleached Egyptian cotton wicks, and steam-distilled essential oils from Mysore sandalwood, Kannauj damask rose, and Kashmiri saffron.
+              Fragrances draw from familiar Indian botanicals—sandalwood, gulab, and night-blooming mogra—housed in reusable ceramic and amber glass vessels.
             </p>
           </div>
         </div>
 
         {/* Core Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-3xl border border-[#D8D1C7] p-8 text-center shadow-sm">
-            <div className="w-14 h-14 rounded-full bg-[#FFF5E6] border border-[#9C6B3F] flex items-center justify-center text-2xl mx-auto mb-4">
-              ✨
-            </div>
-            <h3 className="font-serif text-lg text-[#1F1D1B] mb-2">100% Virgin Brass</h3>
+          <div className="border border-[#D8D1C7] p-8 bg-[#FFFFFF]">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#9C6B3F] block mb-2">Materiality</span>
+            <h3 className="font-serif text-lg text-[#1F1D1B] mb-2">Solid Brass, Marble &amp; Soy</h3>
             <p className="text-xs text-[#5E5852] leading-relaxed">
-              Never adulterated with scrap zinc or sheet metals. Heavyweight, heirloom-grade materials that appreciate in sentiment over decades.
+              Honest materials chosen for daily durability and effortless pairing across modern and traditional interiors.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#D8D1C7] p-8 text-center shadow-sm">
-            <div className="w-14 h-14 rounded-full bg-[#FFF5E6] border border-[#9C6B3F] flex items-center justify-center text-2xl mx-auto mb-4">
-              🤝
-            </div>
-            <h3 className="font-serif text-lg text-[#1F1D1B] mb-2">Fair Trade Guilds</h3>
+          <div className="border border-[#D8D1C7] p-8 bg-[#FFFFFF]">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#9C6B3F] block mb-2">Dispatch</span>
+            <h3 className="font-serif text-lg text-[#1F1D1B] mb-2">Pan-India Tracked Delivery</h3>
             <p className="text-xs text-[#5E5852] leading-relaxed">
-              We pay 2.5× above market rates directly to 120+ artisans, funding apprentice workshops to keep indigenous metalcraft alive.
+              Complimentary shipping across India on orders above ₹2,999, packed in protective multi-layer cushioning.
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#D8D1C7] p-8 text-center shadow-sm">
-            <div className="w-14 h-14 rounded-full bg-[#FFF5E6] border border-[#9C6B3F] flex items-center justify-center text-2xl mx-auto mb-4">
-              📦
-            </div>
-            <h3 className="font-serif text-lg text-[#1F1D1B] mb-2">Zero-Breakage Guarantee</h3>
+          <div className="border border-[#D8D1C7] p-8 bg-[#FFFFFF]">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#9C6B3F] block mb-2">Assurance</span>
+            <h3 className="font-serif text-lg text-[#1F1D1B] mb-2">7-Day Transit Support</h3>
             <p className="text-xs text-[#5E5852] leading-relaxed">
-              Each piece travels in custom triple-wall corrugated cushioning with soft velvet protection, insured against all transit damage.
+              Prompt replacement or refund support if any handcrafted piece arrives damaged during transit.
             </p>
           </div>
         </div>
 
-        {/* Call to action */}
-        <div className="bg-gradient-to-r from-[#800020] to-[#500014] rounded-3xl p-10 sm:p-14 text-center text-white shadow-xl">
-          <h2 className="font-serif text-3xl sm:text-4xl mb-4">
-            Bring the Warmth of Sajavat into Your Home
+        {/* Minimal Call to Action */}
+        <div className="bg-[#1F1D1B] p-10 sm:p-12 text-center text-[#FFFFFF]">
+          <h2 className="font-serif text-2xl sm:text-3xl mb-3">
+            Explore the Collection
           </h2>
-          <p className="text-stone-200 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-            Discover our festive catalogue of hand-chiseled urlis, sacred puja diyas, and ceremonial gift hampers.
+          <p className="text-[#FAF8F5]/80 text-xs sm:text-sm max-w-lg mx-auto mb-7 leading-relaxed">
+            Discover brass diyas, scented candles, marble platters, and curated festive gifts.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <button
+              type="button"
               onClick={() => {
                 if (onSelectCategory) onSelectCategory('all');
                 else setCurrentView('shop');
               }}
-              className="px-8 py-3.5 bg-[#D4AF37] text-[#1F1D1B] rounded-full font-semibold text-xs tracking-wider uppercase hover:bg-[#E5C158] transition-all shadow-md"
+              className="px-7 py-3 bg-[#FFFFFF] text-[#1F1D1B] font-semibold text-xs tracking-[0.18em] uppercase hover:bg-[#EFEBE4] transition-colors"
             >
-              Explore Festive Collections
+              Shop All Products
             </button>
             <button
+              type="button"
               onClick={() => setCurrentView('journal')}
-              className="px-8 py-3.5 bg-transparent border border-white/40 text-white rounded-full font-semibold text-xs tracking-wider uppercase hover:bg-white/10 transition-all"
+              className="px-7 py-3 bg-transparent border border-[#FFFFFF]/50 text-[#FFFFFF] font-semibold text-xs tracking-[0.18em] uppercase hover:bg-[#FFFFFF] hover:text-[#1F1D1B] transition-colors"
             >
               Read The Journal
             </button>

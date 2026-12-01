@@ -33,7 +33,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
     <div className="min-h-screen bg-[#FFFFFF] pt-8 pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Celebration Header */}
-        <div className="bg-white rounded-3xl border border-[#D8D1C7] p-8 md:p-12 shadow-sm text-center mb-8 relative overflow-hidden">
+        <div className="bg-white rounded-none border border-[#D8D1C7] p-8 md:p-12  text-center mb-8 relative overflow-hidden">
           {/* Subtle gold ornamentation background */}
           <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#D4AF37] via-[#800020] to-[#D4AF37]" />
           
@@ -83,7 +83,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
         </div>
 
         {/* Live Tracking & Carrier Card */}
-        <div className="bg-white rounded-3xl border border-[#D8D1C7] p-6 sm:p-8 mb-8 shadow-sm">
+        <div className="bg-white rounded-none border border-[#D8D1C7] p-6 sm:p-8 mb-8 ">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#D8D1C7]">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-[#9C6B3F]">
@@ -92,12 +92,12 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
               <h2 className="font-serif text-2xl text-[#1F1D1B]">BlueDart Express Premium Transit</h2>
             </div>
             <div className="flex items-center gap-2">
-              <div className="bg-[#FFFFFF] border border-[#E8DCB8] rounded-xl px-3 py-1.5 font-mono text-xs text-[#1F1D1B]">
+              <div className="bg-[#FFFFFF] border border-[#E8DCB8] rounded-none px-3 py-1.5 font-mono text-xs text-[#1F1D1B]">
                 Waybill: {order.shipping.waybillNumber}
               </div>
               <button
                 onClick={() => copyToClipboard(order.shipping.waybillNumber)}
-                className="p-2 border border-[#E8DCB8] rounded-xl hover:bg-[#FFF5E6] text-[#1F1D1B] transition-colors text-xs"
+                className="p-2 border border-[#E8DCB8] rounded-none hover:bg-[#FAF8F5] text-[#1F1D1B] transition-colors text-xs"
                 title="Copy tracking code"
               >
                 {copiedTracking ? 'Copied!' : 'Copy'}
@@ -114,9 +114,9 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center border-2 mb-3 text-xs font-bold transition-all ${
                       item.completed
-                        ? 'bg-[#1F1D1B] border-[#1F1D1B] text-white shadow-md'
+                        ? 'bg-[#1F1D1B] border-[#1F1D1B] text-white '
                         : item.current
-                        ? 'bg-[#D4AF37] border-[#1F1D1B] text-[#1F1D1B] animate-bounce'
+                        ? 'bg-[#FFFFFF] border-[#1F1D1B] text-[#1F1D1B] animate-bounce'
                         : 'bg-white border-[#E8DCB8] text-[#A89F91]'
                     }`}
                   >
@@ -130,7 +130,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
             </div>
           </div>
 
-          <div className="mt-8 p-4 bg-[#FFFFFF] rounded-2xl border border-[#D8D1C7] flex flex-col sm:flex-row items-center justify-between text-xs text-[#5E5852] gap-3">
+          <div className="mt-8 p-4 bg-[#FFFFFF] rounded-none border border-[#D8D1C7] flex flex-col sm:flex-row items-center justify-between text-xs text-[#5E5852] gap-3">
             <div className="flex items-center gap-2">
               <span className="text-base">📱</span>
               <span>
@@ -144,7 +144,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
         {/* Two-Column: Order Details & Address Summary */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Purchased Items List (2 columns) */}
-          <div className="md:col-span-2 bg-white rounded-3xl border border-[#D8D1C7] p-6 sm:p-8 shadow-sm">
+          <div className="md:col-span-2 bg-white rounded-none border border-[#D8D1C7] p-6 sm:p-8 ">
             <h3 className="font-serif text-xl text-[#1F1D1B] mb-6 pb-4 border-b border-[#D8D1C7]">
               Artisanal Articles Ordered ({order.items.reduce((s, i) => s + i.quantity, 0)})
             </h3>
@@ -155,7 +155,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-2xl border border-[#D8D1C7] bg-[#FFFFFF] flex-shrink-0"
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-none border border-[#D8D1C7] bg-[#FFFFFF] flex-shrink-0"
                   />
                   <div className="flex-1 min-w-0">
                     <h4 className="font-serif text-base text-[#1F1D1B] truncate">{item.name}</h4>
@@ -167,7 +167,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
                     <div className="flex items-center gap-3 mt-1.5">
                       <span className="text-xs text-[#5E5852]">Qty: {item.quantity}</span>
                       {item.giftWrap && (
-                        <span className="text-[11px] px-2 py-0.5 bg-[#FFF5E6] text-[#1F1D1B] rounded-full border border-[#9C6B3F]/30">
+                        <span className="text-[11px] px-2 py-0.5 bg-[#FAF8F5] text-[#1F1D1B] rounded-full border border-[#9C6B3F]/30">
                           Velvet Ribbon Gift Box
                         </span>
                       )}
@@ -221,7 +221,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
           {/* Delivery & Payment details (1 column) */}
           <div className="space-y-6">
             {/* Delivery address */}
-            <div className="bg-white rounded-3xl border border-[#D8D1C7] p-6 shadow-sm">
+            <div className="bg-white rounded-none border border-[#D8D1C7] p-6 ">
               <h3 className="font-serif text-lg text-[#1F1D1B] mb-3 pb-3 border-b border-[#D8D1C7]">
                 Delivery Destination
               </h3>
@@ -239,7 +239,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
             </div>
 
             {/* Payment security seal */}
-            <div className="bg-white rounded-3xl border border-[#D8D1C7] p-6 shadow-sm">
+            <div className="bg-white rounded-none border border-[#D8D1C7] p-6 ">
               <h3 className="font-serif text-lg text-[#1F1D1B] mb-3 pb-3 border-b border-[#D8D1C7]">
                 Payment Verification
               </h3>
@@ -272,7 +272,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
                 </div>
               </div>
 
-              <div className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center gap-2 text-emerald-800 text-xs">
+              <div className="mt-4 p-3 rounded-none bg-emerald-50 border border-emerald-100 flex items-center gap-2 text-emerald-800 text-xs">
                 <span>🛡️</span>
                 <span>256-Bit Encrypted Sajavat Gateway Verification Complete</span>
               </div>
@@ -282,7 +282,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
             <div className="space-y-3">
               <button
                 onClick={handlePrint}
-                className="w-full py-3.5 px-4 bg-white border border-[#9C6B3F] text-[#1F1D1B] rounded-2xl font-semibold text-xs tracking-wider uppercase hover:bg-[#FFF5E6] transition-colors flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-3.5 px-4 bg-white border border-[#9C6B3F] text-[#1F1D1B] rounded-none font-semibold text-xs tracking-wider uppercase hover:bg-[#FAF8F5] transition-colors flex items-center justify-center gap-2 "
               >
                 <span>🖨️</span> Print Official Tax Invoice
               </button>
@@ -291,7 +291,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
                   if (onSelectCategory) onSelectCategory('all');
                   else setCurrentView('shop');
                 }}
-                className="w-full py-3.5 px-4 bg-[#1F1D1B] text-white rounded-2xl font-semibold text-xs tracking-wider uppercase hover:bg-[#600018] transition-colors shadow-md"
+                className="w-full py-3.5 px-4 bg-[#1F1D1B] text-white rounded-none font-semibold text-xs tracking-wider uppercase hover:bg-[#383430] transition-colors "
               >
                 Explore More Festive Collections →
               </button>
@@ -301,7 +301,7 @@ export const OrderConfirmationPage: React.FC<OrderConfirmationPageProps> = ({
 
         {/* Gift Note (if present) */}
         {order.gift.isGift && order.gift.handwrittenNote && (
-          <div className="bg-[#FFF5E6] rounded-3xl border border-[#9C6B3F]/50 p-6 sm:p-8 text-center max-w-2xl mx-auto mb-8 shadow-inner">
+          <div className="bg-[#FAF8F5] rounded-none border border-[#9C6B3F]/50 p-6 sm:p-8 text-center max-w-2xl mx-auto mb-8 ">
             <span className="text-xs uppercase tracking-widest text-[#1F1D1B] font-semibold block mb-2">
               Bespoke Handwritten Calligraphy Message
             </span>

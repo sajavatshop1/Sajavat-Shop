@@ -41,7 +41,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ setCurrentView }) => {
       {/* Slide-out drawer */}
       <aside
         aria-label="Celebration Bag Drawer"
-        className="fixed inset-y-0 right-0 w-full max-w-md bg-[#FFFFFF] shadow-2xl z-50 flex flex-col justify-between border-l border-[#D8D1C7] animate-in slide-in-from-right duration-300"
+        className="fixed inset-y-0 right-0 w-full max-w-md bg-[#FFFFFF]  z-50 flex flex-col justify-between border-l border-[#D8D1C7] animate-in slide-in-from-right duration-300"
       >
         {/* Drawer Header */}
         <div className="p-5 border-b border-[#D8D1C7] flex items-center justify-between">
@@ -106,7 +106,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ setCurrentView }) => {
                   setIsCartOpen(false);
                   setCurrentView('shop');
                 }}
-                className="px-6 py-2.5 bg-[#1F1D1B] text-[#FAF8F5] text-xs uppercase tracking-wider font-semibold hover:bg-[#600018] transition-colors"
+                className="px-6 py-2.5 bg-[#1F1D1B] text-[#FAF8F5] text-xs uppercase tracking-wider font-semibold hover:bg-[#383430] transition-colors"
               >
                 Browse Collections
               </button>
@@ -215,7 +215,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ setCurrentView }) => {
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] py-3.5 px-5 rounded-sm text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2 shadow-sm hover:shadow transition-all btn-press"
+              className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] py-3.5 px-5 rounded-sm text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2  hover:shadow transition-all btn-press"
             >
               <span className="material-symbols-outlined text-[16px]">lock</span>
               <span>Secure Checkout</span>
@@ -230,7 +230,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ setCurrentView }) => {
               </div>
               <div className="flex items-center justify-center gap-2 flex-wrap mb-2">
                 {['UPI', 'Visa', 'MasterCard', 'Net Banking', 'COD'].map(method => (
-                  <span key={method} className="text-[9px] font-bold bg-white border border-[#D8D1C7] text-[#1F1D1B] px-2 py-0.5 rounded shadow-sm">
+                  <span key={method} className="text-[9px] font-bold bg-white border border-[#D8D1C7] text-[#1F1D1B] px-2 py-0.5 rounded ">
                     {method}
                   </span>
                 ))}
