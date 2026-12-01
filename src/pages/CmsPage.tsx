@@ -1263,7 +1263,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   <div>
                     <p className="font-semibold text-stone-900 mb-0.5">Admin Security Verification</p>
                     <p className="text-stone-600">
-                      Use your master recovery key (e.g. <strong className="text-[#8C6B1C]">sajavat@123</strong>) to reset your credentials.
+                      Enter the configured <code className="text-stone-800">ADMIN_RESET_TOKEN</code> from your server environment to reset your credentials.
                     </p>
                   </div>
                 </div>
@@ -1307,21 +1307,15 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     <label className="text-xs uppercase tracking-wider text-stone-700 font-bold">
                       Master Recovery Key *
                     </label>
-                    <button
-                      type="button"
-                      onClick={() => setResetRecoveryKey('sajavat@123')}
-                      className="text-[11px] text-[#8C6B1C] hover:underline font-semibold"
-                    >
-                      Fill default key
-                    </button>
                   </div>
                   <div className="relative">
                     <ShieldCheck className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
-                      type="text"
+                      type="password"
+                      required
                       value={resetRecoveryKey}
                       onChange={(e) => setResetRecoveryKey(e.target.value)}
-                      placeholder="sajavat@123"
+                      placeholder="Enter ADMIN_RESET_TOKEN"
                       className="w-full bg-white border border-stone-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#991B1B] focus:ring-2 focus:ring-[#D4AF37]/30 transition-all shadow-xs"
                     />
                   </div>
@@ -1329,14 +1323,14 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
 
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    New Password (min 6 characters) *
+                    New Password (min 12 characters) *
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type={resetShowPassword ? 'text' : 'password'}
                       required
-                      minLength={6}
+                      minLength={12}
                       value={resetNewPassword}
                       onChange={(e) => setResetNewPassword(e.target.value)}
                       placeholder="••••••••"

@@ -2460,8 +2460,29 @@ export interface SessionRecord {
 
 // In-Memory Secure Admin User Store
 const adminUsersStore: Map<string, AdminUserRecord> = new Map();
-// In-Memory Active Sessions Store
+// Persistent Active Sessions Store (backed by data/sessions.json)
 const activeSessionsStore: Map<string, SessionRecord> = new Map();
+const loginAttemptTracker: Map<string, { count: number; resetAt: number }> = new Map();
+
+function loadSessionsFromFile(): void {
+  const saved = loadJson<SessionRecord[]>('sessions.json', []);
+  const now = Date.now();
+  if (Array.isArray(saved)) {
+    saved.forEach((s) => {
+      if (s && s.token && s.expiresAt > now) {
+        activeSessionsStore.set(s.token, s);
+      }
+    });
+  }
+}
+
+function syncSessionsToFile(): void {
+  const now = Date.now();
+  const active = Array.from(activeSessionsStore.values()).filter((s) => s.expiresAt > now);
+  saveJson('sessions.json', active);
+}
+
+loadSessionsFromFile();
 
 // Helper functions for crypto salted password hashing
 function generateSalt(): string {
@@ -2526,8 +2547,12 @@ if (Array.isArray(loadedUsers) && loadedUsers.length > 0) {
   });
 }
 
-// Ensure at least one master Super Admin exists
-if (!Array.from(adminUsersStore.values()).some(u => u.username === DEFAULT_ADMIN_USERNAME || u.role === 'super_admin')) {
+// Ensure at least one master Super Admin exists and stays synced with .env credentials
+const existingMasterAdmin =
+  adminUsersStore.get('usr-super-admin-01') ||
+  Array.from(adminUsersStore.values()).find(u => u.username === DEFAULT_ADMIN_USERNAME || u.role === 'super_admin');
+
+if (!existingMasterAdmin) {
   if (!DEFAULT_ADMIN_PASSWORD) {
     throw new Error('ADMIN_PASSWORD must be configured before creating the first administrator account.');
   }
@@ -2540,6 +2565,29 @@ if (!Array.from(adminUsersStore.values()).some(u => u.username === DEFAULT_ADMIN
     plainPassword: DEFAULT_ADMIN_PASSWORD
   });
   syncUsersToFile();
+} else if (DEFAULT_ADMIN_PASSWORD) {
+  let changed = false;
+  if (existingMasterAdmin.username !== DEFAULT_ADMIN_USERNAME) {
+    existingMasterAdmin.username = DEFAULT_ADMIN_USERNAME;
+    changed = true;
+  }
+  if (existingMasterAdmin.email !== DEFAULT_ADMIN_EMAIL) {
+    existingMasterAdmin.email = DEFAULT_ADMIN_EMAIL;
+    changed = true;
+  }
+  if (existingMasterAdmin.fullName !== DEFAULT_ADMIN_NAME) {
+    existingMasterAdmin.fullName = DEFAULT_ADMIN_NAME;
+    changed = true;
+  }
+  if (!verifyPassword(DEFAULT_ADMIN_PASSWORD, existingMasterAdmin.passwordSalt, existingMasterAdmin.passwordHash)) {
+    const newSalt = generateSalt();
+    existingMasterAdmin.passwordSalt = newSalt;
+    existingMasterAdmin.passwordHash = hashPassword(DEFAULT_ADMIN_PASSWORD, newSalt);
+    changed = true;
+  }
+  if (changed) {
+    syncUsersToFile();
+  }
 }
 
 
@@ -2822,6 +2870,7 @@ function authenticateAdmin(req: AuthRequest, res: Response, next: () => void) {
 
   if (Date.now() > session.expiresAt) {
     activeSessionsStore.delete(token);
+    syncSessionsToFile();
     return res.status(401).json({ error: 'Session expired. Please sign in again.' });
   }
 
@@ -2851,8 +2900,17 @@ function requireRoles(allowedRoles: AdminRole[]) {
 // AUTHENTICATION & CREDENTIALS ENDPOINTS
 // ==========================================
 
-// 1. Admin Login
+// 1. Admin Login (with brute-force rate limiting)
 app.post('/api/auth/login', (req: Request, res: Response) => {
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const tracker = loginAttemptTracker.get(clientIp);
+  if (tracker && now < tracker.resetAt && tracker.count >= 10) {
+    return res.status(429).json({
+      error: 'Too many failed login attempts. Please wait 15 minutes before trying again.'
+    });
+  }
+
   const { identifier, password } = req.body;
 
   if (!identifier || !password) {
@@ -2869,17 +2927,23 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
     }
   }
 
-  if (!foundUser) {
-    return res.status(401).json({ error: 'Invalid credentials. Please verify your email/username and password.' });
+  if (!foundUser || !verifyPassword(String(password), foundUser.passwordSalt, foundUser.passwordHash)) {
+    const nextCount = tracker && now < tracker.resetAt ? tracker.count + 1 : 1;
+    loginAttemptTracker.set(clientIp, {
+      count: nextCount,
+      resetAt: tracker && now < tracker.resetAt ? tracker.resetAt : now + 15 * 60 * 1000
+    });
+    return res.status(401).json({
+      error: !foundUser
+        ? 'Invalid credentials. Please verify your email/username and password.'
+        : 'Invalid credentials. Password does not match.'
+    });
   }
 
-  if (!verifyPassword(String(password), foundUser.passwordSalt, foundUser.passwordHash)) {
-    return res.status(401).json({ error: 'Invalid credentials. Password does not match.' });
-  }
+  loginAttemptTracker.delete(clientIp);
 
   // Create active session token (valid 24 hours)
   const token = `saj_tok_${crypto.randomBytes(32).toString('hex')}`;
-  const now = Date.now();
   const session: SessionRecord = {
     token,
     userId: foundUser.id,
@@ -2892,6 +2956,7 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
   };
 
   activeSessionsStore.set(token, session);
+  syncSessionsToFile();
   foundUser.lastLogin = new Date().toISOString();
   syncUsersToFile();
 
@@ -2986,6 +3051,7 @@ app.post('/api/auth/logout', authenticateAdmin, (req: AuthRequest, res: Response
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.substring(7).trim();
     activeSessionsStore.delete(token);
+    syncSessionsToFile();
   }
   res.json({ success: true, message: 'Logged out successfully.' });
 });
