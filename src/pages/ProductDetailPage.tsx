@@ -11,6 +11,7 @@ interface ProductDetailPageProps {
   journalArticles?: any[];
   onSelectArticle?: (article: any) => void;
   onReviewsLoaded?: (reviews: Review[]) => void;
+  orderingEnabled?: boolean;
 }
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
@@ -18,7 +19,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   allProducts,
   onSelectProduct,
   setCurrentView,
-  onReviewsLoaded
+  onReviewsLoaded,
+  orderingEnabled = true
 }) => {
   const { addToCart, toggleWishlist, isWishlisted, setIsCartOpen, showToast } = useCart();
 
@@ -552,14 +554,25 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </div>
 
               {/* Instant Checkout with UPI button */}
-              <button
-                type="button"
-                onClick={handleInstantUpi}
-                className="w-full border border-[#1F1D1B]/40 hover:border-[#1F1D1B] bg-[#FFFFFF] text-[#1F1D1B] text-xs uppercase tracking-[0.12em] font-semibold h-11 rounded-sm flex items-center justify-center gap-2 transition-colors hover:bg-[#FAF8F5]"
-              >
-                <span className="material-symbols-outlined text-[18px]">qr_code_2</span>
-                <span>Instant Checkout with UPI</span>
-              </button>
+              {orderingEnabled ? (
+                <button
+                  type="button"
+                  onClick={handleInstantUpi}
+                  className="w-full border border-[#1F1D1B]/40 hover:border-[#1F1D1B] bg-[#FFFFFF] text-[#1F1D1B] text-xs uppercase tracking-[0.12em] font-semibold h-11 rounded-sm flex items-center justify-center gap-2 transition-colors hover:bg-[#FAF8F5]"
+                >
+                  <span className="material-symbols-outlined text-[18px]">qr_code_2</span>
+                  <span>Instant Checkout with UPI</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setCurrentView('contact')}
+                  className="w-full border border-[#1F1D1B]/40 hover:border-[#1F1D1B] bg-[#FFFFFF] text-[#1F1D1B] text-xs uppercase tracking-[0.12em] font-semibold h-11 rounded-sm flex items-center justify-center gap-2 transition-colors hover:bg-[#FAF8F5]"
+                >
+                  <span className="material-symbols-outlined text-[18px]">support_agent</span>
+                  <span>Inquire to Order via Concierge</span>
+                </button>
+              )}
             </div>
 
             {/* Pincode Delivery Estimator */}

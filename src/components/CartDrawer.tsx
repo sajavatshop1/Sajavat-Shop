@@ -4,9 +4,15 @@ import { SajavatLogo } from './SajavatLogo';
 
 interface CartDrawerProps {
   setCurrentView: (view: string) => void;
+  orderingEnabled?: boolean;
+  orderingPausedMessage?: string;
 }
 
-export const CartDrawer: React.FC<CartDrawerProps> = ({ setCurrentView }) => {
+export const CartDrawer: React.FC<CartDrawerProps> = ({
+  setCurrentView,
+  orderingEnabled = true,
+  orderingPausedMessage
+}) => {
   const {
     cart,
     isCartOpen,
@@ -212,15 +218,34 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ setCurrentView }) => {
               Taxes and insured transit packing included. Promotional coupons calculated at checkout.
             </p>
 
-            <button
-              type="button"
-              onClick={handleCheckout}
-              className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] py-3.5 px-5 rounded-sm text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2  hover:shadow transition-all btn-press"
-            >
-              <span className="material-symbols-outlined text-[16px]">lock</span>
-              <span>Secure Checkout</span>
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </button>
+            {orderingEnabled ? (
+              <button
+                type="button"
+                onClick={handleCheckout}
+                className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] py-3.5 px-5 rounded-sm text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2 hover:shadow transition-all btn-press"
+              >
+                <span className="material-symbols-outlined text-[16px]">lock</span>
+                <span>Secure Checkout</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            ) : (
+              <div className="border border-[#D8D1C7] bg-[#FAF8F5] p-3 rounded-sm text-center space-y-2">
+                <p className="text-[11px] font-semibold text-[#1F1D1B]">
+                  {orderingPausedMessage || 'Online ordering is temporarily paused while payment gateway setup is in progress.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsCartOpen(false);
+                    setCurrentView('contact');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] py-2.5 px-4 rounded-sm text-[11px] uppercase tracking-[0.15em] font-semibold transition-all"
+                >
+                  Inquire via Concierge
+                </button>
+              </div>
+            )}
 
             {/* ── Security & Trust Strip ── */}
             <div className="border border-[#D8D1C7] rounded-sm bg-[#FAF8F5] px-3 py-2.5">

@@ -269,6 +269,8 @@ export interface SiteSettings {
   socialWhatsapp: string;
   storeCurrencySymbol: string;
   freeShippingThreshold: number;
+  orderingEnabled?: boolean;
+  orderingPausedMessage?: string;
 }
 
 export interface PageSeoConfig {

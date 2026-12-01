@@ -7,12 +7,16 @@ interface CheckoutPageProps {
   allProducts: Product[];
   onOrderSuccess: (order: Order) => void;
   setCurrentView: (view: string) => void;
+  orderingEnabled?: boolean;
+  orderingPausedMessage?: string;
 }
 
 export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   allProducts,
   onOrderSuccess,
-  setCurrentView
+  setCurrentView,
+  orderingEnabled = true,
+  orderingPausedMessage
 }) => {
   const {
     cart,
@@ -357,6 +361,35 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const pairedSuggestions = allProducts
     .filter(p => ['ghee-phool-wicks', 'kannauj-mogra-mist', 'brass-matchbox-sleeve', 'dhoop-daan-censer'].includes(p.id))
     .slice(0, 4);
+
+  if (!orderingEnabled) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-5">
+        <span className="material-symbols-outlined text-5xl text-[#9C6B3F] block">shopping_bag</span>
+        <h1 className="font-serif text-3xl text-[#1F1D1B]">Online Ordering is Temporarily Paused</h1>
+        <p className="text-sm text-[#5E5852] leading-relaxed">
+          {orderingPausedMessage ||
+            'Online ordering is temporarily paused while we complete payment gateway integration. Reach out via Concierge to place your order.'}
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => setCurrentView('contact')}
+            className="px-6 py-3 bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] text-xs uppercase tracking-[0.15em] font-semibold rounded-sm"
+          >
+            Order via Concierge
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentView('shop')}
+            className="px-6 py-3 border border-[#1F1D1B] text-[#1F1D1B] text-xs uppercase tracking-[0.15em] font-semibold rounded-sm"
+          >
+            Continue Browsing
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col w-full">

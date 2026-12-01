@@ -1634,6 +1634,14 @@ app.post('/api/coupons/validate', (req: Request, res: Response) => {
 
 // 5. Initialize Order & Checkout Session
 app.post('/api/payment/create-order', (req: Request, res: Response) => {
+  if (siteSettings.orderingEnabled === false) {
+    return res.status(403).json({
+      error:
+        siteSettings.orderingPausedMessage ||
+        'Online ordering is temporarily paused while payment gateway integration is in progress.'
+    });
+  }
+
   const { customer, items, shippingSpeed, isGift, giftDetails, couponCode } = req.body;
 
   if (!Array.isArray(items) || items.length === 0 || items.length > 20) {
@@ -3738,6 +3746,8 @@ export interface SiteSettings {
   socialWhatsapp: string;
   storeCurrencySymbol: string;
   freeShippingThreshold: number;
+  orderingEnabled?: boolean;
+  orderingPausedMessage?: string;
 }
 
 let siteSettings: SiteSettings = loadJson<SiteSettings>('settings.json', {
@@ -3759,7 +3769,9 @@ let siteSettings: SiteSettings = loadJson<SiteSettings>('settings.json', {
   socialInstagram: 'https://instagram.com/sajavatatelier',
   socialWhatsapp: 'https://wa.me/919811234567',
   storeCurrencySymbol: '₹',
-  freeShippingThreshold: 2999
+  freeShippingThreshold: 2999,
+  orderingEnabled: false,
+  orderingPausedMessage: 'Online ordering is temporarily paused while we complete payment gateway integration. Please reach out via WhatsApp or Concierge to place an order.'
 });
 if (!fs.existsSync(path.join(DATA_DIR, 'settings.json'))) {
   saveJson('settings.json', siteSettings);

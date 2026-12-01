@@ -613,6 +613,7 @@ function AppContent() {
             journalArticles={journalArticles}
             onSelectArticle={handleSelectArticle}
             onReviewsLoaded={setActiveProductReviews}
+            orderingEnabled={siteSettings?.orderingEnabled !== false}
           />
         )}
 
@@ -621,6 +622,8 @@ function AppContent() {
             allProducts={products}
             onOrderSuccess={handleOrderSuccess}
             setCurrentView={navigateToView}
+            orderingEnabled={siteSettings?.orderingEnabled !== false}
+            orderingPausedMessage={siteSettings?.orderingPausedMessage}
           />
         )}
 
@@ -719,7 +722,11 @@ function AppContent() {
       />
 
       {/* Global Drawers & Modals */}
-      <CartDrawer setCurrentView={navigateToView} />
+      <CartDrawer
+        setCurrentView={navigateToView}
+        orderingEnabled={siteSettings?.orderingEnabled !== false}
+        orderingPausedMessage={siteSettings?.orderingPausedMessage}
+      />
       <WishlistDrawer products={products} onSelectProduct={handleSelectProduct} />
       <SearchModal
         products={products}

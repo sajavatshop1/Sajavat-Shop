@@ -2786,6 +2786,46 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
               </div>
 
               <form onSubmit={handleSaveSettings} className="space-y-6">
+                {/* 0. Online Ordering & Checkout Toggle */}
+                <div className="bg-white border border-[#E8DEC8] rounded-2xl p-6 shadow-sm space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-3">
+                    <div>
+                      <h3 className="font-serif text-lg text-stone-900 font-medium">Online Ordering &amp; Checkout</h3>
+                      <p className="text-xs text-stone-500">
+                        Enable or pause online checkout while payment gateway integration is in progress.
+                      </p>
+                    </div>
+                    <label className="inline-flex items-center gap-2.5 cursor-pointer px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50">
+                      <input
+                        type="checkbox"
+                        checked={siteSettings.orderingEnabled !== false}
+                        onChange={(e) =>
+                          setSiteSettings({ ...siteSettings, orderingEnabled: e.target.checked })
+                        }
+                        className="rounded text-[#991B1B] focus:ring-[#D4AF37]"
+                      />
+                      <span className="text-xs font-bold text-stone-800">
+                        {siteSettings.orderingEnabled !== false ? 'Ordering Enabled' : 'Ordering Paused'}
+                      </span>
+                    </label>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
+                      Message Shown When Ordering Is Paused
+                    </label>
+                    <input
+                      type="text"
+                      value={siteSettings.orderingPausedMessage || ''}
+                      onChange={(e) =>
+                        setSiteSettings({ ...siteSettings, orderingPausedMessage: e.target.value })
+                      }
+                      placeholder="Online ordering is temporarily paused while we complete payment gateway integration..."
+                      className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                    />
+                  </div>
+                </div>
+
                 {/* 1. Announcement Bar Section */}
                 <div className="bg-white border border-[#E8DEC8] rounded-2xl p-6 shadow-sm space-y-4">
                   <div className="flex items-center justify-between border-b border-stone-200 pb-3">
