@@ -231,8 +231,6 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
     }
   }, [isOrderLookupOpen, customerToken]);
 
-  if (!isOrderLookupOpen) return null;
-
   // Handle verified Google Identity Services credential callback
   const handleGoogleCredentialResponse = async (response: { credential?: string }) => {
     if (!response?.credential) {
@@ -289,6 +287,8 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
       console.warn('Google Sign-In render notice:', err);
     }
   }, [isOrderLookupOpen, customer, gsiReady, googleClientId]);
+
+  if (!isOrderLookupOpen) return null;
 
   // Direct single order search fallback
   const handleDirectLookup = async (e: React.FormEvent) => {
