@@ -231,8 +231,24 @@ export interface CmsDashboardMetrics {
   recentOrders: Order[];
 }
 
+export interface HeroSlide {
+  id: string;
+  mediaType: 'image' | 'video';
+  mediaUrl: string;
+  posterUrl?: string;
+  eyebrow?: string;
+  heading: string;
+  italicWord?: string;
+  subtitle: string;
+  primaryBtnText?: string;
+  primaryCategory?: string;
+  secondaryBtnText?: string;
+  secondaryCategory?: string;
+}
+
 export interface SiteSettings {
   announcementText: string;
+  announcementMessages?: string[];
   announcementEnabled: boolean;
   announcementBg: string;
   announcementTextColor: string;
@@ -240,6 +256,8 @@ export interface SiteSettings {
   heroItalicWord: string;
   heroSubtitle: string;
   heroImage: string;
+  heroVideoUrl?: string;
+  heroSlides?: HeroSlide[];
   heroPrimaryBtnText: string;
   heroSecondaryBtnText: string;
   heroAudienceNote: string;

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Product, JournalArticle, SiteSettings } from '../types';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Product, JournalArticle, SiteSettings, HeroSlide } from '../types';
 import { useCart } from '../context/CartContext';
 import { useScrollReveal, useScrollRevealAll } from '../hooks/useScrollReveal';
 
@@ -24,8 +24,102 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { addToCart, toggleWishlist, isWishlisted, showToast } = useCart();
   const [highlightTab, setHighlightTab] = useState<'all' | 'urlis' | 'aromatics' | 'pairs'>('all');
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
+
+  const heroSlides: HeroSlide[] = useMemo(() => {
+    const fallbackSlides: HeroSlide[] = [
+      {
+        id: 'slide-1',
+        mediaType: 'image',
+        mediaUrl:
+          siteSettings?.heroImage ||
+          'https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA',
+        eyebrow: 'Handcrafted Home & Festive Décor',
+        heading: siteSettings?.heroHeading || 'Beautiful Home Décor & Festive Decorations',
+        italicWord: siteSettings?.heroItalicWord || 'for Every Celebration',
+        subtitle:
+          siteSettings?.heroSubtitle ||
+          'Handcrafted brass diyas, botanical soy and beeswax candles, marble platters, and festive accents crafted for modern Indian homes.',
+        primaryBtnText: siteSettings?.heroPrimaryBtnText || 'Shop Now',
+        primaryCategory: 'all',
+        secondaryBtnText: siteSettings?.heroSecondaryBtnText || 'Explore Collections',
+        secondaryCategory: 'diyas-candle-holders'
+      },
+      {
+        id: 'slide-2',
+        mediaType: 'image',
+        mediaUrl: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1920&q=80',
+        eyebrow: 'Clean-Burning Botanicals',
+        heading: 'Soy & Beeswax Candles',
+        italicWord: 'for Quiet Evenings',
+        subtitle:
+          'Hand-poured with cotton wicks and notes of Mysore sandalwood, gulab, and night-blooming mogra.',
+        primaryBtnText: 'Shop Candles',
+        primaryCategory: 'candles-fragrance',
+        secondaryBtnText: 'Explore All',
+        secondaryCategory: 'all'
+      },
+      {
+        id: 'slide-3',
+        mediaType: 'image',
+        mediaUrl: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1920&q=80',
+        eyebrow: 'Marble, Brass & Gifting',
+        heading: 'Elevated Tableware &',
+        italicWord: 'Celebration Gifts',
+        subtitle:
+          'Hand-beaten brass coasters, marble inlay platters, and curated celebration boxes delivered across India.',
+        primaryBtnText: 'Explore Table Décor',
+        primaryCategory: 'table-decor',
+        secondaryBtnText: 'Shop Gift Boxes',
+        secondaryCategory: 'gifts-hampers'
+      }
+    ];
+
+    const baseSlides =
+      siteSettings?.heroSlides && siteSettings.heroSlides.length > 0
+        ? siteSettings.heroSlides
+        : fallbackSlides;
+
+    if (siteSettings?.heroVideoUrl && siteSettings.heroVideoUrl.trim()) {
+      const hasVideo = baseSlides.some(
+        (s) => s.mediaType === 'video' && s.mediaUrl === siteSettings.heroVideoUrl?.trim()
+      );
+      if (!hasVideo) {
+        return [
+          {
+            id: 'hero-video-main',
+            mediaType: 'video',
+            mediaUrl: siteSettings.heroVideoUrl.trim(),
+            posterUrl: siteSettings.heroImage || fallbackSlides[0].mediaUrl,
+            eyebrow: 'Studio Film · Sajavat',
+            heading: siteSettings.heroHeading || 'Beautiful Home Décor & Festive Decorations',
+            italicWord: siteSettings.heroItalicWord || 'for Every Celebration',
+            subtitle:
+              siteSettings.heroSubtitle ||
+              'Handcrafted brass diyas, botanical soy candles, and festive accents.',
+            primaryBtnText: siteSettings.heroPrimaryBtnText || 'Shop Now',
+            primaryCategory: 'all',
+            secondaryBtnText: siteSettings.heroSecondaryBtnText || 'Explore Collections',
+            secondaryCategory: 'diyas-candle-holders'
+          },
+          ...baseSlides
+        ];
+      }
+    }
+    return baseSlides;
+  }, [siteSettings]);
+
+  useEffect(() => {
+    if (isHeroPaused || heroSlides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [isHeroPaused, heroSlides.length]);
+
+  const currentSlide = heroSlides[activeSlide % heroSlides.length] || heroSlides[0];
 
   // Scroll reveal hooks for modern smooth entrance
   const categoriesRef = useScrollReveal<HTMLDivElement>();
@@ -98,74 +192,172 @@ export const HomePage: React.FC<HomePageProps> = ({
   // Handpicked products for "Shop The Look" spotlight
   const spotlightProducts = products.slice(0, 2);
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail) return;
-    showToast('Welcome to Sajavat Circle! Check your inbox for your 10% gift code.');
-    setNewsletterSubscribed(true);
-    setNewsletterEmail('');
-  };
-
   return (
     <div className="flex flex-col w-full bg-[#FFFFFF]">
 
-      {/* ─── 1. FULL-BLEED EDITORIAL HERO BANNER (CASA DECOR STYLE) ─── */}
-      <section className="relative w-full min-h-[500px] lg:min-h-[600px] flex items-end lg:items-center overflow-hidden bg-[#1F1D1B]">
+      {/* ─── 1. HERO CAROUSEL (IMAGE ANIMATION + VIDEO SUPPORT) ─── */}
+      <section
+        className="relative w-full min-h-[500px] lg:min-h-[600px] flex items-end lg:items-center overflow-hidden bg-[#1F1D1B]"
+        onMouseEnter={() => setIsHeroPaused(true)}
+        onMouseLeave={() => setIsHeroPaused(false)}
+        aria-roledescription="carousel"
+        aria-label="Featured Home Decor Collections"
+      >
+        {/* Background Slides (Image with Ken Burns slow-zoom OR Video) */}
         <div className="absolute inset-0 z-0">
-          <img
-            alt="Handcrafted brass diyas, scented candles, and festive home decor by Sajavat"
-            className="w-full h-full object-cover object-center"
-            src={
-              siteSettings?.heroImage ||
-              "https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA"
-            }
-            fetchPriority="high"
-            decoding="sync"
-            width="1920"
-            height="720"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1F1D1B]/85 via-[#1F1D1B]/50 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1F1D1B]/75 via-transparent to-transparent" />
+          {heroSlides.map((slide, idx) => {
+            const isActive = idx === activeSlide % heroSlides.length;
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                }`}
+              >
+                {slide.mediaType === 'video' ? (
+                  <video
+                    src={slide.mediaUrl}
+                    poster={slide.posterUrl || siteSettings?.heroImage}
+                    autoPlay
+                    muted={videoMuted}
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover object-center"
+                  />
+                ) : (
+                  <img
+                    alt={`${slide.heading} ${slide.italicWord || ''}`.trim()}
+                    className={`w-full h-full object-cover object-center ${
+                      isActive ? 'hero-slide-zoom' : ''
+                    }`}
+                    src={slide.mediaUrl}
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                    decoding={idx === 0 ? 'sync' : 'async'}
+                    width="1920"
+                    height="720"
+                  />
+                )}
+              </div>
+            );
+          })}
+          <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#1F1D1B]/85 via-[#1F1D1B]/50 to-transparent" />
+          <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#1F1D1B]/75 via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
-          <div className="max-w-xl text-[#FFFFFF]">
+        {/* Active Slide Editorial Content */}
+        <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+          <div key={currentSlide.id} className="max-w-xl text-[#FFFFFF] animate-fadeIn">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#EFEBE4] border-b border-[#C29B70] pb-1 mb-5">
-              Handcrafted Home &amp; Festive Décor
+              {currentSlide.eyebrow || 'Handcrafted Home & Festive Décor'}
             </span>
 
-            <h1 className="font-serif text-fluid-hero font-normal mb-4 text-[#FFFFFF] tracking-tight">
-              {siteSettings?.heroHeading || 'Beautiful Home Décor & Festive Decorations'}{' '}
-              <span className="italic font-light text-[#EFEBE4] block sm:inline">
-                {siteSettings?.heroItalicWord || 'for Every Celebration'}
-              </span>
-            </h1>
+            {activeSlide === 0 ? (
+              <h1 className="font-serif text-fluid-hero font-normal mb-4 text-[#FFFFFF] tracking-tight">
+                {currentSlide.heading}{' '}
+                {currentSlide.italicWord && (
+                  <span className="italic font-light text-[#EFEBE4] block sm:inline">
+                    {currentSlide.italicWord}
+                  </span>
+                )}
+              </h1>
+            ) : (
+              <h2 className="font-serif text-fluid-hero font-normal mb-4 text-[#FFFFFF] tracking-tight">
+                {currentSlide.heading}{' '}
+                {currentSlide.italicWord && (
+                  <span className="italic font-light text-[#EFEBE4] block sm:inline">
+                    {currentSlide.italicWord}
+                  </span>
+                )}
+              </h2>
+            )}
 
             <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed mb-7 max-w-lg">
-              {siteSettings?.heroSubtitle ||
-                'Handcrafted brass diyas, botanical soy and beeswax candles, marble platters, and festive accents crafted for modern Indian homes.'}
+              {currentSlide.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
-                onClick={() => onSelectCategory('all')}
+                onClick={() => onSelectCategory(currentSlide.primaryCategory || 'all')}
                 className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-[#FFFFFF] text-[#1F1D1B] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#EFEBE4] transition-colors btn-press"
               >
-                <span>{siteSettings?.heroPrimaryBtnText || 'Shop Now'}</span>
+                <span>{currentSlide.primaryBtnText || 'Shop Now'}</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => onSelectCategory('diyas-candle-holders')}
+                onClick={() => onSelectCategory(currentSlide.secondaryCategory || 'diyas-candle-holders')}
                 className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-transparent text-[#FFFFFF] border border-[#FFFFFF]/80 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#FFFFFF] hover:text-[#1F1D1B] transition-colors btn-press"
               >
-                <span>{siteSettings?.heroSecondaryBtnText || 'Explore Collections'}</span>
+                <span>{currentSlide.secondaryBtnText || 'Explore Collections'}</span>
               </button>
             </div>
           </div>
         </div>
+
+        {/* Minimalist Carousel Controls & Slide Indicators */}
+        {heroSlides.length > 1 && (
+          <div className="absolute bottom-5 inset-x-0 z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {heroSlides.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`Go to slide ${idx + 1}: ${s.heading}`}
+                  className={`h-0.5 transition-all duration-300 ${
+                    idx === activeSlide % heroSlides.length
+                      ? 'w-10 bg-[#FFFFFF]'
+                      : 'w-5 bg-[#FFFFFF]/40 hover:bg-[#FFFFFF]/70'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              {currentSlide.mediaType === 'video' && (
+                <button
+                  type="button"
+                  onClick={() => setVideoMuted((m) => !m)}
+                  aria-label={videoMuted ? 'Unmute header video' : 'Mute header video'}
+                  className="w-8 h-8 border border-[#FFFFFF]/40 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#1F1D1B] flex items-center justify-center transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[16px]">
+                    {videoMuted ? 'volume_off' : 'volume_up'}
+                  </span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsHeroPaused((p) => !p)}
+                aria-label={isHeroPaused ? 'Play carousel' : 'Pause carousel'}
+                className="w-8 h-8 border border-[#FFFFFF]/40 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#1F1D1B] flex items-center justify-center transition-colors"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  {isHeroPaused ? 'play_arrow' : 'pause'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+                aria-label="Previous slide"
+                className="w-8 h-8 border border-[#FFFFFF]/40 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#1F1D1B] flex items-center justify-center transition-colors"
+              >
+                <span className="material-symbols-outlined text-[16px]">chevron_left</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSlide((prev) => (prev + 1) % heroSlides.length)}
+                aria-label="Next slide"
+                className="w-8 h-8 border border-[#FFFFFF]/40 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#1F1D1B] flex items-center justify-center transition-colors"
+              >
+                <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ─── 2. SHOP BY CATEGORY GRID (CASA DECOR LIFESTYLE TILES) ─── */}

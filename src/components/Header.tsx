@@ -14,6 +14,28 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
   const [shopMenuOpen, setShopMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [announcementIdx, setAnnouncementIdx] = useState(0);
+
+  const announcementList = React.useMemo(() => {
+    const custom = siteSettings?.announcementMessages?.filter(Boolean);
+    if (custom && custom.length > 0) return custom;
+    const primary =
+      siteSettings?.announcementText ||
+      'Handcrafted Home & Festive Décor · Free Shipping Across India Above ₹2,999';
+    return [
+      primary,
+      'Pan-India Tracked Delivery · Dispatched in 24–48 Hours',
+      '7-Day Transit Damage Protection on Every Order'
+    ];
+  }, [siteSettings?.announcementMessages, siteSettings?.announcementText]);
+
+  useEffect(() => {
+    if (announcementList.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setAnnouncementIdx((prev) => (prev + 1) % announcementList.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [announcementList.length]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
@@ -50,16 +72,38 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
   return (
     <>
-      {/* ── Top Announcement Bar (Casa Decor Style) ── */}
+      {/* ── Top Rotating Announcement Bar ── */}
       {siteSettings?.announcementEnabled !== false && (
         <div
-          className="w-full py-2 px-4 text-center text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em]"
+          className="w-full py-2 px-4 text-center text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] flex items-center justify-center gap-3"
           style={{
             backgroundColor: siteSettings?.announcementBg || '#1F1D1B',
             color: siteSettings?.announcementTextColor || '#FAF8F5'
           }}
         >
-          {siteSettings?.announcementText || 'Handcrafted Home & Festive Décor · Free Shipping Across India Above ₹2,999'}
+          {announcementList.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setAnnouncementIdx((prev) => (prev - 1 + announcementList.length) % announcementList.length)}
+              aria-label="Previous announcement"
+              className="opacity-70 hover:opacity-100 transition-opacity px-1"
+            >
+              ‹
+            </button>
+          )}
+          <span key={announcementIdx} className="animate-fadeIn">
+            {announcementList[announcementIdx % announcementList.length]}
+          </span>
+          {announcementList.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setAnnouncementIdx((prev) => (prev + 1) % announcementList.length)}
+              aria-label="Next announcement"
+              className="opacity-70 hover:opacity-100 transition-opacity px-1"
+            >
+              ›
+            </button>
+          )}
         </div>
       )}
 

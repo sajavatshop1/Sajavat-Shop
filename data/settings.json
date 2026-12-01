@@ -7,6 +7,48 @@
   "heroItalicWord": "Beautiful.",
   "heroSubtitle": "Thoughtfully chosen décor for celebrations, meaningful moments, and everyday living. Handcrafted with reverence for India’s richest artisan traditions.",
   "heroImage": "https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA",
+  "heroVideoUrl": "",
+  "heroSlides": [
+    {
+      "id": "slide-1",
+      "mediaType": "image",
+      "mediaUrl": "https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA",
+      "eyebrow": "Handcrafted Home & Festive Décor",
+      "heading": "Beautiful Home Décor & Festive Decorations",
+      "italicWord": "for Every Celebration",
+      "subtitle": "Thoughtfully chosen décor for celebrations, meaningful moments, and everyday living.",
+      "primaryBtnText": "Shop Now",
+      "primaryCategory": "all",
+      "secondaryBtnText": "Explore Collections",
+      "secondaryCategory": "diyas-candle-holders"
+    },
+    {
+      "id": "slide-2",
+      "mediaType": "image",
+      "mediaUrl": "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1920&q=80",
+      "eyebrow": "Clean-Burning Botanicals",
+      "heading": "Soy & Beeswax Candles",
+      "italicWord": "for Quiet Evenings",
+      "subtitle": "Hand-poured with cotton wicks and notes of Mysore sandalwood, gulab, and night-blooming mogra.",
+      "primaryBtnText": "Shop Candles",
+      "primaryCategory": "candles-fragrance",
+      "secondaryBtnText": "Candle Guide",
+      "secondaryCategory": "all"
+    },
+    {
+      "id": "slide-3",
+      "mediaType": "image",
+      "mediaUrl": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1920&q=80",
+      "eyebrow": "Marble, Brass & Gifting",
+      "heading": "Elevated Tableware &",
+      "italicWord": "Celebration Gifts",
+      "subtitle": "Hand-beaten brass coasters, marble inlay platters, and curated celebration boxes delivered across India.",
+      "primaryBtnText": "Explore Table Décor",
+      "primaryCategory": "table-decor",
+      "secondaryBtnText": "Shop Gift Boxes",
+      "secondaryCategory": "gifts-hampers"
+    }
+  ],
   "heroPrimaryBtnText": "Shop the Collection",
   "heroSecondaryBtnText": "Explore Festive Décor",
   "heroAudienceNote": "Loved by over 18,500+ homes across India & abroad.",

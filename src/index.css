@@ -126,6 +126,17 @@
   animation: shimmer 1.6s ease-in-out infinite;
 }
 
+/* ─── Hero Carousel Ken Burns & Crossfade Image Animations ─── */
+@keyframes kenBurnsSlow {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.07) translate3d(-0.5%, -0.5%, 0); }
+}
+
+.hero-slide-zoom {
+  animation: kenBurnsSlow 11s ease-out forwards;
+  will-change: transform;
+}
+
 /* ─── Scroll-reveal utility ─── */
 .reveal {
   opacity: 0;

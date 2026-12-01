@@ -2704,6 +2704,123 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       </div>
                     </div>
 
+                    <div className="md:col-span-2">
+                      <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
+                        Header / Hero Video URL (Optional .mp4 / .webm)
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://.../hero-film.mp4 (leave blank for image carousel)"
+                        value={siteSettings.heroVideoUrl || ''}
+                        onChange={(e) =>
+                          setSiteSettings({ ...siteSettings, heroVideoUrl: e.target.value })
+                        }
+                        className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2 border-t border-stone-200 pt-4">
+                      <div className="flex items-center justify-between mb-3">
+                        <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold">
+                          Hero Carousel Slides ({(siteSettings.heroSlides || []).length})
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextSlides = [
+                              ...(siteSettings.heroSlides || []),
+                              {
+                                id: `slide-${Date.now()}`,
+                                mediaType: 'image' as const,
+                                mediaUrl: siteSettings.heroImage || '',
+                                eyebrow: 'New Collection',
+                                heading: 'Handcrafted Home Décor',
+                                italicWord: 'for Every Space',
+                                subtitle: 'Explore timeless brass, marble, and botanical candles.',
+                                primaryBtnText: 'Shop Now',
+                                primaryCategory: 'all'
+                              }
+                            ];
+                            setSiteSettings({ ...siteSettings, heroSlides: nextSlides });
+                          }}
+                          className="px-3 py-1.5 bg-stone-900 text-white text-[10px] uppercase tracking-wider font-semibold rounded-lg hover:bg-stone-700"
+                        >
+                          + Add Slide
+                        </button>
+                      </div>
+
+                      <div className="space-y-3">
+                        {(siteSettings.heroSlides || []).map((slide, idx) => (
+                          <div key={slide.id} className="p-3 bg-stone-50 border border-stone-200 rounded-xl space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold text-stone-700 uppercase tracking-wider">
+                                Slide {idx + 1}
+                              </span>
+                              <div className="flex items-center gap-2">
+                                <select
+                                  value={slide.mediaType}
+                                  onChange={(e) => {
+                                    const next = [...(siteSettings.heroSlides || [])];
+                                    next[idx] = { ...slide, mediaType: e.target.value as 'image' | 'video' };
+                                    setSiteSettings({ ...siteSettings, heroSlides: next });
+                                  }}
+                                  className="bg-white border border-stone-300 rounded px-2 py-1 text-[11px]"
+                                >
+                                  <option value="image">Image (Animated)</option>
+                                  <option value="video">Video (.mp4 / .webm)</option>
+                                </select>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const next = (siteSettings.heroSlides || []).filter((_, i) => i !== idx);
+                                    setSiteSettings({ ...siteSettings, heroSlides: next });
+                                  }}
+                                  className="text-[11px] text-red-700 hover:underline font-medium"
+                                >
+                                  Remove
+                                </button>
+                              </div>
+                            </div>
+                            <input
+                              type="url"
+                              placeholder={slide.mediaType === 'video' ? 'Video URL (.mp4)' : 'Image URL'}
+                              value={slide.mediaUrl}
+                              onChange={(e) => {
+                                const next = [...(siteSettings.heroSlides || [])];
+                                next[idx] = { ...slide, mediaUrl: e.target.value };
+                                setSiteSettings({ ...siteSettings, heroSlides: next });
+                              }}
+                              className="w-full bg-white border border-stone-300 rounded px-3 py-1.5 text-xs"
+                            />
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              <input
+                                type="text"
+                                placeholder="Heading"
+                                value={slide.heading}
+                                onChange={(e) => {
+                                  const next = [...(siteSettings.heroSlides || [])];
+                                  next[idx] = { ...slide, heading: e.target.value };
+                                  setSiteSettings({ ...siteSettings, heroSlides: next });
+                                }}
+                                className="bg-white border border-stone-300 rounded px-3 py-1.5 text-xs"
+                              />
+                              <input
+                                type="text"
+                                placeholder="Subtitle"
+                                value={slide.subtitle}
+                                onChange={(e) => {
+                                  const next = [...(siteSettings.heroSlides || [])];
+                                  next[idx] = { ...slide, subtitle: e.target.value };
+                                  setSiteSettings({ ...siteSettings, heroSlides: next });
+                                }}
+                                className="bg-white border border-stone-300 rounded px-3 py-1.5 text-xs"
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
                     <div>
                       <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
                         Primary CTA Button Text
