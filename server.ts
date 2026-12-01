@@ -4,6 +4,11 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import crypto from 'crypto';
 import fs from 'fs';
+import {
+  createClient as createSupabasePublic,
+  createAdminClient as createSupabaseAdmin,
+  getSupabaseStatus
+} from './utils/supabase/server';
 
 dotenv.config();
 
@@ -1212,6 +1217,127 @@ app.get('/site.webmanifest', (_req: Request, res: Response) => {
   res.setHeader('Content-Type', 'application/manifest+json');
   res.setHeader('Cache-Control', 'public, max-age=86400');
   res.json(manifest);
+});
+
+// ==========================================
+// SUPABASE HEALTH & STARTUP HYDRATION
+// ==========================================
+async function hydrateFromSupabase(): Promise<void> {
+  const status = getSupabaseStatus();
+  if (!status.configured) return;
+
+  try {
+    const supabase = createSupabaseAdmin() || createSupabasePublic();
+
+    const { data: prodRows, error: prodErr } = await supabase.from('products').select('*');
+    if (!prodErr && Array.isArray(prodRows) && prodRows.length > 0) {
+      products.splice(
+        0,
+        products.length,
+        ...prodRows.map((row: any) => ({
+          id: row.id,
+          name: row.name,
+          sku: row.sku,
+          category: row.category,
+          categoryLabel: row.category_label,
+          price: row.price,
+          originalPrice: row.original_price ?? undefined,
+          material: row.material,
+          craftHeritage: row.craft_heritage,
+          weight: row.weight,
+          dimensions: row.dimensions,
+          stock: row.stock,
+          featured: row.featured,
+          bestseller: row.bestseller,
+          highlightCategory: row.highlight_category ?? undefined,
+          rating: Number(row.rating),
+          reviewsCount: row.reviews_count,
+          images: row.images || {},
+          description: row.description,
+          specifications: row.specifications || [],
+          pairings: row.pairings || [],
+          finishes: row.finishes || []
+        }))
+      );
+      console.log(`[Supabase] Hydrated ${products.length} products from Postgres.`);
+    }
+
+    const { data: artRows, error: artErr } = await supabase.from('journal_articles').select('*');
+    if (!artErr && Array.isArray(artRows) && artRows.length > 0) {
+      journalArticles.splice(
+        0,
+        journalArticles.length,
+        ...artRows.map((a: any) => ({
+          id: a.id,
+          title: a.title,
+          subtitle: a.subtitle,
+          slug: a.slug,
+          category: a.category,
+          categoryLabel: a.category_label,
+          readTime: a.read_time,
+          author: a.author,
+          authorTitle: a.author_title,
+          authorBio: a.author_bio,
+          date: a.date_label,
+          publishedIsoDate: a.published_iso_date,
+          modifiedIsoDate: a.modified_iso_date,
+          image: a.image,
+          imageAlt: a.image_alt || a.title,
+          essayNumber: a.essay_number || '',
+          leadExcerpt: a.lead_excerpt,
+          keyTakeaways: a.key_takeaways || [],
+          content: a.content || [],
+          tags: a.tags || [],
+          featuredProductIds: a.featured_product_ids || [],
+          faqs: a.faqs || []
+        }))
+      );
+      console.log(`[Supabase] Hydrated ${journalArticles.length} journal articles from Postgres.`);
+    }
+
+    const { data: settingsRow } = await supabase
+      .from('site_settings')
+      .select('data')
+      .eq('id', 'default')
+      .maybeSingle();
+    if (settingsRow?.data && typeof settingsRow.data === 'object') {
+      siteSettings = { ...siteSettings, ...(settingsRow.data as Record<string, any>) };
+    }
+
+    const { data: seoRow } = await supabase
+      .from('seo_config')
+      .select('data')
+      .eq('id', 'default')
+      .maybeSingle();
+    if (seoRow?.data && typeof seoRow.data === 'object') {
+      fullSeoData = { ...fullSeoData, ...(seoRow.data as Record<string, any>) };
+    }
+  } catch (err) {
+    console.warn('[Supabase] Hydration skipped (using local JSON fallback):', (err as Error).message);
+  }
+}
+
+app.get('/api/supabase/health', async (_req: Request, res: Response) => {
+  const status = getSupabaseStatus();
+  if (!status.configured) {
+    return res.status(503).json({ connected: false, ...status, error: 'Supabase env vars missing' });
+  }
+  try {
+    const supabase = createSupabasePublic();
+    const { count, error } = await supabase.from('products').select('id', { count: 'exact', head: true });
+    if (error) {
+      return res.json({
+        connected: true,
+        schemaReady: false,
+        ...status,
+        message: 'Connected to Supabase, but public.products table is not created yet. Run the SQL migration.',
+        error: error.message
+      });
+    }
+    return res.json({ connected: true, schemaReady: true, productsCount: count ?? 0, ...status });
+  } catch (err) {
+    return res.status(500).json({ connected: false, ...status, error: (err as Error).message });
+  }
 });
 
 // ==========================================
@@ -4301,6 +4427,8 @@ function injectRouteSeoIntoHtml(html: string, req: Request): string {
 }
 
 async function startServer() {
+  await hydrateFromSupabase();
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
