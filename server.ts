@@ -8,7 +8,7 @@ import {
   createClient as createSupabasePublic,
   createAdminClient as createSupabaseAdmin,
   getSupabaseStatus
-} from './utils/supabase/server';
+} from './utils/supabase/server.js';
 
 dotenv.config();
 
@@ -51,6 +51,8 @@ function loadJson<T>(filename: string, fallback: T): T {
 }
 
 function syncTableToSupabase(filename: string, data: unknown): void {
+  const status = getSupabaseStatus();
+  if (!status.configured && !status.hasServiceRole) return;
   const admin = createSupabaseAdmin();
   const client = admin || (filename === 'inquiries.json' ? createSupabasePublic() : null);
   if (!client) return;
