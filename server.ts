@@ -226,11 +226,11 @@ app.use((req: Request, res: Response, next) => {
     'Content-Security-Policy',
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://accounts.google.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://accounts.google.com https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https: http:",
-      "connect-src 'self' https://accounts.google.com https://api.razorpay.com wss:",
+      "connect-src 'self' https://accounts.google.com https://www.googletagmanager.com https://www.google-analytics.com https://api.razorpay.com wss:",
       "frame-src 'self' https://accounts.google.com https://api.razorpay.com",
       "object-src 'none'",
       "base-uri 'self'",
