@@ -961,8 +961,8 @@ const SEED_PRODUCTS: Product[] = [
   }
 ];
 
-// Load persisted products from data/products.json
-let products: Product[] = loadJson<Product[]>('products.json', SEED_PRODUCTS);
+// Load persisted products from data/products.json (empty by default if missing)
+let products: Product[] = loadJson<Product[]>('products.json', []);
 if (!fs.existsSync(path.join(DATA_DIR, 'products.json'))) {
   saveJson('products.json', products);
 }
@@ -1365,12 +1365,15 @@ async function hydrateFromSupabase(): Promise<void> {
           reviewsCount: row.reviews_count,
           images: row.images || {},
           description: row.description,
-          specifications: row.specifications || [],
+          specifications: row.specifications || {},
           pairings: row.pairings || [],
           finishes: row.finishes || []
         }))
       );
       console.log(`[Supabase] Hydrated ${products.length} products from Postgres.`);
+    } else if (!prodErr && Array.isArray(prodRows) && prodRows.length === 0 && products.length > 0 && createSupabaseAdmin()) {
+      await syncTableToSupabase('products.json', products);
+      console.log(`[Supabase] Seeded ${products.length} products into Postgres.`);
     }
 
     const { data: artRows, error: artErr } = await supabase.from('journal_articles').select('*');
