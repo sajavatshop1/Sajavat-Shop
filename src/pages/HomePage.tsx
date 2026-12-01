@@ -109,132 +109,114 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="flex flex-col w-full bg-[#FFFFFF]">
 
-      {/* ─── 1. ARCHITECTURAL SPLIT HERO SECTION (NOMU-INSPIRED MINIMAL LUXURY) ─── */}
-      <section className="w-full bg-[#FFFFFF] border-b border-[#D8D6D0]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-6 flex flex-col justify-center px-4 sm:px-8 lg:px-12 py-12 lg:py-20 bg-[#FFFFFF]">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F6F5F1] border border-[#D8D6D0] w-fit mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1B4332]" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1B4332]">
-                Artisanal Home &amp; Festive Edit
-              </span>
-            </div>
+      {/* ─── 1. FULL-BLEED EDITORIAL HERO BANNER (CASA DECOR STYLE) ─── */}
+      <section className="relative w-full min-h-[500px] lg:min-h-[600px] flex items-end lg:items-center overflow-hidden bg-[#1F1D1B]">
+        <div className="absolute inset-0 z-0">
+          <img
+            alt="Handcrafted brass diyas, scented candles, and festive home decor by Sajavat"
+            className="w-full h-full object-cover object-center"
+            src={
+              siteSettings?.heroImage ||
+              "https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA"
+            }
+            fetchPriority="high"
+            decoding="sync"
+            width="1920"
+            height="720"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1F1D1B]/85 via-[#1F1D1B]/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1F1D1B]/75 via-transparent to-transparent" />
+        </div>
 
-            <h1 className="font-serif text-fluid-hero font-normal mb-5 text-[#141413] tracking-tight">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+          <div className="max-w-xl text-[#FFFFFF]">
+            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#EFEBE4] border-b border-[#C29B70] pb-1 mb-5">
+              Handcrafted Home &amp; Festive Décor
+            </span>
+
+            <h1 className="font-serif text-fluid-hero font-normal mb-4 text-[#FFFFFF] tracking-tight">
               {siteSettings?.heroHeading || 'Beautiful Home Décor & Festive Decorations'}{' '}
-              <span className="italic font-light text-[#1B4332] block sm:inline">
+              <span className="italic font-light text-[#EFEBE4] block sm:inline">
                 {siteSettings?.heroItalicWord || 'for Every Celebration'}
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#595954] leading-relaxed mb-7 max-w-lg">
+            <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed mb-7 max-w-lg">
               {siteSettings?.heroSubtitle ||
-                'Handcrafted solid brass diyas, botanical soy and beeswax candles, marble platters, and festive accents crafted for modern Indian homes.'}
+                'Handcrafted brass diyas, botanical soy and beeswax candles, marble platters, and festive accents crafted for modern Indian homes.'}
             </p>
 
-            {/* 3 Quick Trust Highlights */}
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[#141413] mb-8">
-              <span className="flex items-center gap-1.5 bg-[#F6F5F1] px-3 py-1.5 border border-[#D8D6D0]">
-                <span className="material-symbols-outlined text-[15px] text-[#1B4332]">verified</span>
-                Solid Brass &amp; Marble
-              </span>
-              <span className="flex items-center gap-1.5 bg-[#F6F5F1] px-3 py-1.5 border border-[#D8D6D0]">
-                <span className="material-symbols-outlined text-[15px] text-[#1B4332]">local_shipping</span>
-                Free Shipping &gt; ₹2,999
-              </span>
-              <span className="flex items-center gap-1.5 bg-[#F6F5F1] px-3 py-1.5 border border-[#D8D6D0]">
-                <span className="material-symbols-outlined text-[15px] text-[#1B4332]">bolt</span>
-                24–48h Dispatch
-              </span>
-            </div>
-
-            {/* Dual High-Contrast Architectural CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={() => onSelectCategory('all')}
-                className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-[#1B4332] text-[#FFFFFF] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#2D6A4F] transition-colors btn-press"
+                className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-[#FFFFFF] text-[#1F1D1B] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#EFEBE4] transition-colors btn-press"
               >
-                <span>{siteSettings?.heroPrimaryBtnText || 'Shop All Products'}</span>
+                <span>{siteSettings?.heroPrimaryBtnText || 'Shop Now'}</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onSelectCategory('diyas-candle-holders')}
-                className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-transparent text-[#141413] border border-[#141413] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#141413] hover:text-[#FFFFFF] transition-colors btn-press"
+                className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-transparent text-[#FFFFFF] border border-[#FFFFFF]/80 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#FFFFFF] hover:text-[#1F1D1B] transition-colors btn-press"
               >
-                <span>{siteSettings?.heroSecondaryBtnText || 'Explore Brass Diyas'}</span>
+                <span>{siteSettings?.heroSecondaryBtnText || 'Explore Collections'}</span>
               </button>
             </div>
-
-            <div className="mt-8 pt-4 border-t border-[#D8D6D0] flex flex-wrap items-center gap-3">
-              <span className="text-xs text-[#595954] tracking-wide">
-                Tracked Pan-India Delivery · 7-Day Transit Damage Protection
-              </span>
-            </div>
-          </div>
-
-          {/* Right Editorial Photography Stage */}
-          <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-[580px] bg-[#F6F5F1] border-t lg:border-t-0 lg:border-l border-[#D8D6D0] overflow-hidden">
-            <img
-              alt="Handcrafted brass diyas, scented candles, and festive home decor by Sajavat"
-              className="w-full h-full object-cover object-center"
-              src={
-                siteSettings?.heroImage ||
-                "https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA"
-              }
-              fetchPriority="high"
-              decoding="sync"
-              width="1200"
-              height="900"
-            />
           </div>
         </div>
       </section>
 
-      {/* ─── 2. VISUAL "SHOP BY CATEGORY" AVATAR BAR ─── */}
-      <section className="w-full bg-[#FFFFFF] border-b border-[#D8D6D0] py-6" id="quick-categories">
+      {/* ─── 2. SHOP BY CATEGORY GRID (CASA DECOR LIFESTYLE TILES) ─── */}
+      <section className="w-full bg-[#FAF8F5] border-b border-[#D8D1C7] py-10 sm:py-12" id="quick-categories">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1B4332]">
-              Shop By Category
-            </span>
+          <div className="flex items-end justify-between mb-6">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9C6B3F] block mb-1">
+                Curated Departments
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
+                Shop By Category
+              </h2>
+            </div>
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className="text-xs font-semibold text-[#1B4332] hover:underline uppercase tracking-wider flex items-center gap-1"
+              className="text-xs font-semibold text-[#1F1D1B] hover:text-[#9C6B3F] uppercase tracking-wider flex items-center gap-1 border-b border-[#1F1D1B] pb-0.5 transition-colors"
             >
               <span>View All</span>
               <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
             </button>
           </div>
 
-          {/* Horizontal circular category navigation */}
-          <div className="flex items-center gap-4 sm:gap-6 overflow-x-auto pb-2 scrollbar-none">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {categoryTiles.map(cat => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
-                className="group flex flex-col items-center gap-2 shrink-0 cursor-pointer focus:outline-none"
+                className="group flex flex-col text-left bg-[#FFFFFF] border border-[#D8D1C7] hover:border-[#1F1D1B] transition-colors overflow-hidden cursor-pointer focus:outline-none"
               >
-                <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[#9A7B4F]/40 group-hover:border-[#1B4332] group-hover:scale-105 transition-all duration-300 shadow-sm">
+                <div className="relative w-full aspect-square bg-[#EFEBE4] overflow-hidden">
                   <img
                     alt={cat.title}
                     src={cat.image}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    width="80"
-                    height="80"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    width="300"
+                    height="300"
                   />
-                  <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                 </div>
-                <span className="text-xs font-semibold text-[#141413] group-hover:text-[#1B4332] transition-colors text-center max-w-[90px] leading-tight">
-                  {cat.title}
-                </span>
+                <div className="p-3 flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[#1F1D1B] group-hover:text-[#9C6B3F] transition-colors leading-snug">
+                    {cat.title}
+                  </span>
+                  <span className="material-symbols-outlined text-[14px] text-[#5E5852] group-hover:translate-x-0.5 transition-transform">
+                    chevron_right
+                  </span>
+                </div>
               </button>
             ))}
           </div>
@@ -250,10 +232,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 reveal"
           >
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1B4332] block mb-1">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
                 Curated Bestsellers
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1B4332]">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1F1D1B]">
                 Trending Across India
               </h2>
             </div>
@@ -272,8 +254,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setHighlightTab(tab.id as any)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap ${
                     highlightTab === tab.id
-                      ? 'bg-[#1B4332] text-[#F6F5F1] shadow-sm'
-                      : 'bg-[#F6F5F1] text-[#595954] hover:bg-[#ECEAE3]'
+                      ? 'bg-[#1F1D1B] text-[#FAF8F5] shadow-sm'
+                      : 'bg-[#FAF8F5] text-[#5E5852] hover:bg-[#EFEBE4]'
                   }`}
                 >
                   {tab.label}
@@ -282,15 +264,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          {/* 6-Product Modern Grid */}
-          <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6">
+          {/* Trending Product Grid (Casa Decor 4-Column Desktop Showcase) */}
+          <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {highlightProducts.map(p => (
               <div
                 key={p.id}
-                className="group flex flex-col bg-white rounded-sm border border-[#D8D6D0] card-lift overflow-hidden shadow-xs"
+                className="group flex flex-col bg-white rounded-sm border border-[#D8D1C7] card-lift overflow-hidden shadow-xs"
               >
                 {/* Product Image Box */}
-                <div className="relative w-full aspect-[4/5] bg-[#ECEAE3] overflow-hidden img-zoom">
+                <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden img-zoom">
                   <img
                     alt={p.name}
                     src={p.images.main}
@@ -305,7 +287,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {/* Discount / Bestseller Badge */}
                   <div className="absolute top-2 left-2 flex flex-col gap-1">
                     {p.originalPrice && p.originalPrice > p.price && (
-                      <span className="bg-[#1B4332] text-[#F6F5F1] text-[10px] font-bold px-2 py-0.5 rounded-xs tracking-wider uppercase shadow-xs">
+                      <span className="bg-[#1F1D1B] text-[#FAF8F5] text-[10px] font-bold px-2 py-0.5 rounded-xs tracking-wider uppercase shadow-xs">
                         {Math.round((1 - p.price / p.originalPrice) * 100)}% OFF
                       </span>
                     )}
@@ -321,7 +303,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     type="button"
                     aria-label="Save to Wishlist"
                     onClick={() => toggleWishlist(p.id)}
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-[#595954] hover:text-[#1B4332] transition-colors shadow-xs btn-press"
+                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-[#5E5852] hover:text-[#1F1D1B] transition-colors shadow-xs btn-press"
                   >
                     <span
                       className={`material-symbols-outlined text-[17px] ${
@@ -338,7 +320,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <button
                       type="button"
                       onClick={() => addToCart(p, 1)}
-                      className="w-full py-2 bg-[#1B4332] hover:bg-[#600018] text-[#F6F5F1] text-xs font-semibold uppercase tracking-wider shadow-md transition-colors btn-press flex items-center justify-center gap-1.5"
+                      className="w-full py-2 bg-[#1F1D1B] hover:bg-[#600018] text-[#FAF8F5] text-xs font-semibold uppercase tracking-wider shadow-md transition-colors btn-press flex items-center justify-center gap-1.5"
                     >
                       <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
                       <span>Quick Add</span>
@@ -348,26 +330,26 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 {/* Product Meta */}
                 <div className="p-3 sm:p-4 flex flex-col flex-1">
-                  <div className="flex items-center justify-between text-[11px] text-[#595954] mb-1">
+                  <div className="flex items-center justify-between text-[11px] text-[#5E5852] mb-1">
                     <span className="font-medium uppercase tracking-wider">{p.material}</span>
-                    <span className="flex items-center text-[#9A7B4F] font-bold text-xs">
-                      ★ {p.rating.toFixed(1)} <span className="text-[#595954] text-[10px] font-normal ml-0.5">({p.reviewsCount})</span>
+                    <span className="flex items-center text-[#9C6B3F] font-bold text-xs">
+                      ★ {p.rating.toFixed(1)} <span className="text-[#5E5852] text-[10px] font-normal ml-0.5">({p.reviewsCount})</span>
                     </span>
                   </div>
 
                   <h3
                     onClick={() => onSelectProduct(p)}
-                    className="font-serif text-sm sm:text-base text-[#141413] hover:text-[#1B4332] font-normal mb-2 line-clamp-1 cursor-pointer transition-colors"
+                    className="font-serif text-sm sm:text-base text-[#1F1D1B] hover:text-[#1F1D1B] font-normal mb-2 line-clamp-1 cursor-pointer transition-colors"
                   >
                     {p.name}
                   </h3>
 
                   <div className="flex items-baseline gap-2 mt-auto pt-1">
-                    <span className="text-base font-bold text-[#1B4332]">
+                    <span className="text-base font-bold text-[#1F1D1B]">
                       ₹{p.price.toLocaleString('en-IN')}
                     </span>
                     {p.originalPrice && (
-                      <span className="text-xs text-[#595954] line-through">
+                      <span className="text-xs text-[#5E5852] line-through">
                         ₹{p.originalPrice.toLocaleString('en-IN')}
                       </span>
                     )}
@@ -382,7 +364,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className="inline-flex items-center gap-2 px-8 py-3 bg-white text-[#1B4332] border-2 border-[#1B4332] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#1B4332] hover:text-[#F6F5F1] shadow-sm transition-all duration-300 btn-press"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-white text-[#1F1D1B] border-2 border-[#1F1D1B] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#1F1D1B] hover:text-[#FAF8F5] shadow-sm transition-all duration-300 btn-press"
             >
               <span>Explore All Products</span>
               <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -392,11 +374,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ─── 5. "SHOP THE LOOK" / STYLED ROOM SPOTLIGHT (E-COMMERCE FEATURE) ─── */}
-      <section className="w-full py-16 bg-[#ECEAE3]/50 border-y border-[#D8D6D0]" id="shop-the-look">
+      <section className="w-full py-16 bg-[#EFEBE4]/50 border-y border-[#D8D1C7]" id="shop-the-look">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             ref={spotlightRef as React.RefObject<HTMLDivElement>}
-            className="bg-white border border-[#D8D6D0] rounded-sm overflow-hidden shadow-sm reveal"
+            className="bg-white border border-[#D8D1C7] rounded-sm overflow-hidden shadow-sm reveal"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               {/* Left: Lifestyle ambient room image */}
@@ -410,7 +392,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   width="800"
                   height="460"
                 />
-                <div className="absolute top-4 left-4 bg-black/70 text-[#F6F5F1] text-[10px] uppercase tracking-[0.2em] font-semibold px-3 py-1 rounded backdrop-blur-xs">
+                <div className="absolute top-4 left-4 bg-black/70 text-[#FAF8F5] text-[10px] uppercase tracking-[0.2em] font-semibold px-3 py-1 rounded backdrop-blur-xs">
                   ✦ Shop The Look
                 </div>
               </div>
@@ -418,13 +400,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               {/* Right: Direct 1-Click Product Purchases */}
               <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-[#FFFFFF]">
                 <div>
-                  <span className="text-[11px] font-semibold text-[#1B4332] uppercase tracking-[0.25em] block mb-1">
+                  <span className="text-[11px] font-semibold text-[#1F1D1B] uppercase tracking-[0.25em] block mb-1">
                     Curated Styling
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1B4332] mb-2">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-2">
                     The Grand Festive Foyer
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#595954] mb-6">
+                  <p className="text-xs sm:text-sm text-[#5E5852] mb-6">
                     Hand-beaten brassware paired with pure Mysore botanical wax to create a divine welcome.
                   </p>
 
@@ -433,7 +415,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {spotlightProducts.map(p => (
                       <div
                         key={p.id}
-                        className="flex items-center gap-3 p-2.5 bg-white border border-[#D8D6D0] rounded shadow-xs"
+                        className="flex items-center gap-3 p-2.5 bg-white border border-[#D8D1C7] rounded shadow-xs"
                       >
                         <img
                           src={p.images.main}
@@ -444,18 +426,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <div className="flex-1 min-w-0">
                           <h4
                             onClick={() => onSelectProduct(p)}
-                            className="font-serif text-xs sm:text-sm text-[#141413] hover:text-[#1B4332] truncate cursor-pointer"
+                            className="font-serif text-xs sm:text-sm text-[#1F1D1B] hover:text-[#1F1D1B] truncate cursor-pointer"
                           >
                             {p.name}
                           </h4>
-                          <span className="text-xs font-bold text-[#1B4332] block">
+                          <span className="text-xs font-bold text-[#1F1D1B] block">
                             ₹{p.price.toLocaleString('en-IN')}
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => addToCart(p, 1)}
-                          className="px-3 py-1.5 bg-[#1B4332] hover:bg-[#600018] text-white text-[11px] font-semibold uppercase tracking-wider rounded btn-press shrink-0"
+                          className="px-3 py-1.5 bg-[#1F1D1B] hover:bg-[#600018] text-white text-[11px] font-semibold uppercase tracking-wider rounded btn-press shrink-0"
                         >
                           Add
                         </button>
@@ -464,15 +446,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#D8D6D0] flex items-center justify-between">
-                  <span className="text-xs text-[#595954]">Curated Festive Duo</span>
+                <div className="pt-4 border-t border-[#D8D1C7] flex items-center justify-between">
+                  <span className="text-xs text-[#5E5852]">Curated Festive Duo</span>
                   <button
                     type="button"
                     onClick={() => {
                       spotlightProducts.forEach(p => addToCart(p, 1));
                       showToast('Complete Festive Foyer Set added to your bag!');
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1B4332] hover:text-[#2D6A4F] btn-press"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1F1D1B] hover:text-[#383430] btn-press"
                   >
                     <span>Add Set To Bag</span>
                     <span className="material-symbols-outlined text-[16px]">add_shopping_cart</span>
@@ -488,10 +470,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="w-full py-16 bg-[#FFFFFF]" ref={categoriesRef as React.RefObject<HTMLElement>}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1B4332] block mb-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
               Explore The House of Sajavat
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1B4332]">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1F1D1B]">
               Collections of Distinction
             </h2>
           </div>
@@ -501,7 +483,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div
                 key={tile.id}
                 onClick={() => onSelectCategory(tile.id)}
-                className="group relative aspect-[4/5] overflow-hidden rounded-sm border border-[#D8D6D0] cursor-pointer card-lift"
+                className="group relative aspect-[4/5] overflow-hidden rounded-sm border border-[#D8D1C7] cursor-pointer card-lift"
               >
                 <img
                   alt={tile.title}
@@ -513,16 +495,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                   height="600"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                <div className="absolute inset-0 bg-[#1B4332]/0 group-hover:bg-[#1B4332]/15 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-[#1F1D1B]/0 group-hover:bg-[#1F1D1B]/15 transition-colors duration-300" />
 
                 <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white">
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#C6A97D] block mb-0.5">
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#C29B70] block mb-0.5">
                     {tile.startingPrice}
                   </span>
-                  <h3 className="font-serif text-lg sm:text-xl font-normal text-white group-hover:text-[#C6A97D] transition-colors mb-1">
+                  <h3 className="font-serif text-lg sm:text-xl font-normal text-white group-hover:text-[#C29B70] transition-colors mb-1">
                     {tile.title}
                   </h3>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white/90 group-hover:text-[#C6A97D] transition-colors">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white/90 group-hover:text-[#C29B70] transition-colors">
                     <span>Shop Now</span>
                     <span className="material-symbols-outlined text-[14px] group-hover:translate-x-1 transition-transform">
                       arrow_forward
@@ -536,45 +518,45 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ─── 7. AEO MATERIAL & BUYING COMPARISON GUIDE ─── */}
-      <section className="w-full py-16 bg-[#F6F5F1] border-y border-[#D8D6D0]" ref={reviewsRef as React.RefObject<HTMLElement>}>
+      <section className="w-full py-16 bg-[#FAF8F5] border-y border-[#D8D1C7]" ref={reviewsRef as React.RefObject<HTMLElement>}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1B4332] block mb-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
               Material &amp; Buying Guide
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#1B4332]">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
               How to Choose Quality Home Décor &amp; Festive Pieces
             </h2>
-            <p className="text-xs sm:text-sm text-[#595954] mt-2">
+            <p className="text-xs sm:text-sm text-[#5E5852] mt-2">
               Understanding materials helps you invest in decorative items that last across seasons. Here is how Sajavat’s core materials compare.
             </p>
           </div>
 
-          <div className="overflow-x-auto bg-white border border-[#D8D6D0] rounded-sm">
+          <div className="overflow-x-auto bg-white border border-[#D8D1C7] rounded-sm">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#D8D6D0] bg-[#FFFFFF]">
-                  <th className="py-3.5 px-4 font-serif text-[#1B4332] font-semibold">Feature</th>
-                  <th className="py-3.5 px-4 font-serif text-[#141413] font-semibold">Handcrafted Solid Brass</th>
-                  <th className="py-3.5 px-4 font-serif text-[#141413] font-semibold">Soy &amp; Beeswax Candles</th>
-                  <th className="py-3.5 px-4 font-serif text-[#141413] font-semibold">Marble &amp; Brass Inlay</th>
+                <tr className="border-b border-[#D8D1C7] bg-[#FFFFFF]">
+                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Feature</th>
+                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Handcrafted Solid Brass</th>
+                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Soy &amp; Beeswax Candles</th>
+                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Marble &amp; Brass Inlay</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6D7C3]/70 text-[#595954]">
+              <tbody className="divide-y divide-[#E6D7C3]/70 text-[#5E5852]">
                 <tr>
-                  <td className="py-3 px-4 font-medium text-[#141413]">Best Used For</td>
+                  <td className="py-3 px-4 font-medium text-[#1F1D1B]">Best Used For</td>
                   <td className="py-3 px-4">Puja rooms, Diwali diyas, door bells &amp; coasters</td>
                   <td className="py-3 px-4">Living rooms, dining tables &amp; evening relaxation</td>
                   <td className="py-3 px-4">Coffee table centrepieces &amp; festive serving</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-medium text-[#141413]">Care &amp; Longevity</td>
+                  <td className="py-3 px-4 font-medium text-[#1F1D1B]">Care &amp; Longevity</td>
                   <td className="py-3 px-4">Polishes easily with tamarind or Pitambari; lasts decades</td>
                   <td className="py-3 px-4">Clean-burning with cotton wicks; minimal soot</td>
                   <td className="py-3 px-4">Wipe with damp soft cloth; seal-friendly</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-medium text-[#141413]">Gifting Appeal</td>
+                  <td className="py-3 px-4 font-medium text-[#1F1D1B]">Gifting Appeal</td>
                   <td className="py-3 px-4">Traditional &amp; auspicious for weddings and Diwali</td>
                   <td className="py-3 px-4">Universal housewarming &amp; corporate gift choice</td>
                   <td className="py-3 px-4">Modern statement piece for new homes</td>
@@ -590,10 +572,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1B4332] block mb-1">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
                 Community Spaces
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#1B4332]">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
                 Styled By You: #SajavatHome
               </h2>
             </div>
@@ -601,7 +583,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               href="https://instagram.com"
               target="_blank"
               rel="noreferrer"
-              className="text-xs font-semibold uppercase tracking-wider text-[#1B4332] hover:text-[#2D6A4F] mt-2 sm:mt-0 inline-flex items-center gap-1"
+              className="text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] hover:text-[#383430] mt-2 sm:mt-0 inline-flex items-center gap-1"
             >
               <span>Follow @sajavatdecor</span>
               <span className="material-symbols-outlined text-[14px]">open_in_new</span>
@@ -629,7 +611,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             ].map((item, i) => (
               <div
                 key={i}
-                className="group relative aspect-square overflow-hidden rounded-sm border border-[#D8D6D0] img-zoom cursor-pointer"
+                className="group relative aspect-square overflow-hidden rounded-sm border border-[#D8D1C7] img-zoom cursor-pointer"
                 onClick={() => onSelectCategory('all')}
               >
                 <img
@@ -652,16 +634,16 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ─── 9. AEO FAQ SECTION — Voice & AI Search Optimized ─── */}
-      <section className="w-full py-14 bg-[#FFFFFF] border-t border-[#D8D6D0]" aria-label="Frequently Asked Questions about Sajavat Brassware">
+      <section className="w-full py-14 bg-[#FFFFFF] border-t border-[#D8D1C7]" aria-label="Frequently Asked Questions about Sajavat Brassware">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1B4332] block mb-1">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
               Expert Answers
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#1B4332]">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
               Your Brass Décor Questions, Answered
             </h2>
-            <p className="text-xs sm:text-sm text-[#595954] mt-2 max-w-xl mx-auto">
+            <p className="text-xs sm:text-sm text-[#5E5852] mt-2 max-w-xl mx-auto">
               From caring for heirloom brass urlis to choosing the right Diwali gift, our artisan experts answer your most common questions.
             </p>
           </div>
@@ -691,18 +673,18 @@ export const HomePage: React.FC<HomePageProps> = ({
             ].map((faq, i) => (
               <details
                 key={i}
-                className="group bg-white border border-[#D8D6D0] rounded-sm shadow-xs open:shadow-sm"
+                className="group bg-white border border-[#D8D1C7] rounded-sm shadow-xs open:shadow-sm"
               >
-                <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none gap-3 group-open:border-b group-open:border-[#D8D6D0]">
-                  <h3 className="font-serif text-sm sm:text-base text-[#141413] group-open:text-[#1B4332] font-normal leading-snug transition-colors">
+                <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none gap-3 group-open:border-b group-open:border-[#D8D1C7]">
+                  <h3 className="font-serif text-sm sm:text-base text-[#1F1D1B] group-open:text-[#1F1D1B] font-normal leading-snug transition-colors">
                     {faq.q}
                   </h3>
-                  <span className="material-symbols-outlined text-[18px] text-[#1B4332] shrink-0 transition-transform duration-300 group-open:rotate-180">
+                  <span className="material-symbols-outlined text-[18px] text-[#1F1D1B] shrink-0 transition-transform duration-300 group-open:rotate-180">
                     expand_more
                   </span>
                 </summary>
                 <div className="px-5 py-4">
-                  <p className="text-xs sm:text-sm text-[#595954] leading-relaxed">{faq.a}</p>
+                  <p className="text-xs sm:text-sm text-[#5E5852] leading-relaxed">{faq.a}</p>
                 </div>
               </details>
             ))}
@@ -712,7 +694,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => setCurrentView('care-guide')}
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1B4332] hover:text-[#2D6A4F] btn-press"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] hover:text-[#383430] btn-press"
             >
               <span>Read Our Complete Care Guide</span>
               <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
@@ -722,15 +704,15 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ─── 10. HIGH-CONVERSION VIP NEWSLETTER STRIP ─── */}
-      <section className="w-full py-16 bg-[#141413] text-[#F6F5F1] border-t border-[#2A2A28]" ref={newsletterRef as React.RefObject<HTMLElement>}>
+      <section className="w-full py-16 bg-[#1F1D1B] text-[#FAF8F5] border-t border-[#332F2B]" ref={newsletterRef as React.RefObject<HTMLElement>}>
         <div className="max-w-xl mx-auto px-4 sm:px-6 text-center reveal">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#9A7B4F] block mb-1">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#9C6B3F] block mb-1">
             ✦ The Sajavat Circle
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl text-white font-normal mb-2">
             Unlock 10% Off Your First Order
           </h2>
-          <p className="text-xs sm:text-sm text-[#F6F5F1]/80 leading-relaxed mb-6">
+          <p className="text-xs sm:text-sm text-[#FAF8F5]/80 leading-relaxed mb-6">
             Receive seasonal home décor guides, new festive arrivals, and member privileges.
           </p>
 
@@ -741,7 +723,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onChange={e => setNewsletterEmail(e.target.value)}
               placeholder="Enter your email address"
               required
-              className="flex-1 px-4 py-2.5 bg-white/10 border border-white/30 text-xs sm:text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#9A7B4F] focus:bg-white/15 rounded-xs transition-colors"
+              className="flex-1 px-4 py-2.5 bg-white/10 border border-white/30 text-xs sm:text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#9C6B3F] focus:bg-white/15 rounded-xs transition-colors"
             />
             <button
               type="submit"
@@ -752,12 +734,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           </form>
 
           {newsletterSubscribed && (
-            <div className="text-xs text-[#C6A97D] font-semibold py-1.5 px-3 bg-white/10 inline-block mb-3 rounded animate-fadeIn">
+            <div className="text-xs text-[#C29B70] font-semibold py-1.5 px-3 bg-white/10 inline-block mb-3 rounded animate-fadeIn">
               ✓ Welcome! Coupon code SAJAVAT10 has been activated for your account.
             </div>
           )}
 
-          <p className="text-[11px] text-[#F6F5F1]/60">
+          <p className="text-[11px] text-[#FAF8F5]/60">
             Instant discount code sent via email. No spam, ever.
           </p>
         </div>

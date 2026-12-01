@@ -61,7 +61,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
   const current = metaByType[type];
 
   return (
-    <div className="w-full bg-[#FFFFFF] text-[#141413]">
+    <div className="w-full bg-[#FFFFFF] text-[#1F1D1B]">
       {/* Breadcrumb & Header */}
       <section className="w-full border-b border-[#E5E5E5] bg-[#FAFAFA] px-4 sm:px-6 lg:px-8 py-10">
         <div className="max-w-4xl mx-auto">
@@ -72,18 +72,18 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
             <button
               type="button"
               onClick={() => setCurrentView('home')}
-              className="hover:text-[#1B4332] transition-colors"
+              className="hover:text-[#1F1D1B] transition-colors"
             >
               Home
             </button>
             <span>/</span>
-            <span className="text-[#1B4332] font-semibold">{current.h1}</span>
+            <span className="text-[#1F1D1B] font-semibold">{current.h1}</span>
           </nav>
 
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1B4332] block mb-2">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1F1D1B] block mb-2">
             {current.eyebrow}
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl text-[#141413] leading-tight mb-3">
+          <h1 className="font-serif text-3xl sm:text-4xl text-[#1F1D1B] leading-tight mb-3">
             {current.h1}
           </h1>
           <p className="text-sm sm:text-base text-[#525252] leading-relaxed">
@@ -98,8 +98,8 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
           <>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-5 border border-[#E5E5E5] bg-[#FAFAFA]">
-                <h2 className="font-serif text-lg text-[#141413] mb-1">Free Shipping Threshold</h2>
-                <p className="text-xs font-semibold text-[#1B4332] mb-2">
+                <h2 className="font-serif text-lg text-[#1F1D1B] mb-1">Free Shipping Threshold</h2>
+                <p className="text-xs font-semibold text-[#1F1D1B] mb-2">
                   Complimentary above ₹{thresholdFormatted}
                 </p>
                 <p className="text-xs text-[#525252]">
@@ -107,15 +107,15 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
                 </p>
               </div>
               <div className="p-5 border border-[#E5E5E5] bg-[#FAFAFA]">
-                <h2 className="font-serif text-lg text-[#141413] mb-1">Metro &amp; Tier-1 Cities</h2>
-                <p className="text-xs font-semibold text-[#1B4332] mb-2">2 – 4 Business Days</p>
+                <h2 className="font-serif text-lg text-[#1F1D1B] mb-1">Metro &amp; Tier-1 Cities</h2>
+                <p className="text-xs font-semibold text-[#1F1D1B] mb-2">2 – 4 Business Days</p>
                 <p className="text-xs text-[#525252]">
                   Delhi NCR, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Pune, and Ahmedabad.
                 </p>
               </div>
               <div className="p-5 border border-[#E5E5E5] bg-[#FAFAFA]">
-                <h2 className="font-serif text-lg text-[#141413] mb-1">Rest of India</h2>
-                <p className="text-xs font-semibold text-[#1B4332] mb-2">4 – 6 Business Days</p>
+                <h2 className="font-serif text-lg text-[#1F1D1B] mb-1">Rest of India</h2>
+                <p className="text-xs font-semibold text-[#1F1D1B] mb-2">4 – 6 Business Days</p>
                 <p className="text-xs text-[#525252]">
                   Tracked surface and air courier delivery across serviceable Indian PIN codes.
                 </p>
@@ -123,14 +123,14 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
             </div>
 
             <div className="space-y-4">
-              <h2 className="font-serif text-2xl text-[#141413]">Dispatch &amp; Protective Packaging</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B]">Dispatch &amp; Protective Packaging</h2>
               <p>
                 In-stock orders are inspected, wrapped in 5-ply honeycomb Kraft paper and biodegradable cushioning, and dispatched within 24–48 business hours. Tracking details are shared via email and SMS once your parcel leaves our facility.
               </p>
-              <h2 className="font-serif text-2xl text-[#141413]">Order Tracking &amp; Delivery Support</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B]">Order Tracking &amp; Delivery Support</h2>
               <p>
                 If your parcel is delayed or arrives with outer packaging damage, please reach out to{' '}
-                <a href="mailto:concierge@sajavat.com" className="text-[#1B4332] underline">
+                <a href="mailto:concierge@sajavat.com" className="text-[#1F1D1B] underline">
                   concierge@sajavat.com
                 </a>{' '}
                 or call +91 98112 34567 (Mon–Sat, 10:00 AM–7:00 PM IST).
@@ -142,12 +142,12 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
         {type === 'return-policy' && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">
                 7-Day Transit Damage &amp; Incorrect Item Replacement
               </h2>
               <p>
                 If an item arrives damaged in transit or differs from what you ordered, notify us within 7 days of delivery with clear photographs of the outer box and product at{' '}
-                <a href="mailto:concierge@sajavat.com" className="text-[#1B4332] underline">
+                <a href="mailto:concierge@sajavat.com" className="text-[#1F1D1B] underline">
                   concierge@sajavat.com
                 </a>
                 . Once verified, we arrange a complimentary replacement or full refund to your original payment method within 5–7 business days.
@@ -155,7 +155,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
             </div>
 
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">
                 Unused Returns &amp; Exchanges
               </h2>
               <p>
@@ -164,7 +164,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
             </div>
 
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">
                 Natural Handcrafted Variations &amp; Custom Orders
               </h2>
               <p>
@@ -177,28 +177,28 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
         {type === 'privacy-policy' && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">Information We Collect</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">Information We Collect</h2>
               <p>
                 When you place an order or contact Sajavat, we collect only the details necessary to fulfil your purchase and provide support: your name, shipping address, email address, phone number, and order history.
               </p>
             </div>
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">Payment Security</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">Payment Security</h2>
               <p>
                 All checkout transactions are encrypted via HTTPS/TLS. Card, UPI, and NetBanking credentials are processed directly by authorised payment gateways and are never stored on Sajavat servers.
               </p>
             </div>
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">Cookies &amp; Local Storage</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">Cookies &amp; Local Storage</h2>
               <p>
                 We use essential browser storage and cookies to preserve your shopping bag, wishlist, and checkout session. You can clear cookies in your browser settings at any time.
               </p>
             </div>
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">Contact for Privacy Requests</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">Contact for Privacy Requests</h2>
               <p>
                 To request access, correction, or deletion of your order contact data, email{' '}
-                <a href="mailto:concierge@sajavat.com" className="text-[#1B4332] underline">
+                <a href="mailto:concierge@sajavat.com" className="text-[#1F1D1B] underline">
                   concierge@sajavat.com
                 </a>
                 .
@@ -210,19 +210,19 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
         {type === 'terms-and-conditions' && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">Pricing &amp; Availability</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">Pricing &amp; Availability</h2>
               <p>
                 All prices on sajavat.shop are listed in Indian Rupees (INR). Product availability is updated regularly; if an item becomes unavailable after an order is placed, our team will notify you promptly and process a full refund.
               </p>
             </div>
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">Handcrafted Product Characteristics</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">Handcrafted Product Characteristics</h2>
               <p>
                 Our brass diyas, censers, marble platters, and candles are produced in small batches. Slight variations in finish, grain, or weight reflect authentic manual finishing.
               </p>
             </div>
             <div>
-              <h2 className="font-serif text-2xl text-[#141413] mb-2">Intellectual Property &amp; Governing Law</h2>
+              <h2 className="font-serif text-2xl text-[#1F1D1B] mb-2">Intellectual Property &amp; Governing Law</h2>
               <p>
                 All website copy, product photography, brand marks, and designs belong to Sajavat Decor LLP. These terms are governed by the laws of India.
               </p>
@@ -263,9 +263,9 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
                 open={idx < 2}
                 className="border border-[#E5E5E5] bg-[#FAFAFA] p-5"
               >
-                <summary className="cursor-pointer font-serif text-lg text-[#141413] list-none flex items-center justify-between gap-4">
+                <summary className="cursor-pointer font-serif text-lg text-[#1F1D1B] list-none flex items-center justify-between gap-4">
                   <span>{item.q}</span>
-                  <span className="text-[#1B4332] text-sm font-sans">+</span>
+                  <span className="text-[#1F1D1B] text-sm font-sans">+</span>
                 </summary>
                 <p className="mt-3 text-sm text-[#525252] leading-relaxed">{item.a}</p>
               </details>
@@ -275,14 +275,14 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectCategory('all')}
-                className="px-5 py-2.5 bg-[#1B4332] text-white text-xs uppercase tracking-wider font-semibold"
+                className="px-5 py-2.5 bg-[#1F1D1B] text-white text-xs uppercase tracking-wider font-semibold"
               >
                 Explore All Products
               </button>
               <button
                 type="button"
                 onClick={() => setCurrentView('journal')}
-                className="px-5 py-2.5 border border-[#141413] text-[#141413] text-xs uppercase tracking-wider font-semibold hover:bg-[#141413] hover:text-white transition-colors"
+                className="px-5 py-2.5 border border-[#1F1D1B] text-[#1F1D1B] text-xs uppercase tracking-wider font-semibold hover:bg-[#1F1D1B] hover:text-white transition-colors"
               >
                 Read Styling Guides
               </button>

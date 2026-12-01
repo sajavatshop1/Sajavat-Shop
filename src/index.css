@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* New Architectural Botanical Emerald & Alabaster Theme */
+  /* Casa Decor-Inspired Warm Earthy Neutral & Charcoal Luxury Theme */
   --sajavat-bg: #FFFFFF;
-  --sajavat-surface: #F6F5F1;
-  --sajavat-surface-alt: #ECEAE3;
-  --sajavat-ink: #141413;
-  --sajavat-ink-muted: #595954;
-  --sajavat-primary: #1B4332;
-  --sajavat-primary-hover: #2D6A4F;
-  --sajavat-primary-soft: #E8F0EC;
-  --sajavat-brass: #9A7B4F;
-  --sajavat-brass-light: #C6A97D;
-  --sajavat-border: #D8D6D0;
-  --sajavat-border-strong: #76746E;
+  --sajavat-surface: #FAF8F5;
+  --sajavat-surface-alt: #EFEBE4;
+  --sajavat-ink: #1F1D1B;
+  --sajavat-ink-muted: #5E5852;
+  --sajavat-primary: #1F1D1B;
+  --sajavat-primary-hover: #383430;
+  --sajavat-primary-soft: #EFEBE4;
+  --sajavat-brass: #9C6B3F;
+  --sajavat-brass-light: #C29B70;
+  --sajavat-border: #D8D1C7;
+  --sajavat-border-strong: #787067;
 
   /* Animation timing tokens */
   --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);

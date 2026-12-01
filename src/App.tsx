@@ -513,7 +513,7 @@ function AppContent() {
   // Dedicated Full-Page CMS Portal View
   if (currentView === 'cms' || currentView === 'admin') {
     return (
-      <div className="min-h-screen bg-[#F6F5F1]">
+      <div className="min-h-screen bg-[#FAF8F5]">
         <SeoHead currentView={currentView} siteSettings={siteSettings} />
         <CmsPage
           setCurrentView={navigateToView}
@@ -526,7 +526,7 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#141413]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1F1D1B]">
       {/* Real-Time Dynamic SEO Head (Title, Meta Description, Canonical, OG, Twitter, Schema) */}
       <SeoHead
         currentView={currentView}

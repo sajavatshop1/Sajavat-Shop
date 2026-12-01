@@ -303,7 +303,7 @@ export const StoreMapPage: React.FC<StoreMapPageProps> = ({ setCurrentView }) =>
   return (
     <div className="min-h-screen bg-[#FFFFFF]">
       {/* Header */}
-      <div className="bg-[#1B4332] text-[#F6F5F1] py-10 px-4 text-center">
+      <div className="bg-[#1F1D1B] text-[#FAF8F5] py-10 px-4 text-center">
         <button type="button" onClick={() => setCurrentView('contact')}
           className="inline-flex items-center gap-1.5 text-[#F3E6D5]/70 hover:text-[#F3E6D5] text-xs uppercase tracking-widest mb-4 transition-colors cursor-pointer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
@@ -320,7 +320,7 @@ export const StoreMapPage: React.FC<StoreMapPageProps> = ({ setCurrentView }) =>
       </div>
 
       {/* Hint strip */}
-      <div className="bg-[#F6F5F1] border-b border-[#D8D6D0] px-4 py-2.5 text-center text-[11px] text-[#595954] tracking-wide">
+      <div className="bg-[#FAF8F5] border-b border-[#D8D1C7] px-4 py-2.5 text-center text-[11px] text-[#5E5852] tracking-wide">
         Click <strong>Add destination</strong> → search your address → choose travel mode → get live ETA
         {MAPS_API_KEY === 'YOUR_API_KEY_HERE' && (
           <span className="ml-3 inline-block px-2 py-0.5 bg-amber-100 text-amber-800 border border-amber-300 rounded normal-case font-semibold">
@@ -331,7 +331,7 @@ export const StoreMapPage: React.FC<StoreMapPageProps> = ({ setCurrentView }) =>
 
       {/* Map Widget */}
       <div className="max-w-6xl mx-auto px-0 sm:px-4 py-4">
-        <div className="saj-commutes rounded-none sm:rounded-xl overflow-hidden shadow-lg border border-[#D8D6D0]" style={{ height: '600px' }}>
+        <div className="saj-commutes rounded-none sm:rounded-xl overflow-hidden shadow-lg border border-[#D8D1C7]" style={{ height: '600px' }}>
           <div className="saj-commutes-map">
             <div id="saj-map-view" style={{ position: 'absolute', inset: 0, background: '#e5e3df' }} />
           </div>
@@ -378,13 +378,13 @@ export const StoreMapPage: React.FC<StoreMapPageProps> = ({ setCurrentView }) =>
             { icon: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z', title: 'Atelier Hours', lines: ['Mon – Sat: 10:00 AM – 7:00 PM', 'Sunday: By appointment only'] },
             { icon: 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z', title: 'Contact', lines: ['+91 98765 43210', 'concierge@sajavat.com'] },
           ].map((card) => (
-            <div key={card.title} className="bg-white border border-[#D8D6D0] rounded-xl p-5 flex items-start gap-4 shadow-sm">
-              <div className="w-10 h-10 rounded-full bg-[#ECEAE3] flex items-center justify-center shrink-0">
+            <div key={card.title} className="bg-white border border-[#D8D1C7] rounded-xl p-5 flex items-start gap-4 shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-[#EFEBE4] flex items-center justify-center shrink-0">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#800020"><path d={card.icon}/></svg>
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-widest font-bold text-[#1B4332] mb-1">{card.title}</p>
-                {card.lines.map((l, i) => <p key={i} className="text-sm text-[#141413] leading-snug">{l}</p>)}
+                <p className="text-[11px] uppercase tracking-widest font-bold text-[#1F1D1B] mb-1">{card.title}</p>
+                {card.lines.map((l, i) => <p key={i} className="text-sm text-[#1F1D1B] leading-snug">{l}</p>)}
               </div>
             </div>
           ))}

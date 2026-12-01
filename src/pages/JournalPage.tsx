@@ -182,10 +182,10 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   // =========================================================================
   if (currentArticle) {
     return (
-      <article className="min-h-screen bg-[#FFFFFF] pt-4 pb-24 text-[#141413] relative">
+      <article className="min-h-screen bg-[#FFFFFF] pt-4 pb-24 text-[#1F1D1B] relative">
         {/* Sticky Reading Progress Bar (Top of Screen) */}
         <div
-          className="fixed top-0 left-0 right-0 h-1 bg-[#ECEAE3] z-50 pointer-events-none"
+          className="fixed top-0 left-0 right-0 h-1 bg-[#EFEBE4] z-50 pointer-events-none"
           role="progressbar"
           aria-valuenow={readingProgress}
           aria-valuemin={0}
@@ -199,8 +199,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {/* Semantic Breadcrumbs with Schema representation */}
-          <nav aria-label="Breadcrumb" className="pt-4 pb-6 border-b border-[#D8D6D0] mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-[#595954]">
+          <nav aria-label="Breadcrumb" className="pt-4 pb-6 border-b border-[#D8D1C7] mb-8">
+            <ol className="flex flex-wrap items-center gap-2 text-xs text-[#5E5852]">
               <li>
                 <button
                   type="button"
@@ -208,7 +208,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     window.location.hash = '';
                     setCurrentView('home');
                   }}
-                  className="hover:text-[#1B4332] transition-colors"
+                  className="hover:text-[#1F1D1B] transition-colors"
                 >
                   Home
                 </button>
@@ -221,17 +221,17 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     window.location.hash = '#/journal';
                     onSelectArticle(undefined);
                   }}
-                  className="hover:text-[#1B4332] transition-colors"
+                  className="hover:text-[#1F1D1B] transition-colors"
                 >
                   The Journal
                 </button>
               </li>
               <li>•</li>
               <li>
-                <span className="text-[#1B4332] font-medium">{currentArticle.categoryLabel}</span>
+                <span className="text-[#1F1D1B] font-medium">{currentArticle.categoryLabel}</span>
               </li>
               <li>•</li>
-              <li className="text-[#141413] font-semibold truncate max-w-xs sm:max-w-md" aria-current="page">
+              <li className="text-[#1F1D1B] font-semibold truncate max-w-xs sm:max-w-md" aria-current="page">
                 {currentArticle.title}
               </li>
             </ol>
@@ -240,42 +240,42 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           {/* Article Header & Masthead */}
           <header className="max-w-4xl mx-auto mb-10 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs mb-4">
-              <span className="px-3 py-1 rounded-full bg-[#1B4332]/10 text-[#1B4332] font-bold uppercase tracking-wider text-[11px]">
+              <span className="px-3 py-1 rounded-full bg-[#1F1D1B]/10 text-[#1F1D1B] font-bold uppercase tracking-wider text-[11px]">
                 {currentArticle.categoryLabel}
               </span>
               <span className="text-[#A89F91]">•</span>
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#9A7B4F]">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#9C6B3F]">
                 {currentArticle.essayNumber}
               </span>
               <span className="text-[#A89F91]">•</span>
-              <span className="text-xs text-[#595954] flex items-center gap-1">
+              <span className="text-xs text-[#5E5852] flex items-center gap-1">
                 <span>⏱</span> {currentArticle.readTime}
               </span>
               <span className="text-[#A89F91]">•</span>
-              <span className="text-xs text-[#595954]">{currentArticle.date}</span>
+              <span className="text-xs text-[#5E5852]">{currentArticle.date}</span>
             </div>
 
             {/* Semantic H1 for SEO */}
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[46px] text-[#141413] leading-[1.18] font-normal mb-5">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[46px] text-[#1F1D1B] leading-[1.18] font-normal mb-5">
               {currentArticle.title}
             </h1>
 
             {/* Subtitle / Lead Excerpt */}
             {currentArticle.subtitle && (
-              <p className="text-lg sm:text-xl text-[#595954] font-light leading-relaxed mb-6 font-serif italic border-l-2 border-[#9A7B4F] pl-4">
+              <p className="text-lg sm:text-xl text-[#5E5852] font-light leading-relaxed mb-6 font-serif italic border-l-2 border-[#9C6B3F] pl-4">
                 {currentArticle.subtitle}
               </p>
             )}
 
             {/* Author Credential Byline */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-[#D8D6D0]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-[#D8D1C7]">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-full bg-[#FFF5E6] border border-[#9A7B4F] flex items-center justify-center text-[#1B4332] font-serif font-bold text-lg shadow-xs">
+                <div className="w-12 h-12 rounded-full bg-[#FFF5E6] border border-[#9C6B3F] flex items-center justify-center text-[#1F1D1B] font-serif font-bold text-lg shadow-xs">
                   {currentArticle.author.charAt(0)}
                 </div>
                 <div>
-                  <h3 className="font-medium text-sm text-[#141413]">{currentArticle.author}</h3>
-                  <p className="text-xs text-[#595954]">
+                  <h3 className="font-medium text-sm text-[#1F1D1B]">{currentArticle.author}</h3>
+                  <p className="text-xs text-[#5E5852]">
                     {currentArticle.authorTitle}
                     {currentArticle.authorBio ? ` • ${currentArticle.authorBio}` : ''}
                   </p>
@@ -285,13 +285,13 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               {/* Utility Sharing Bar */}
               <div className="flex items-center gap-2 self-center sm:self-auto">
                 {/* Font Size Adjuster */}
-                <div className="flex items-center border border-[#D8D6D0] rounded-xl bg-white px-2 py-1 text-xs text-[#595954]">
+                <div className="flex items-center border border-[#D8D1C7] rounded-xl bg-white px-2 py-1 text-xs text-[#5E5852]">
                   <span className="text-[10px] uppercase font-bold tracking-wider mr-1 text-[#A89F91]">Type:</span>
                   <button
                     type="button"
                     onClick={() => setFontSize('standard')}
                     className={`px-1.5 py-0.5 rounded text-xs font-semibold ${
-                      fontSize === 'standard' ? 'bg-[#1B4332] text-white' : 'hover:text-[#141413]'
+                      fontSize === 'standard' ? 'bg-[#1F1D1B] text-white' : 'hover:text-[#1F1D1B]'
                     }`}
                     title="Standard reading font size"
                   >
@@ -301,7 +301,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     type="button"
                     onClick={() => setFontSize('large')}
                     className={`px-1.5 py-0.5 rounded text-sm font-bold ${
-                      fontSize === 'large' ? 'bg-[#1B4332] text-white' : 'hover:text-[#141413]'
+                      fontSize === 'large' ? 'bg-[#1F1D1B] text-white' : 'hover:text-[#1F1D1B]'
                     }`}
                     title="Large reading font size"
                   >
@@ -324,7 +324,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="px-3 py-1.5 rounded-xl border border-[#D8D6D0] bg-white hover:border-[#1B4332] text-[#141413] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                  className="px-3 py-1.5 rounded-xl border border-[#D8D1C7] bg-white hover:border-[#1F1D1B] text-[#1F1D1B] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                   title="Copy permanent canonical URL"
                 >
                   <span>🔗</span>
@@ -340,8 +340,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                   }}
                   className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                     isBookmarked
-                      ? 'bg-[#1B4332] text-white border-[#1B4332]'
-                      : 'bg-white border-[#D8D6D0] text-[#595954] hover:border-[#1B4332]'
+                      ? 'bg-[#1F1D1B] text-white border-[#1F1D1B]'
+                      : 'bg-white border-[#D8D1C7] text-[#5E5852] hover:border-[#1F1D1B]'
                   }`}
                   title={isBookmarked ? 'Saved to Reading List' : 'Save this essay'}
                   aria-label="Bookmark essay"
@@ -353,7 +353,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           </header>
 
           {/* Hero Photography with Descriptive Alt Text & Caption */}
-          <figure className="max-w-5xl mx-auto rounded-3xl overflow-hidden mb-12 border border-[#D8D6D0] shadow-sm bg-[#FFFFFF]">
+          <figure className="max-w-5xl mx-auto rounded-3xl overflow-hidden mb-12 border border-[#D8D1C7] shadow-sm bg-[#FFFFFF]">
             <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
               <img
                 src={currentArticle.image}
@@ -362,7 +362,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 loading="eager"
               />
             </div>
-            <figcaption className="p-3 sm:px-6 sm:py-3 bg-white border-t border-[#D8D6D0] text-[11px] text-[#595954] flex flex-col sm:flex-row items-center justify-between gap-1 italic">
+            <figcaption className="p-3 sm:px-6 sm:py-3 bg-white border-t border-[#D8D1C7] text-[11px] text-[#5E5852] flex flex-col sm:flex-row items-center justify-between gap-1 italic">
               <span>{currentArticle.imageAlt}</span>
               <span className="font-mono not-italic text-[#A89F91]">Sajavat Visual Archive • Moradabad</span>
             </figcaption>
@@ -372,18 +372,18 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           {currentArticle.keyTakeaways && currentArticle.keyTakeaways.length > 0 && (
             <aside
               aria-label="Key Takeaways and Highlights"
-              className="max-w-4xl mx-auto bg-[#FFFDF9] border border-[#9A7B4F]/40 rounded-2xl p-6 sm:p-8 mb-12 shadow-sm"
+              className="max-w-4xl mx-auto bg-[#FFFDF9] border border-[#9C6B3F]/40 rounded-2xl p-6 sm:p-8 mb-12 shadow-sm"
             >
-              <div className="flex items-center gap-2 mb-3 text-[#1B4332]">
+              <div className="flex items-center gap-2 mb-3 text-[#1F1D1B]">
                 <span className="text-lg">✨</span>
-                <h3 className="font-serif text-lg font-bold tracking-tight text-[#141413]">
+                <h3 className="font-serif text-lg font-bold tracking-tight text-[#1F1D1B]">
                   Editorial Key Takeaways &amp; Quick Highlights
                 </h3>
               </div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#4A3E3D] leading-relaxed">
                 {currentArticle.keyTakeaways.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <span className="text-[#9A7B4F] font-bold mt-0.5">•</span>
+                    <span className="text-[#9C6B3F] font-bold mt-0.5">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -398,11 +398,11 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               <div className="sticky top-20 space-y-6">
                 {/* Table of Contents */}
                 {currentArticle.sections && currentArticle.sections.length > 0 && (
-                  <div className="bg-white rounded-2xl border border-[#D8D6D0] p-5 shadow-2xs">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#9A7B4F] block mb-2">
+                  <div className="bg-white rounded-2xl border border-[#D8D1C7] p-5 shadow-2xs">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#9C6B3F] block mb-2">
                       Essay Index
                     </span>
-                    <h4 className="font-serif text-sm font-semibold text-[#141413] mb-3">
+                    <h4 className="font-serif text-sm font-semibold text-[#1F1D1B] mb-3">
                       Table of Contents
                     </h4>
                     <nav aria-label="Table of contents" className="space-y-1.5 text-xs">
@@ -413,8 +413,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                           onClick={() => scrollToSection(section.id)}
                           className={`w-full text-left py-1 px-2 rounded-lg transition-colors cursor-pointer block truncate ${
                             activeSectionId === section.id
-                              ? 'bg-[#1B4332]/10 text-[#1B4332] font-bold'
-                              : 'text-[#595954] hover:text-[#141413] hover:bg-[#FFFFFF]'
+                              ? 'bg-[#1F1D1B]/10 text-[#1F1D1B] font-bold'
+                              : 'text-[#5E5852] hover:text-[#1F1D1B] hover:bg-[#FFFFFF]'
                           }`}
                         >
                           {idx + 1}. {section.heading.replace(/^\d+\.\s*/, '')}
@@ -424,7 +424,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                         <button
                           type="button"
                           onClick={() => scrollToSection('faqs-section')}
-                          className="w-full text-left py-1 px-2 rounded-lg text-[#595954] hover:text-[#141413] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
+                          className="w-full text-left py-1 px-2 rounded-lg text-[#5E5852] hover:text-[#1F1D1B] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
                         >
                           • Frequently Asked Questions
                         </button>
@@ -432,7 +432,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                       <button
                         type="button"
                         onClick={() => scrollToSection('shop-the-story')}
-                        className="w-full text-left py-1 px-2 rounded-lg text-[#1B4332] font-semibold hover:bg-[#1B4332]/5 transition-colors cursor-pointer"
+                        className="w-full text-left py-1 px-2 rounded-lg text-[#1F1D1B] font-semibold hover:bg-[#1F1D1B]/5 transition-colors cursor-pointer"
                       >
                         • Curated Artifacts in Story
                       </button>
@@ -442,11 +442,11 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
                 {/* Quick Mentioned Artifact Rail */}
                 {mentionedProducts.length > 0 && (
-                  <div className="bg-white rounded-2xl border border-[#D8D6D0] p-5 shadow-2xs">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1B4332] block mb-2">
+                  <div className="bg-white rounded-2xl border border-[#D8D1C7] p-5 shadow-2xs">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1F1D1B] block mb-2">
                       Curated Artifacts
                     </span>
-                    <h4 className="font-serif text-sm font-semibold text-[#141413] mb-3">
+                    <h4 className="font-serif text-sm font-semibold text-[#1F1D1B] mb-3">
                       Featured in this Essay
                     </h4>
                     <div className="space-y-3">
@@ -454,7 +454,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                         <div
                           key={prod.id}
                           onClick={() => onSelectProduct(prod)}
-                          className="flex items-center gap-3 p-2 rounded-xl bg-[#FFFFFF] border border-[#D8D6D0] hover:border-[#9A7B4F] transition-all cursor-pointer group"
+                          className="flex items-center gap-3 p-2 rounded-xl bg-[#FFFFFF] border border-[#D8D1C7] hover:border-[#9C6B3F] transition-all cursor-pointer group"
                         >
                           <img
                             src={prod.images.main}
@@ -462,10 +462,10 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                             className="w-12 h-12 object-cover rounded-lg"
                           />
                           <div className="flex-1 min-w-0">
-                            <h5 className="font-serif text-xs text-[#141413] group-hover:text-[#1B4332] truncate">
+                            <h5 className="font-serif text-xs text-[#1F1D1B] group-hover:text-[#1F1D1B] truncate">
                               {prod.name}
                             </h5>
-                            <span className="text-[11px] font-bold text-[#1B4332]">
+                            <span className="text-[11px] font-bold text-[#1F1D1B]">
                               ₹{prod.price.toLocaleString('en-IN')}
                             </span>
                           </div>
@@ -482,7 +482,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     window.location.hash = '#/journal';
                     onSelectArticle(undefined);
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl border border-[#D8D6D0] bg-white text-xs text-[#595954] hover:text-[#1B4332] hover:border-[#1B4332] font-semibold transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-xl border border-[#D8D1C7] bg-white text-xs text-[#5E5852] hover:text-[#1F1D1B] hover:border-[#1F1D1B] font-semibold transition-all flex items-center justify-center gap-2"
                 >
                   <span>←</span> All Journal Dispatches
                 </button>
@@ -490,7 +490,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             </aside>
 
             {/* MAIN ARTICLE BODY (Right Column) */}
-            <main className="lg:col-span-8 bg-white rounded-3xl border border-[#D8D6D0] p-6 sm:p-12 shadow-sm space-y-10">
+            <main className="lg:col-span-8 bg-white rounded-3xl border border-[#D8D1C7] p-6 sm:p-12 shadow-sm space-y-10">
               {/* Lead Paragraph with Drop Cap */}
               <div
                 className={`text-[#4A3E3D] leading-relaxed ${
@@ -502,7 +502,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     key={idx}
                     className={`mb-6 ${
                       idx === 0
-                        ? 'first-letter:font-serif first-letter:text-5xl sm:first-letter:text-6xl first-letter:font-bold first-letter:float-left first-letter:mr-3.5 first-letter:text-[#1B4332] first-letter:leading-none'
+                        ? 'first-letter:font-serif first-letter:text-5xl sm:first-letter:text-6xl first-letter:font-bold first-letter:float-left first-letter:mr-3.5 first-letter:text-[#1F1D1B] first-letter:leading-none'
                         : ''
                     }`}
                   >
@@ -516,8 +516,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 <div className="space-y-12 pt-4">
                   {currentArticle.sections.map(section => (
                     <section key={section.id} id={section.id} className="scroll-mt-24 space-y-4">
-                      <div className="border-b border-[#D8D6D0] pb-3">
-                        <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] font-semibold leading-snug">
+                      <div className="border-b border-[#D8D1C7] pb-3">
+                        <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] font-semibold leading-snug">
                           {section.heading}
                         </h2>
                         {section.subheading && (
@@ -539,14 +539,14 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
                       {/* Editorial Callout / Pro Tip Quote */}
                       {section.callout && (
-                        <blockquote className="my-6 p-5 sm:p-6 bg-[#FFFFFF] rounded-2xl border-l-4 border-[#1B4332] text-sm text-[#1B4332] font-serif italic leading-relaxed shadow-2xs">
+                        <blockquote className="my-6 p-5 sm:p-6 bg-[#FFFFFF] rounded-2xl border-l-4 border-[#1F1D1B] text-sm text-[#1F1D1B] font-serif italic leading-relaxed shadow-2xs">
                           {section.callout}
                         </blockquote>
                       )}
 
                       {/* Contextual Section Image if present */}
                       {section.image && (
-                        <figure className="my-6 rounded-2xl overflow-hidden border border-[#D8D6D0]">
+                        <figure className="my-6 rounded-2xl overflow-hidden border border-[#D8D1C7]">
                           <img
                             src={section.image}
                             alt={section.imageAlt || section.heading}
@@ -554,7 +554,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                             loading="lazy"
                           />
                           {section.imageCaption && (
-                            <figcaption className="p-3 bg-white text-[11px] text-[#595954] italic border-t border-[#D8D6D0]">
+                            <figcaption className="p-3 bg-white text-[11px] text-[#5E5852] italic border-t border-[#D8D1C7]">
                               {section.imageCaption}
                             </figcaption>
                           )}
@@ -574,7 +574,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
               {/* Tag Pills */}
               {currentArticle.tags && currentArticle.tags.length > 0 && (
-                <div className="pt-6 border-t border-[#D8D6D0]">
+                <div className="pt-6 border-t border-[#D8D1C7]">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#A89F91] block mb-2">
                     Indexed Under
                   </span>
@@ -588,7 +588,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                           window.location.hash = '#/journal';
                           onSelectArticle(undefined);
                         }}
-                        className="px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#D8D6D0] hover:border-[#1B4332] text-xs text-[#595954] font-medium transition-colors"
+                        className="px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#D8D1C7] hover:border-[#1F1D1B] text-xs text-[#5E5852] font-medium transition-colors"
                       >
                         {tag}
                       </button>
@@ -599,15 +599,15 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
               {/* Frequently Asked Questions (FAQPage Schema Accordion) */}
               {currentArticle.faqs && currentArticle.faqs.length > 0 && (
-                <section id="faqs-section" className="pt-8 border-t border-[#D8D6D0] scroll-mt-24 space-y-4">
+                <section id="faqs-section" className="pt-8 border-t border-[#D8D1C7] scroll-mt-24 space-y-4">
                   <div className="mb-4">
-                    <span className="text-xs uppercase font-bold tracking-widest text-[#9A7B4F] block">
+                    <span className="text-xs uppercase font-bold tracking-widest text-[#9C6B3F] block">
                       Curator’s Answers
                     </span>
-                    <h3 className="font-serif text-2xl text-[#141413]">
+                    <h3 className="font-serif text-2xl text-[#1F1D1B]">
                       Frequently Asked Questions
                     </h3>
-                    <p className="text-xs text-[#595954] mt-1">
+                    <p className="text-xs text-[#5E5852] mt-1">
                       Authoritative guidance compiled by our Moradabad guild conservators and festive stylists.
                     </p>
                   </div>
@@ -616,20 +616,20 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     {currentArticle.faqs.map((faq, fIdx) => (
                       <div
                         key={fIdx}
-                        className="border border-[#D8D6D0] rounded-2xl overflow-hidden bg-[#FFFDF9]"
+                        className="border border-[#D8D1C7] rounded-2xl overflow-hidden bg-[#FFFDF9]"
                       >
                         <button
                           type="button"
                           onClick={() => setExpandedFaqIndex(expandedFaqIndex === fIdx ? null : fIdx)}
-                          className="w-full py-4 px-5 text-left flex items-center justify-between gap-4 font-serif text-sm sm:text-base text-[#141413] hover:text-[#1B4332] transition-colors cursor-pointer"
+                          className="w-full py-4 px-5 text-left flex items-center justify-between gap-4 font-serif text-sm sm:text-base text-[#1F1D1B] hover:text-[#1F1D1B] transition-colors cursor-pointer"
                         >
                           <span className="font-semibold">{faq.question}</span>
-                          <span className="text-lg text-[#1B4332] font-bold transition-transform">
+                          <span className="text-lg text-[#1F1D1B] font-bold transition-transform">
                             {expandedFaqIndex === fIdx ? '−' : '+'}
                           </span>
                         </button>
                         {expandedFaqIndex === fIdx && (
-                          <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#5A4D4B] leading-relaxed border-t border-[#D8D6D0]/50">
+                          <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#5A4D4B] leading-relaxed border-t border-[#D8D1C7]/50">
                             {faq.answer}
                           </div>
                         )}
@@ -640,12 +640,12 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               )}
 
               {/* Helpful Feedback Widget */}
-              <div className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#D8D6D0] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-6 bg-[#FFFFFF] rounded-2xl border border-[#D8D1C7] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <h4 className="font-serif text-sm font-semibold text-[#141413]">
+                  <h4 className="font-serif text-sm font-semibold text-[#1F1D1B]">
                     Was this styling guide helpful?
                   </h4>
-                  <p className="text-xs text-[#595954]">
+                  <p className="text-xs text-[#5E5852]">
                     Your reflections guide our seasonal research dispatches.
                   </p>
                 </div>
@@ -660,7 +660,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       feedbackGiven === 'helpful'
                         ? 'bg-emerald-700 text-white'
-                        : 'bg-white border border-[#D8D6D0] text-[#141413] hover:border-[#1B4332]'
+                        : 'bg-white border border-[#D8D1C7] text-[#1F1D1B] hover:border-[#1F1D1B]'
                     }`}
                   >
                     👍 Yes, very helpful
@@ -675,7 +675,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       feedbackGiven === 'unhelpful'
                         ? 'bg-stone-700 text-white'
-                        : 'bg-white border border-[#D8D6D0] text-[#141413] hover:border-[#1B4332]'
+                        : 'bg-white border border-[#D8D1C7] text-[#1F1D1B] hover:border-[#1F1D1B]'
                     }`}
                   >
                     Could be better
@@ -684,13 +684,13 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               </div>
 
               {/* Curated Products Mentioned in Essay ("Shop the Story") */}
-              <section id="shop-the-story" className="pt-8 border-t border-[#D8D6D0] scroll-mt-24">
+              <section id="shop-the-story" className="pt-8 border-t border-[#D8D1C7] scroll-mt-24">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <span className="text-xs uppercase tracking-widest text-[#9A7B4F] font-semibold block">
+                    <span className="text-xs uppercase tracking-widest text-[#9C6B3F] font-semibold block">
                       Shop the Story
                     </span>
-                    <h3 className="font-serif text-2xl text-[#141413]">
+                    <h3 className="font-serif text-2xl text-[#1F1D1B]">
                       Curated Artifacts Mentioned
                     </h3>
                   </div>
@@ -699,7 +699,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     onClick={() => {
                       setCurrentView('shop');
                     }}
-                    className="text-xs text-[#1B4332] font-semibold hover:underline"
+                    className="text-xs text-[#1F1D1B] font-semibold hover:underline"
                   >
                     View Entire Atelier →
                   </button>
@@ -710,28 +710,28 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     <div
                       key={prod.id}
                       onClick={() => onSelectProduct(prod)}
-                      className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D8D6D0] hover:border-[#9A7B4F] transition-all cursor-pointer group shadow-2xs hover:shadow-xs"
+                      className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#D8D1C7] hover:border-[#9C6B3F] transition-all cursor-pointer group shadow-2xs hover:shadow-xs"
                     >
                       <img
                         src={prod.images.main}
                         alt={prod.name}
-                        className="w-20 h-20 object-cover rounded-xl border border-[#D8D6D0]"
+                        className="w-20 h-20 object-cover rounded-xl border border-[#D8D1C7]"
                       />
                       <div className="flex-1 min-w-0">
                         <span className="text-[10px] uppercase tracking-wider text-[#A89F91] block">
                           {prod.material}
                         </span>
-                        <h4 className="font-serif text-sm text-[#141413] group-hover:text-[#1B4332] truncate font-medium">
+                        <h4 className="font-serif text-sm text-[#1F1D1B] group-hover:text-[#1F1D1B] truncate font-medium">
                           {prod.name}
                         </h4>
-                        <span className="text-xs font-bold text-[#1B4332] block mt-1">
+                        <span className="text-xs font-bold text-[#1F1D1B] block mt-1">
                           ₹{prod.price.toLocaleString('en-IN')}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={e => handleQuickAdd(prod, e)}
-                        className="px-3.5 py-2 bg-[#1B4332] text-white text-xs font-semibold rounded-xl hover:bg-[#600018] transition-colors whitespace-nowrap cursor-pointer shadow-xs"
+                        className="px-3.5 py-2 bg-[#1F1D1B] text-white text-xs font-semibold rounded-xl hover:bg-[#600018] transition-colors whitespace-nowrap cursor-pointer shadow-xs"
                       >
                         + Add to Bag
                       </button>
@@ -741,16 +741,16 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               </section>
 
               {/* Next / Previous Article Navigation */}
-              <nav aria-label="Sequential Essay Navigation" className="pt-8 border-t border-[#D8D6D0] grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <nav aria-label="Sequential Essay Navigation" className="pt-8 border-t border-[#D8D1C7] grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {prevArticle ? (
                   <div
                     onClick={() => onSelectArticle(prevArticle)}
-                    className="p-4 rounded-2xl border border-[#D8D6D0] hover:border-[#1B4332] transition-colors cursor-pointer group"
+                    className="p-4 rounded-2xl border border-[#D8D1C7] hover:border-[#1F1D1B] transition-colors cursor-pointer group"
                   >
                     <span className="text-[10px] uppercase font-bold tracking-widest text-[#A89F91] block mb-1">
                       ← Previous Essay
                     </span>
-                    <h5 className="font-serif text-sm text-[#141413] group-hover:text-[#1B4332] line-clamp-1 font-medium">
+                    <h5 className="font-serif text-sm text-[#1F1D1B] group-hover:text-[#1F1D1B] line-clamp-1 font-medium">
                       {prevArticle.title}
                     </h5>
                   </div>
@@ -759,12 +759,12 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 {nextArticle ? (
                   <div
                     onClick={() => onSelectArticle(nextArticle)}
-                    className="p-4 rounded-2xl border border-[#D8D6D0] hover:border-[#1B4332] transition-colors cursor-pointer group text-right"
+                    className="p-4 rounded-2xl border border-[#D8D1C7] hover:border-[#1F1D1B] transition-colors cursor-pointer group text-right"
                   >
                     <span className="text-[10px] uppercase font-bold tracking-widest text-[#A89F91] block mb-1">
                       Next Read →
                     </span>
-                    <h5 className="font-serif text-sm text-[#141413] group-hover:text-[#1B4332] line-clamp-1 font-medium">
+                    <h5 className="font-serif text-sm text-[#1F1D1B] group-hover:text-[#1F1D1B] line-clamp-1 font-medium">
                       {nextArticle.title}
                     </h5>
                   </div>
@@ -775,13 +775,13 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
           {/* Related Articles Showcase */}
           {relatedArticles.length > 0 && (
-            <section className="mt-20 pt-12 border-t border-[#D8D6D0]">
+            <section className="mt-20 pt-12 border-t border-[#D8D1C7]">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-[#9A7B4F] font-semibold block">
+                  <span className="text-xs uppercase tracking-widest text-[#9C6B3F] font-semibold block">
                     Curated Reading
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#141413]">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
                     More Editorial Dispatches
                   </h3>
                 </div>
@@ -791,7 +791,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     window.location.hash = '#/journal';
                     onSelectArticle(undefined);
                   }}
-                  className="text-xs text-[#1B4332] font-semibold hover:underline"
+                  className="text-xs text-[#1F1D1B] font-semibold hover:underline"
                 >
                   View All Essays →
                 </button>
@@ -802,10 +802,10 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                   <div
                     key={art.id}
                     onClick={() => onSelectArticle(art)}
-                    className="bg-white rounded-3xl border border-[#D8D6D0] p-5 cursor-pointer flex flex-col justify-between group hover:shadow-md hover:border-[#9A7B4F] transition-all"
+                    className="bg-white rounded-3xl border border-[#D8D1C7] p-5 cursor-pointer flex flex-col justify-between group hover:shadow-md hover:border-[#9C6B3F] transition-all"
                   >
                     <div>
-                      <div className="rounded-2xl overflow-hidden aspect-video mb-4 bg-[#FFFFFF] border border-[#D8D6D0]">
+                      <div className="rounded-2xl overflow-hidden aspect-video mb-4 bg-[#FFFFFF] border border-[#D8D1C7]">
                         <img
                           src={art.image}
                           alt={art.imageAlt}
@@ -814,20 +814,20 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                         />
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-[#A89F91] uppercase tracking-wider mb-2">
-                        <span className="text-[#1B4332] font-semibold">{art.categoryLabel}</span>
+                        <span className="text-[#1F1D1B] font-semibold">{art.categoryLabel}</span>
                         <span>•</span>
                         <span>{art.readTime}</span>
                       </div>
-                      <h4 className="font-serif text-base text-[#141413] group-hover:text-[#1B4332] transition-colors mb-2 line-clamp-2 leading-snug">
+                      <h4 className="font-serif text-base text-[#1F1D1B] group-hover:text-[#1F1D1B] transition-colors mb-2 line-clamp-2 leading-snug">
                         {art.title}
                       </h4>
-                      <p className="text-xs text-[#595954] line-clamp-2 leading-relaxed mb-4">
+                      <p className="text-xs text-[#5E5852] line-clamp-2 leading-relaxed mb-4">
                         {art.leadExcerpt}
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-[#D8D6D0] flex items-center justify-between text-xs text-[#A89F91]">
+                    <div className="pt-3 border-t border-[#D8D1C7] flex items-center justify-between text-xs text-[#A89F91]">
                       <span>By {art.author}</span>
-                      <span className="text-[#1B4332] font-semibold group-hover:translate-x-1 transition-transform">
+                      <span className="text-[#1F1D1B] font-semibold group-hover:translate-x-1 transition-transform">
                         Read Essay →
                       </span>
                     </div>
@@ -845,7 +845,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 window.location.hash = '#/journal';
                 onSelectArticle(undefined);
               }}
-              className="px-8 py-3.5 rounded-full bg-[#1B4332] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#600018] transition-colors shadow-sm cursor-pointer"
+              className="px-8 py-3.5 rounded-full bg-[#1F1D1B] text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#600018] transition-colors shadow-sm cursor-pointer"
             >
               ← Back to All Journal Essays &amp; Styling Guides
             </button>
@@ -862,16 +862,16 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   const otherEssays = filteredArticles.filter(a => a.id !== leadEssay?.id);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] pt-8 pb-24 text-[#141413]">
+    <div className="min-h-screen bg-[#FFFFFF] pt-8 pb-24 text-[#1F1D1B]">
       {/* Editorial Masthead Header */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 text-center">
-        <span className="text-xs font-semibold tracking-widest uppercase text-[#9A7B4F] mb-2 block">
+        <span className="text-xs font-semibold tracking-widest uppercase text-[#9C6B3F] mb-2 block">
           The Sajavat Journal • Issue No. IV
         </span>
-        <h1 className="font-serif text-3xl sm:text-5xl text-[#141413] mb-4">
+        <h1 className="font-serif text-3xl sm:text-5xl text-[#1F1D1B] mb-4">
           Rituals, Heritage &amp; Festive Living
         </h1>
-        <p className="text-[#595954] text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[#5E5852] text-base max-w-2xl mx-auto leading-relaxed">
           Curated dispatches on four-century metalcraft guilds, Vastu sacred geometries, botanical soy aromatics, and the quiet dignity of handcrafted homes.
         </p>
 
@@ -883,14 +883,14 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search styling guides, Vastu tips, or craft heritage..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#D8D6D0] text-xs text-[#141413] placeholder:text-[#A89F91] focus:outline-none focus:border-[#1B4332] shadow-2xs"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#D8D1C7] text-xs text-[#1F1D1B] placeholder:text-[#A89F91] focus:outline-none focus:border-[#1F1D1B] shadow-2xs"
             />
             <span className="absolute left-3.5 top-2.5 text-sm text-[#A89F91]">🔍</span>
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-2 text-xs text-[#595954] hover:text-[#1B4332]"
+                className="absolute right-3.5 top-2 text-xs text-[#5E5852] hover:text-[#1F1D1B]"
               >
                 ✕
               </button>
@@ -909,8 +909,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               }}
               className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer ${
                 selectedCategory === c.id && !selectedTag
-                  ? 'bg-[#1B4332] text-white shadow-xs'
-                  : 'bg-white border border-[#D8D6D0] text-[#595954] hover:border-[#9A7B4F]'
+                  ? 'bg-[#1F1D1B] text-white shadow-xs'
+                  : 'bg-white border border-[#D8D1C7] text-[#5E5852] hover:border-[#9C6B3F]'
               }`}
             >
               {c.label}
@@ -919,7 +919,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
         </div>
 
         {/* Popular Tags */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 mt-3 text-xs text-[#595954]">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 mt-3 text-xs text-[#5E5852]">
           <span className="text-[11px] uppercase tracking-wider text-[#A89F91] mr-1">Trending Topics:</span>
           {popularTags.map(tag => (
             <button
@@ -931,8 +931,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               }}
               className={`px-2.5 py-0.5 rounded-md text-[11px] transition-colors cursor-pointer ${
                 selectedTag === tag
-                  ? 'bg-[#1B4332] text-white font-bold'
-                  : 'bg-white/80 border border-[#D8D6D0] text-[#595954] hover:text-[#1B4332]'
+                  ? 'bg-[#1F1D1B] text-white font-bold'
+                  : 'bg-white/80 border border-[#D8D1C7] text-[#5E5852] hover:text-[#1F1D1B]'
               }`}
             >
               {tag}
@@ -942,7 +942,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             <button
               type="button"
               onClick={() => setSelectedTag(null)}
-              className="text-[11px] text-[#1B4332] underline ml-1 cursor-pointer font-semibold"
+              className="text-[11px] text-[#1F1D1B] underline ml-1 cursor-pointer font-semibold"
             >
               Clear tag
             </button>
@@ -955,7 +955,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
         {!searchQuery && !selectedTag && selectedCategory === 'all' && leadEssay && (
           <div
             onClick={() => onSelectArticle(leadEssay)}
-            className="bg-white rounded-3xl border border-[#D8D6D0] overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group mb-14"
+            className="bg-white rounded-3xl border border-[#D8D1C7] overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer group mb-14"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto overflow-hidden bg-[#FFFFFF]">
@@ -969,26 +969,26 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#A89F91] mb-3">
-                    <span className="px-2.5 py-0.5 rounded bg-[#1B4332]/10 text-[#1B4332] font-bold text-[10px]">
+                    <span className="px-2.5 py-0.5 rounded bg-[#1F1D1B]/10 text-[#1F1D1B] font-bold text-[10px]">
                       Lead Dispatch
                     </span>
                     <span>•</span>
                     <span>{leadEssay.readTime}</span>
                   </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#141413] group-hover:text-[#1B4332] transition-colors leading-snug mb-3">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] group-hover:text-[#1F1D1B] transition-colors leading-snug mb-3">
                     {leadEssay.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#595954] line-clamp-4 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-[#5E5852] line-clamp-4 leading-relaxed mb-6">
                     {leadEssay.leadExcerpt}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#D8D6D0] flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-[#D8D1C7] flex items-center justify-between text-xs">
                   <div>
-                    <span className="font-medium text-[#141413] block">{leadEssay.author}</span>
+                    <span className="font-medium text-[#1F1D1B] block">{leadEssay.author}</span>
                     <span className="text-[11px] text-[#A89F91]">{leadEssay.authorTitle}</span>
                   </div>
-                  <span className="px-4 py-2 rounded-xl bg-[#1B4332] text-white font-semibold text-xs group-hover:bg-[#600018] transition-colors">
+                  <span className="px-4 py-2 rounded-xl bg-[#1F1D1B] text-white font-semibold text-xs group-hover:bg-[#600018] transition-colors">
                     Read Essay →
                   </span>
                 </div>
@@ -1000,7 +1000,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
         {/* Stories Grid */}
         <div className="mb-16">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="font-serif text-2xl text-[#141413]">
+            <h2 className="font-serif text-2xl text-[#1F1D1B]">
               {selectedCategory === 'all' && !selectedTag && !searchQuery
                 ? 'Curated Editorial Dispatches'
                 : `Showing (${filteredArticles.length}) Essays`}
@@ -1011,10 +1011,10 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           </div>
 
           {filteredArticles.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-[#D8D6D0] p-8">
+            <div className="text-center py-16 bg-white rounded-3xl border border-[#D8D1C7] p-8">
               <span className="text-3xl block mb-2">📜</span>
-              <h3 className="font-serif text-lg text-[#141413] mb-1">No essays matched your query</h3>
-              <p className="text-xs text-[#595954] mb-4">
+              <h3 className="font-serif text-lg text-[#1F1D1B] mb-1">No essays matched your query</h3>
+              <p className="text-xs text-[#5E5852] mb-4">
                 Try searching for "urli", "vastu", "brass care", or browse all categories.
               </p>
               <button
@@ -1024,7 +1024,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                   setSelectedTag(null);
                   setSearchQuery('');
                 }}
-                className="px-4 py-2 bg-[#1B4332] text-white text-xs font-semibold rounded-xl"
+                className="px-4 py-2 bg-[#1F1D1B] text-white text-xs font-semibold rounded-xl"
               >
                 Reset All Filters
               </button>
@@ -1035,10 +1035,10 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 <article
                   key={art.id}
                   onClick={() => onSelectArticle(art)}
-                  className="bg-white rounded-3xl border border-[#D8D6D0] transition-all p-6 cursor-pointer flex flex-col justify-between group hover:shadow-md hover:border-[#9A7B4F]"
+                  className="bg-white rounded-3xl border border-[#D8D1C7] transition-all p-6 cursor-pointer flex flex-col justify-between group hover:shadow-md hover:border-[#9C6B3F]"
                 >
                   <div>
-                    <div className="rounded-2xl overflow-hidden aspect-video mb-5 border border-[#D8D6D0] bg-[#FFFFFF]">
+                    <div className="rounded-2xl overflow-hidden aspect-video mb-5 border border-[#D8D1C7] bg-[#FFFFFF]">
                       <img
                         src={art.image}
                         alt={art.imageAlt}
@@ -1047,21 +1047,21 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                       />
                     </div>
                     <div className="flex items-center gap-2 text-[11px] text-[#A89F91] uppercase tracking-wider mb-2">
-                      <span className="text-[#1B4332] font-semibold">{art.categoryLabel}</span>
+                      <span className="text-[#1F1D1B] font-semibold">{art.categoryLabel}</span>
                       <span>•</span>
                       <span>{art.readTime}</span>
                     </div>
-                    <h3 className="font-serif text-lg text-[#141413] group-hover:text-[#1B4332] transition-colors mb-2 leading-snug line-clamp-2">
+                    <h3 className="font-serif text-lg text-[#1F1D1B] group-hover:text-[#1F1D1B] transition-colors mb-2 leading-snug line-clamp-2">
                       {art.title}
                     </h3>
-                    <p className="text-xs text-[#595954] line-clamp-3 leading-relaxed mb-4">
+                    <p className="text-xs text-[#5E5852] line-clamp-3 leading-relaxed mb-4">
                       {art.leadExcerpt}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#D8D6D0] flex items-center justify-between text-xs text-[#A89F91]">
+                  <div className="pt-4 border-t border-[#D8D1C7] flex items-center justify-between text-xs text-[#A89F91]">
                     <span>By {art.author}</span>
-                    <span className="text-[#1B4332] font-semibold group-hover:translate-x-1 transition-transform">
+                    <span className="text-[#1F1D1B] font-semibold group-hover:translate-x-1 transition-transform">
                       Read Essay →
                     </span>
                   </div>
@@ -1072,15 +1072,15 @@ export const JournalPage: React.FC<JournalPageProps> = ({
         </div>
 
         {/* High-Intent Topic Hub Quick Shortcuts */}
-        <section className="bg-white rounded-3xl border border-[#D8D6D0] p-8 sm:p-12 mb-16 shadow-2xs">
+        <section className="bg-white rounded-3xl border border-[#D8D1C7] p-8 sm:p-12 mb-16 shadow-2xs">
           <div className="max-w-2xl mb-8">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#9A7B4F] block mb-1">
+            <span className="text-xs uppercase font-bold tracking-widest text-[#9C6B3F] block mb-1">
               Patron Knowledge Base
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#141413]">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
               Essential Ritual &amp; Craft Guides
             </h2>
-            <p className="text-xs sm:text-sm text-[#595954] mt-1">
+            <p className="text-xs sm:text-sm text-[#5E5852] mt-1">
               Quick access to our highest-read guides for caring, styling, and honoring authentic Moradabad brassware.
             </p>
           </div>
@@ -1117,20 +1117,20 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 <div
                   key={guide.slug}
                   onClick={() => matched && onSelectArticle(matched)}
-                  className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#D8D6D0] hover:border-[#1B4332] transition-colors cursor-pointer group flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-[#FFFFFF] border border-[#D8D1C7] hover:border-[#1F1D1B] transition-colors cursor-pointer group flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1B4332] block mb-1">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#1F1D1B] block mb-1">
                       {guide.tag}
                     </span>
-                    <h3 className="font-serif text-base text-[#141413] group-hover:text-[#1B4332] font-semibold mb-2">
+                    <h3 className="font-serif text-base text-[#1F1D1B] group-hover:text-[#1F1D1B] font-semibold mb-2">
                       {guide.title}
                     </h3>
-                    <p className="text-xs text-[#595954] leading-relaxed mb-4">
+                    <p className="text-xs text-[#5E5852] leading-relaxed mb-4">
                       {guide.desc}
                     </p>
                   </div>
-                  <span className="text-xs text-[#1B4332] font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span className="text-xs text-[#1F1D1B] font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                     Read Guide →
                   </span>
                 </div>
@@ -1140,8 +1140,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
         </section>
 
         {/* Newsletter Correspondence Box */}
-        <section className="bg-gradient-to-r from-[#800020] to-[#5A0016] text-[#F6F5F1] rounded-3xl p-8 sm:p-12 text-center shadow-md">
-          <span className="text-xs uppercase font-bold tracking-widest text-[#9A7B4F] block mb-2">
+        <section className="bg-gradient-to-r from-[#800020] to-[#5A0016] text-[#FAF8F5] rounded-3xl p-8 sm:p-12 text-center shadow-md">
+          <span className="text-xs uppercase font-bold tracking-widest text-[#9C6B3F] block mb-2">
             The Sajavat Gazette
           </span>
           <h2 className="font-serif text-2xl sm:text-4xl text-white mb-3">
@@ -1162,14 +1162,14 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             />
             <button
               type="submit"
-              className="px-6 py-3 bg-[#D4AF37] hover:bg-[#bfa030] text-[#141413] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer whitespace-nowrap shadow-sm"
+              className="px-6 py-3 bg-[#D4AF37] hover:bg-[#bfa030] text-[#1F1D1B] text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer whitespace-nowrap shadow-sm"
             >
               Subscribe
             </button>
           </form>
 
           {newsletterSubscribed && (
-            <p className="text-xs text-[#9A7B4F] mt-3 font-medium">
+            <p className="text-xs text-[#9C6B3F] mt-3 font-medium">
               ✓ Thank you for subscribing. A welcome curatorial issue is on its way.
             </p>
           )}
