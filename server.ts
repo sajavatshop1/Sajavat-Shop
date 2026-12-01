@@ -15,7 +15,8 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const SEED_DATA_DIR = path.join(__dirname, 'data');
+const PROJECT_ROOT = process.env.VERCEL ? process.cwd() : __dirname;
+const SEED_DATA_DIR = path.join(PROJECT_ROOT, 'data');
 const DATA_DIR = process.env.VERCEL ? '/tmp/sajavat-data' : SEED_DATA_DIR;
 try {
   if (!fs.existsSync(DATA_DIR)) {
@@ -4586,8 +4587,9 @@ export default app;
 async function startServer() {
   await ensureHydrated();
 
-  if (process.env.NODE_ENV !== 'production') {
-    const { createServer: createViteServer } = await import('vite');
+  if (!process.env.VERCEL && process.env.NODE_ENV !== 'production') {
+    const vitePkg = 'vite';
+    const { createServer: createViteServer } = await import(/* @vite-ignore */ vitePkg);
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa'

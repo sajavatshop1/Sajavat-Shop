@@ -1,4 +1,4 @@
-import { Product, JournalArticle } from '../types';
+import type { Product, JournalArticle } from '../types';
 
 export const INITIAL_PRODUCTS: Product[] = [
   {
