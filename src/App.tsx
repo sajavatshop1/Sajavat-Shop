@@ -115,9 +115,31 @@ function AppContent() {
       });
   };
 
+  const refreshJournal = () => {
+    fetch('/api/journal')
+      .then((res) => {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.ok && ct.includes('application/json')) return res.json();
+        throw new Error('Not JSON or unavailable');
+      })
+      .then((data) => {
+        const articleList = Array.isArray(data) ? data : data?.articles;
+        if (Array.isArray(articleList)) {
+          setJournalArticles(articleList);
+          setSelectedArticle((prev) =>
+            prev ? articleList.find((a: JournalArticle) => a.id === prev.id) || articleList[0] : articleList[0]
+          );
+        }
+      })
+      .catch((err) => {
+        console.warn('Using client-side journal fallback:', err);
+      });
+  };
+
   // Fetch live products & journal articles from Express backend
   const refreshProducts = () => {
     refreshSettings();
+    refreshJournal();
     fetch('/api/products')
       .then((res) => {
         const ct = (res.headers.get('content-type') || '').toLowerCase();
@@ -168,22 +190,7 @@ function AppContent() {
         // Static SEO defaults remain available when the API is not running.
       });
 
-    fetch('/api/journal')
-      .then((res) => {
-        const ct = (res.headers.get('content-type') || '').toLowerCase();
-        if (res.ok && ct.includes('application/json')) return res.json();
-        throw new Error('Not JSON or unavailable');
-      })
-      .then((data) => {
-        const articleList = Array.isArray(data) ? data : data?.articles;
-        if (Array.isArray(articleList)) {
-          setJournalArticles(articleList);
-          setSelectedArticle(articleList[0]);
-        }
-      })
-      .catch((err) => {
-        console.warn('Using client-side journal fallback:', err);
-      });
+    refreshJournal();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // <-- [] = run once on mount only
 

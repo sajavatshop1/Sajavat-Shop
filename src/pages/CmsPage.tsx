@@ -612,16 +612,10 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         body: JSON.stringify(newProd)
       });
 
-      let savedProduct: Product;
-      if (res.ok && res.data) {
-        savedProduct = res.data.product || res.data;
-      } else {
-        // Fallback for static live hosting
-        savedProduct = {
-          ...(newProd as Product),
-          id: `saj-${Date.now()}`
-        };
+      if (!res.ok || !res.data) {
+        throw new Error(res.error || 'Failed to create product on backend');
       }
+      const savedProduct: Product = res.data.product || res.data;
 
       setProductsList((prev) => {
         const next = [savedProduct, ...prev];
@@ -638,27 +632,27 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         sku: '',
         category: 'diyas-candle-holders',
         categoryLabel: 'Diyas & Candle Holders',
-        price: 2499,
-        originalPrice: 3200,
-        material: 'Pure Sand-Cast Brass',
-        craftHeritage: 'Moradabad Sand-Cast Brass Guild',
-        weight: '1.2 kg',
-        dimensions: '8" Diameter × 3" Height',
-        stock: 15,
+        price: 0,
+        originalPrice: undefined,
+        material: '',
+        craftHeritage: '',
+        weight: '',
+        dimensions: '',
+        stock: 0,
         featured: true,
         bestseller: false,
         rating: 5.0,
-        reviewsCount: 1,
+        reviewsCount: 0,
         description: '',
         images: {
-          main: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80',
-          lifestyle: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80'
+          main: '',
+          lifestyle: ''
         },
         specifications: {
-          materialCraft: 'Solid Heavy Bell Brass with Antiqued Wax Finish',
-          dimensionsWeight: '1.2 kg • Standard Atelier Dimensions',
-          ritualCare: 'Gently buff with dry muslin cloth; avoid caustic detergents.',
-          inTheBox: '1x Master Crafted Piece nestled in Velvet Heirloom Case'
+          materialCraft: '',
+          dimensionsWeight: '',
+          ritualCare: '',
+          inTheBox: ''
         }
       });
     } catch (err: any) {
@@ -684,7 +678,10 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         body: JSON.stringify(editingProduct)
       });
 
-      const updated = (res.ok && res.data) ? (res.data.product || res.data) : editingProduct;
+      if (!res.ok) {
+        throw new Error(res.error || 'Failed to update product on backend');
+      }
+      const updated = res.data ? (res.data.product || res.data) : editingProduct;
       setProductsList((prev) => {
         const next = prev.map((p) => (p.id === updated.id ? updated : p));
         localStorage.setItem('sajavat_local_products', JSON.stringify(next));
@@ -709,10 +706,14 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
 
     try {
       setIsLoading(true);
-      await safeFetchJson(`/api/cms/products/${id}`, {
+      const res = await safeFetchJson(`/api/cms/products/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${authToken}` }
       });
+
+      if (!res.ok) {
+        throw new Error(res.error || 'Failed to delete product from backend');
+      }
 
       setProductsList((prev) => {
         const next = prev.filter((p) => p.id !== id);
@@ -835,11 +836,14 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         body: JSON.stringify(siteSettings)
       });
 
-      if (res.ok && res.data) {
-        setSiteSettings(res.data);
+      if (!res.ok) {
+        throw new Error(res.error || 'Failed to update storefront settings');
       }
-      localStorage.setItem('sajavat_site_settings', JSON.stringify(siteSettings));
+      const savedSettings = res.data?.settings || res.data || siteSettings;
+      setSiteSettings(savedSettings);
+      localStorage.setItem('sajavat_site_settings', JSON.stringify(savedSettings));
       showNotification('Storefront branding and banner settings saved live!');
+      onProductsUpdated?.();
     } catch (err: any) {
       showNotification(err.message || 'Failed to update settings', 'error');
     }
@@ -924,24 +928,25 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         body: JSON.stringify(payload)
       });
 
-      const article: JournalArticle = (res.ok && res.data) ? res.data : {
-        ...payload,
-        id: `art-${Date.now()}`
-      };
+      if (!res.ok || !res.data) {
+        throw new Error(res.error || 'Failed to publish article to backend');
+      }
+      const article: JournalArticle = res.data.article || res.data;
 
       setArticlesList((prev) => [article, ...prev]);
       setIsNewBlogModalOpen(false);
       showNotification(`Journal article "${article.title}" published live.`);
+      onProductsUpdated?.();
       setNewBlog({
         title: '',
         category: 'festive-styling',
         categoryLabel: 'Festive Styling',
         readTime: '4 min read',
-        author: 'Atelier Head Curator',
-        authorTitle: 'Master Scribe',
+        author: 'Sajavat Atelier',
+        authorTitle: 'Curator',
         leadExcerpt: '',
-        coverImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80',
-        tags: 'Brass, Festivities, Moradabad, Decor',
+        coverImage: '',
+        tags: '',
         contentParagraphs: ''
       });
     } catch (err: any) {
@@ -964,10 +969,14 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         body: JSON.stringify(editingBlogArticle)
       });
 
-      const data = (res.ok && res.data) ? res.data : editingBlogArticle;
+      if (!res.ok) {
+        throw new Error(res.error || 'Failed to update article on backend');
+      }
+      const data = res.data ? (res.data.article || res.data) : editingBlogArticle;
       setArticlesList((prev) => prev.map((a) => (a.id === data.id ? data : a)));
       setEditingBlogArticle(null);
       showNotification(`Article "${data.title}" saved.`);
+      onProductsUpdated?.();
     } catch (err: any) {
       showNotification(err.message || 'Failed to update article', 'error');
     }
@@ -990,6 +999,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
 
       setArticlesList((prev) => prev.filter((a) => a.id !== id));
       showNotification(`Deleted "${title}" from Journal.`);
+      onProductsUpdated?.();
     } catch (err: any) {
       showNotification(err.message || 'Failed to delete article', 'error');
     }
