@@ -15,21 +15,33 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DATA_DIR = path.join(__dirname, 'data');
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
+const SEED_DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.VERCEL ? '/tmp/sajavat-data' : SEED_DATA_DIR;
+try {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+} catch {}
 
-const UPLOADS_DIR = path.join(__dirname, 'public', 'uploads');
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-}
+const UPLOADS_DIR = process.env.VERCEL
+  ? '/tmp/sajavat-uploads'
+  : path.join(__dirname, 'public', 'uploads');
+try {
+  if (!fs.existsSync(UPLOADS_DIR)) {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  }
+} catch {}
 
 function loadJson<T>(filename: string, fallback: T): T {
   try {
-    const filePath = path.join(DATA_DIR, filename);
-    if (fs.existsSync(filePath)) {
-      const content = fs.readFileSync(filePath, 'utf-8');
+    const runtimePath = path.join(DATA_DIR, filename);
+    if (fs.existsSync(runtimePath)) {
+      const content = fs.readFileSync(runtimePath, 'utf-8');
+      return JSON.parse(content) as T;
+    }
+    const seedPath = path.join(SEED_DATA_DIR, filename);
+    if (seedPath !== runtimePath && fs.existsSync(seedPath)) {
+      const content = fs.readFileSync(seedPath, 'utf-8');
       return JSON.parse(content) as T;
     }
   } catch (err) {
@@ -149,12 +161,15 @@ function syncTableToSupabase(filename: string, data: unknown): void {
 }
 
 function saveJson<T>(filename: string, data: T): void {
+  syncTableToSupabase(filename, data);
   try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
     const filePath = path.join(DATA_DIR, filename);
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
-    syncTableToSupabase(filename, data);
   } catch (err) {
-    console.error(`Error saving JSON ${filename}:`, err);
+    console.warn(`Notice saving JSON ${filename}:`, (err as Error).message);
   }
 }
 
@@ -4082,8 +4097,16 @@ app.post('/api/cms/upload', authenticateAdmin, (req: AuthRequest, res: Response)
       .replace(/[^a-zA-Z0-9_-]/g, '_')
       .substring(0, 40);
     const savedName = `art_${Date.now()}_${cleanBase}.${ext}`;
-    const filePath = path.join(UPLOADS_DIR, savedName);
+    if (process.env.VERCEL) {
+      return res.status(201).json({
+        success: true,
+        message: 'Media uploaded successfully.',
+        url: base64Data,
+        filename: savedName
+      });
+    }
 
+    const filePath = path.join(UPLOADS_DIR, savedName);
     fs.writeFileSync(filePath, buffer);
 
     const publicUrl = `/uploads/${savedName}`;
@@ -4546,8 +4569,20 @@ function injectRouteSeoIntoHtml(html: string, req: Request): string {
   return out;
 }
 
+let hydrationPromise: Promise<void> | null = null;
+export function ensureHydrated(): Promise<void> {
+  if (!hydrationPromise) {
+    hydrationPromise = hydrateFromSupabase().catch((err) => {
+      console.warn('[Supabase] Hydration warning:', (err as Error).message);
+    });
+  }
+  return hydrationPromise;
+}
+
+export default app;
+
 async function startServer() {
-  await hydrateFromSupabase();
+  await ensureHydrated();
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -4579,7 +4614,9 @@ async function startServer() {
   });
 }
 
-startServer().catch(err => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch(err => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
