@@ -124,7 +124,8 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/padma-mandala-candle-ivory-main.jpg",
-      "lifestyle": "/uploads/products/padma-mandala-candle-ivory-main.jpg"
+      "lifestyle": "/uploads/products/padma-mandala-candle-ivory-lifestyle.jpg",
+      "waterView": "/uploads/products/padma-mandala-candle-ivory-open.jpg"
     },
     "finishes": [
       { "id": "ivory-rose", "name": "Ivory, Rose & Lime", "hex": "#E8DFD1" }
@@ -821,5 +822,178 @@
       "inTheBox": "1 × Zari Golden Mesh Hanging Lotus Lamp with Beaded Chain."
     },
     "pairings": ["kamal-brass-amber-votives", "jharokha-brass-amber-lantern"]
+  },
+  {
+    "id": "gulabi-hanging-lotus-diya",
+    "name": "Gulabi Handcrafted Pink Yarn Hanging Lotus Diya with Tassel",
+    "sku": "SAJ-FES-002",
+    "category": "festive-decorations",
+    "categoryLabel": "Festive Decorations",
+    "price": 699,
+    "originalPrice": 899,
+    "material": "Hand-Wrapped Cotton Yarn, Gold Beads & Brass Cup",
+    "craftHeritage": "Jaipur Festive Decor Artisans",
+    "weight": "240 g",
+    "dimensions": "6.5 in Lotus Dia × 18 in Drop",
+    "stock": 28,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/gulabi-hanging-lotus-diya-main.jpg",
+      "lifestyle": "/uploads/products/gulabi-hanging-lotus-diya-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "rani-gulabi", "name": "Rani Pink & Antique Brass Beads", "hex": "#E14D8C" }
+    ],
+    "description": "A vibrant rani-pink hand-woven lotus hanging diya accented with gold seed-bead petal edges, a flowing pink yarn tassel, brass-beaded suspension chain, and a central brass tealight cup. Effortless for balconies, mandir doorways, and festive toran styling.",
+    "specifications": {
+      "materialCraft": "Hand-wrapped textured pink cotton yarn petals edged with metallic beads, central brass diya cup, and brass-beaded hanging chain.",
+      "dimensionsWeight": "6.5 inch lotus span × 18 inch hanging drop · Weight: 240 g.",
+      "ritualCare": "Use with a standard tealight or LED candle. Dust lightly with a dry brush.",
+      "inTheBox": "1 × Gulabi Hanging Lotus Diya with Beaded Chain."
+    },
+    "pairings": ["zari-hanging-lotus-lamp", "moti-pearl-filigree-diya"]
+  },
+  {
+    "id": "kala-mandala-tin-candle",
+    "name": "Kala Mandala Botanical Soy Candle — Cobalt & Magenta",
+    "sku": "SAJ-CND-007",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 899,
+    "originalPrice": 1150,
+    "material": "Soy Wax & Painted Tin",
+    "craftHeritage": "Jaipur Folk Motif Artisans",
+    "weight": "320 g",
+    "dimensions": "4 in Diameter × 2.8 in Height",
+    "stock": 25,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/kala-mandala-candle-cobalt-main.jpg",
+      "lifestyle": "/uploads/products/kala-mandala-candle-cobalt-lifestyle.jpg",
+      "waterView": "/uploads/products/kala-mandala-candle-cobalt-open.jpg"
+    },
+    "finishes": [
+      { "id": "cobalt-magenta", "name": "Cobalt Blue, Magenta & Ivory", "hex": "#2563EB" }
+    ],
+    "description": "A striking geometric-mandala tin candle in cobalt blue, magenta, and crisp ivory, hand-poured with natural soy wax and dried botanical blooms. Doubles as a colourful keepsake box after ~35 hours of clean-burning ambience.",
+    "specifications": {
+      "materialCraft": "100% soy wax with braided cotton wick and dried florals in a printed enamel-coated metal tin.",
+      "dimensionsWeight": "4 inch diameter × 2.8 inch height · Net Wax Weight: 200 g · ~35 hr burn time.",
+      "ritualCare": "Trim cotton wick to 5 mm before lighting. Reuse tin for jewellery or potpourri.",
+      "inTheBox": "1 × Kala Mandala Botanical Soy Candle with Fitted Lid."
+    },
+    "pairings": ["morpankh-tin-soy-candle", "padma-mandala-tin-candle"]
+  },
+  {
+    "id": "surya-crystal-crown-tealight",
+    "name": "Surya Faceted Gold & Crystal Crown Tealight Holder",
+    "sku": "SAJ-DYA-010",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 699,
+    "originalPrice": 899,
+    "material": "K9 Cut Crystal & Gold-Plated Iron",
+    "craftHeritage": "Firozabad Crystal & Metal Studio",
+    "weight": "380 g",
+    "dimensions": "4 in Diameter × 3.2 in Height",
+    "stock": 30,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/surya-crystal-crown-tealight-main.jpg",
+      "lifestyle": "/uploads/products/surya-crystal-crown-tealight-lifestyle.jpg",
+      "waterView": "/uploads/products/surya-crystal-crown-tealight-unlit.jpg"
+    },
+    "finishes": [
+      { "id": "gold-crystal", "name": "Warm Gold & Clear Crystal", "hex": "#D4AF37" }
+    ],
+    "description": "A compact two-tier crown tealight holder hand-wired with octagonal K9 crystal beads set in gold-finished rings. Projects shimmering sunburst light across dining tables, sideboards, and mandir shelves.",
+    "specifications": {
+      "materialCraft": "Double-tiered gold-finished wire frame studded with faceted clear K9 crystal medallions and solid metal base.",
+      "dimensionsWeight": "4 inch diameter × 3.2 inch height · Weight: 380 g · Fits standard wax or LED tealights.",
+      "ritualCare": "Dust crystals with a soft microfibre cloth.",
+      "inTheBox": "1 × Surya Faceted Gold & Crystal Crown Tealight Holder."
+    },
+    "pairings": ["tara-crystal-tea-light-lantern", "noor-crystal-stemmed-holder"]
+  },
+  {
+    "id": "amber-glass-led-flame-lamp",
+    "name": "Amber Glass Hurricane LED Flame Accent Lamp",
+    "sku": "SAJ-ACC-005",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 949,
+    "originalPrice": 1199,
+    "material": "Tinted Amber Glass & Warm LED Core",
+    "craftHeritage": "Sajavat Contemporary Lighting",
+    "weight": "520 g",
+    "dimensions": "3.5 in Diameter × 7.5 in Height",
+    "stock": 20,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/amber-glass-led-flame-lamp-main.jpg",
+      "lifestyle": "/uploads/products/amber-glass-led-flame-lamp-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "smoked-amber", "name": "Smoked Honey Amber Glass", "hex": "#C58932" }
+    ],
+    "description": "A sleek honey-amber glass hurricane cylinder housing a dynamic dancing LED flame core for effortless, smoke-free evening warmth on bedside tables, balconies, and festive consoles.",
+    "specifications": {
+      "materialCraft": "Tinted honey-amber glass cylinder with internal flickering warm-LED flame emitter.",
+      "dimensionsWeight": "3.5 inch diameter × 7.5 inch height · Weight: 520 g.",
+      "ritualCare": "Wipe glass with a dry soft cloth. Safe for indoor shelves and curtained windows.",
+      "inTheBox": "1 × Amber Glass Hurricane LED Flame Accent Lamp."
+    },
+    "pairings": ["amber-glass-hurricane-candles", "flameless-ivory-led-pillars"]
+  },
+  {
+    "id": "moti-pearl-filigree-diya",
+    "name": "Moti Pearl-Bordered Gold Filigree Tealight Diya",
+    "sku": "SAJ-DYA-011",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 599,
+    "originalPrice": 799,
+    "material": "Pierced Gold Metal & Faux Pearl Halo",
+    "craftHeritage": "Jaipur Festive Decor Artisans",
+    "weight": "210 g",
+    "dimensions": "4.5 in Outer Dia × 2.2 in Height",
+    "stock": 35,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/moti-pearl-filigree-diya-main.jpg",
+      "lifestyle": "/uploads/products/moti-pearl-filigree-diya-lifestyle.jpg",
+      "waterView": "/uploads/products/moti-pearl-filigree-diya-angle.jpg"
+    },
+    "finishes": [
+      { "id": "gold-pearl", "name": "Antique Gold & Ivory Pearl", "hex": "#E8DFD1" }
+    ],
+    "description": "A jewel-like tealight holder combining a laser-cut golden jaali cup with a hand-beaded ivory pearl halo. Ideal for rangoli borders, Diwali return gifts, and festive puja thalis.",
+    "specifications": {
+      "materialCraft": "Pierced gold-finish metal tealight cup mounted on a metallic-wrapped ring bordered with ivory pearls.",
+      "dimensionsWeight": "4.5 inch outer pearl span × 2.2 inch height · Weight: 210 g.",
+      "ritualCare": "Wipe gently with a dry cloth; keep pearls away from direct flame contact.",
+      "inTheBox": "1 × Moti Pearl-Bordered Gold Filigree Tealight Diya."
+    },
+    "pairings": ["gulabi-hanging-lotus-diya", "kamal-ceramic-lotus-tealights"]
   }
 ]
