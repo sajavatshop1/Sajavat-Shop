@@ -4089,8 +4089,8 @@ app.put(['/api/cms/settings', '/api/settings'], authenticateAdmin, (req: AuthReq
   res.json({ success: true, message: 'Atelier site settings updated.', settings: siteSettings });
 });
 
-// Media & Artwork File Upload (Base64 -> /public/uploads/ -> /uploads/url)
-app.post('/api/cms/upload', authenticateAdmin, (req: AuthRequest, res: Response) => {
+// Media & Artwork File Upload (Supabase Storage when configured, or Base64/local /uploads/)
+app.post('/api/cms/upload', authenticateAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const { filename, base64Data } = req.body;
     if (!base64Data || typeof base64Data !== 'string' || base64Data.length > 14 * 1024 * 1024) {
@@ -4113,6 +4113,36 @@ app.post('/api/cms/upload', authenticateAdmin, (req: AuthRequest, res: Response)
       .replace(/[^a-zA-Z0-9_-]/g, '_')
       .substring(0, 40);
     const savedName = `art_${Date.now()}_${cleanBase}.${ext}`;
+
+    // Prefer Supabase Storage in production/cloud so uploaded URLs are permanent HTTPS links
+    const supabaseAdmin = createSupabaseAdmin();
+    if (supabaseAdmin) {
+      try {
+        const bucketName = 'sajavat-media';
+        const { data: buckets } = await supabaseAdmin.storage.listBuckets();
+        if (!buckets?.some((b) => b.name === bucketName)) {
+          await supabaseAdmin.storage.createBucket(bucketName, { public: true });
+        }
+        const storagePath = `uploads/${savedName}`;
+        const { error: uploadErr } = await supabaseAdmin.storage
+          .from(bucketName)
+          .upload(storagePath, buffer, { contentType: mime, upsert: true });
+        if (!uploadErr) {
+          const { data: urlData } = supabaseAdmin.storage.from(bucketName).getPublicUrl(storagePath);
+          if (urlData?.publicUrl) {
+            return res.status(201).json({
+              success: true,
+              message: 'Media uploaded to Supabase Storage.',
+              url: urlData.publicUrl,
+              filename: savedName
+            });
+          }
+        }
+      } catch (storageErr) {
+        console.warn('[Supabase Storage] Upload fallback:', (storageErr as Error).message);
+      }
+    }
+
     if (process.env.VERCEL) {
       return res.status(201).json({
         success: true,

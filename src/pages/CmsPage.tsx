@@ -72,6 +72,95 @@ async function safeFetchJson<T = any>(
   }
 }
 
+const MATERIAL_OPTIONS = [
+  'Hand-Hammered Brass',
+  'Sand-Cast Bell Brass',
+  'Soy Wax & Painted Tin',
+  'Refined Soy-Blend Wax',
+  'K9 Cut Crystal & Metal',
+  'K9 Optical Crystal & Beechwood',
+  'Glazed Stoneware Ceramic',
+  'Hand-Painted Stoneware Ceramic',
+  'Powder-Coated Iron & Gold Finish',
+  'Woven Zari Gold Wire',
+  'Hand-Painted Polyresin & Steel'
+];
+
+const CRAFT_HERITAGE_OPTIONS = [
+  'Moradabad Brassware Guild',
+  'Moradabad Metalwork Studio',
+  'Moradabad Jaali Lantern Artisans',
+  'Jaipur Folk Motif Artisans',
+  'Jaipur Festive Decor Artisans',
+  'Khurja Ceramic Atelier',
+  'Firozabad Crystal & Metal Studio',
+  'Bastar & Moradabad Folk Craft',
+  'Sajavat Candle Atelier',
+  'Sajavat Contemporary Studio'
+];
+
+const CARRIER_OPTIONS = [
+  'Blue Dart Express',
+  'Delhivery',
+  'DTDC Priority',
+  'Xpressbees',
+  'India Post Speed Post'
+];
+
+function SelectWithOther({
+  value,
+  options,
+  onChange,
+  placeholder = 'Enter custom value...',
+  className = 'w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]'
+}: {
+  value: string;
+  options: string[];
+  onChange: (val: string) => void;
+  placeholder?: string;
+  className?: string;
+}) {
+  const [forceOther, setForceOther] = useState(false);
+  const isCustomValue = Boolean(value) && !options.includes(value);
+  const showOtherInput = forceOther || isCustomValue;
+
+  return (
+    <div className="space-y-2">
+      <select
+        value={showOtherInput ? '__other__' : value}
+        onChange={(e) => {
+          const next = e.target.value;
+          if (next === '__other__') {
+            setForceOther(true);
+            if (options.includes(value)) onChange('');
+          } else {
+            setForceOther(false);
+            onChange(next);
+          }
+        }}
+        className={className}
+      >
+        <option value="">Select an option...</option>
+        {options.map((opt) => (
+          <option key={opt} value={opt}>
+            {opt}
+          </option>
+        ))}
+        <option value="__other__">Other (Specify)</option>
+      </select>
+      {showOtherInput && (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          className={className}
+        />
+      )}
+    </div>
+  );
+}
+
 interface CmsPageProps {
   setCurrentView: (view: string) => void;
   onSelectProduct?: (product: Product) => void;
@@ -784,39 +873,77 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     }
   };
 
-  // Shared helper to upload an image file to backend (/api/cms/upload)
-  const uploadImageToBackend = (file: File, onUploaded: (url: string) => void) => {
-    if (!authToken) return;
-    const reader = new FileReader();
-    reader.onload = async () => {
-      try {
-        setIsUploadingImage(true);
-        const base64Data = reader.result as string;
-        const res = await safeFetchJson('/api/cms/upload', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${authToken}`
-          },
-          body: JSON.stringify({
-            filename: file.name,
-            base64Data
-          })
-        });
-
-        if (res.ok && res.data?.url) {
-          onUploaded(res.data.url);
-          showNotification('Image uploaded successfully to backend.');
-        } else {
-          throw new Error(res.error || 'Failed to upload image file');
+  // Compress oversized images client-side so uploads stay fast & under Vercel's 4.5MB limit
+  const prepareImageDataUrl = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Failed to read image file'));
+      reader.onload = () => {
+        const rawDataUrl = reader.result as string;
+        if (file.type === 'image/gif' || file.size <= 350 * 1024) {
+          resolve(rawDataUrl);
+          return;
         }
-      } catch (err: any) {
-        showNotification(err.message || 'Upload failed', 'error');
-      } finally {
-        setIsUploadingImage(false);
+        const img = new Image();
+        img.onerror = () => resolve(rawDataUrl);
+        img.onload = () => {
+          const maxDim = 1400;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(rawDataUrl);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          const targetMime = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+          const compressed = canvas.toDataURL(targetMime, 0.85);
+          resolve(compressed.length < rawDataUrl.length ? compressed : rawDataUrl);
+        };
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+  // Shared helper to upload an image file to backend (/api/cms/upload)
+  const uploadImageToBackend = async (file: File, onUploaded: (url: string) => void) => {
+    if (!authToken) {
+      showNotification('Please log in as admin before uploading images.', 'error');
+      return;
+    }
+    try {
+      setIsUploadingImage(true);
+      const base64Data = await prepareImageDataUrl(file);
+      const res = await safeFetchJson('/api/cms/upload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${authToken}`
+        },
+        body: JSON.stringify({
+          filename: file.name,
+          base64Data
+        })
+      });
+
+      if (res.ok && res.data?.url) {
+        onUploaded(res.data.url);
+        showNotification('Image uploaded successfully to backend.');
+      } else {
+        throw new Error(res.error || 'Failed to upload image file');
       }
-    };
-    reader.readAsDataURL(file);
+    } catch (err: any) {
+      showNotification(err.message || 'Upload failed', 'error');
+    } finally {
+      setIsUploadingImage(false);
+    }
   };
 
   // Upload an image file directly from computer/device
@@ -3556,8 +3683,28 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     Category *
                   </label>
                   <select
-                    value={newProd.category}
+                    value={
+                      [
+                        'diyas-candle-holders',
+                        'candles-fragrance',
+                        'festive-decorations',
+                        'home-accents',
+                        'table-decor',
+                        'gifts-hampers'
+                      ].includes(newProd.category || '')
+                        ? newProd.category
+                        : '__other__'
+                    }
                     onChange={(e) => {
+                      const val = e.target.value;
+                      if (val === '__other__') {
+                        setNewProd({
+                          ...newProd,
+                          category: 'home-accents' as any,
+                          categoryLabel: ''
+                        });
+                        return;
+                      }
                       const labels: Record<string, string> = {
                         'diyas-candle-holders': 'Diyas & Candle Holders',
                         'candles-fragrance': 'Candles & Fragrance',
@@ -3568,19 +3715,37 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       };
                       setNewProd({
                         ...newProd,
-                        category: e.target.value as any,
-                        categoryLabel: labels[e.target.value] || e.target.value
+                        category: val as any,
+                        categoryLabel: labels[val] || val
                       });
                     }}
                     className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                   >
-                    <option value="diyas-candle-holders">Diyas & Candle Holders</option>
-                    <option value="candles-fragrance">Candles & Fragrance</option>
+                    <option value="diyas-candle-holders">Diyas &amp; Candle Holders</option>
+                    <option value="candles-fragrance">Candles &amp; Fragrance</option>
                     <option value="festive-decorations">Festive Decorations</option>
                     <option value="home-accents">Home Accents</option>
                     <option value="table-decor">Table Décor</option>
-                    <option value="gifts-hampers">Gifts & Hampers</option>
+                    <option value="gifts-hampers">Gifts &amp; Hampers</option>
+                    <option value="__other__">Other (Specify)</option>
                   </select>
+                  {![
+                    'Diyas & Candle Holders',
+                    'Candles & Fragrance',
+                    'Festive Decorations',
+                    'Home Accents',
+                    'Table Décor',
+                    'Gifts & Hampers'
+                  ].includes(newProd.categoryLabel || '') && (
+                    <input
+                      type="text"
+                      required
+                      value={newProd.categoryLabel || ''}
+                      onChange={(e) => setNewProd({ ...newProd, categoryLabel: e.target.value })}
+                      placeholder="Enter custom category label..."
+                      className="mt-2 w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                    />
+                  )}
                 </div>
 
                 <div>
@@ -3628,11 +3793,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
                     Material / Alloy Composition
                   </label>
-                  <input
-                    type="text"
-                    value={newProd.material}
-                    onChange={(e) => setNewProd({ ...newProd, material: e.target.value })}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                  <SelectWithOther
+                    value={newProd.material || ''}
+                    options={MATERIAL_OPTIONS}
+                    onChange={(val) => setNewProd({ ...newProd, material: val })}
+                    placeholder="Specify custom material..."
                   />
                 </div>
 
@@ -3640,11 +3805,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
                     Craft Guild / Heritage
                   </label>
-                  <input
-                    type="text"
-                    value={newProd.craftHeritage}
-                    onChange={(e) => setNewProd({ ...newProd, craftHeritage: e.target.value })}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                  <SelectWithOther
+                    value={newProd.craftHeritage || ''}
+                    options={CRAFT_HERITAGE_OPTIONS}
+                    onChange={(val) => setNewProd({ ...newProd, craftHeritage: val })}
+                    placeholder="Specify custom craft heritage..."
                   />
                 </div>
               </div>
@@ -3876,6 +4041,30 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       setEditingProduct({ ...editingProduct, originalPrice: Number(e.target.value) })
                     }
                     className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
+                    Material / Composition
+                  </label>
+                  <SelectWithOther
+                    value={editingProduct.material || ''}
+                    options={MATERIAL_OPTIONS}
+                    onChange={(val) => setEditingProduct({ ...editingProduct, material: val })}
+                    placeholder="Specify custom material..."
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
+                    Craft Guild / Heritage
+                  </label>
+                  <SelectWithOther
+                    value={editingProduct.craftHeritage || ''}
+                    options={CRAFT_HERITAGE_OPTIONS}
+                    onChange={(val) => setEditingProduct({ ...editingProduct, craftHeritage: val })}
+                    placeholder="Specify custom craft heritage..."
                   />
                 </div>
 
@@ -4259,14 +4448,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
                   Logistics Carrier
                 </label>
-                <input
-                  type="text"
+                <SelectWithOther
                   value={orderStatusModal.carrier}
-                  onChange={(e) =>
-                    setOrderStatusModal({ ...orderStatusModal, carrier: e.target.value })
-                  }
-                  placeholder="Courier partner name"
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                  options={CARRIER_OPTIONS}
+                  onChange={(val) => setOrderStatusModal({ ...orderStatusModal, carrier: val })}
+                  placeholder="Enter custom courier partner..."
                 />
               </div>
 
@@ -4361,8 +4547,27 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     Category
                   </label>
                   <select
-                    value={newBlog.category}
+                    value={
+                      [
+                        'festive-styling',
+                        'living-ambience',
+                        'artisan-notes',
+                        'gifting',
+                        'table-decor'
+                      ].includes(newBlog.category)
+                        ? newBlog.category
+                        : '__other__'
+                    }
                     onChange={(e) => {
+                      const val = e.target.value;
+                      if (val === '__other__') {
+                        setNewBlog({
+                          ...newBlog,
+                          category: 'festive-styling' as any,
+                          categoryLabel: ''
+                        });
+                        return;
+                      }
                       const labels: Record<string, string> = {
                         'festive-styling': 'Festive Styling',
                         'living-ambience': 'Living Ambience',
@@ -4372,8 +4577,8 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       };
                       setNewBlog({
                         ...newBlog,
-                        category: e.target.value as any,
-                        categoryLabel: labels[e.target.value] || e.target.value
+                        category: val as any,
+                        categoryLabel: labels[val] || val
                       });
                     }}
                     className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
@@ -4383,7 +4588,24 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     <option value="artisan-notes">Artisan Notes</option>
                     <option value="gifting">Gifting Guides</option>
                     <option value="table-decor">Table Décor</option>
+                    <option value="__other__">Other (Specify)</option>
                   </select>
+                  {![
+                    'Festive Styling',
+                    'Living Ambience',
+                    'Artisan Notes',
+                    'Gifting Guides',
+                    'Table Décor'
+                  ].includes(newBlog.categoryLabel) && (
+                    <input
+                      type="text"
+                      required
+                      value={newBlog.categoryLabel}
+                      onChange={(e) => setNewBlog({ ...newBlog, categoryLabel: e.target.value })}
+                      placeholder="Enter custom journal category..."
+                      className="mt-2 w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                    />
+                  )}
                 </div>
 
                 <div>
