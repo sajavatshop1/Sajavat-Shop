@@ -84,7 +84,7 @@ function AppContent() {
   });
   const [contactTab, setContactTab] = useState<'form' | 'care' | 'shipping' | 'returns' | 'faqs'>('form');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedProduct, setSelectedProduct] = useState<Product>(() => getStoredProducts()[0] || CATALOGUE_PRODUCTS[0]);
+  const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(() => getStoredProducts()[0] || CATALOGUE_PRODUCTS[0]);
   const [selectedArticle, setSelectedArticle] = useState<JournalArticle | undefined>(INITIAL_JOURNAL_ARTICLES[0]);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
   const [activeProductReviews, setActiveProductReviews] = useState<Review[]>([]);
@@ -126,17 +126,21 @@ function AppContent() {
       })
       .then((data) => {
         const productList = Array.isArray(data) ? data : data?.products;
-        if (Array.isArray(productList) && productList.length > 0) {
+        if (Array.isArray(productList)) {
           setProducts(productList);
           localStorage.setItem('sajavat_local_products', JSON.stringify(productList));
-          setSelectedProduct((prev) => productList.find((p: Product) => p.id === prev.id) || productList[0]);
+          setSelectedProduct((prev) =>
+            prev ? productList.find((p: Product) => p.id === prev.id) || productList[0] : productList[0]
+          );
         }
       })
       .catch((err) => {
         console.warn('Using client-side products catalogue fallback:', err);
         const stored = getStoredProducts();
         setProducts(stored);
-        setSelectedProduct((prev) => stored.find((p: Product) => p.id === prev.id) || stored[0]);
+        setSelectedProduct((prev) =>
+          prev ? stored.find((p: Product) => p.id === prev.id) || stored[0] : stored[0]
+        );
       });
   };
 
@@ -593,7 +597,7 @@ function AppContent() {
           />
         )}
 
-        {currentView === 'product-detail' && (
+        {currentView === 'product-detail' && selectedProduct && (
           <ProductDetailPage
             product={selectedProduct}
             allProducts={products}

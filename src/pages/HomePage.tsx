@@ -457,6 +457,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Trending Product Grid (Casa Decor 4-Column Desktop Showcase) */}
+          {highlightProducts.length === 0 ? (
+            <div className="py-16 px-6 text-center bg-white rounded-sm border border-[#D8D1C7]">
+              <span className="material-symbols-outlined text-4xl text-[#9C6B3F] mb-3 block">inventory_2</span>
+              <h3 className="font-serif text-xl text-[#1F1D1B] mb-2">Catalog Coming Soon</h3>
+              <p className="text-sm text-[#5E5852] max-w-md mx-auto">
+                No products are published yet. Add pieces from the Admin Portal to showcase them here.
+              </p>
+            </div>
+          ) : (
           <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 stagger-children">
             {highlightProducts.map(p => (
               <div
@@ -562,6 +571,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             ))}
           </div>
+          )}
 
           {/* View All Products CTA */}
           <div className="mt-10 text-center">
