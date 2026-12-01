@@ -137,13 +137,13 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     heroSubtitle: 'Thoughtfully chosen décor for celebrations, meaningful moments, and everyday living. Handcrafted with reverence for India’s richest artisan traditions.',
     heroImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA',
     heroPrimaryBtnText: 'Shop the Collection',
-    heroSecondaryBtnText: 'Explore Festive Décor',
-    heroAudienceNote: 'Loved by over 18,500+ homes across India & abroad.',
+    heroSecondaryBtnText: 'Explore Collections',
+    heroAudienceNote: 'Tracked Pan-India Delivery',
     logoUrl: '/Sajavat.svg',
     contactEmail: 'concierge@sajavat.com',
     contactPhone: '+91 98112 34567',
-    contactAddress: 'Sajavat Atelier, 14 Heritage Lane, Moradabad, UP 244001',
-    socialInstagram: 'https://instagram.com/sajavatatelier',
+    contactAddress: '14 Heritage Lane, Moradabad, UP 244001',
+    socialInstagram: 'https://www.instagram.com/sajavat.shop_/',
     socialWhatsapp: 'https://wa.me/919811234567',
     storeCurrencySymbol: '₹',
     freeShippingThreshold: 2999
@@ -176,27 +176,27 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     sku: '',
     category: 'diyas-candle-holders',
     categoryLabel: 'Diyas & Candle Holders',
-    price: 2499,
-    originalPrice: 3200,
-    material: 'Pure Sand-Cast Brass',
-    craftHeritage: 'Moradabad Sand-Cast Brass Guild',
-    weight: '1.2 kg',
-    dimensions: '8" Diameter × 3" Height',
-    stock: 15,
-    featured: true,
+    price: 0,
+    originalPrice: undefined,
+    material: '',
+    craftHeritage: '',
+    weight: '',
+    dimensions: '',
+    stock: 0,
+    featured: false,
     bestseller: false,
-    rating: 4.9,
-    reviewsCount: 18,
+    rating: 5,
+    reviewsCount: 0,
     description: '',
     images: {
-      main: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80',
-      lifestyle: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80'
+      main: '',
+      lifestyle: ''
     },
     specifications: {
-      materialCraft: 'Solid Heavy Bell Brass with Antiqued Wax Finish',
-      dimensionsWeight: '1.2 kg • Standard Atelier Dimensions',
-      ritualCare: 'Gently buff with dry muslin cloth; avoid caustic detergents.',
-      inTheBox: '1x Master Crafted Piece nestled in Velvet Heirloom Case'
+      materialCraft: '',
+      dimensionsWeight: '',
+      ritualCare: '',
+      inTheBox: ''
     }
   });
 
