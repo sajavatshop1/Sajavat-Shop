@@ -192,7 +192,7 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/kamal-ceramic-lotus-tealight-set.jpg",
-      "lifestyle": "/uploads/products/kamal-ceramic-lotus-tealight-set.jpg"
+      "lifestyle": "/uploads/products/kamal-ceramic-lotus-tealight-lifestyle.jpg"
     },
     "finishes": [
       { "id": "warm-ivory", "name": "Warm Satin Ivory", "hex": "#F5EFE6" }
@@ -260,7 +260,7 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/engraved-deer-crystal-globe-lamp.jpg",
-      "lifestyle": "/uploads/products/engraved-deer-crystal-globe-lamp.jpg"
+      "lifestyle": "/uploads/products/engraved-deer-crystal-globe-lamp-lifestyle.jpg"
     },
     "finishes": [
       { "id": "warm-beechwood", "name": "Clear Crystal & Natural Beechwood", "hex": "#D8B384" }
@@ -273,5 +273,279 @@
       "inTheBox": "1 × 3D Engraved Crystal Globe, 1 × Warm LED Wood Base with USB Cable."
     },
     "pairings": ["zari-filigree-mirror-hamper", "kamal-ceramic-lotus-tealights"]
+  },
+  {
+    "id": "jharokha-brass-amber-lantern",
+    "name": "Jharokha Filigree Brass & Amber Glass Hurricane Lantern",
+    "sku": "SAJ-DYA-002",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 1699,
+    "originalPrice": 2099,
+    "material": "Pierced Brass-Finish Iron & Amber Glass",
+    "craftHeritage": "Moradabad Jaali Lantern Artisans",
+    "weight": "860 g",
+    "dimensions": "5.5 in Base × 12 in Height",
+    "stock": 18,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/jharokha-brass-amber-lantern-main.jpg",
+      "lifestyle": "/uploads/products/jharokha-brass-amber-lantern-main.jpg"
+    },
+    "finishes": [
+      { "id": "antique-gold-amber", "name": "Antique Gold & Amber Glass", "hex": "#C59430" }
+    ],
+    "description": "Inspired by Rajasthani jharokha arches, this hexagonal metal lantern features a floral jaali-cut dome, top hanging ring, and warm amber-tinted glass panes that cast patterned golden shadows across balconies, foyers, and puja corners.",
+    "specifications": {
+      "materialCraft": "Laser-pierced antique gold metal body with hinged door, hanging loop, and 6 amber glass panels.",
+      "dimensionsWeight": "5.5 inch hexagonal base × 12 inch height · Weight: 860 g · Fits tealights or pillar candles.",
+      "ritualCare": "Wipe glass panels with a dry soft cloth. Allow metal top to cool before touching after burning a pillar candle.",
+      "inTheBox": "1 × Jharokha Filigree Brass & Amber Glass Lantern."
+    },
+    "pairings": ["sindoor-crimson-pillar-candles", "hammered-brass-floating-urli"]
+  },
+  {
+    "id": "noor-crystal-stemmed-holder",
+    "name": "Noor Crystal Sphere Stemmed Candle Holder with Gold Leaves",
+    "sku": "SAJ-DYA-003",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 1499,
+    "originalPrice": 1899,
+    "material": "Faceted K9 Crystal & Gold-Plated Iron",
+    "craftHeritage": "Firozabad Crystal & Metal Studio",
+    "weight": "740 g",
+    "dimensions": "5 in Globe × 11.5 in Height",
+    "stock": 16,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/noor-crystal-stemmed-holder-main.jpg",
+      "lifestyle": "/uploads/products/noor-crystal-stemmed-holder-lifestyle.jpg"
+    },
+    "finishes": [
+      { "id": "champagne-gold", "name": "Champagne Gold & Clear Crystal", "hex": "#D4AF37" }
+    ],
+    "description": "An elevated floral-inspired candle stand pairing a hand-wired faceted crystal orb atop a slender gold stem adorned with textured metallic leaves and crystal buds. Refracts tealight flame into dazzling warm sparkles for dining tables and consoles.",
+    "specifications": {
+      "materialCraft": "Hand-strung octagonal crystal beads set in gold-finished rings atop a weighted pedestal base with sculpted metal leaves.",
+      "dimensionsWeight": "5 inch globe diameter × 11.5 inch total height · Weight: 740 g.",
+      "ritualCare": "Dust crystals with a microfibre cloth; avoid harsh chemical sprays on the gold finish.",
+      "inTheBox": "1 × Noor Crystal Sphere Stemmed Candle Holder."
+    },
+    "pairings": ["tara-crystal-tea-light-lantern", "chandrakala-crescent-tealights"]
+  },
+  {
+    "id": "hammered-brass-floating-urli",
+    "name": "Moradabad Hand-Hammered Pure Brass Floating Urli Bowl",
+    "sku": "SAJ-URL-002",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 2199,
+    "originalPrice": 2699,
+    "material": "Pure Hammered Brass",
+    "craftHeritage": "Moradabad Brassware Guild",
+    "weight": "1.45 kg",
+    "dimensions": "12 in Diameter × 4 in Height",
+    "stock": 20,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "urlis",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/hammered-brass-floating-urli-main.jpg",
+      "lifestyle": "/uploads/products/hammered-brass-floating-urli-main.jpg"
+    },
+    "finishes": [
+      { "id": "polished-brass", "name": "Hand-Hammered Polished Brass", "hex": "#C89B3C" }
+    ],
+    "description": "A timeless Moradabad hammered brass urli with rolled rim and deep water-holding basin. Fill with water, fresh rose and jasmine blossoms, and floating candles to welcome abundance and calm into living rooms and entryways.",
+    "specifications": {
+      "materialCraft": "Solid hand-beaten pure brass with rolled lip and dimpled exterior texture.",
+      "dimensionsWeight": "12 inch diameter × 4 inch depth · Weight: 1.45 kg.",
+      "ritualCare": "Dry thoroughly after water use. Restore shine anytime using Pitambari or tamarind paste.",
+      "inTheBox": "1 × Moradabad Hand-Hammered Pure Brass Urli Bowl."
+    },
+    "pairings": ["kamal-ceramic-lotus-tealights", "jharokha-brass-amber-lantern"]
+  },
+  {
+    "id": "chandrakala-crescent-tealights",
+    "name": "Chandrakala Crescent Moon Gold & Crystal Tealight Holders (Set of 2)",
+    "sku": "SAJ-DYA-004",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 1299,
+    "originalPrice": 1599,
+    "material": "Gold-Finish Iron & Cut Crystal",
+    "craftHeritage": "Firozabad Crystal & Metal Studio",
+    "weight": "620 g (Pair)",
+    "dimensions": "6.5 in Width × 6.5 in Height each",
+    "stock": 19,
+    "featured": true,
+    "bestseller": false,
+    "highlightCategory": "pairs",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/chandrakala-crescent-tealight-pair.jpg",
+      "lifestyle": "/uploads/products/chandrakala-crescent-tealight-pair.jpg"
+    },
+    "finishes": [
+      { "id": "gold-crystal", "name": "Warm Gold & Clear Crystal", "hex": "#D4AF37" }
+    ],
+    "description": "A sculptural pair of crescent-moon tealight holders accented with faceted floral crystal medallions and spherical finials along the tips. Ideal for flanking mantels, console tables, or festive dinner place settings.",
+    "specifications": {
+      "materialCraft": "Electroplated gold-finish crescent frames inset with faceted crystal discs and central tealight cups.",
+      "dimensionsWeight": "Set of 2 pieces · Each 6.5 in × 6.5 in × 2.8 in · Combined Weight: 620 g.",
+      "ritualCare": "Wipe gently with a soft dry cloth. Use standard wax or LED tealights.",
+      "inTheBox": "2 × Chandrakala Crescent Moon Crystal Tealight Holders."
+    },
+    "pairings": ["noor-crystal-stemmed-holder", "tara-crystal-tea-light-lantern"]
+  },
+  {
+    "id": "kamal-deepam-elevated-urli",
+    "name": "Kamal Deepam Elevated Lotus Urli with 8 Diya Ring Holders",
+    "sku": "SAJ-URL-003",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 2799,
+    "originalPrice": 3399,
+    "material": "Antique Gold Brass-Finish Metal",
+    "craftHeritage": "Moradabad Metalwork Studio",
+    "weight": "1.8 kg",
+    "dimensions": "15 in Span × 10 in Center Lotus Height",
+    "stock": 12,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "urlis",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/kamal-deepam-elevated-urli-main.jpg",
+      "lifestyle": "/uploads/products/kamal-deepam-elevated-urli-main.jpg"
+    },
+    "finishes": [
+      { "id": "antique-gold", "name": "Antique Satin Gold", "hex": "#B8860B" }
+    ],
+    "description": "A grand multi-tier festive centerpiece combining a central water-and-petal urli bowl, a tall rising sculpted lotus diya stand, and an outer halo of eight beaded-edge tealight holders for radiant 360-degree illumination.",
+    "specifications": {
+      "materialCraft": "Hand-crafted brass-finish metal urli basin with central lotus pedestal and 8 surrounding beaded diya cups.",
+      "dimensionsWeight": "15 inch outer diya-ring span × 10 inch central lotus height · Weight: 1.8 kg.",
+      "ritualCare": "Empty water and dry after each festive display. Wipe with a soft cotton cloth.",
+      "inTheBox": "1 × Kamal Deepam Elevated Lotus Urli with 8 Integrated Diya Holders."
+    },
+    "pairings": ["mayura-peacock-brass-urli", "kamal-ceramic-lotus-tealights"]
+  },
+  {
+    "id": "sindoor-crimson-pillar-candles",
+    "name": "Sindoor Crimson Unscented Pillar Candles (Set of 3)",
+    "sku": "SAJ-CND-004",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 749,
+    "originalPrice": 950,
+    "material": "Refined Soy-Blend Wax",
+    "craftHeritage": "Sajavat Candle Atelier",
+    "weight": "1.05 kg (Set of 3)",
+    "dimensions": "3 in Dia × 4 in, 6 in & 8 in Heights",
+    "stock": 28,
+    "featured": false,
+    "bestseller": true,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/sindoor-crimson-pillar-candles-set.jpg",
+      "lifestyle": "/uploads/products/sindoor-crimson-pillar-candles-set.jpg"
+    },
+    "finishes": [
+      { "id": "sindoor-crimson", "name": "Deep Sindoor Crimson", "hex": "#991B1B" }
+    ],
+    "description": "A graduated trio of rich crimson pillar candles crafted for clean, dripless, smoke-free burning. Designed to cluster effortlessly inside brass lanterns, wooden trays, or festive tablescapes.",
+    "specifications": {
+      "materialCraft": "High-density refined soy-blend pillar wax with 100% braided cotton wicks for steady flame.",
+      "dimensionsWeight": "Set of 3 (3 in diameter × 4 in, 6 in, and 8 in heights) · Combined Burn Time: ~110 hours.",
+      "ritualCare": "Place on a heat-resistant tray or inside a lantern. Trim wick to 5 mm before relighting.",
+      "inTheBox": "3 × Graduated Crimson Pillar Candles (tray not included)."
+    },
+    "pairings": ["jharokha-brass-amber-lantern", "zari-filigree-mirror-hamper"]
+  },
+  {
+    "id": "dapper-bulldog-butler-tray",
+    "name": "Dapper French Bulldog Butler Serving Tray Figurine",
+    "sku": "SAJ-ACC-003",
+    "category": "home-accents",
+    "categoryLabel": "Home Accents",
+    "price": 2299,
+    "originalPrice": 2799,
+    "material": "Hand-Painted Polyresin & Gold Steel Tray",
+    "craftHeritage": "Sajavat Contemporary Studio",
+    "weight": "1.55 kg",
+    "dimensions": "10 in Tray Dia × 14.5 in Height",
+    "stock": 14,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/dapper-bulldog-butler-tray.jpg",
+      "lifestyle": "/uploads/products/dapper-bulldog-butler-tray.jpg"
+    },
+    "finishes": [
+      { "id": "matte-noir-gold", "name": "Matte Noir, Crimson Bow & Gold", "hex": "#1F1D1B" }
+    ],
+    "description": "A conversation-starting matte-black French Bulldog butler dressed in a tailored tuxedo, crimson bow tie, and gold-rimmed shades, leaning on a golden umbrella while holding aloft a polished gold serving platter for chocolates, keys, or dry fruits.",
+    "specifications": {
+      "materialCraft": "Cast high-density matte polyresin sculpture with brushed gold-finish stainless steel removable tray.",
+      "dimensionsWeight": "14.5 inch overall height · 10 inch serving tray diameter · Weight: 1.55 kg.",
+      "ritualCare": "Wipe sculpture with a dry soft cloth; clean gold tray with a damp microfibre cloth.",
+      "inTheBox": "1 × French Bulldog Butler Sculpture, 1 × Gold Serving Tray."
+    },
+    "pairings": ["zari-filigree-mirror-hamper", "deer-crystal-globe-lamp"]
+  },
+  {
+    "id": "tara-crystal-tea-light-lantern",
+    "name": "Tara Faceted Crystal Tea Light Lantern with Handle",
+    "sku": "SAJ-DYA-005",
+    "category": "diyas-candle-holders",
+    "categoryLabel": "Diyas & Candle Holders",
+    "price": 999,
+    "originalPrice": 1299,
+    "material": "K9 Cut Crystal & Champagne Metal Frame",
+    "craftHeritage": "Firozabad Crystal & Metal Studio",
+    "weight": "520 g",
+    "dimensions": "4.5 in Diameter × 4.5 in Bowl (8 in with Handle)",
+    "stock": 25,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "highlights",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/tara-crystal-lantern-main.jpg",
+      "lifestyle": "/uploads/products/tara-crystal-lantern-lifestyle.jpg",
+      "waterView": "/uploads/products/tara-crystal-lantern-lit.jpg",
+      "engraving": "/uploads/products/tara-crystal-lantern-front.jpg"
+    },
+    "finishes": [
+      { "id": "champagne-silver", "name": "Champagne Metal & Clear Crystal", "hex": "#C8B89A" }
+    ],
+    "description": "A sparkling spherical tea light lantern hand-woven from faceted crystal medallions on a sleek champagne-metal wire frame with a hinged carry handle. Throws radiant starburst light patterns across marble, wood, and outdoor terraces.",
+    "specifications": {
+      "materialCraft": "Hand-strung faceted K9 crystal discs framed in electroplated champagne-tone metal with folding arch handle.",
+      "dimensionsWeight": "4.5 inch bowl diameter × 4.5 inch height (8 inch with handle raised) · Weight: 520 g.",
+      "ritualCare": "Dust with a soft microfibre cloth. Compatible with wax tealights or flameless LED candles.",
+      "inTheBox": "1 × Tara Faceted Crystal Tea Light Lantern with Handle."
+    },
+    "pairings": ["noor-crystal-stemmed-holder", "chandrakala-crescent-tealights"]
   }
 ]
