@@ -1,4 +1,5 @@
 import React from 'react';
+import { useScrollRevealAll } from '../hooks/useScrollReveal';
 
 export type PolicyType =
   | 'shipping-policy'
@@ -58,10 +59,11 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
     }
   };
 
+  const policyRevealRef = useScrollRevealAll();
   const current = metaByType[type];
 
   return (
-    <div className="w-full bg-[#FFFFFF] text-[#1F1D1B]">
+    <div ref={policyRevealRef} className="w-full bg-[#FFFFFF] text-[#1F1D1B]">
       {/* Breadcrumb & Header */}
       <section className="w-full border-b border-[#E5E5E5] bg-[#FAFAFA] px-4 sm:px-6 lg:px-8 py-10">
         <div className="max-w-4xl mx-auto">

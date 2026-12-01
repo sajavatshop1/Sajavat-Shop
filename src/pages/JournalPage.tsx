@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { JournalArticle, Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { useScrollRevealAll } from '../hooks/useScrollReveal';
 
 interface JournalPageProps {
   articles: JournalArticle[];
@@ -20,6 +21,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   setCurrentView
 }) => {
   const { addToCart, showToast } = useCart();
+  const journalRevealRef = useScrollRevealAll();
 
   // Navigation & Filtering State
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -862,7 +864,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   const otherEssays = filteredArticles.filter(a => a.id !== leadEssay?.id);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] pt-8 pb-24 text-[#1F1D1B]">
+    <div ref={journalRevealRef} className="min-h-screen bg-[#FFFFFF] pt-8 pb-24 text-[#1F1D1B]">
       {/* Editorial Masthead Header */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-12 text-center">
         <span className="text-xs font-semibold tracking-widest uppercase text-[#9C6B3F] mb-2 block">

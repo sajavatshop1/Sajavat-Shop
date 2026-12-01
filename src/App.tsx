@@ -525,8 +525,31 @@ function AppContent() {
     );
   }
 
+  // Scroll progress bar fallback for browsers without CSS animation-timeline: scroll()
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      CSS.supports('animation-timeline', 'scroll()') ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      return;
+    }
+    const updateProgress = () => {
+      const el = document.getElementById('scroll-progress');
+      if (!el) return;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      el.style.transform = `scaleX(${ratio})`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1F1D1B]">
+      {/* Scroll Progress Indicator */}
+      <div id="scroll-progress" aria-hidden="true" />
       {/* Real-Time Dynamic SEO Head (Title, Meta Description, Canonical, OG, Twitter, Schema) */}
       <SeoHead
         currentView={currentView}

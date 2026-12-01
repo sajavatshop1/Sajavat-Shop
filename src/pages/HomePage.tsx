@@ -121,7 +121,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const currentSlide = heroSlides[activeSlide % heroSlides.length] || heroSlides[0];
 
-  // Scroll reveal hooks for modern smooth entrance
+  // Scroll reveal hooks for smooth entrance across every section
+  const pageRevealRef = useScrollRevealAll();
   const categoriesRef = useScrollReveal<HTMLDivElement>();
   const highlightsTitleRef = useScrollReveal<HTMLDivElement>();
   const highlightsGridRef = useScrollRevealAll();
@@ -130,7 +131,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   const bestsellersGridRef = useScrollRevealAll();
   const reviewsRef = useScrollReveal<HTMLDivElement>();
   const galleryRef = useScrollReveal<HTMLDivElement>();
-  const newsletterRef = useScrollReveal<HTMLDivElement>();
 
   // 6 Visual Category Items
   const categoryTiles = [
@@ -193,7 +193,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const spotlightProducts = products.slice(0, 2);
 
   return (
-    <div className="flex flex-col w-full bg-[#FFFFFF]">
+    <div ref={pageRevealRef} className="flex flex-col w-full bg-[#FFFFFF]">
 
       {/* ─── 1. HERO CAROUSEL (IMAGE ANIMATION + VIDEO SUPPORT) ─── */}
       <section
@@ -670,19 +670,19 @@ export const HomePage: React.FC<HomePageProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 stagger-children">
             {categoryTiles.map(tile => (
               <div
                 key={tile.id}
                 onClick={() => onSelectCategory(tile.id)}
-                className="group relative aspect-[4/5] overflow-hidden rounded-sm border border-[#D8D1C7] cursor-pointer card-lift"
+                className="reveal group relative aspect-[4/5] overflow-hidden rounded-sm border border-[#D8D1C7] cursor-pointer card-lift"
               >
                 <img
                   alt={tile.title}
                   src={tile.image}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                  className="w-full h-full object-cover scroll-view-img group-hover:scale-108 transition-transform duration-700"
                   width="480"
                   height="600"
                 />
@@ -724,7 +724,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <div className="overflow-x-auto bg-white border border-[#D8D1C7] rounded-sm">
+          <div className="overflow-x-auto bg-white border border-[#D8D1C7] rounded-sm reveal">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-[#D8D1C7] bg-[#FFFFFF]">

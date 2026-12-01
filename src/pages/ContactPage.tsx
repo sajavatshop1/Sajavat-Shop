@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import { SajavatLogo } from '../components/SajavatLogo';
 import { SiteSettings } from '../types';
+import { useScrollRevealAll } from '../hooks/useScrollReveal';
 
 interface ContactPageProps {
   setCurrentView: (view: string) => void;
@@ -24,6 +25,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   siteSettings
 }) => {
   const { showToast, setIsOrderLookupOpen } = useCart();
+  const contactRevealRef = useScrollRevealAll();
 
   const [activeTab, setActiveTab] = useState<'form' | 'care' | 'shipping' | 'returns' | 'faqs'>(initialTab);
   const [formData, setFormData] = useState<FormState>({
@@ -144,7 +146,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] pt-6 sm:pt-10 pb-24 text-[#1F1D1B]">
+    <div ref={contactRevealRef} className="min-h-screen bg-[#FFFFFF] pt-6 sm:pt-10 pb-24 text-[#1F1D1B]">
       {/* Editorial Header Section */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8 sm:mb-12">
         <div className="mb-4 flex justify-center">
