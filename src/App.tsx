@@ -53,7 +53,7 @@ function getFallbackProductSlug(product: Product): string {
 
 function AppContent() {
   const [products, setProducts] = useState<Product[]>(getStoredProducts);
-  const [journalArticles, setJournalArticles] = useState<JournalArticle[]>(INITIAL_JOURNAL_ARTICLES);
+  const [journalArticles, setJournalArticles] = useState<JournalArticle[]>([]);
   const [productSlugs, setProductSlugs] = useState<Record<string, string>>(() =>
     Object.fromEntries(
       Object.entries(DEFAULT_PRODUCTS_SEO)
@@ -85,7 +85,7 @@ function AppContent() {
   const [contactTab, setContactTab] = useState<'form' | 'care' | 'shipping' | 'returns' | 'faqs'>('form');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(() => getStoredProducts()[0] || CATALOGUE_PRODUCTS[0]);
-  const [selectedArticle, setSelectedArticle] = useState<JournalArticle | undefined>(INITIAL_JOURNAL_ARTICLES[0]);
+  const [selectedArticle, setSelectedArticle] = useState<JournalArticle | undefined>(undefined);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
   const [activeProductReviews, setActiveProductReviews] = useState<Review[]>([]);
   const [siteSettings, setSiteSettings] = useState<SiteSettings | undefined>(() => {
@@ -176,7 +176,7 @@ function AppContent() {
       })
       .then((data) => {
         const articleList = Array.isArray(data) ? data : data?.articles;
-        if (Array.isArray(articleList) && articleList.length > 0) {
+        if (Array.isArray(articleList)) {
           setJournalArticles(articleList);
           setSelectedArticle(articleList[0]);
         }

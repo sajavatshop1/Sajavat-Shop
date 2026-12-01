@@ -967,8 +967,8 @@ if (!fs.existsSync(path.join(DATA_DIR, 'products.json'))) {
   saveJson('products.json', products);
 }
 
-// Seed Journal Articles matching curated high-ranking editorial essays
-let journalArticles: JournalArticle[] = loadJson<JournalArticle[]>('journal.json', [...INITIAL_JOURNAL_ARTICLES]);
+// Initialize Journal Articles from data/journal.json (empty by default, no placeholder essays)
+let journalArticles: JournalArticle[] = loadJson<JournalArticle[]>('journal.json', []);
 if (!fs.existsSync(path.join(DATA_DIR, 'journal.json'))) {
   saveJson('journal.json', journalArticles);
 }

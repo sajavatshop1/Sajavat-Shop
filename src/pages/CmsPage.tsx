@@ -379,7 +379,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         const a = artRes.data;
         setArticlesList(Array.isArray(a) ? a : (a.articles || []));
       } else {
-        setArticlesList(INITIAL_JOURNAL_ARTICLES);
+        setArticlesList([]);
       }
 
       if (revRes.ok && revRes.data) {
@@ -979,10 +979,14 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     if (!window.confirm(`Delete article "${title}" from the journal?`)) return;
 
     try {
-      await safeFetchJson(`/api/journal/${id}`, {
+      const res = await safeFetchJson(`/api/journal/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${authToken}` }
       });
+
+      if (!res.ok) {
+        throw new Error(res.error || 'Failed to delete article');
+      }
 
       setArticlesList((prev) => prev.filter((a) => a.id !== id));
       showNotification(`Deleted "${title}" from Journal.`);
@@ -2545,16 +2549,37 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
               </div>
 
               {/* Journal Grid */}
+              {articlesList.length === 0 ? (
+                <div className="bg-white border border-[#E8DEC8] rounded-2xl p-12 text-center shadow-sm">
+                  <BookOpen className="w-10 h-10 text-stone-300 mx-auto mb-3" />
+                  <h3 className="font-serif text-lg text-stone-900 font-medium">No Journal Articles Yet</h3>
+                  <p className="text-xs text-stone-500 mt-1 max-w-md mx-auto">
+                    Publish your first editorial story, styling guide, or craft essay using the button above.
+                  </p>
+                </div>
+              ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {articlesList.map((article) => (
+                {articlesList.map((article) => {
+                  const isJournalImgBroken = !article.image || brokenImageMap[`journal:${article.id}`];
+                  return (
                   <div key={article.id} className="bg-white border border-[#E8DEC8] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
                     <div>
                       <div className="aspect-[16/9] relative bg-stone-100 overflow-hidden">
-                        <img
-                          src={article.image}
-                          alt={article.title}
-                          className="w-full h-full object-cover"
-                        />
+                        {isJournalImgBroken ? (
+                          <div className="w-full h-full flex flex-col items-center justify-center bg-stone-100 text-stone-400">
+                            <ImageIcon className="w-7 h-7 mb-1" />
+                            <span className="text-[11px] font-medium text-stone-500">No cover image</span>
+                          </div>
+                        ) : (
+                          <img
+                            src={article.image}
+                            alt={article.title}
+                            onError={() =>
+                              setBrokenImageMap((prev) => ({ ...prev, [`journal:${article.id}`]: true }))
+                            }
+                            className="w-full h-full object-cover"
+                          />
+                        )}
                         <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[#9B782E] text-[10px] font-bold uppercase tracking-wider border border-stone-200">
                           {article.categoryLabel}
                         </span>
@@ -2602,8 +2627,10 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
+              )}
             </div>
           )}
 
