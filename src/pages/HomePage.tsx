@@ -247,7 +247,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* Active Slide Editorial Content */}
         <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
-          <div key={currentSlide.id} className="max-w-xl text-[#FFFFFF] animate-fadeIn">
+          <div key={currentSlide.id} className="max-w-xl text-[#FFFFFF] hero-stagger">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#EFEBE4] border-b border-[#C29B70] pb-1 mb-5">
               {currentSlide.eyebrow || 'Handcrafted Home & Festive Décor'}
             </span>
@@ -457,13 +457,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Trending Product Grid (Casa Decor 4-Column Desktop Showcase) */}
-          <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 stagger-children">
             {highlightProducts.map(p => (
               <div
                 key={p.id}
-                className="group flex flex-col bg-white rounded-sm border border-[#D8D1C7] card-lift overflow-hidden "
+                className="reveal group flex flex-col bg-white rounded-sm border border-[#D8D1C7] card-lift overflow-hidden"
               >
-                {/* Product Image Box */}
+                {/* Product Image Box with Secondary Lifestyle Crossfade */}
                 <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden img-zoom">
                   <img
                     alt={p.name}
@@ -471,10 +471,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                     loading="lazy"
                     decoding="async"
                     onClick={() => onSelectProduct(p)}
-                    className="w-full h-full object-cover cursor-pointer"
+                    className="primary-img w-full h-full object-cover cursor-pointer"
                     width="400"
                     height="500"
                   />
+                  {p.images.lifestyle && p.images.lifestyle !== p.images.main && (
+                    <img
+                      alt={`${p.name} lifestyle view`}
+                      src={p.images.lifestyle}
+                      loading="lazy"
+                      decoding="async"
+                      onClick={() => onSelectProduct(p)}
+                      className="secondary-img absolute inset-0 w-full h-full object-cover opacity-0 cursor-pointer pointer-events-none"
+                      width="400"
+                      height="500"
+                    />
+                  )}
 
                   {/* Discount / Bestseller Badge */}
                   <div className="absolute top-2 left-2 flex flex-col gap-1">
@@ -782,11 +794,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             </a>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 stagger-children">
             {[
               {
                 img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwqaCtGR5f2YGRZ0vFu29AI8sdvNknypepJqIDvsmW6kFGrXZ77COgEPFQgapONq6KWf5zNIubYRDzCOEhen7aOVw47TjjSJdtE77ugBGQcWbEYr11c4AUK5UJbt-ywkbYBCWgPnlIm42QPJ8yFRNbFeiQxinvll3eh5CmSTTptDuD08RzhCSn2NLKItYjsFaTox2O4fRFOn4I4Kqg5lPlTLaB0dBHhU2Z5U0nEW9yBMsu2ORspEQcZg',
-                caption: 'Living room prayer corner with Mayura Urli'
+                caption: 'Living room prayer corner with brass decor'
               },
               {
                 img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCk2FtwBERJ_TTJwbrAthxz9620LyZXIMDjkGBMV7X5kt-eb0NyrZAPUDcFPjIzoWwEytXNwgS8VRHtn0dU0xh5ia_l4hnTgrz3doLVGijxH5dbXSQwV8sCyjPof1m4m44KZj0bQqpKudr5dzPQpA0p-hPfWkGmcha3MsvC3WEPPrbPOTIx1K8crVcg49AIs_YvypRmVggECp6_ZiUO-yhKFgUG9rQt_diJrsoLvjHiDGpGaMb1lgDK5g',
@@ -798,18 +810,18 @@ export const HomePage: React.FC<HomePageProps> = ({
               },
               {
                 img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhyhhRJCMWHb79vVn2gwI6frIBoDevxMgt98uk_youc0LQDZlt6EtAGHbAUfA1PeIxG7lv6F-kCSo8JzpyPHpElO297eh-ftkEbo5S2gMPD4KLm8wJ68LtWdCQ4NGjygfhD7i0hpFMJPUglwfNVEI9PK8g8IGcjAlFa3ES7WX1Sbj_bLTx83iWkbkXoiJ2NUnJK-lPvkGweT3hMWW_HTwyv1UpqKiOd3gVhPGSE9NxxsW-QZ9j91lHrg',
-                caption: 'Signature wedding celebration gift trunk'
+                caption: 'Signature celebration gift box'
               }
             ].map((item, i) => (
               <div
                 key={i}
-                className="group relative aspect-square overflow-hidden rounded-sm border border-[#D8D1C7] img-zoom cursor-pointer"
+                className="reveal-scale group relative aspect-square overflow-hidden rounded-sm border border-[#D8D1C7] img-zoom cursor-pointer"
                 onClick={() => onSelectCategory('all')}
               >
                 <img
                   src={item.img}
                   alt={item.caption}
-                  className="w-full h-full object-cover"
+                  className="primary-img scroll-view-img w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"
                 />

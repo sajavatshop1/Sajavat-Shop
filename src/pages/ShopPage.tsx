@@ -445,10 +445,22 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         loading={idx < 6 ? 'eager' : 'lazy'}
                         decoding="async"
                         onClick={() => onSelectProduct(p)}
-                        className="w-full h-full object-cover cursor-pointer"
+                        className="primary-img w-full h-full object-cover cursor-pointer"
                         width="400"
                         height="500"
                       />
+                      {p.images.lifestyle && p.images.lifestyle !== p.images.main && (
+                        <img
+                          alt={`${p.name} lifestyle view`}
+                          src={p.images.lifestyle}
+                          loading="lazy"
+                          decoding="async"
+                          onClick={() => onSelectProduct(p)}
+                          className="secondary-img absolute inset-0 w-full h-full object-cover opacity-0 cursor-pointer pointer-events-none"
+                          width="400"
+                          height="500"
+                        />
+                      )}
 
                       {/* Badges */}
                       <div className="absolute top-2 left-2 flex flex-col gap-1">

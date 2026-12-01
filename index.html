@@ -7,9 +7,10 @@
     <script>
       try {
         var cs = localStorage.getItem('color-scheme');
-        if (cs === 'light' || cs === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = cs;
-        }
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = (cs === 'light' || cs === 'dark') ? cs : (sysDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.querySelector('meta[name="color-scheme"]').content = (cs === 'light' || cs === 'dark') ? cs : 'light dark';
       } catch (e) {}
     </script>
     <meta name="theme-color" content="#1F1D1B" />

@@ -25,6 +25,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
         const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const effectiveDark = stored === 'dark' || (stored !== 'light' && systemDark);
         setIsNightMode(effectiveDark);
+        document.documentElement.setAttribute('data-theme', effectiveDark ? 'dark' : 'light');
         const meta = document.querySelector('meta[name="color-scheme"]');
         if (meta) {
           meta.setAttribute('content', stored === 'light' || stored === 'dark' ? stored : 'light dark');
@@ -60,6 +61,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
     if (meta) {
       meta.setAttribute('content', matchesSystem ? 'light dark' : targetScheme);
     }
+    document.documentElement.setAttribute('data-theme', targetScheme);
     setIsNightMode(targetScheme === 'dark');
   };
 
