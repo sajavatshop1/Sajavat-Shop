@@ -40,52 +40,58 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
     customerLogout
   } = useCart();
 
-  // Mode: simple Google Sign-In or Direct Order ID lookup
+  // Mode: Google Sign-In or Direct Order ID lookup
   const [showDirectLookup, setShowDirectLookup] = useState(false);
-  const [orderQuery, setOrderQuery] = useState(activeOrderId || 'ORD-SJ-2026-4482');
+  const [orderQuery, setOrderQuery] = useState(activeOrderId || '');
   const [directLoading, setDirectLoading] = useState(false);
   const [directError, setDirectError] = useState('');
 
-  // Google OAuth Popup Dialog state
-  const [showGoogleAuthPopup, setShowGoogleAuthPopup] = useState(false);
+  // Real Google Identity Services state
+  const [googleClientId, setGoogleClientId] = useState<string>(
+    () => (import.meta.env.VITE_GOOGLE_CLIENT_ID as string) || ''
+  );
+  const [gsiReady, setGsiReady] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
-  const [customGoogleEmail, setCustomGoogleEmail] = useState('');
-  const [customGoogleName, setCustomGoogleName] = useState('');
+  const googleBtnRef = React.useRef<HTMLDivElement | null>(null);
 
   // Patron Orders State (Strict User Isolation)
   const [patronOrders, setPatronOrders] = useState<Order[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
   const [ordersError, setOrdersError] = useState('');
 
-  // Sample Google Accounts for 1-click test simulation
-  const GOOGLE_ACCOUNTS = [
-    {
-      name: 'Aarav Mehra',
-      email: 'aarav.mehra@atelier-studio.in',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&h=120&q=80',
-      label: 'Demo Account (Has active order SJ-2026-4482)'
-    },
-    {
-      name: 'Priya Sharma',
-      email: 'priya.sharma@example.com',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80',
-      label: 'New Account (0 orders)'
-    }
-  ];
-
-  // Try to load official Google Identity Services SDK
+  // Load Google Client ID config + official Google Identity Services SDK
   useEffect(() => {
-    const existingScript = document.getElementById('google-gsi-script');
+    if (!googleClientId) {
+      fetch('/api/customer/auth/google-config')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.clientId) setGoogleClientId(data.clientId);
+        })
+        .catch(() => {});
+    }
+
+    const markReady = () => {
+      if ((window as any).google?.accounts?.id) {
+        setGsiReady(true);
+      }
+    };
+
+    const existingScript = document.getElementById('google-gsi-script') as HTMLScriptElement | null;
     if (!existingScript) {
       const script = document.createElement('script');
       script.id = 'google-gsi-script';
       script.src = 'https://accounts.google.com/gsi/client';
       script.async = true;
       script.defer = true;
+      script.onload = markReady;
       document.body.appendChild(script);
+    } else {
+      markReady();
+      existingScript.addEventListener('load', markReady);
+      return () => existingScript.removeEventListener('load', markReady);
     }
-  }, []);
+  }, [googleClientId]);
 
   // Fetch only this patron's orders with full offline resilience
   const fetchPatronOrders = async () => {
@@ -227,65 +233,62 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
 
   if (!isOrderLookupOpen) return null;
 
-  // Perform Google Sign-In with full offline resilience
-  const handleGoogleSignIn = async (account: { name: string; email: string; avatar?: string }) => {
+  // Handle verified Google Identity Services credential callback
+  const handleGoogleCredentialResponse = async (response: { credential?: string }) => {
+    if (!response?.credential) {
+      setAuthError('Google sign-in did not return a credential. Please try again.');
+      return;
+    }
+
     setAuthLoading(true);
     setAuthError('');
 
-    const cleanEmail = account.email.trim().toLowerCase();
-    const cleanName = account.name.trim() || cleanEmail.split('@')[0];
-    const avatarUrl =
-      account.avatar ||
-      `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(cleanName)}`;
-
-    let authenticated = false;
-
-    // 1. Attempt backend API call
     try {
       const res = await fetch('/api/customer/auth/google', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: cleanEmail,
-          name: cleanName,
-          picture: avatarUrl
-        })
+        body: JSON.stringify({ credential: response.credential })
       });
 
-      if (res.ok) {
-        const contentType = res.headers.get('content-type') || '';
-        if (contentType.includes('application/json')) {
-          const data = await res.json();
-          if (data && data.success && data.customer) {
-            setCustomerAuth(data.token, data.customer);
-            authenticated = true;
-          }
-        }
+      const contentType = res.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await res.json() : null;
+
+      if (!res.ok || !data?.success || !data?.customer) {
+        throw new Error(data?.error || `Google authentication failed (${res.status})`);
       }
-    } catch (apiErr) {
-      console.warn('Backend Google Auth API unavailable, using client session:', apiErr);
+
+      setCustomerAuth(data.token, data.customer);
+      showToast(`Signed in with Google as ${data.customer.name}`);
+    } catch (err: any) {
+      setAuthError(err?.message || 'Unable to sign in with Google right now.');
+    } finally {
+      setAuthLoading(false);
     }
-
-    // 2. Client-side fallback: guarantees Google sign-in works on static hosting and offline
-    if (!authenticated) {
-      const fallbackToken = `patron_tok_google_${Date.now()}`;
-      const fallbackCustomer = {
-        id: `cust_g_${Date.now()}`,
-        name: cleanName,
-        email: cleanEmail,
-        avatar: avatarUrl,
-        authProvider: 'google' as const,
-        createdAt: new Date().toISOString(),
-        orderIds: cleanEmail === 'aarav.mehra@atelier-studio.in' ? ['ORD-SJ-2026-4482'] : []
-      };
-
-      setCustomerAuth(fallbackToken, fallbackCustomer);
-    }
-
-    setShowGoogleAuthPopup(false);
-    showToast(`Signed in with Google as ${cleanName}`);
-    setAuthLoading(false);
   };
+
+  // Initialize & render the official Google Sign-In button when modal is open & unauthenticated
+  useEffect(() => {
+    const gsi = (window as any).google?.accounts?.id;
+    if (!isOrderLookupOpen || customer || !gsiReady || !googleClientId || !gsi || !googleBtnRef.current) {
+      return;
+    }
+    try {
+      gsi.initialize({
+        client_id: googleClientId,
+        callback: handleGoogleCredentialResponse
+      });
+      googleBtnRef.current.innerHTML = '';
+      gsi.renderButton(googleBtnRef.current, {
+        theme: 'outline',
+        size: 'large',
+        width: 340,
+        text: 'continue_with',
+        shape: 'rectangular'
+      });
+    } catch (err) {
+      console.warn('Google Sign-In render notice:', err);
+    }
+  }, [isOrderLookupOpen, customer, gsiReady, googleClientId]);
 
   // Direct single order search fallback
   const handleDirectLookup = async (e: React.FormEvent) => {
@@ -583,18 +586,19 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                     </p>
                   </div>
 
-                  {/* Primary Google Sign In Button */}
-                  <button
-                    type="button"
-                    onClick={() => setShowGoogleAuthPopup(true)}
-                    disabled={authLoading}
-                    className="w-full bg-white hover:bg-[#F9F7F5] border-2 border-[#9C6B3F] hover:border-[#1F1D1B] text-[#1F1D1B] py-3.5 px-4 rounded-none font-medium text-sm flex items-center justify-center gap-3 transition-all  active:scale-[0.99] cursor-pointer group"
-                  >
-                    <GoogleGIcon className="w-5 h-5 group-hover:scale-105 transition-transform" />
-                    <span className="font-semibold text-sm text-[#1F1D1B]">
-                      {authLoading ? 'Signing in with Google...' : 'Sign in with Google'}
-                    </span>
-                  </button>
+                  {/* Official Google Sign-In Button Container */}
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    {googleClientId ? (
+                      <div ref={googleBtnRef} className="min-h-[44px] flex items-center justify-center" />
+                    ) : (
+                      <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2">
+                        Google Sign-In is initializing or waiting for GOOGLE_CLIENT_ID configuration.
+                      </p>
+                    )}
+                    {authLoading && (
+                      <p className="text-xs text-[#5E5852]">Verifying Google account...</p>
+                    )}
+                  </div>
                 </div>
 
                 {authError && (
@@ -619,7 +623,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                         type="text"
                         value={orderQuery}
                         onChange={(e) => setOrderQuery(e.target.value)}
-                        placeholder="e.g. ORD-SJ-2026-4482"
+                        placeholder="e.g. ORD-SJ-2026-..."
                         required
                         className="w-full px-3.5 py-2.5 bg-white border border-[#D8D1C7] rounded-none text-sm text-[#1F1D1B] focus:outline-none focus:border-[#1F1D1B]"
                       />
@@ -641,109 +645,6 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
           </div>
         </div>
       </div>
-
-      {/* ── GOOGLE OAUTH POPUP WINDOW SIMULATOR ── */}
-      {showGoogleAuthPopup && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in-50 duration-150">
-          <div className="bg-white rounded-none  max-w-md w-full p-6 border border-stone-200 relative animate-in zoom-in-95 duration-150 text-stone-900">
-            {/* Close button */}
-            <button
-              type="button"
-              onClick={() => setShowGoogleAuthPopup(false)}
-              className="absolute top-4 right-4 text-stone-400 hover:text-stone-700"
-            >
-              <span className="material-symbols-outlined text-[20px]">close</span>
-            </button>
-
-            {/* Google Brand Header */}
-            <div className="text-center mb-5">
-              <div className="flex justify-center mb-2">
-                <GoogleGIcon className="w-8 h-8" />
-              </div>
-              <h4 className="text-lg font-semibold text-stone-900">
-                Sign in with Google
-              </h4>
-              <p className="text-xs text-stone-500 mt-0.5">
-                to continue to <strong className="text-stone-800">Sajavat Atelier</strong>
-              </p>
-            </div>
-
-            {/* Choose account list */}
-            <div className="space-y-2 mb-4">
-              <p className="text-[11px] font-medium text-stone-500 uppercase tracking-wider mb-1">
-                Choose an account:
-              </p>
-
-              {GOOGLE_ACCOUNTS.map((acc, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleGoogleSignIn(acc)}
-                  className="w-full text-left p-3 rounded-none border border-stone-200 hover:border-[#4285F4] hover:bg-stone-50 transition-all flex items-center gap-3 cursor-pointer group"
-                >
-                  <img
-                    src={acc.avatar}
-                    alt={acc.name}
-                    className="w-9 h-9 rounded-full object-cover border border-stone-200"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold text-stone-900 group-hover:text-[#4285F4] truncate">
-                      {acc.name}
-                    </p>
-                    <p className="text-[11px] text-stone-500 truncate">{acc.email}</p>
-                    <span className="text-[10px] text-emerald-700 font-medium">
-                      {acc.label}
-                    </span>
-                  </div>
-                  <span className="material-symbols-outlined text-[16px] text-stone-400 group-hover:text-[#4285F4] group-hover:translate-x-0.5 transition-all">
-                    chevron_right
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            {/* Custom Google Email Entry */}
-            <div className="pt-3 border-t border-stone-200">
-              <p className="text-[11px] font-medium text-stone-600 mb-2">
-                Or sign in with any Google account:
-              </p>
-              <div className="space-y-2">
-                <input
-                  type="text"
-                  value={customGoogleName}
-                  onChange={(e) => setCustomGoogleName(e.target.value)}
-                  placeholder="Your Name (e.g. Meera Kapoor)"
-                  className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-none text-xs text-stone-900 focus:outline-none focus:border-[#4285F4]"
-                />
-                <input
-                  type="email"
-                  value={customGoogleEmail}
-                  onChange={(e) => setCustomGoogleEmail(e.target.value)}
-                  placeholder="Your Google Email (e.g. meera@gmail.com)"
-                  className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-none text-xs text-stone-900 focus:outline-none focus:border-[#4285F4]"
-                />
-                <button
-                  type="button"
-                  disabled={!customGoogleEmail.includes('@') || authLoading}
-                  onClick={() =>
-                    handleGoogleSignIn({
-                      name: customGoogleName || customGoogleEmail.split('@')[0],
-                      email: customGoogleEmail
-                    })
-                  }
-                  className="w-full py-2.5 bg-[#1a73e8] hover:bg-[#1557b0] text-white text-xs font-semibold rounded-none transition-colors disabled:opacity-40 cursor-pointer "
-                >
-                  {authLoading ? 'Signing in...' : `Continue as ${customGoogleEmail || 'Google User'}`}
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-4 text-center text-[10px] text-stone-400">
-              By continuing, Google shares your name, email address, and profile picture with Sajavat Atelier.
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 };

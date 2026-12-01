@@ -1099,23 +1099,62 @@ interface CustomerAuthRequest extends Request {
   customerSession?: CustomerSessionRecord;
 }
 
+function signCustomerSessionToken(session: Omit<CustomerSessionRecord, 'token'>): string {
+  const payload = Buffer.from(JSON.stringify(session), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', PAYMENT_SECRET).update(payload).digest('base64url');
+  return `patron_v1.${payload}.${sig}`;
+}
+
+function verifyStatelessCustomerToken(token: string): CustomerSessionRecord | null {
+  if (!token.startsWith('patron_v1.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [, payload, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', PAYMENT_SECRET).update(payload).digest('base64url');
+  if (sig.length !== expectedSig.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!parsed || typeof parsed.expiresAt !== 'number' || Date.now() > parsed.expiresAt) return null;
+    return { ...parsed, token } as CustomerSessionRecord;
+  } catch {
+    return null;
+  }
+}
+
 function authenticateCustomer(req: CustomerAuthRequest, res: Response, next: () => void) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Patron authentication token required. Please sign in with Google Authenticator.' });
+    return res.status(401).json({ error: 'Patron authentication token required. Please sign in with Google.' });
   }
 
   const token = authHeader.substring(7).trim();
-  const session = customerSessionsStore.get(token);
+  const session = customerSessionsStore.get(token) || verifyStatelessCustomerToken(token);
 
   if (!session || Date.now() > session.expiresAt) {
     if (session) customerSessionsStore.delete(token);
-    return res.status(401).json({ error: 'Session expired. Please re-authenticate with Google Authenticator.' });
+    return res.status(401).json({ error: 'Session expired. Please sign in again with Google.' });
   }
 
-  const customer = customersStore.get(session.customerId);
+  let customer = customersStore.get(session.customerId);
+  if (!customer && session.email) {
+    for (const c of customersStore.values()) {
+      if (c.email.toLowerCase() === session.email.toLowerCase()) {
+        customer = c;
+        break;
+      }
+    }
+  }
   if (!customer) {
-    return res.status(401).json({ error: 'Customer account not found.' });
+    customer = {
+      id: session.customerId,
+      name: session.name || session.email.split('@')[0],
+      email: session.email,
+      authProvider: 'google',
+      createdAt: new Date().toISOString(),
+      orderIds: []
+    };
+    customersStore.set(customer.id, customer);
   }
 
   req.customer = customer;
@@ -2161,11 +2200,50 @@ app.post('/api/payment/verify-cod-otp', (req: Request, res: Response) => {
 
 // 10.5 Customer Authentication & Google Sign-Up / Sign-In Endpoints
 
-// 10.5.1 Google Sign-Up & Sign-In (collects customer profile into data/customers.json)
-app.post('/api/customer/auth/google', (req: Request, res: Response) => {
-  const { email, name, picture, googleId, phone } = req.body;
-  if (!email || !email.includes('@')) {
-    return res.status(400).json({ error: 'Valid Google account email address is required.' });
+// 10.5.0 Public Google OAuth Client ID Config
+app.get('/api/customer/auth/google-config', (_req: Request, res: Response) => {
+  const clientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '';
+  res.json({ clientId });
+});
+
+// 10.5.1 Google Sign-Up & Sign-In (verifies Google ID token credential when provided)
+app.post('/api/customer/auth/google', async (req: Request, res: Response) => {
+  let { email, name, picture, googleId, phone, credential } = req.body || {};
+
+  if (credential && typeof credential === 'string') {
+    try {
+      const verifyRes = await fetch(
+        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+      );
+      if (!verifyRes.ok) {
+        return res.status(401).json({ error: 'Google ID token verification failed.' });
+      }
+      const tokenInfo = (await verifyRes.json()) as {
+        email?: string;
+        email_verified?: string | boolean;
+        name?: string;
+        picture?: string;
+        sub?: string;
+        aud?: string;
+      };
+      const expectedClientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID;
+      if (expectedClientId && tokenInfo.aud !== expectedClientId) {
+        return res.status(401).json({ error: 'Google token audience mismatch.' });
+      }
+      if (!tokenInfo.email || String(tokenInfo.email_verified) !== 'true') {
+        return res.status(401).json({ error: 'Google account email is not verified.' });
+      }
+      email = tokenInfo.email;
+      name = tokenInfo.name || email.split('@')[0];
+      picture = tokenInfo.picture || '';
+      googleId = tokenInfo.sub || '';
+    } catch (err: any) {
+      return res.status(502).json({ error: err?.message || 'Unable to verify Google token.' });
+    }
+  }
+
+  if (!email || typeof email !== 'string' || !email.includes('@')) {
+    return res.status(400).json({ error: 'Valid Google account email address or credential is required.' });
   }
 
   const cleanEmail = email.trim().toLowerCase();
@@ -2217,15 +2295,18 @@ app.post('/api/customer/auth/google', (req: Request, res: Response) => {
   syncCustomersToFile();
   syncOrdersToFile();
 
-  // Create active patron session (valid for 30 days)
-  const token = `patron_${crypto.randomBytes(32).toString('hex')}`;
+  // Create stateless patron session (valid for 30 days across serverless instances)
   const expiresAt = Date.now() + 30 * 24 * 60 * 60 * 1000;
-  customerSessionsStore.set(token, {
-    token,
+  const sessionBase = {
     customerId: customer.id,
     email: customer.email,
     name: customer.name,
     expiresAt
+  };
+  const token = signCustomerSessionToken(sessionBase);
+  customerSessionsStore.set(token, {
+    token,
+    ...sessionBase
   });
 
   res.json({
