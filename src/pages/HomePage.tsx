@@ -702,48 +702,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
-
-      {/* ─── 10. HIGH-CONVERSION VIP NEWSLETTER STRIP ─── */}
-      <section className="w-full py-16 bg-[#1F1D1B] text-[#FAF8F5] border-t border-[#332F2B]" ref={newsletterRef as React.RefObject<HTMLElement>}>
-        <div className="max-w-xl mx-auto px-4 sm:px-6 text-center reveal">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#9C6B3F] block mb-1">
-            ✦ The Sajavat Circle
-          </span>
-          <h2 className="font-serif text-2xl sm:text-3xl text-white font-normal mb-2">
-            Unlock 10% Off Your First Order
-          </h2>
-          <p className="text-xs sm:text-sm text-[#FAF8F5]/80 leading-relaxed mb-6">
-            Receive seasonal home décor guides, new festive arrivals, and member privileges.
-          </p>
-
-          <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto mb-3">
-            <input
-              type="email"
-              value={newsletterEmail}
-              onChange={e => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email address"
-              required
-              className="flex-1 px-4 py-2.5 bg-white/10 border border-white/30 text-xs sm:text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#9C6B3F] focus:bg-white/15 rounded-xs transition-colors"
-            />
-            <button
-              type="submit"
-              className="px-6 py-2.5 bg-[#D4AF37] text-[#1A1A1A] text-xs font-bold uppercase tracking-wider hover:bg-[#E5C365] transition-colors whitespace-nowrap shadow-sm btn-press rounded-xs"
-            >
-              Get 10% Off
-            </button>
-          </form>
-
-          {newsletterSubscribed && (
-            <div className="text-xs text-[#C29B70] font-semibold py-1.5 px-3 bg-white/10 inline-block mb-3 rounded animate-fadeIn">
-              ✓ Welcome! Coupon code SAJAVAT10 has been activated for your account.
-            </div>
-          )}
-
-          <p className="text-[11px] text-[#FAF8F5]/60">
-            Instant discount code sent via email. No spam, ever.
-          </p>
-        </div>
-      </section>
     </div>
   );
 };
