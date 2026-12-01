@@ -784,12 +784,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
             </div>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/sajavat.shop_/"
               target="_blank"
               rel="noreferrer"
               className="text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] hover:text-[#383430] mt-2 sm:mt-0 inline-flex items-center gap-1"
             >
-              <span>Follow @sajavatdecor</span>
+              <span>Follow @sajavat.shop_</span>
               <span className="material-symbols-outlined text-[14px]">open_in_new</span>
             </a>
           </div>

@@ -32,7 +32,7 @@ export const DEFAULT_GLOBAL_SEO: GlobalSeoSettings = {
     contactPhone: '+91 98112 34567',
     addressCountry: 'India',
     sameAs: [
-      'https://instagram.com/sajavatatelier',
+      'https://www.instagram.com/sajavat.shop_/',
       'https://pinterest.com/sajavatatelier',
       'https://wa.me/919811234567'
     ]
