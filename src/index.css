@@ -1,30 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  /* Casa Decor-Inspired Warm Earthy Neutral & Charcoal Luxury Theme */
-  --sajavat-bg: #FFFFFF;
-  --sajavat-surface: #FAF8F5;
-  --sajavat-surface-alt: #EFEBE4;
-  --sajavat-ink: #1F1D1B;
-  --sajavat-ink-muted: #5E5852;
-  --sajavat-primary: #1F1D1B;
-  --sajavat-primary-hover: #383430;
-  --sajavat-primary-soft: #EFEBE4;
-  --sajavat-brass: #9C6B3F;
-  --sajavat-brass-light: #C29B70;
-  --sajavat-border: #D8D1C7;
-  --sajavat-border-strong: #787067;
+  color-scheme: light dark;
+
+  /* Casa Decor & Good Earth-Inspired Day/Night Tokens via light-dark() */
+  --sajavat-bg: light-dark(#FFFFFF, #121110);
+  --sajavat-surface: light-dark(#FAF8F5, #1B1917);
+  --sajavat-surface-alt: light-dark(#EFEBE4, #25221F);
+  --sajavat-ink: light-dark(#1F1D1B, #F4F1EC);
+  --sajavat-ink-muted: light-dark(#5E5852, #B5AEA4);
+  --sajavat-primary: light-dark(#1F1D1B, #F4F1EC);
+  --sajavat-primary-hover: light-dark(#383430, #DDD6CC);
+  --sajavat-primary-soft: light-dark(#EFEBE4, #25221F);
+  --sajavat-brass: light-dark(#9C6B3F, #C29B70);
+  --sajavat-brass-light: light-dark(#C29B70, #D8B992);
+  --sajavat-border: light-dark(#D8D1C7, #34302B);
+  --sajavat-border-strong: light-dark(#787067, #8A8279);
 
   /* Animation timing tokens */
   --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+/* ─── Seamless Day / Night Surface & Ink Adaptation across Utility Classes ─── */
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    --night-active: 1;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) body,
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-\[\#FFFFFF\],
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-white {
+    background-color: #121110 !important;
+    color: #F4F1EC;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-white\/96 {
+    background-color: rgba(18, 17, 16, 0.96) !important;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-\[\#FAF8F5\] {
+    background-color: #1B1917 !important;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-\[\#EFEBE4\] {
+    background-color: #25221F !important;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-\[\#1F1D1B\],
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-stone-900 {
+    color: #F4F1EC !important;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .text-\[\#5E5852\] {
+    color: #B5AEA4 !important;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-\[\#D8D1C7\],
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-stone-200 {
+    border-color: #34302B !important;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .border-\[\#1F1D1B\] {
+    border-color: #F4F1EC !important;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .bg-\[\#1F1D1B\]:not(section):not(div[style]) {
+    background-color: #F4F1EC !important;
+    color: #121110 !important;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[\#FFFFFF\],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-white {
+  background-color: #121110 !important;
+  color: #F4F1EC;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-white\/96 {
+  background-color: rgba(18, 17, 16, 0.96) !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[\#FAF8F5\] {
+  background-color: #1B1917 !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-\[\#EFEBE4\] {
+  background-color: #25221F !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .text-\[\#1F1D1B\],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .text-stone-900 {
+  color: #F4F1EC !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .text-\[\#5E5852\] {
+  color: #B5AEA4 !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .border-\[\#D8D1C7\],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .border-stone-200 {
+  border-color: #34302B !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .border-\[\#1F1D1B\] {
+  border-color: #F4F1EC !important;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) button.bg-\[\#1F1D1B\],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) a.bg-\[\#1F1D1B\] {
+  background-color: #F4F1EC !important;
+  color: #121110 !important;
 }
 
 @layer base {
   html {
-    color-scheme: light;
-    accent-color: var(--sajavat-primary);
+    accent-color: var(--sajavat-brass);
     scrollbar-color: var(--sajavat-ink-muted) var(--sajavat-surface);
     scrollbar-width: auto;
   }
@@ -35,6 +118,7 @@
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.5;
     text-align: start;
+    transition: background-color 0.3s var(--ease-luxury), color 0.3s var(--ease-luxury);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -51,18 +135,16 @@
   }
 
   ::selection {
-    background-color: var(--sajavat-primary);
+    background-color: var(--sajavat-brass);
     color: #FFFFFF;
   }
 
-  /* Native form validity only after user interaction */
   input:not([type="range"]):user-invalid,
   textarea:user-invalid,
   select:user-invalid {
     border-color: #B91C1C;
   }
 
-  /* Respect reduced motion preferences */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -71,7 +153,6 @@
     }
   }
 
-  /* Forced Colors Mode support */
   @media (forced-colors: active) {
     *:focus-visible {
       outline: 2px solid Highlight;
@@ -82,7 +163,6 @@
   }
 }
 
-/* ─── Fluid display heading helper (clamp keeps zoom accessible) ─── */
 .text-fluid-hero {
   font-size: clamp(2rem, 1.25rem + 3.2vw, 3.75rem);
   line-height: 1.08;
@@ -93,7 +173,7 @@
   line-height: 1.15;
 }
 
-/* ─── Core entrance animations ─── */
+/* ─── Core entrance & image animations ─── */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -114,19 +194,6 @@
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* ─── Shimmer / skeleton loading ─── */
-@keyframes shimmer {
-  0%   { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
-}
-
-.skeleton {
-  background: linear-gradient(90deg, #F6F5F1 25%, #FFFFFF 50%, #F6F5F1 75%);
-  background-size: 800px 100%;
-  animation: shimmer 1.6s ease-in-out infinite;
-}
-
-/* ─── Hero Carousel Ken Burns & Crossfade Image Animations ─── */
 @keyframes kenBurnsSlow {
   0%   { transform: scale(1) translate3d(0, 0, 0); }
   100% { transform: scale(1.07) translate3d(-0.5%, -0.5%, 0); }
@@ -137,24 +204,67 @@
   will-change: transform;
 }
 
-/* ─── Scroll-reveal utility ─── */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+/* ─── Shimmer / skeleton loading ─── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
 }
 
+.skeleton {
+  background: linear-gradient(90deg, var(--sajavat-surface) 25%, var(--sajavat-bg) 50%, var(--sajavat-surface) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ─── Scroll-reveal utilities (IntersectionObserver) ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-22px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(22px);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .stagger-children > *:nth-child(1)  { transition-delay: 0ms; }
-.stagger-children > *:nth-child(2)  { transition-delay: 70ms; }
-.stagger-children > *:nth-child(3)  { transition-delay: 140ms; }
-.stagger-children > *:nth-child(4)  { transition-delay: 210ms; }
-.stagger-children > *:nth-child(5)  { transition-delay: 280ms; }
-.stagger-children > *:nth-child(6)  { transition-delay: 350ms; }
+.stagger-children > *:nth-child(2)  { transition-delay: 60ms; }
+.stagger-children > *:nth-child(3)  { transition-delay: 120ms; }
+.stagger-children > *:nth-child(4)  { transition-delay: 180ms; }
+.stagger-children > *:nth-child(5)  { transition-delay: 240ms; }
+.stagger-children > *:nth-child(6)  { transition-delay: 300ms; }
+.stagger-children > *:nth-child(7)  { transition-delay: 360ms; }
+.stagger-children > *:nth-child(8)  { transition-delay: 420ms; }
 
 .animate-fadeIn {
   animation: fadeIn 0.35s var(--ease-out-expo) forwards;
@@ -181,29 +291,28 @@
   border-color: var(--sajavat-ink);
 }
 
-/* ─── Image zoom container ─── */
+/* ─── Site-wide Image Hover & Reveal Animations ─── */
 .img-zoom {
   overflow: hidden;
 }
 
 .img-zoom img {
-  transition: transform 0.6s var(--ease-luxury);
+  transition: transform 0.7s var(--ease-luxury), filter 0.5s var(--ease-luxury);
   will-change: transform;
 }
 
 .img-zoom:hover img {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .btn-press {
-  transition: transform 0.15s var(--ease-luxury), background-color 0.2s var(--ease-luxury);
+  transition: transform 0.15s var(--ease-luxury), background-color 0.2s var(--ease-luxury), color 0.2s var(--ease-luxury);
 }
 
 .btn-press:active {
   transform: scale(0.98);
 }
 
-/* ─── Underline draw animation ─── */
 .underline-draw {
   position: relative;
 }
@@ -215,7 +324,7 @@
   bottom: -2px;
   width: 0;
   height: 1.5px;
-  background: var(--sajavat-primary);
+  background: var(--sajavat-brass);
   transition: width 0.3s var(--ease-out-expo);
 }
 
@@ -223,7 +332,6 @@
   width: 100%;
 }
 
-/* ─── Mobile-specific improvements ─── */
 @media (max-width: 640px) {
   .mobile-safe-x {
     padding-left: max(1rem, env(safe-area-inset-left));
@@ -239,9 +347,8 @@
   }
 }
 
-/* ─── Focus visible ring (WCAG 1.4.11 >=3:1) ─── */
 *:focus-visible {
-  outline: 2px solid var(--sajavat-primary);
+  outline: 2px solid var(--sajavat-brass);
   outline-offset: 2px;
   border-radius: 2px;
 }

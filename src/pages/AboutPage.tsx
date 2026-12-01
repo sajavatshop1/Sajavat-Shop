@@ -1,4 +1,5 @@
 import React from 'react';
+import { useScrollRevealAll } from '../hooks/useScrollReveal';
 
 interface AboutPageProps {
   setCurrentView: (view: string) => void;
@@ -9,8 +10,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   setCurrentView,
   onSelectCategory,
 }) => {
+  const storyRef = useScrollRevealAll();
   return (
-    <div className="min-h-screen bg-[#FFFFFF] pt-12 pb-20">
+    <div ref={storyRef} className="min-h-screen bg-[#FFFFFF] pt-12 pb-20">
       {/* Minimal Editorial Header */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center mb-16">
         <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#9C6B3F] mb-3 block">
@@ -27,7 +29,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Main Story Grid */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
         {/* Story Section 1 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center border border-[#D8D1C7] p-8 sm:p-10 bg-[#FAF8F5]">
+        <div className="reveal grid grid-cols-1 md:grid-cols-2 gap-10 items-center border border-[#D8D1C7] p-8 sm:p-10 bg-[#FAF8F5]">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9C6B3F] mb-2 block">
               01 · Brass &amp; Stone Craft
@@ -42,7 +44,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               Every piece is inspected before dispatch and finished to age gracefully—whether displayed on a living room coffee table, foyer console, or puja altar.
             </p>
           </div>
-          <div className="overflow-hidden border border-[#D8D1C7] aspect-square bg-[#FFFFFF]">
+          <div className="overflow-hidden border border-[#D8D1C7] aspect-square bg-[#FFFFFF] img-zoom">
             <img
               src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80"
               alt="Handcrafted solid brassware and festive home decor by Sajavat"
@@ -54,8 +56,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
 
         {/* Story Section 2 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center border border-[#D8D1C7] p-8 sm:p-10 bg-[#FFFFFF]">
-          <div className="order-2 md:order-1 overflow-hidden border border-[#D8D1C7] aspect-square bg-[#FAF8F5]">
+        <div className="reveal grid grid-cols-1 md:grid-cols-2 gap-10 items-center border border-[#D8D1C7] p-8 sm:p-10 bg-[#FFFFFF]">
+          <div className="order-2 md:order-1 overflow-hidden border border-[#D8D1C7] aspect-square bg-[#FAF8F5] img-zoom">
             <img
               src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1200&q=80"
               alt="Hand-poured soy and beeswax candles by Sajavat"

@@ -67,7 +67,6 @@ export function useScrollRevealAll(
     }
 
     const els = container.querySelectorAll<HTMLElement>(selector);
-    if (!els.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -79,14 +78,30 @@ export function useScrollRevealAll(
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -32px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -24px 0px',
         ...options,
       }
     );
 
-    els.forEach(el => observer.observe(el));
-    return () => observer.disconnect();
+    const observeAll = () => {
+      container.querySelectorAll<HTMLElement>(selector).forEach(el => {
+        if (!el.classList.contains('visible')) {
+          observer.observe(el);
+        }
+      });
+    };
+
+    if (els.length) observeAll();
+
+    // Observe dynamic list updates (e.g. category/filter changes)
+    const mo = new MutationObserver(() => observeAll());
+    mo.observe(container, { childList: true, subtree: true });
+
+    return () => {
+      mo.disconnect();
+      observer.disconnect();
+    };
   }, [selector]);
 
   return containerRef;

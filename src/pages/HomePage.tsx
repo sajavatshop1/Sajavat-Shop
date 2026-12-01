@@ -382,7 +382,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div ref={categoriesRef} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 stagger-children reveal">
             {categoryTiles.map(cat => (
               <button
                 key={cat.id}
@@ -390,7 +390,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onSelectCategory(cat.id)}
                 className="group flex flex-col text-left bg-[#FFFFFF] border border-[#D8D1C7] hover:border-[#1F1D1B] transition-colors overflow-hidden cursor-pointer focus:outline-none"
               >
-                <div className="relative w-full aspect-square bg-[#EFEBE4] overflow-hidden">
+                <div className="relative w-full aspect-square bg-[#EFEBE4] overflow-hidden img-zoom">
                   <img
                     alt={cat.title}
                     src={cat.image}

@@ -15,6 +15,53 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [announcementIdx, setAnnouncementIdx] = useState(0);
+  const [isNightMode, setIsNightMode] = useState(false);
+
+  // Two-state Day/Night toggle synced with <meta name="color-scheme">, localStorage & storage events
+  useEffect(() => {
+    const syncRenderedScheme = () => {
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const effectiveDark = stored === 'dark' || (stored !== 'light' && systemDark);
+        setIsNightMode(effectiveDark);
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          meta.setAttribute('content', stored === 'light' || stored === 'dark' ? stored : 'light dark');
+        }
+      } catch {
+        // ignore storage errors
+      }
+    };
+    syncRenderedScheme();
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', syncRenderedScheme);
+    window.addEventListener('storage', syncRenderedScheme);
+    return () => {
+      mq.removeEventListener('change', syncRenderedScheme);
+      window.removeEventListener('storage', syncRenderedScheme);
+    };
+  }, []);
+
+  const toggleDayNight = () => {
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const targetScheme = isNightMode ? 'light' : 'dark';
+    const matchesSystem = (targetScheme === 'dark') === systemDark;
+    try {
+      if (matchesSystem) {
+        localStorage.removeItem('color-scheme');
+      } else {
+        localStorage.setItem('color-scheme', targetScheme);
+      }
+    } catch {
+      // ignore storage errors
+    }
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+      meta.setAttribute('content', matchesSystem ? 'light dark' : targetScheme);
+    }
+    setIsNightMode(targetScheme === 'dark');
+  };
 
   const announcementList = React.useMemo(() => {
     const custom = siteSettings?.announcementMessages?.filter(Boolean);
@@ -285,6 +332,18 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
           {/* Right Utility Icons */}
           <div className="flex items-center space-x-2 sm:space-x-3 text-[#1F1D1B]">
+            <button
+              type="button"
+              aria-label={isNightMode ? 'Switch to day mode' : 'Switch to night mode'}
+              title={isNightMode ? 'Day Mode' : 'Night Mode'}
+              onClick={toggleDayNight}
+              className="tap-target hover:text-[#9C6B3F] transition-colors p-1.5 flex items-center btn-press"
+            >
+              <span className="material-symbols-outlined text-[21px]">
+                {isNightMode ? 'light_mode' : 'dark_mode'}
+              </span>
+            </button>
+
             <button
               type="button"
               aria-label="Search Catalogue"

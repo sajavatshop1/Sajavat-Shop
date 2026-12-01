@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { useScrollRevealAll } from '../hooks/useScrollReveal';
 
 interface ShopPageProps {
   products: Product[];
@@ -18,6 +19,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   setCurrentView
 }) => {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
+  const productGridRef = useScrollRevealAll();
 
   // Filters state
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
@@ -428,12 +430,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               </div>
             ) : (
               <div
+                ref={productGridRef}
                 className={`grid grid-cols-1 sm:grid-cols-2 ${
                   gridColumns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-                } gap-x-6 gap-y-10`}
+                } gap-x-6 gap-y-10 stagger-children`}
               >
                 {filteredProducts.map((p, idx) => (
-                  <article key={p.id} className="group flex flex-col card-lift">
+                  <article key={p.id} className="group flex flex-col card-lift reveal">
 
                     <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden rounded-sm img-zoom">
                       <img
