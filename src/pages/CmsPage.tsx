@@ -169,6 +169,8 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
   const [imageChangeModal, setImageChangeModal] = useState<{ product: Product; key: string; currentUrl: string } | null>(null);
   const [customImageUrl, setCustomImageUrl] = useState('');
   const [isUploadingImage, setIsUploadingImage] = useState<boolean>(false);
+  const [imageSearch, setImageSearch] = useState('');
+  const [brokenImageMap, setBrokenImageMap] = useState<Record<string, boolean>>({});
 
   // New product form
   const [newProd, setNewProd] = useState<Partial<Product>>({
@@ -314,7 +316,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
       if (storedProds) {
         try {
           const parsed = JSON.parse(storedProds);
-          if (Array.isArray(parsed) && parsed.length > 0) fallbackProds = parsed;
+          if (Array.isArray(parsed)) fallbackProds = parsed;
         } catch {}
       }
 
@@ -728,10 +730,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
 
   // Quick image changer apply
   const handleApplyImageChange = async () => {
-    if (!imageChangeModal || !customImageUrl || !authToken) return;
+    const trimmedUrl = customImageUrl.trim();
+    if (!imageChangeModal || !trimmedUrl || !authToken) return;
 
     try {
-      await safeFetchJson('/api/cms/update-image', {
+      const res = await safeFetchJson('/api/cms/update-image', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -740,8 +743,19 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         body: JSON.stringify({
           productId: imageChangeModal.product.id,
           imageType: imageChangeModal.key,
-          imageUrl: customImageUrl
+          imageUrl: trimmedUrl
         })
+      });
+
+      if (!res.ok) {
+        throw new Error(res.error || 'Failed to update image');
+      }
+
+      setBrokenImageMap((prev) => {
+        const next = { ...prev };
+        delete next[`${imageChangeModal.product.id}:${imageChangeModal.key}`];
+        delete next['modal-preview'];
+        return next;
       });
 
       setProductsList((prev) => {
@@ -751,7 +765,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
               ...p,
               images: {
                 ...p.images,
-                [imageChangeModal.key]: customImageUrl
+                [imageChangeModal.key]: trimmedUrl
               }
             };
           }
@@ -2192,8 +2206,23 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 <div>
                   <h2 className="font-serif text-2xl text-stone-900 font-medium">Storefront Image Manager</h2>
                   <p className="text-xs text-stone-500">
-                    Directly swap artwork images, hero graphics, and lifestyle photography across the entire boutique.
+                    Upload or replace primary studio photos and lifestyle photography for every catalog product.
                   </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={imageSearch}
+                      onChange={(e) => setImageSearch(e.target.value)}
+                      placeholder="Filter products..."
+                      className="pl-8 pr-3 py-1.5 bg-white border border-stone-200 rounded-lg text-xs text-stone-800 focus:outline-none focus:border-[#991B1B] w-44 sm:w-56"
+                    />
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 text-[11px] font-semibold shrink-0">
+                    {productsList.length} {productsList.length === 1 ? 'Product' : 'Products'}
+                  </span>
                 </div>
               </div>
 
@@ -2205,76 +2234,153 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 <div>
                   <h3 className="text-sm font-bold text-stone-900">Direct Visual Asset Replacement</h3>
                   <p className="text-xs text-stone-600 mt-1">
-                    Click "Swap Artwork" on any item below to replace either the primary studio piece or the contextual lifestyle setting with any image URL or curated heirloom photography.
+                    Click &ldquo;Change Main&rdquo; or &ldquo;Change Lifestyle&rdquo; on any product below to upload a new image file or paste a live image URL.
                   </p>
                 </div>
               </div>
 
               {/* Product Visual Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {productsList.map((product) => (
-                  <div key={product.id} className="bg-white border border-[#E8DEC8] rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                      <div className="grid grid-cols-2 gap-2 mb-3">
-                        <div className="relative group rounded-xl overflow-hidden aspect-square bg-stone-100 border border-stone-200">
-                          <img
-                            src={product.images.main}
-                            alt={product.name}
-                            className="w-full h-full object-cover"
-                          />
-                          <div className="absolute inset-x-0 bottom-0 bg-black/75 p-1 text-center">
-                            <span className="text-[10px] text-[#D4AF37] font-semibold uppercase tracking-wider">Main Photo</span>
-                          </div>
-                        </div>
+              {productsList.length === 0 ? (
+                <div className="bg-white border border-[#E8DEC8] rounded-2xl p-12 text-center shadow-sm">
+                  <ImageIcon className="w-10 h-10 text-stone-300 mx-auto mb-3" />
+                  <h3 className="font-serif text-lg text-stone-900 font-medium">No Products in Catalog</h3>
+                  <p className="text-xs text-stone-500 mt-1 max-w-md mx-auto">
+                    Add your first product in Products &amp; Stock to manage its main studio photo and lifestyle imagery here.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('products')}
+                    className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Go to Products &amp; Stock
+                  </button>
+                </div>
+              ) : (() => {
+                const filteredImageProducts = productsList.filter((product) => {
+                  const q = imageSearch.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    product.name.toLowerCase().includes(q) ||
+                    (product.categoryLabel || '').toLowerCase().includes(q)
+                  );
+                });
 
-                        <div className="relative group rounded-xl overflow-hidden aspect-square bg-stone-100 border border-stone-200">
-                          <img
-                            src={product.images.lifestyle || product.images.main}
-                            alt={product.name}
-                            className="w-full h-full object-cover"
-                          />
-                          <div className="absolute inset-x-0 bottom-0 bg-black/75 p-1 text-center">
-                            <span className="text-[10px] text-stone-300 font-semibold uppercase tracking-wider">Lifestyle</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <p className="font-bold text-stone-900 text-sm line-clamp-1">{product.name}</p>
-                      <p className="text-xs text-[#9B782E] font-medium mt-0.5">{product.categoryLabel}</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-stone-200">
+                if (filteredImageProducts.length === 0) {
+                  return (
+                    <div className="bg-white border border-[#E8DEC8] rounded-2xl p-10 text-center shadow-sm">
+                      <p className="text-sm font-medium text-stone-700">No products match &ldquo;{imageSearch}&rdquo;</p>
                       <button
                         type="button"
-                        onClick={() =>
-                          setImageChangeModal({
-                            product,
-                            key: 'main',
-                            currentUrl: product.images.main
-                          })
-                        }
-                        className="py-1.5 px-2 bg-stone-50 hover:bg-[#FFF8EA] text-stone-800 hover:text-[#9B782E] border border-stone-200 hover:border-[#D4AF37] rounded-lg text-xs font-semibold text-center transition-all cursor-pointer"
+                        onClick={() => setImageSearch('')}
+                        className="mt-2 text-xs text-[#991B1B] font-semibold hover:underline cursor-pointer"
                       >
-                        Change Main
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setImageChangeModal({
-                            product,
-                            key: 'lifestyle',
-                            currentUrl: product.images.lifestyle || product.images.main
-                          })
-                        }
-                        className="py-1.5 px-2 bg-stone-50 hover:bg-[#FFF8EA] text-stone-800 hover:text-[#9B782E] border border-stone-200 hover:border-[#D4AF37] rounded-lg text-xs font-semibold text-center transition-all cursor-pointer"
-                      >
-                        Change Lifestyle
+                        Clear filter
                       </button>
                     </div>
+                  );
+                }
+
+                return (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {filteredImageProducts.map((product) => {
+                      const mainUrl = product.images?.main || '';
+                      const lifestyleUrl = product.images?.lifestyle || '';
+                      const mainBroken = !mainUrl || brokenImageMap[`${product.id}:main`];
+                      const lifestyleBroken = !lifestyleUrl || brokenImageMap[`${product.id}:lifestyle`];
+
+                      return (
+                        <div key={product.id} className="bg-white border border-[#E8DEC8] rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                          <div>
+                            <div className="grid grid-cols-2 gap-2 mb-3">
+                              <div className="relative group rounded-xl overflow-hidden aspect-square bg-stone-100 border border-stone-200">
+                                {mainBroken ? (
+                                  <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-stone-100 text-stone-400">
+                                    <ImageIcon className="w-6 h-6 mb-1" />
+                                    <span className="text-[10px] font-medium text-stone-500">
+                                      {mainUrl ? 'Image failed to load' : 'No main photo'}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <img
+                                    src={mainUrl}
+                                    alt={product.name}
+                                    onError={() =>
+                                      setBrokenImageMap((prev) => ({ ...prev, [`${product.id}:main`]: true }))
+                                    }
+                                    className="w-full h-full object-cover"
+                                  />
+                                )}
+                                <div className="absolute inset-x-0 bottom-0 bg-black/75 p-1 text-center">
+                                  <span className="text-[10px] text-[#D4AF37] font-semibold uppercase tracking-wider">Main Photo</span>
+                                </div>
+                              </div>
+
+                              <div className="relative group rounded-xl overflow-hidden aspect-square bg-stone-100 border border-stone-200">
+                                {lifestyleBroken ? (
+                                  <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-stone-100 text-stone-400">
+                                    <ImageIcon className="w-6 h-6 mb-1" />
+                                    <span className="text-[10px] font-medium text-stone-500">
+                                      {lifestyleUrl ? 'Image failed to load' : 'No lifestyle photo'}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <img
+                                    src={lifestyleUrl}
+                                    alt={`${product.name} lifestyle`}
+                                    onError={() =>
+                                      setBrokenImageMap((prev) => ({ ...prev, [`${product.id}:lifestyle`]: true }))
+                                    }
+                                    className="w-full h-full object-cover"
+                                  />
+                                )}
+                                <div className="absolute inset-x-0 bottom-0 bg-black/75 p-1 text-center">
+                                  <span className="text-[10px] text-stone-300 font-semibold uppercase tracking-wider">Lifestyle</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <p className="font-bold text-stone-900 text-sm line-clamp-1">{product.name}</p>
+                            <p className="text-xs text-[#9B782E] font-medium mt-0.5">{product.categoryLabel}</p>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-stone-200">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCustomImageUrl(mainUrl);
+                                setImageChangeModal({
+                                  product,
+                                  key: 'main',
+                                  currentUrl: mainUrl
+                                });
+                              }}
+                              className="py-1.5 px-2 bg-stone-50 hover:bg-[#FFF8EA] text-stone-800 hover:text-[#9B782E] border border-stone-200 hover:border-[#D4AF37] rounded-lg text-xs font-semibold text-center transition-all cursor-pointer"
+                            >
+                              Change Main
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCustomImageUrl(lifestyleUrl || mainUrl);
+                                setImageChangeModal({
+                                  product,
+                                  key: 'lifestyle',
+                                  currentUrl: lifestyleUrl || mainUrl
+                                });
+                              }}
+                              className="py-1.5 px-2 bg-stone-50 hover:bg-[#FFF8EA] text-stone-800 hover:text-[#9B782E] border border-stone-200 hover:border-[#D4AF37] rounded-lg text-xs font-semibold text-center transition-all cursor-pointer"
+                            >
+                              Change Lifestyle
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                ))}
-              </div>
+                );
+              })()}
             </div>
           )}
 
@@ -3755,15 +3861,22 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
             </p>
 
             <div className="flex items-center gap-4 bg-stone-50 p-3 rounded-xl border border-stone-200">
-              <img
-                src={customImageUrl || imageChangeModal.currentUrl}
-                alt="Preview"
-                className="w-16 h-16 rounded-lg object-cover border border-stone-300 shrink-0"
-              />
+              {!(customImageUrl || imageChangeModal.currentUrl) || brokenImageMap['modal-preview'] ? (
+                <div className="w-16 h-16 rounded-lg border border-stone-300 bg-stone-100 flex items-center justify-center shrink-0 text-stone-400">
+                  <ImageIcon className="w-6 h-6" />
+                </div>
+              ) : (
+                <img
+                  src={customImageUrl || imageChangeModal.currentUrl}
+                  alt="Preview"
+                  onError={() => setBrokenImageMap((prev) => ({ ...prev, 'modal-preview': true }))}
+                  className="w-16 h-16 rounded-lg object-cover border border-stone-300 shrink-0"
+                />
+              )}
               <div className="text-xs text-stone-500 overflow-hidden">
                 <span className="font-bold text-stone-800 block">Live Preview</span>
                 <span className="truncate block font-mono text-[10px]">
-                  {customImageUrl || imageChangeModal.currentUrl}
+                  {customImageUrl || imageChangeModal.currentUrl || 'No image selected'}
                 </span>
               </div>
             </div>
@@ -3776,11 +3889,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   {isUploadingImage ? 'Uploading image to atelier storage...' : 'Upload Image from Computer / Phone'}
                 </span>
                 <span className="text-[10px] text-stone-500 mt-0.5">
-                  PNG, JPG, WEBP, or SVG — Automatically stored in server /uploads
+                  PNG, JPG, WEBP, or GIF — Automatically stored in server /uploads
                 </span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
                   onChange={handleUploadImageFile}
                   disabled={isUploadingImage}
                   className="hidden"
@@ -3797,57 +3910,36 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   <button
                     type="button"
                     onClick={() => setCustomImageUrl('')}
-                    className="text-[10px] text-[#991B1B] hover:underline"
+                    className="text-[10px] text-[#991B1B] hover:underline cursor-pointer"
                   >
                     Clear
                   </button>
                 )}
               </div>
               <input
-                type="url"
+                type="text"
                 value={customImageUrl}
-                onChange={(e) => setCustomImageUrl(e.target.value)}
-                placeholder="https://images.unsplash.com/photo-... or /uploads/..."
+                onChange={(e) => {
+                  setCustomImageUrl(e.target.value);
+                  setBrokenImageMap((prev) => {
+                    if (!prev['modal-preview']) return prev;
+                    const next = { ...prev };
+                    delete next['modal-preview'];
+                    return next;
+                  });
+                }}
+                placeholder="https://... or /uploads/..."
                 className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
               />
-            </div>
-
-            {/* Quick heirloom presets */}
-            <div>
-              <p className="text-[11px] uppercase tracking-wider text-[#9B782E] font-bold mb-2">
-                Curated Heirloom Presets
-              </p>
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  {
-                    name: 'Sand-Cast Diya',
-                    url: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80'
-                  },
-                  {
-                    name: 'Festive Altar',
-                    url: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80'
-                  },
-                  {
-                    name: 'Antique Urli',
-                    url: 'https://images.unsplash.com/photo-1609137144822-4a004eb75b06?auto=format&fit=crop&w=800&q=80'
-                  }
-                ].map((preset) => (
-                  <button
-                    key={preset.name}
-                    type="button"
-                    onClick={() => setCustomImageUrl(preset.url)}
-                    className="p-2 bg-stone-50 hover:bg-[#FFF8EA] border border-stone-200 hover:border-[#D4AF37] rounded-lg text-left text-[11px] font-medium text-stone-800 transition-all cursor-pointer"
-                  >
-                    {preset.name}
-                  </button>
-                ))}
-              </div>
             </div>
 
             <div className="flex justify-end gap-2 pt-2 border-t border-stone-200">
               <button
                 type="button"
-                onClick={() => setImageChangeModal(null)}
+                onClick={() => {
+                  setImageChangeModal(null);
+                  setCustomImageUrl('');
+                }}
                 className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold cursor-pointer"
               >
                 Cancel
@@ -3855,7 +3947,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
               <button
                 type="button"
                 onClick={handleApplyImageChange}
-                disabled={!customImageUrl}
+                disabled={!customImageUrl.trim()}
                 className="px-5 py-2 bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold uppercase tracking-wider rounded-xl border border-[#D4AF37]/60 shadow-sm disabled:opacity-50 cursor-pointer"
               >
                 Apply Image Now
