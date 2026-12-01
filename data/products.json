@@ -364,7 +364,7 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/hammered-brass-floating-urli-main.jpg",
-      "lifestyle": "/uploads/products/hammered-brass-floating-urli-main.jpg"
+      "lifestyle": "/uploads/products/hammered-brass-floating-urli-empty.jpg"
     },
     "finishes": [
       { "id": "polished-brass", "name": "Hand-Hammered Polished Brass", "hex": "#C89B3C" }
@@ -432,7 +432,8 @@
     "reviewsCount": 0,
     "images": {
       "main": "/uploads/products/kamal-deepam-elevated-urli-main.jpg",
-      "lifestyle": "/uploads/products/kamal-deepam-elevated-urli-main.jpg"
+      "lifestyle": "/uploads/products/kamal-deepam-elevated-urli-lifestyle.jpg",
+      "waterView": "/uploads/products/kamal-deepam-elevated-urli-wood.jpg"
     },
     "finishes": [
       { "id": "antique-gold", "name": "Antique Satin Gold", "hex": "#B8860B" }
@@ -1186,7 +1187,7 @@
     "rating": 5.0,
     "reviewsCount": 0,
     "images": {
-      "main": "/uploads/products/gta-vi-wall-scroll-poster-main.jpg",
+      "main": "/uploads/products/gta-vi-wall-scroll-poster-lifestyle.jpg",
       "lifestyle": "/uploads/products/gta-vi-wall-scroll-poster-main.jpg"
     },
     "finishes": [
@@ -1234,5 +1235,75 @@
       "inTheBox": "1 × Zari Teardrop Hanging Diya Lantern with Chain."
     },
     "pairings": ["zari-kalash-wire-lantern", "gulabi-hanging-lotus-diya"]
+  },
+  {
+    "id": "motichoor-laddu-candles-set",
+    "name": "Motichoor Laddu Silver-Leaf Festive Scented Candles (Set of 6)",
+    "sku": "SAJ-CND-009",
+    "category": "candles-fragrance",
+    "categoryLabel": "Candles & Fragrance",
+    "price": 599,
+    "originalPrice": 799,
+    "material": "Hand-Moulded Soy Wax & Silver Foil Accent",
+    "craftHeritage": "Jaipur Artisanal Candle Makers",
+    "weight": "360 g (Set of 6)",
+    "dimensions": "2 in Diameter each",
+    "stock": 40,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "aromatics",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/motichoor-laddu-candles-main.jpg",
+      "lifestyle": "/uploads/products/motichoor-laddu-candles-lifestyle.jpg",
+      "waterView": "/uploads/products/motichoor-laddu-candles-closeup.jpg"
+    },
+    "finishes": [
+      { "id": "kesar-silver", "name": "Kesar Saffron & Silver Vark", "hex": "#E86F1F" }
+    ],
+    "description": "Playful, hyper-realistic motichoor laddu candles hand-moulded in warm saffron-orange soy wax and crowned with shimmering silver leaf accents. A crowd-pleasing Diwali return gift, thali centerpiece, and mithai-inspired festive accent.",
+    "specifications": {
+      "materialCraft": "Hand-cast beaded soy-wax spheres finished with metallic silver leaf crown and pure cotton wicks.",
+      "dimensionsWeight": "Set of 6 laddu candles · Each ~2 inch diameter · Combined Weight: 360 g.",
+      "ritualCare": "Always burn on a brass thali or ceramic plate. Keep out of reach of children (for lighting only, not edible).",
+      "inTheBox": "6 × Motichoor Laddu Scented Wax Candles."
+    },
+    "pairings": ["moti-pearl-filigree-diya", "zari-filigree-mirror-hamper"]
+  },
+  {
+    "id": "indigo-ceramic-serving-bowls",
+    "name": "Handcrafted Indigo & Ivory Floral Ceramic Serving Bowls (Set of 3)",
+    "sku": "SAJ-TBL-002",
+    "category": "table-decor",
+    "categoryLabel": "Table Décor",
+    "price": 1799,
+    "originalPrice": 2299,
+    "material": "Hand-Painted Stoneware Ceramic",
+    "craftHeritage": "Khurja & Jaipur Blue Pottery Studio",
+    "weight": "1.65 kg (Set of 3)",
+    "dimensions": "16 cm, 18 cm & 20 cm Dia × 5 cm Height",
+    "stock": 18,
+    "featured": true,
+    "bestseller": true,
+    "highlightCategory": "pairs",
+    "rating": 5.0,
+    "reviewsCount": 0,
+    "images": {
+      "main": "/uploads/products/indigo-ceramic-serving-bowls-main.jpg",
+      "lifestyle": "/uploads/products/indigo-ceramic-serving-bowls-lifestyle.jpg",
+      "waterView": "/uploads/products/indigo-ceramic-serving-bowls-dimensions.jpg"
+    },
+    "finishes": [
+      { "id": "indigo-ivory", "name": "Deep Indigo & Warm Ivory", "hex": "#1E3A8A" }
+    ],
+    "description": "A nesting trio of hand-painted stoneware serving bowls featuring intricate cobalt-indigo and ivory floral motifs on the exterior and a smooth cream glazed interior. Crafted for festive dry fruits, salads, pasta, and everyday artisan dining.",
+    "specifications": {
+      "materialCraft": "Lead-free, non-toxic durable stoneware ceramic, hand-painted and kiln-fired. Microwave and dishwasher safe.",
+      "dimensionsWeight": "Small (16 cm × 5 cm), Medium (18 cm × 5 cm), Large (20 cm × 5 cm) · Combined Weight: 1.65 kg.",
+      "ritualCare": "Microwave and dishwasher safe. Stack gently to protect rim glaze.",
+      "inTheBox": "3 × Nesting Indigo & Ivory Hand-Painted Ceramic Bowls (16 cm, 18 cm, 20 cm)."
+    },
+    "pairings": ["kamal-ceramic-lotus-tealights", "loop-gold-taper-holders"]
   }
 ]
