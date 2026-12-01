@@ -577,206 +577,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* ─── 5. "SHOP THE LOOK" / STYLED ROOM SPOTLIGHT (E-COMMERCE FEATURE) ─── */}
-      <section className="w-full py-16 bg-[#EFEBE4]/50 border-y border-[#D8D1C7]" id="shop-the-look">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            ref={spotlightRef as React.RefObject<HTMLDivElement>}
-            className="bg-white border border-[#D8D1C7] rounded-sm overflow-hidden  reveal"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              {/* Left: Lifestyle ambient room image */}
-              <div className="lg:col-span-7 relative min-h-[320px] lg:min-h-[460px] img-zoom">
-                <img
-                  alt="Atmospheric Festive Living Room Setup with Brass Urli and Botanical Candles"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtYA3A7Lqt0hkhmmHylodjUsCEv6IpJyno-XXYWC2Jl9X3PQM7F6nY8cmETlyEGLMIWKP7E24S0m1KldHuv9hGE6_v53EwPyLtWE7akgEMO75QpxN8p_DSnmMfcTIfDsHbttAlltDwwjuPu5KKY1FAAh4oW-eIWpSjwXv628dkhR5NiYKyc4FOWx8k-nysCXv9NVHO3OvyJJd_gbrWSbi7xsrZyIpJcNUkpGyY0CN6Nh3LzmwApXYHUQ"
-                  width="800"
-                  height="460"
-                />
-                <div className="absolute top-4 left-4 bg-black/70 text-[#FAF8F5] text-[10px] uppercase tracking-[0.2em] font-semibold px-3 py-1 rounded backdrop-blur-xs">
-                  ✦ Shop The Look
-                </div>
-              </div>
-
-              {/* Right: Direct 1-Click Product Purchases */}
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-[#FFFFFF]">
-                <div>
-                  <span className="text-[11px] font-semibold text-[#1F1D1B] uppercase tracking-[0.25em] block mb-1">
-                    Curated Styling
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-2">
-                    The Grand Festive Foyer
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#5E5852] mb-6">
-                    Hand-beaten brassware paired with pure Mysore botanical wax to create a divine welcome.
-                  </p>
-
-                  {/* Product Cards to add directly */}
-                  <div className="space-y-3 mb-6">
-                    {spotlightProducts.map(p => (
-                      <div
-                        key={p.id}
-                        className="flex items-center gap-3 p-2.5 bg-white border border-[#D8D1C7] rounded "
-                      >
-                        <img
-                          src={p.images.main}
-                          alt={p.name}
-                          className="w-14 h-14 object-cover rounded cursor-pointer"
-                          onClick={() => onSelectProduct(p)}
-                        />
-                        <div className="flex-1 min-w-0">
-                          <h4
-                            onClick={() => onSelectProduct(p)}
-                            className="font-serif text-xs sm:text-sm text-[#1F1D1B] hover:text-[#1F1D1B] truncate cursor-pointer"
-                          >
-                            {p.name}
-                          </h4>
-                          <span className="text-xs font-bold text-[#1F1D1B] block">
-                            ₹{p.price.toLocaleString('en-IN')}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => addToCart(p, 1)}
-                          className="px-3 py-1.5 bg-[#1F1D1B] hover:bg-[#383430] text-white text-[11px] font-semibold uppercase tracking-wider rounded btn-press shrink-0"
-                        >
-                          Add
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[#D8D1C7] flex items-center justify-between">
-                  <span className="text-xs text-[#5E5852]">Curated Festive Duo</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      spotlightProducts.forEach(p => addToCart(p, 1));
-                      showToast('Complete Festive Foyer Set added to your bag!');
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1F1D1B] hover:text-[#383430] btn-press"
-                  >
-                    <span>Add Set To Bag</span>
-                    <span className="material-symbols-outlined text-[16px]">add_shopping_cart</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 6. VISUAL CATEGORY SHOWCASE (CARDS WITH ZERO TEXT FLUFF) ─── */}
-      <section className="w-full py-16 bg-[#FFFFFF]" ref={categoriesRef as React.RefObject<HTMLElement>}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
-              Explore The House of Sajavat
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#1F1D1B]">
-              Collections of Distinction
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 stagger-children">
-            {categoryTiles.map(tile => (
-              <div
-                key={tile.id}
-                onClick={() => onSelectCategory(tile.id)}
-                className="reveal group relative aspect-[4/5] overflow-hidden rounded-sm border border-[#D8D1C7] cursor-pointer card-lift"
-              >
-                <img
-                  alt={tile.title}
-                  src={tile.image}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover scroll-view-img group-hover:scale-108 transition-transform duration-700"
-                  width="480"
-                  height="600"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                <div className="absolute inset-0 bg-[#1F1D1B]/0 group-hover:bg-[#1F1D1B]/15 transition-colors duration-300" />
-
-                <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white">
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#C29B70] block mb-0.5">
-                    {tile.startingPrice}
-                  </span>
-                  <h3 className="font-serif text-lg sm:text-xl font-normal text-white group-hover:text-[#C29B70] transition-colors mb-1">
-                    {tile.title}
-                  </h3>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-white/90 group-hover:text-[#C29B70] transition-colors">
-                    <span>Shop Now</span>
-                    <span className="material-symbols-outlined text-[14px] group-hover:translate-x-1 transition-transform">
-                      arrow_forward
-                    </span>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 7. AEO MATERIAL & BUYING COMPARISON GUIDE ─── */}
-      <section className="w-full py-16 bg-[#FAF8F5] border-y border-[#D8D1C7]" ref={reviewsRef as React.RefObject<HTMLElement>}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
-              Material &amp; Buying Guide
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
-              How to Choose Quality Home Décor &amp; Festive Pieces
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5E5852] mt-2">
-              Understanding materials helps you invest in decorative items that last across seasons. Here is how Sajavat’s core materials compare.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto bg-white border border-[#D8D1C7] rounded-sm reveal">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr className="border-b border-[#D8D1C7] bg-[#FFFFFF]">
-                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Feature</th>
-                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Handcrafted Solid Brass</th>
-                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Soy &amp; Beeswax Candles</th>
-                  <th className="py-3.5 px-4 font-serif text-[#1F1D1B] font-semibold">Marble &amp; Brass Inlay</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E6D7C3]/70 text-[#5E5852]">
-                <tr>
-                  <td className="py-3 px-4 font-medium text-[#1F1D1B]">Best Used For</td>
-                  <td className="py-3 px-4">Puja rooms, Diwali diyas, door bells &amp; coasters</td>
-                  <td className="py-3 px-4">Living rooms, dining tables &amp; evening relaxation</td>
-                  <td className="py-3 px-4">Coffee table centrepieces &amp; festive serving</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-medium text-[#1F1D1B]">Care &amp; Longevity</td>
-                  <td className="py-3 px-4">Polishes easily with tamarind or Pitambari; lasts decades</td>
-                  <td className="py-3 px-4">Clean-burning with cotton wicks; minimal soot</td>
-                  <td className="py-3 px-4">Wipe with damp soft cloth; seal-friendly</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-medium text-[#1F1D1B]">Gifting Appeal</td>
-                  <td className="py-3 px-4">Traditional &amp; auspicious for weddings and Diwali</td>
-                  <td className="py-3 px-4">Universal housewarming &amp; corporate gift choice</td>
-                  <td className="py-3 px-4">Modern statement piece for new homes</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 8. INSTAGRAM / #SAJAVATHOME COMMUNITY GALLERY ─── */}
-      <section className="w-full py-14 bg-[#FFFFFF]" ref={galleryRef as React.RefObject<HTMLElement>}>
+      {/* ─── 4. INSTAGRAM / #SAJAVATHOME GALLERY ─── */}
+      <section className="w-full py-14 bg-[#FAF8F5] border-t border-[#D8D1C7]" ref={galleryRef as React.RefObject<HTMLElement>}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9C6B3F] block mb-1">
                 Community Spaces
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
@@ -787,7 +593,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               href="https://www.instagram.com/sajavat.shop_/"
               target="_blank"
               rel="noreferrer"
-              className="text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] hover:text-[#383430] mt-2 sm:mt-0 inline-flex items-center gap-1"
+              className="text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] hover:text-[#9C6B3F] mt-2 sm:mt-0 inline-flex items-center gap-1"
             >
               <span>Follow @sajavat.shop_</span>
               <span className="material-symbols-outlined text-[14px]">open_in_new</span>
@@ -815,7 +621,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             ].map((item, i) => (
               <div
                 key={i}
-                className="reveal-scale group relative aspect-square overflow-hidden rounded-sm border border-[#D8D1C7] img-zoom cursor-pointer"
+                className="reveal-scale group relative aspect-square overflow-hidden border border-[#D8D1C7] img-zoom cursor-pointer"
                 onClick={() => onSelectCategory('all')}
               >
                 <img
@@ -825,83 +631,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className="text-white text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
-                    <span>Shop Look</span>
-                  </span>
-                </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* ─── 9. AEO FAQ SECTION — Voice & AI Search Optimized ─── */}
-      <section className="w-full py-14 bg-[#FFFFFF] border-t border-[#D8D1C7]" aria-label="Frequently Asked Questions about Sajavat Brassware">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#1F1D1B] block mb-1">
-              Expert Answers
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
-              Your Brass Décor Questions, Answered
-            </h2>
-            <p className="text-xs sm:text-sm text-[#5E5852] mt-2 max-w-xl mx-auto">
-              From caring for heirloom brass urlis to choosing the right Diwali gift, our artisan experts answer your most common questions.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {[
-              {
-                q: 'What are the best home decoration items for a festive Indian home?',
-                a: 'The most versatile festive home decoration items include handcrafted brass diyas for entryways and mandirs, scented soy or beeswax candles for living rooms, marigold and brass torans for doorways, and marble or brass serving accents for coffee tables.'
-              },
-              {
-                q: 'How do I clean and maintain handcrafted brass diyas and home accents?',
-                a: 'Clean brass diyas, platters, and accents with a natural paste of tamarind pulp and fine salt or Pitambari powder, buff gently with a soft microfiber cloth, rinse with lukewarm water, and pat completely dry. Avoid steel wool or harsh chemical cleaners.'
-              },
-              {
-                q: 'How do I choose decorative candles for my living room or puja space?',
-                a: 'Choose clean-burning soy wax or pure beeswax candles with unbleached cotton wicks for minimal soot. Warm notes like Mysore sandalwood, gulab, and mogra suit evening living spaces and meditation corners.'
-              },
-              {
-                q: 'What decorative items make thoughtful gifts for Diwali and housewarmings?',
-                a: 'Curated celebration gift boxes such as The Ananda Celebration Gift Box, brass diya pairs, hand-beaten brass coaster sets, and artisanal scented candles make practical, long-lasting gifts for Diwali, weddings, and housewarmings.'
-              },
-              {
-                q: 'Does Sajavat offer free shipping across India?',
-                a: 'Yes, Sajavat offers complimentary pan-India shipping on orders above ₹2,999. Orders under ₹2,999 carry a flat ₹150 shipping fee, with dispatch in protective multi-layer packaging.'
-              }
-            ].map((faq, i) => (
-              <details
-                key={i}
-                className="group bg-white border border-[#D8D1C7] rounded-sm  open:"
-              >
-                <summary className="flex items-center justify-between px-5 py-4 cursor-pointer list-none gap-3 group-open:border-b group-open:border-[#D8D1C7]">
-                  <h3 className="font-serif text-sm sm:text-base text-[#1F1D1B] group-open:text-[#1F1D1B] font-normal leading-snug transition-colors">
-                    {faq.q}
-                  </h3>
-                  <span className="material-symbols-outlined text-[18px] text-[#1F1D1B] shrink-0 transition-transform duration-300 group-open:rotate-180">
-                    expand_more
-                  </span>
-                </summary>
-                <div className="px-5 py-4">
-                  <p className="text-xs sm:text-sm text-[#5E5852] leading-relaxed">{faq.a}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-
-          <div className="mt-8 text-center">
-            <button
-              type="button"
-              onClick={() => setCurrentView('care-guide')}
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] hover:text-[#383430] btn-press"
-            >
-              <span>Read Our Complete Care Guide</span>
-              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+          <div className="mt-10 pt-6 border-t border-[#D8D1C7] flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-[0.18em] text-[#5E5852]">
+            <button type="button" onClick={() => setCurrentView('journal')} className="hover:text-[#1F1D1B] transition-colors">
+              Read Styling Guides
+            </button>
+            <span>·</span>
+            <button type="button" onClick={() => setCurrentView('care-guide')} className="hover:text-[#1F1D1B] transition-colors">
+              Brass &amp; Candle Care
+            </button>
+            <span>·</span>
+            <button type="button" onClick={() => setCurrentView('faqs')} className="hover:text-[#1F1D1B] transition-colors">
+              FAQs
             </button>
           </div>
         </div>

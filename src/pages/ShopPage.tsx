@@ -581,155 +581,20 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         </div>
       </section>
 
-      {/* 4. Editorial Story Banner / Craft Interlude */}
-      <section className="w-full bg-[#FAF8F5] my-10 px-4 sm:px-6 lg:px-8 py-16 border-y border-[#D8D1C7]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 flex flex-col gap-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1F1D1B]">
-              The Ritual of Warmth
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#1F1D1B]">
-              Crafted with Heart, Lit with Reverence
-            </h2>
-            <p className="text-sm text-[#5E5852] leading-relaxed">
-              Every Sajavat piece is hand-hewn by generational metalsmiths and master potters across Uttar Pradesh, Rajasthan, and Gujarat. When you place a diya upon your sill, you invite timeless blessings into your sanctuary.
-            </p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => setCurrentView('our-story')}
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-[#1F1D1B] font-semibold border-b border-[#1F1D1B] pb-0.5 hover:opacity-80 transition-opacity"
-              >
-                <span>Explore The Craft Story</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 grid grid-cols-2 gap-4">
-            <div className="aspect-[3/4] bg-[#EFEBE4] rounded overflow-hidden ">
-              <img
-                className="w-full h-full object-cover"
-                alt="Indian artisan shaping brass"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbGFP8GJzhu5oB77xJBD0M414D3UcHZTQcLySZvBShAXeJrkJbP_vd9a4IdoB-I2j1f90QLNHt7_ThLB-fb63qUI8NQwMNh6df6evIr-Yf5MEo4Ck_Tytnz2bryx67wwJJaAAhfMHiYpj3y5Z_K1g2TDbvaRLwyfwPNP0pUh1MW_y6uugdawSr9AB65t8lEaUGw4ZMCyWWZgNS80m85ypn00WPhBjDHRavmwIPV5wR_2WrHhZDG5apww"
-              />
-            </div>
-            <div className="aspect-[3/4] bg-[#EFEBE4] rounded overflow-hidden  mt-6">
-              <img
-                className="w-full h-full object-cover"
-                alt="Table setting at twilight"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0k4QQwXpBOSGld3CwigQKi66wFb5fPBI2Jlk1N2GgGeVr7k-U6h9RqNLTwPSRyHtR-UNG-Ox_RFEVwE5c_-K5-rOX2_NqxlOhujYq_GQ4K4tsAAvG8SwvnwycxoHCMSR7ZRjGUuTEEv6mCK-c9ktMSmnPm4v61As0Hr-rqQVMqaX38MBKEXsVBIC07YwducRYy0rRdNKcefMi1n2RHjjeAybIKiN6U44fwvuJiy9nHPlS6_XVvYusHA"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4b. Category AEO Questions & Buying Guidance */}
-      <section className="w-full bg-[#FFFFFF] px-4 sm:px-6 lg:px-8 py-12 border-t border-[#D8D1C7]">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1F1D1B] block mb-1">
-              Buyer’s Guide &amp; FAQs
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
-              Common Questions About {categories.find(c => c.id === selectedCategory)?.label || 'Home Décor & Festive Items'}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            <div className="p-5 border border-[#D8D1C7] bg-[#FFFFFF]/60">
-              <h3 className="font-serif text-base text-[#1F1D1B] font-semibold mb-1.5">
-                How should I style these pieces in a modern or small apartment?
-              </h3>
-              <p className="text-xs text-[#5E5852] leading-relaxed">
-                Group items in odd numbers (such as two brass diyas with one scented candle on a marble tray) to create a clean focal point without crowding coffee tables or shelves.
-              </p>
-            </div>
-            <div className="p-5 border border-[#D8D1C7] bg-[#FFFFFF]/60">
-              <h3 className="font-serif text-base text-[#1F1D1B] font-semibold mb-1.5">
-                What are the shipping &amp; return terms for India orders?
-              </h3>
-              <p className="text-xs text-[#5E5852] leading-relaxed">
-                Orders above ₹2,999 ship free across India (₹150 flat below ₹2,999). All parcels are packed in multi-layer cushioning with 7-day transit damage replacement support.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-wider text-[#1F1D1B]">
-            <button type="button" onClick={() => setCurrentView('care-guide')} className="hover:underline">
-              Brass &amp; Candle Care Guide →
+      {/* 4. Minimalist Policy & Guide Strip */}
+      <section className="w-full bg-[#FAF8F5] px-4 sm:px-6 lg:px-8 py-8 border-t border-[#D8D1C7]">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[#5E5852]">
+          <span>Handcrafted in India · Free Shipping Above ₹2,999 · 7-Day Transit Support</span>
+          <div className="flex flex-wrap gap-5 font-semibold uppercase tracking-wider text-[#1F1D1B]">
+            <button type="button" onClick={() => setCurrentView('care-guide')} className="hover:text-[#9C6B3F] transition-colors">
+              Care Guide
             </button>
-            <button type="button" onClick={() => setCurrentView('shipping-policy')} className="hover:underline">
-              Shipping Policy →
+            <button type="button" onClick={() => setCurrentView('shipping-policy')} className="hover:text-[#9C6B3F] transition-colors">
+              Shipping Policy
             </button>
-            <button type="button" onClick={() => setCurrentView('return-policy')} className="hover:underline">
-              Return &amp; Replacement Policy →
+            <button type="button" onClick={() => setCurrentView('return-policy')} className="hover:text-[#9C6B3F] transition-colors">
+              Returns
             </button>
-            <button type="button" onClick={() => setCurrentView('journal')} className="hover:underline">
-              Read Styling Guides →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Bottom Brand Promise Banner */}
-      <section className="w-full bg-[#FFFFFF] px-4 sm:px-6 lg:px-8 py-12">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="flex items-start gap-4 p-2">
-            <div className="w-12 h-12 rounded-full bg-[#EFEBE4] flex items-center justify-center shrink-0 text-[#1F1D1B]">
-              <span className="material-symbols-outlined text-[24px]">handshake</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="font-serif text-base text-[#1F1D1B] font-semibold">
-                Handcrafted in India
-              </h3>
-              <p className="text-xs text-[#5E5852] leading-relaxed">
-                Preserving centuries-old metalcasting and pottery clusters across the subcontinent.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 p-2">
-            <div className="w-12 h-12 rounded-full bg-[#EFEBE4] flex items-center justify-center shrink-0 text-[#1F1D1B]">
-              <span className="material-symbols-outlined text-[24px]">eco</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="font-serif text-base text-[#1F1D1B] font-semibold">
-                Eco-Conscious Packaging
-              </h3>
-              <p className="text-xs text-[#5E5852] leading-relaxed">
-                Biodegradable cotton pouches, recycled cardboard, and zero synthetic plastics.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 p-2">
-            <div className="w-12 h-12 rounded-full bg-[#EFEBE4] flex items-center justify-center shrink-0 text-[#1F1D1B]">
-              <span className="material-symbols-outlined text-[24px]">local_shipping</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="font-serif text-base text-[#1F1D1B] font-semibold">
-                Complimentary Shipping
-              </h3>
-              <p className="text-xs text-[#5E5852] leading-relaxed">
-                Safe insured delivery straight to your doorstep on domestic orders above ₹2,999.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 p-2">
-            <div className="w-12 h-12 rounded-full bg-[#EFEBE4] flex items-center justify-center shrink-0 text-[#1F1D1B]">
-              <span className="material-symbols-outlined text-[24px]">support_agent</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="font-serif text-base text-[#1F1D1B] font-semibold">
-                Dedicated Concierge
-              </h3>
-              <p className="text-xs text-[#5E5852] leading-relaxed">
-                Direct styling consultation and tailored festive hampers via WhatsApp or phone.
-              </p>
-            </div>
           </div>
         </div>
       </section>
