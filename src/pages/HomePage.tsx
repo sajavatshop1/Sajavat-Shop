@@ -132,65 +132,68 @@ export const HomePage: React.FC<HomePageProps> = ({
   const reviewsRef = useScrollReveal<HTMLDivElement>();
   const galleryRef = useScrollReveal<HTMLDivElement>();
 
-  // 6 Visual Category Items
+  // 6 Visual Category Items backed by real Sajavat catalog photography
   const categoryTiles = [
     {
       id: 'diyas-candle-holders',
       title: 'Diyas & Candle Holders',
-      tagline: 'Brass Urlis & Lamps',
-      startingPrice: 'From ₹1,450',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBzolsPoVtK5H-tHMBNVIZaSIUJCYumpMSgJ7znM3PqoZ1D26Su-yZ1fGlyOvG_BH8Fzczlv37DWTO0CBv2PkBt94ZTEZ6ychoOqVyPBh9rQbXMy5alC5i_SmfY21LXf6BMIR9zxuBkrPuAPJcmRMliRtc69YbbSoxVAQDGm-oXsoJEcE5J25BQl72mXe0WomisaGWav5mxiV-E_3mofXmk9liC-Ao14tlGb__uHKbyvGDdtAh4e7RXsA'
+      tagline: 'Brass Urlis & Crystal',
+      startingPrice: 'From ₹599',
+      image: '/uploads/products/mayura-brass-urli-main.jpg'
     },
     {
       id: 'candles-fragrance',
       title: 'Candles & Fragrance',
       tagline: 'Pure Soy & Botanicals',
-      startingPrice: 'From ₹850',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCk2FtwBERJ_TTJwbrAthxz9620LyZXIMDjkGBMV7X5kt-eb0NyrZAPUDcFPjIzoWwEytXNwgS8VRHtn0dU0xh5ia_l4hnTgrz3doLVGijxH5dbXSQwV8sCyjPof1m4m44KZj0bQqpKudr5dzPQpA0p-hPfWkGmcha3MsvC3WEPPrbPOTIx1K8crVcg49AIs_YvypRmVggECp6_ZiUO-yhKFgUG9rQt_diJrsoLvjHiDGpGaMb1lgDK5g'
+      startingPrice: 'From ₹599',
+      image: '/uploads/products/morpankh-botanical-candle-teal-main.jpg'
     },
     {
       id: 'festive-decorations',
       title: 'Festive Decorations',
-      tagline: 'Torans & Temple Bells',
-      startingPrice: 'From ₹1,200',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCdspAPlGKfXMiYx7Lvtg-z52kAEpZ5ZfPaVJaM71VrvueiXtwaJJ313dp9vy6MDkvvsXxALkDNlLwSuYgRXUCBMrHxS4JBxvop1mr_StimkFNosXue0XfY-kUFMvEW02nStLWX0HaBlGL6WjT4jSdodzLWhpp5cQ2AdcskUYq_egh3lQDojosjhD7c6OSd14fC_O5fTweO0QTxj0aaw1cs5rOZl34CwCXyfe-oO3-AtKQeVvQXhe05zw'
+      tagline: 'Hanging Lotus & Zari',
+      startingPrice: 'From ₹699',
+      image: '/uploads/products/gulabi-hanging-lotus-diya-main.jpg'
     },
     {
       id: 'home-accents',
       title: 'Home Accents',
-      tagline: 'Marble & Cast Bowls',
-      startingPrice: 'From ₹1,850',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB3DGFEy8B2zMTON6udDz_eWbVAECfncX4vFcYHr9SMdmxmx616QUOdy2lNe7vJ5KyGea87MWnskRm7EL1CdSANcq3Aixuyv4BD4XHRUNOd7dxnIAvmkSunhii_7bnAR6BSSs2heFphQ9NCO3VDxMoaP5Cxj688TnzXL3AJS01Vu9gCioP2nIGh1hlEkYNbg2Qru8rVIYmkSWfoz7g8Q48iem3nkU1g7ix3HCo-vDJ-z5o6Ps1jLyxCPQ'
+      tagline: 'Urlis, Lamps & Sculptures',
+      startingPrice: 'From ₹599',
+      image: '/uploads/products/neelkanth-teal-gold-pedestal-urli.jpg'
     },
     {
       id: 'table-decor',
       title: 'Table Décor',
-      tagline: 'Kansa & Fine Linens',
-      startingPrice: 'From ₹950',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDFAjiQfxpGLeiZmRtQ6h96f-2Kuna2gFfqAJE9l193B4JIK8cJlD0yUVOL-dR4s1559H9JMzn3Tk7rLzSq6GoH1UMvNstozeZenjuNMLag1OnJnsHk1jzG82Vq1hy27cEiOv9Ye8KMTTTNCNceoBG9igh2vgffj1wx9xST9XXDGB5d6ZB3Kc7Kt0X2gdoXjNOqzhWOQi-QIQFxMy0AU13wKb1qA8jWt2AtnCfqFeXSDOm796O3mIkRdA'
+      tagline: 'Stoneware & Taper Stands',
+      startingPrice: 'From ₹1,499',
+      image: '/uploads/products/indigo-ceramic-serving-bowls-main.jpg'
     },
     {
       id: 'gifts-hampers',
       title: 'Gifts & Hampers',
-      tagline: 'Curated Celebration Boxes',
-      startingPrice: 'From ₹2,450',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhyhhRJCMWHb79vVn2gwI6frIBoDevxMgt98uk_youc0LQDZlt6EtAGHbAUfA1PeIxG7lv6F-kCSo8JzpyPHpElO297eh-ftkEbo5S2gMPD4KLm8wJ68LtWdCQ4NGjygfhD7i0hpFMJPUglwfNVEI9PK8g8IGcjAlFa3ES7WX1Sbj_bLTx83iWkbkXoiJ2NUnJK-lPvkGweT3hMWW_HTwyv1UpqKiOd3gVhPGSE9NxxsW-QZ9j91lHrg'
+      tagline: 'Filigree Baskets & Sets',
+      startingPrice: 'From ₹1,799',
+      image: '/uploads/products/zari-filigree-mirror-hamper-main.jpg'
     }
   ];
 
-  // Highlights filtered by tab
+  // Highlights filtered by tab (8 items = 2 balanced 4-column rows on desktop)
   const highlightProducts = products.filter(p => {
     if (highlightTab === 'urlis') return p.id.includes('urli') || p.highlightCategory === 'urlis';
     if (highlightTab === 'aromatics') return p.category === 'candles-fragrance' || p.highlightCategory === 'aromatics';
     if (highlightTab === 'pairs') return p.highlightCategory === 'pairs' || p.name.includes('Pair') || p.name.includes('Set');
     return p.featured;
-  }).slice(0, 6);
+  }).slice(0, 8);
 
-  // Customer Favorites / Bestsellers
-  const customerFavorites = products.filter(p => p.bestseller || p.rating >= 4.8).slice(0, 4);
+  // Customer Favorites / Bestsellers (next 4 distinct bestsellers not in first 8 highlights)
+  const highlightIds = new Set(highlightProducts.map(p => p.id));
+  const customerFavorites = products
+    .filter(p => (p.bestseller || p.featured) && !highlightIds.has(p.id))
+    .slice(0, 4);
 
   // Handpicked products for "Shop The Look" spotlight
-  const spotlightProducts = products.slice(0, 2);
+  const spotlightProducts = products.filter(p => p.featured).slice(0, 2);
 
   return (
     <div ref={pageRevealRef} className="flex flex-col w-full bg-[#FFFFFF]">
@@ -587,7 +590,151 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* ─── 4. INSTAGRAM / #SAJAVATHOME GALLERY ─── */}
+      {/* ─── 5. SIGNATURE BESTSELLERS & FESTIVE SPOTLIGHT ─── */}
+      {customerFavorites.length > 0 && (
+        <section className="w-full py-14 bg-[#FAF8F5] border-t border-[#D8D1C7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9C6B3F] block mb-1">
+                  More From The Atelier
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
+                  Festive &amp; Gifting Favorites
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onSelectCategory('all')}
+                className="text-xs font-semibold uppercase tracking-wider text-[#1F1D1B] hover:text-[#9C6B3F] mt-2 sm:mt-0 inline-flex items-center gap-1"
+              >
+                <span>View All {products.length} Pieces</span>
+                <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+              {customerFavorites.map(p => (
+                <div
+                  key={p.id}
+                  onClick={() => onSelectProduct(p)}
+                  className="group flex flex-col bg-white rounded-sm border border-[#D8D1C7] card-lift overflow-hidden cursor-pointer"
+                >
+                  <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden img-zoom">
+                    <img
+                      src={p.images.main}
+                      alt={p.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="primary-img w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-3 sm:p-4 flex flex-col flex-1">
+                    <span className="text-[10px] font-medium uppercase tracking-wider text-[#5E5852] mb-1">
+                      {p.categoryLabel}
+                    </span>
+                    <h3 className="font-serif text-sm sm:text-base text-[#1F1D1B] font-normal line-clamp-1 mb-2">
+                      {p.name}
+                    </h3>
+                    <div className="flex items-baseline gap-2 mt-auto">
+                      <span className="text-sm font-bold text-[#1F1D1B]">
+                        ₹{p.price.toLocaleString('en-IN')}
+                      </span>
+                      {p.originalPrice && (
+                        <span className="text-xs text-[#5E5852] line-through">
+                          ₹{p.originalPrice.toLocaleString('en-IN')}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── 6. SHOP THE LOOK DUAL SPOTLIGHT ─── */}
+      {spotlightProducts.length >= 2 && (
+        <section className="w-full py-14 bg-[#FFFFFF] border-t border-[#D8D1C7]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9C6B3F] block mb-1">
+                Editorial Spotlight
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
+                Curated Centerpieces
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {spotlightProducts.map((p) => (
+                <div
+                  key={p.id}
+                  onClick={() => onSelectProduct(p)}
+                  className="group grid grid-cols-1 sm:grid-cols-2 bg-[#FAF8F5] border border-[#D8D1C7] overflow-hidden cursor-pointer card-lift"
+                >
+                  <div className="aspect-square sm:aspect-auto bg-[#EFEBE4] overflow-hidden img-zoom">
+                    <img
+                      src={p.images.lifestyle || p.images.main}
+                      alt={p.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="primary-img w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-[#9C6B3F] font-semibold block mb-2">
+                        {p.craftHeritage}
+                      </span>
+                      <h3 className="font-serif text-xl text-[#1F1D1B] mb-2">{p.name}</h3>
+                      <p className="text-xs text-[#5E5852] line-clamp-3 leading-relaxed">
+                        {p.description}
+                      </p>
+                    </div>
+                    <div className="pt-4 mt-4 border-t border-[#D8D1C7] flex items-center justify-between">
+                      <span className="text-base font-bold text-[#1F1D1B]">
+                        ₹{p.price.toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-xs uppercase tracking-wider font-semibold text-[#1F1D1B] group-hover:text-[#9C6B3F] inline-flex items-center gap-1">
+                        <span>View Piece</span>
+                        <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── 7. ATELIER PROMISE PILLARS ─── */}
+      <section className="w-full py-10 bg-[#1F1D1B] text-[#FAF8F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { icon: 'handyman', title: 'Artisan Crafted', desc: 'Hand-finished by Moradabad, Jaipur & Khurja makers' },
+            { icon: 'local_shipping', title: 'Insured Pan-India Delivery', desc: 'Protective multi-layer packaging on every piece' },
+            { icon: 'redeem', title: 'Gift-Ready Presentation', desc: 'Curated hampers and festive keepsake boxes' },
+            { icon: 'verified', title: 'Direct Studio Pricing', desc: 'Small-batch quality without middleman markups' }
+          ].map((pillar) => (
+            <div key={pillar.title} className="flex items-start gap-3">
+              <span className="material-symbols-outlined text-[22px] text-[#D4AF37] shrink-0 mt-0.5">
+                {pillar.icon}
+              </span>
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F5]">
+                  {pillar.title}
+                </h3>
+                <p className="text-[11px] text-[#D8D1C7] mt-1 leading-relaxed">{pillar.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ─── 8. INSTAGRAM / #SAJAVATHOME GALLERY ─── */}
       <section className="w-full py-14 bg-[#FAF8F5] border-t border-[#D8D1C7]" ref={galleryRef as React.RefObject<HTMLElement>}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6">
@@ -613,20 +760,20 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 stagger-children">
             {[
               {
-                img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAwqaCtGR5f2YGRZ0vFu29AI8sdvNknypepJqIDvsmW6kFGrXZ77COgEPFQgapONq6KWf5zNIubYRDzCOEhen7aOVw47TjjSJdtE77ugBGQcWbEYr11c4AUK5UJbt-ywkbYBCWgPnlIm42QPJ8yFRNbFeiQxinvll3eh5CmSTTptDuD08RzhCSn2NLKItYjsFaTox2O4fRFOn4I4Kqg5lPlTLaB0dBHhU2Z5U0nEW9yBMsu2ORspEQcZg',
-                caption: 'Living room prayer corner with brass decor'
+                img: '/uploads/products/mayura-brass-urli-lifestyle.jpg',
+                caption: 'Festive foyer with Mayura Peacock Brass Urli'
               },
               {
-                img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCk2FtwBERJ_TTJwbrAthxz9620LyZXIMDjkGBMV7X5kt-eb0NyrZAPUDcFPjIzoWwEytXNwgS8VRHtn0dU0xh5ia_l4hnTgrz3doLVGijxH5dbXSQwV8sCyjPof1m4m44KZj0bQqpKudr5dzPQpA0p-hPfWkGmcha3MsvC3WEPPrbPOTIx1K8crVcg49AIs_YvypRmVggECp6_ZiUO-yhKFgUG9rQt_diJrsoLvjHiDGpGaMb1lgDK5g',
-                caption: 'Evening dining table candle setup'
+                img: '/uploads/products/kamal-ceramic-lotus-tealight-lifestyle.jpg',
+                caption: 'Kamal Ceramic Lotus tealight styling'
               },
               {
-                img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA9UcSEuD48Y9w9lGq08c-I-a6dgIwcuLt6r6BBBknJxL6XqsF9KQ3O8ehPK4jEegBJFIvjEdbALqWr1ixK2s8hE6poicjWiqiyr2micZPTtSDrw_NK1HURWCDggR9eV0wmAguWqiCddcHEmhfMWUs1YptB-W5_D4uFohtHNErUxdC4KCip5KZ2u5ehlyDrMY7xr-FUkM8Uy_KHZ3p9Q3YWyK1w-V44ovBiEhTieK4hwoCw3bEP7OyW1Q',
-                caption: 'Temple altar with Kashi brass diya pair'
+                img: '/uploads/products/kamal-deepam-elevated-urli-lifestyle.jpg',
+                caption: 'Kamal Deepam Elevated Lotus Urli centerpiece'
               },
               {
-                img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhyhhRJCMWHb79vVn2gwI6frIBoDevxMgt98uk_youc0LQDZlt6EtAGHbAUfA1PeIxG7lv6F-kCSo8JzpyPHpElO297eh-ftkEbo5S2gMPD4KLm8wJ68LtWdCQ4NGjygfhD7i0hpFMJPUglwfNVEI9PK8g8IGcjAlFa3ES7WX1Sbj_bLTx83iWkbkXoiJ2NUnJK-lPvkGweT3hMWW_HTwyv1UpqKiOd3gVhPGSE9NxxsW-QZ9j91lHrg',
-                caption: 'Signature celebration gift box'
+                img: '/uploads/products/indigo-ceramic-serving-bowls-lifestyle.jpg',
+                caption: 'Handcrafted Indigo Ceramic Serving Bowls'
               }
             ].map((item, i) => (
               <div
