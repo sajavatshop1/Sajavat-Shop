@@ -13,12 +13,12 @@ export const SajavatLogo: React.FC<SajavatLogoProps> = ({
   size = 'md',
   showTagline = true,
 }) => {
-  // Dimension presets for the official brand logo image
+  // Dimension presets for the official horizontal brand logo image
   const imgSizeMap = {
-    sm: 'h-10 w-10 rounded-lg',
-    md: 'h-12 w-12 sm:h-14 sm:w-14 rounded-xl',
-    lg: 'h-14 w-14 sm:h-16 sm:w-16 rounded-xl',
-    xl: 'h-24 w-24 sm:h-28 sm:w-28 rounded-2xl',
+    sm: 'h-9 w-auto',
+    md: 'h-11 sm:h-12 w-auto',
+    lg: 'h-14 sm:h-16 w-auto',
+    xl: 'h-20 sm:h-24 w-auto',
   };
 
   const titleSizeMap = {
@@ -48,32 +48,22 @@ export const SajavatLogo: React.FC<SajavatLogoProps> = ({
   if (variant === 'badge' || variant === 'compact') {
     return (
       <img
-        src="/Sajavat.svg"
+        src="/logo.png"
         alt="Sajavat — Decore For Every Celebration"
-        className={`${imgSizeClass} object-contain shadow-md border border-[#D4AF37]/35 select-none ${className}`}
+        className={`${imgSizeClass} object-contain select-none ${className}`}
       />
     );
   }
 
   // Horizontal variant:
-  // Displays the official logo image alongside the brand name and tagline
+  // Displays the official logo image (wordmark + tagline)
   return (
-    <div className={`inline-flex items-center gap-3.5 select-none group ${className}`}>
+    <div className={`inline-flex items-center select-none group ${className}`}>
       <img
-        src="/Sajavat.svg"
+        src="/logo.png"
         alt="Sajavat — Decore For Every Celebration"
-        className={`${imgSizeClass} object-contain shadow-md border border-[#D4AF37]/35 flex-shrink-0 transition-transform group-hover:scale-105`}
+        className={`${imgSizeClass} object-contain flex-shrink-0 transition-transform group-hover:scale-105`}
       />
-      <div className="flex flex-col text-left">
-        <span className={`font-serif font-semibold tracking-tight ${textColor} ${titleSizeClass} leading-none`}>
-          Sajavat
-        </span>
-        {showTagline && (
-          <span className={`font-serif italic tracking-wide ${tagColor} ${taglineSizeClass} mt-1 leading-none`}>
-            Decore For Every Celebration
-          </span>
-        )}
-      </div>
     </div>
   );
 };

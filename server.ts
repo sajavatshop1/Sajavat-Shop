@@ -3843,7 +3843,7 @@ let siteSettings: SiteSettings = loadJson<SiteSettings>('settings.json', {
   heroPrimaryBtnText: 'Shop the Collection',
   heroSecondaryBtnText: 'Explore Festive Décor',
   heroAudienceNote: 'Loved by over 18,500+ homes across India & abroad.',
-  logoUrl: '/Sajavat.svg',
+  logoUrl: '/logo.png',
   contactEmail: 'concierge@sajavat.com',
   contactPhone: '+91 98112 34567',
   contactAddress: 'Sajavat Atelier, 14 Heritage Lane, Moradabad, UP 244001',

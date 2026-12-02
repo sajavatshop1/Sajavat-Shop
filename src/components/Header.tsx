@@ -117,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
     setMobileMenuOpen(false);
   };
 
-  const logoUrl = siteSettings?.logoUrl || '/Sajavat.svg';
+  const logoUrl = (!siteSettings?.logoUrl || siteSettings.logoUrl === '/Sajavat.svg') ? '/logo.png' : siteSettings.logoUrl;
 
   return (
     <>
@@ -190,11 +190,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
             <img
               src={logoUrl}
               alt="Sajavat — Decore For Every Celebration"
-              className={`object-contain rounded-none  border border-[#9C6B3F]/35 transition-all duration-300 group- group-hover:border-[#9C6B3F]/60 ${
-                scrolled ? 'h-11 sm:h-12 w-11 sm:w-12' : 'h-14 sm:h-16 w-14 sm:w-16'
+              className={`object-contain w-auto transition-all duration-300 ${
+                scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-14'
               }`}
-              width="64"
-              height="64"
+              width="140"
+              height="56"
             />
           </button>
 

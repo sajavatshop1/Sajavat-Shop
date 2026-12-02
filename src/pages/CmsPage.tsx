@@ -228,7 +228,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     heroPrimaryBtnText: 'Shop the Collection',
     heroSecondaryBtnText: 'Explore Collections',
     heroAudienceNote: 'Tracked Pan-India Delivery',
-    logoUrl: '/Sajavat.svg',
+    logoUrl: '/logo.png',
     contactEmail: 'concierge@sajavat.com',
     contactPhone: '+91 98112 34567',
     contactAddress: '14 Heritage Lane, Moradabad, UP 244001',
