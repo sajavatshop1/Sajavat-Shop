@@ -3030,6 +3030,120 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
   });
 });
 
+// 1.5 Admin Google Sign-In (strictly restricted to authorized administrator emails)
+const AUTHORIZED_ADMIN_GOOGLE_EMAILS = (
+  process.env.ADMIN_GOOGLE_ALLOWLIST || 'sajavat.shop1@gmail.com'
+)
+  .split(',')
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
+
+app.post('/api/auth/google', async (req: Request, res: Response) => {
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const tracker = loginAttemptTracker.get(clientIp);
+  if (tracker && now < tracker.resetAt && tracker.count >= 15) {
+    return res.status(429).json({
+      error: 'Too many failed login attempts. Please wait 15 minutes before trying again.'
+    });
+  }
+
+  const { credential } = req.body || {};
+  if (!credential || typeof credential !== 'string') {
+    return res.status(400).json({ error: 'Google ID token credential is required.' });
+  }
+
+  try {
+    const verifyRes = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+    );
+    if (!verifyRes.ok) {
+      return res.status(401).json({ error: 'Google ID token verification failed.' });
+    }
+
+    const tokenInfo = (await verifyRes.json()) as {
+      email?: string;
+      email_verified?: string | boolean;
+      name?: string;
+      sub?: string;
+      aud?: string;
+    };
+
+    const expectedClientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID;
+    if (expectedClientId && tokenInfo.aud !== expectedClientId) {
+      return res.status(401).json({ error: 'Google token audience mismatch.' });
+    }
+
+    if (!tokenInfo.email || String(tokenInfo.email_verified) !== 'true') {
+      return res.status(401).json({ error: 'Google account email is not verified.' });
+    }
+
+    const cleanEmail = tokenInfo.email.trim().toLowerCase();
+    if (!AUTHORIZED_ADMIN_GOOGLE_EMAILS.includes(cleanEmail)) {
+      const nextCount = tracker && now < tracker.resetAt ? tracker.count + 1 : 1;
+      loginAttemptTracker.set(clientIp, {
+        count: nextCount,
+        resetAt: tracker && now < tracker.resetAt ? tracker.resetAt : now + 15 * 60 * 1000
+      });
+      return res.status(403).json({
+        error: `Access denied for ${cleanEmail}. Only authorized administrator Google accounts can access the backend.`
+      });
+    }
+
+    loginAttemptTracker.delete(clientIp);
+
+    // Match existing admin user by email, or provision/map as super_admin
+    let foundUser: AdminUserRecord | undefined;
+    for (const user of adminUsersStore.values()) {
+      if (user.email.toLowerCase() === cleanEmail) {
+        foundUser = user;
+        break;
+      }
+    }
+
+    const userId = foundUser?.id || 'usr-google-super-admin-01';
+    const username = foundUser?.username || 'sajavat_admin';
+    const fullName = foundUser?.fullName || (tokenInfo.name || '').trim() || 'Sajavat Atelier Admin';
+    const role = foundUser?.role || 'super_admin';
+
+    if (foundUser) {
+      foundUser.lastLogin = new Date().toISOString();
+      syncUsersToFile();
+    }
+
+    const sessionBase = {
+      userId,
+      username,
+      email: cleanEmail,
+      fullName,
+      role,
+      createdAt: now,
+      expiresAt: now + 24 * 60 * 60 * 1000
+    };
+    const token = signAdminSessionToken(sessionBase);
+    const session: SessionRecord = { token, ...sessionBase };
+
+    activeSessionsStore.set(token, session);
+    syncSessionsToFile();
+
+    return res.json({
+      success: true,
+      message: `Welcome to Sajavat Atelier CMS, ${fullName}`,
+      token,
+      user: {
+        id: userId,
+        username,
+        email: cleanEmail,
+        fullName,
+        role,
+        lastLogin: foundUser?.lastLogin || new Date().toISOString()
+      }
+    });
+  } catch (err: any) {
+    return res.status(502).json({ error: err?.message || 'Unable to verify Google account.' });
+  }
+});
+
 // 1.5 Administrative Password Reset (accessible from backend login screen)
 app.post('/api/auth/reset-password', (req: Request, res: Response) => {
   const { identifier, recoveryKey, newPassword } = req.body;

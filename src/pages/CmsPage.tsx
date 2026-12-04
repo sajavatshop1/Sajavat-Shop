@@ -183,6 +183,14 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
+  // Google Admin Sign-In state
+  const [googleClientId, setGoogleClientId] = useState<string>(
+    () => (import.meta.env.VITE_GOOGLE_CLIENT_ID as string) || ''
+  );
+  const [gsiReady, setGsiReady] = useState(false);
+  const [googleLoginLoading, setGoogleLoginLoading] = useState(false);
+  const adminGoogleBtnRef = React.useRef<HTMLDivElement | null>(null);
+
   // Reset Password form state
   const [isResetPasswordView, setIsResetPasswordView] = useState(false);
   const [resetIdentifier, setResetIdentifier] = useState('');
@@ -569,6 +577,101 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
       setLoginLoading(false);
     }
   };
+
+  // Load Google Client ID & GIS SDK for Admin Google Sign-In
+  useEffect(() => {
+    if (currentUser) return;
+    if (!googleClientId) {
+      fetch('/api/customer/auth/google-config')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.clientId) setGoogleClientId(data.clientId);
+        })
+        .catch(() => {});
+    }
+
+    if ((window as any).google?.accounts?.id) {
+      setGsiReady(true);
+      return;
+    }
+
+    const existingScript = document.getElementById('google-gsi-script') as HTMLScriptElement | null;
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.id = 'google-gsi-script';
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => setGsiReady(true);
+      document.head.appendChild(script);
+    } else {
+      const onLoad = () => setGsiReady(true);
+      existingScript.addEventListener('load', onLoad);
+      return () => existingScript.removeEventListener('load', onLoad);
+    }
+  }, [currentUser, googleClientId]);
+
+  const handleAdminGoogleCredential = async (response: { credential?: string }) => {
+    if (!response?.credential) {
+      setLoginError('Google sign-in did not return a credential. Please try again.');
+      return;
+    }
+
+    setLoginError(null);
+    setGoogleLoginLoading(true);
+    try {
+      const result = await safeFetchJson<{ token: string; user: AdminUser; error?: string }>(
+        '/api/auth/google',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credential: response.credential })
+        }
+      );
+
+      if (!result.ok || !result.data?.token || !result.data?.user) {
+        throw new Error(result.data?.error || 'Google backend authorization failed.');
+      }
+
+      const { token, user } = result.data;
+      setAuthToken(token);
+      setCurrentUser(user);
+      setCredFullName(user.fullName);
+      setCredEmail(user.email);
+      localStorage.setItem('sajavat_cms_token', token);
+      localStorage.setItem('sajavat_cms_user', JSON.stringify(user));
+      showNotification(`Welcome back, ${user.fullName}! Authenticated via Google.`);
+      loadDashboardData(token);
+    } catch (err: any) {
+      setLoginError(err?.message || 'Unable to authenticate with Google.');
+    } finally {
+      setGoogleLoginLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const gsi = (window as any).google?.accounts?.id;
+    if (currentUser || authChecking || isResetPasswordView || !gsiReady || !googleClientId || !gsi || !adminGoogleBtnRef.current) {
+      return;
+    }
+    try {
+      gsi.initialize({
+        client_id: googleClientId,
+        callback: handleAdminGoogleCredential
+      });
+      adminGoogleBtnRef.current.innerHTML = '';
+      gsi.renderButton(adminGoogleBtnRef.current, {
+        theme: 'outline',
+        size: 'large',
+        shape: 'rectangular',
+        text: 'signin_with',
+        width: 340,
+        logo_alignment: 'center'
+      });
+    } catch (err) {
+      console.warn('Admin Google Sign-In render notice:', err);
+    }
+  }, [currentUser, authChecking, isResetPasswordView, gsiReady, googleClientId]);
 
   // Reset Password Handler
   const handleResetPassword = async (e: React.FormEvent) => {
@@ -1553,7 +1656,40 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 </div>
               </form>
             ) : (
-              /* ── Standard Login Form ── */
+              /* ── Google Admin Sign-In + Standard Login Form ── */
+              <div className="space-y-5">
+                <div className="p-4 bg-[#FAF8F5] border border-[#E8DEC8] rounded-xl text-center space-y-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8C6B1C]">
+                    Authorized Google Admin Access
+                  </p>
+                  <div className="flex justify-center min-h-[44px] items-center">
+                    {googleClientId ? (
+                      <div ref={adminGoogleBtnRef} className="flex justify-center" />
+                    ) : (
+                      <p className="text-xs text-stone-500">
+                        Loading Google Sign-In configuration...
+                      </p>
+                    )}
+                  </div>
+                  {googleLoginLoading && (
+                    <p className="text-xs text-stone-600 flex items-center justify-center gap-1.5">
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#991B1B]" />
+                      Verifying authorized administrator account...
+                    </p>
+                  )}
+                  <p className="text-[11px] text-stone-500">
+                    Restricted exclusively to authorized administrator email.
+                  </p>
+                </div>
+
+                <div className="relative flex items-center py-1">
+                  <div className="flex-grow border-t border-stone-200" />
+                  <span className="shrink mx-3 text-[10px] uppercase tracking-widest text-stone-400 font-semibold">
+                    or continue with credentials
+                  </span>
+                  <div className="flex-grow border-t border-stone-200" />
+                </div>
+
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
                   <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
@@ -1627,6 +1763,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   )}
                 </button>
               </form>
+              </div>
             )}
           </div>
 
