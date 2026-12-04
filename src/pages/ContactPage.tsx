@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import { SajavatLogo } from '../components/SajavatLogo';
+import { CommutesMap } from '../components/CommutesMap';
 import { SiteSettings } from '../types';
 import { useScrollRevealAll } from '../hooks/useScrollReveal';
 
@@ -193,6 +194,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* TAB 1: FORM & CONCIERGE CHANNELS */}
         {activeTab === 'form' && (
+          <>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left 7 Cols: The Form or Success State */}
             {/* Left 7 Cols: The Form or Success State */}
@@ -512,6 +514,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               </div>
             </div>
           </div>
+          <CommutesMap />
+          </>
         )}
 
         {/* TAB 2: BRASS & CANDLE CARE GUIDE */}
