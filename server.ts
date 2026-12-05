@@ -51,120 +51,153 @@ function loadJson<T>(filename: string, fallback: T): T {
   return fallback;
 }
 
-function syncTableToSupabase(filename: string, data: unknown): void {
+async function persistToSupabase(
+  filename: string,
+  data: unknown
+): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
   const status = getSupabaseStatus();
-  if (!status.configured && !status.hasServiceRole) return;
+  if (!status.configured && !status.hasServiceRole) {
+    return { ok: false, skipped: true, error: 'Supabase is not configured.' };
+  }
   const admin = createSupabaseAdmin();
   const client = admin || (filename === 'inquiries.json' ? createSupabasePublic() : null);
-  if (!client) return;
+  if (!client) {
+    return {
+      ok: false,
+      skipped: true,
+      error: 'SUPABASE_SERVICE_ROLE_KEY is missing in environment variables, so changes cannot be saved to Postgres.'
+    };
+  }
 
-  void (async () => {
-    try {
-      if (filename === 'products.json' && Array.isArray(data)) {
-        const rows = data.map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          sku: p.sku,
-          category: p.category,
-          category_label: p.categoryLabel,
-          price: p.price,
-          original_price: p.originalPrice ?? null,
-          material: p.material || '',
-          craft_heritage: p.craftHeritage || '',
-          weight: p.weight || '',
-          dimensions: p.dimensions || '',
-          stock: p.stock ?? 0,
-          featured: Boolean(p.featured),
-          bestseller: Boolean(p.bestseller),
-          highlight_category: p.highlightCategory ?? null,
-          rating: p.rating ?? 5.0,
-          reviews_count: p.reviewsCount ?? 0,
-          images: p.images || {},
-          description: p.description || '',
-          specifications: p.specifications || [],
-          pairings: p.pairings || [],
-          finishes: p.finishes || [],
-          updated_at: new Date().toISOString()
-        }));
-        if (rows.length > 0) await client.from('products').upsert(rows, { onConflict: 'id' });
-      } else if (filename === 'journal.json' && Array.isArray(data)) {
-        const rows = data.map((a: any) => ({
-          id: a.id,
-          title: a.title,
-          subtitle: a.subtitle || '',
-          slug: a.slug,
-          category: a.category,
-          category_label: a.categoryLabel,
-          read_time: a.readTime || '5 min read',
-          author: a.author,
-          author_title: a.authorTitle || '',
-          author_bio: a.authorBio || '',
-          date_label: a.date || '',
-          published_iso_date: a.publishedIsoDate || null,
-          modified_iso_date: a.modifiedIsoDate || null,
-          image: a.image || '',
-          lead_excerpt: a.leadExcerpt || '',
-          key_takeaways: a.keyTakeaways || [],
-          content: a.content || [],
-          tags: a.tags || [],
-          featured_product_ids: a.featuredProductIds || [],
-          faqs: a.faqs || [],
-          updated_at: new Date().toISOString()
-        }));
-        if (rows.length > 0) await client.from('journal_articles').upsert(rows, { onConflict: 'id' });
-      } else if (filename === 'settings.json' && data && typeof data === 'object') {
-        await client.from('site_settings').upsert({ id: 'default', data, updated_at: new Date().toISOString() }, { onConflict: 'id' });
-      } else if (filename === 'seo.json' && data && typeof data === 'object') {
-        await client.from('seo_config').upsert({ id: 'default', data, updated_at: new Date().toISOString() }, { onConflict: 'id' });
-      } else if (filename === 'orders.json' && Array.isArray(data) && admin) {
-        const rows = data.map((o: any) => ({
-          id: o.id,
-          order_number: o.orderNumber,
-          status: o.status || 'pending',
-          total_amount: o.pricing?.total ?? o.totalAmount ?? 0,
-          customer: o.customer || {},
-          shipping: o.shipping || {},
-          items: o.items || [],
-          payment: o.payment || {},
-          updated_at: new Date().toISOString()
-        }));
-        if (rows.length > 0) await admin.from('orders').upsert(rows, { onConflict: 'id' });
-      } else if (filename === 'inquiries.json' && Array.isArray(data) && admin) {
-        const rows = data.map((i: any) => ({
-          id: i.id,
-          name: i.name,
-          email: i.email,
-          phone: i.phone || '',
-          subject: i.subject || '',
-          message: i.message,
-          status: i.status || 'new'
-        }));
-        if (rows.length > 0) await admin.from('inquiries').upsert(rows, { onConflict: 'id' });
-      } else if (filename === 'reviews.json' && data && typeof data === 'object' && admin) {
-        const rows = Object.values(data as Record<string, any[]>).flat().map((r: any) => ({
-          id: r.id,
-          product_id: r.productId,
-          author: r.author,
-          city: r.city || '',
-          rating: r.rating,
-          title: r.title || '',
-          comment: r.comment,
-          date_label: r.date || '',
-          verified_purchase: Boolean(r.verifiedPurchase),
-          finish_purchased: r.finishPurchased || '',
-          helpful_count: r.helpfulCount ?? 0,
-          recommend: r.recommend !== false
-        }));
-        if (rows.length > 0) await admin.from('reviews').upsert(rows, { onConflict: 'id' });
+  try {
+    if (filename === 'products.json' && Array.isArray(data)) {
+      const rows = data.map((p: any) => ({
+        id: p.id,
+        name: p.name,
+        sku: p.sku,
+        category: p.category,
+        category_label: p.categoryLabel,
+        price: p.price,
+        original_price: p.originalPrice ?? null,
+        material: p.material || '',
+        craft_heritage: p.craftHeritage || '',
+        weight: p.weight || '',
+        dimensions: p.dimensions || '',
+        stock: p.stock ?? 0,
+        featured: Boolean(p.featured),
+        bestseller: Boolean(p.bestseller),
+        highlight_category: p.highlightCategory ?? null,
+        rating: p.rating ?? 5.0,
+        reviews_count: p.reviewsCount ?? 0,
+        images: p.images || {},
+        description: p.description || '',
+        specifications: p.specifications || [],
+        pairings: p.pairings || [],
+        finishes: p.finishes || [],
+        updated_at: new Date().toISOString()
+      }));
+      if (rows.length > 0) {
+        const { error } = await client.from('products').upsert(rows, { onConflict: 'id' });
+        if (error) return { ok: false, error: error.message };
       }
-    } catch (err) {
-      console.warn(`[Supabase] Background sync warning for ${filename}:`, (err as Error).message);
+    } else if (filename === 'journal.json' && Array.isArray(data)) {
+      const rows = data.map((a: any) => ({
+        id: a.id,
+        title: a.title,
+        subtitle: a.subtitle || '',
+        slug: a.slug,
+        category: a.category,
+        category_label: a.categoryLabel,
+        read_time: a.readTime || '5 min read',
+        author: a.author,
+        author_title: a.authorTitle || '',
+        author_bio: a.authorBio || '',
+        date_label: a.date || '',
+        published_iso_date: a.publishedIsoDate || null,
+        modified_iso_date: a.modifiedIsoDate || null,
+        image: a.image || '',
+        lead_excerpt: a.leadExcerpt || '',
+        key_takeaways: a.keyTakeaways || [],
+        content: a.content || [],
+        tags: a.tags || [],
+        featured_product_ids: a.featuredProductIds || [],
+        faqs: a.faqs || [],
+        updated_at: new Date().toISOString()
+      }));
+      if (rows.length > 0) {
+        const { error } = await client.from('journal_articles').upsert(rows, { onConflict: 'id' });
+        if (error) return { ok: false, error: error.message };
+      }
+    } else if (filename === 'settings.json' && data && typeof data === 'object') {
+      const { error } = await client
+        .from('site_settings')
+        .upsert({ id: 'default', data, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+      if (error) return { ok: false, error: error.message };
+    } else if (filename === 'seo.json' && data && typeof data === 'object') {
+      const { error } = await client
+        .from('seo_config')
+        .upsert({ id: 'default', data, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+      if (error) return { ok: false, error: error.message };
+    } else if (filename === 'orders.json' && Array.isArray(data) && admin) {
+      const rows = data.map((o: any) => ({
+        id: o.id,
+        order_number: o.orderNumber,
+        status: o.status || 'pending',
+        total_amount: o.pricing?.total ?? o.totalAmount ?? 0,
+        customer: o.customer || {},
+        shipping: o.shipping || {},
+        items: o.items || [],
+        payment: o.payment || {},
+        updated_at: new Date().toISOString()
+      }));
+      if (rows.length > 0) {
+        const { error } = await admin.from('orders').upsert(rows, { onConflict: 'id' });
+        if (error) return { ok: false, error: error.message };
+      }
+    } else if (filename === 'inquiries.json' && Array.isArray(data) && admin) {
+      const rows = data.map((i: any) => ({
+        id: i.id,
+        name: i.name,
+        email: i.email,
+        phone: i.phone || '',
+        subject: i.subject || '',
+        message: i.message,
+        status: i.status || 'new'
+      }));
+      if (rows.length > 0) {
+        const { error } = await admin.from('inquiries').upsert(rows, { onConflict: 'id' });
+        if (error) return { ok: false, error: error.message };
+      }
+    } else if (filename === 'reviews.json' && data && typeof data === 'object' && admin) {
+      const rows = Object.values(data as Record<string, any[]>).flat().map((r: any) => ({
+        id: r.id,
+        product_id: r.productId,
+        author: r.author,
+        city: r.city || '',
+        rating: r.rating,
+        title: r.title || '',
+        comment: r.comment,
+        date_label: r.date || '',
+        verified_purchase: Boolean(r.verifiedPurchase),
+        finish_purchased: r.finishPurchased || '',
+        helpful_count: r.helpfulCount ?? 0,
+        recommend: r.recommend !== false
+      }));
+      if (rows.length > 0) {
+        const { error } = await admin.from('reviews').upsert(rows, { onConflict: 'id' });
+        if (error) return { ok: false, error: error.message };
+      }
     }
-  })();
+    return { ok: true };
+  } catch (err) {
+    const message = (err as Error).message;
+    console.warn(`[Supabase] Sync warning for ${filename}:`, message);
+    return { ok: false, error: message };
+  }
 }
 
 function saveJson<T>(filename: string, data: T): void {
-  syncTableToSupabase(filename, data);
+  void persistToSupabase(filename, data);
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -174,6 +207,22 @@ function saveJson<T>(filename: string, data: T): void {
   } catch (err) {
     console.warn(`Notice saving JSON ${filename}:`, (err as Error).message);
   }
+}
+
+async function saveJsonAsync<T>(
+  filename: string,
+  data: T
+): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const filePath = path.join(DATA_DIR, filename);
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (err) {
+    console.warn(`Notice saving JSON ${filename}:`, (err as Error).message);
+  }
+  return await persistToSupabase(filename, data);
 }
 
 import { INITIAL_FULL_SEO_DATA, runSeoAudit } from './src/data/seoDefaults.js';
@@ -1340,7 +1389,7 @@ async function hydrateFromSupabase(): Promise<void> {
       );
       console.log(`[Supabase] Hydrated ${products.length} products from Postgres.`);
     } else if (!prodErr && Array.isArray(prodRows) && prodRows.length === 0 && products.length > 0 && createSupabaseAdmin()) {
-      await syncTableToSupabase('products.json', products);
+      await persistToSupabase('products.json', products);
       console.log(`[Supabase] Seeded ${products.length} products into Postgres.`);
     }
 
@@ -3972,19 +4021,62 @@ if (!fs.existsSync(path.join(DATA_DIR, 'settings.json'))) {
   saveJson('settings.json', siteSettings);
 }
 
+async function refreshSiteSettingsFromSupabase(): Promise<void> {
+  const status = getSupabaseStatus();
+  if (!status.configured) return;
+  try {
+    const supabase = createSupabaseAdmin() || createSupabasePublic();
+    const { data: settingsRow } = await supabase
+      .from('site_settings')
+      .select('data')
+      .eq('id', 'default')
+      .maybeSingle();
+    if (settingsRow?.data && typeof settingsRow.data === 'object') {
+      siteSettings = { ...siteSettings, ...(settingsRow.data as Record<string, any>) };
+    }
+  } catch {}
+}
+
+async function refreshSeoFromSupabase(): Promise<void> {
+  const status = getSupabaseStatus();
+  if (!status.configured) return;
+  try {
+    const supabase = createSupabaseAdmin() || createSupabasePublic();
+    const { data: seoRow } = await supabase
+      .from('seo_config')
+      .select('data')
+      .eq('id', 'default')
+      .maybeSingle();
+    if (seoRow?.data && typeof seoRow.data === 'object') {
+      fullSeoData = { ...fullSeoData, ...(seoRow.data as Record<string, any>) };
+    }
+  } catch {}
+}
+
 // Public Get Site Settings
-app.get('/api/settings', (_req: Request, res: Response) => {
+app.get('/api/settings', async (_req: Request, res: Response) => {
+  await refreshSiteSettingsFromSupabase();
   res.json({ success: true, settings: siteSettings });
 });
 
 // Admin Update Site Settings
-app.put(['/api/cms/settings', '/api/settings'], authenticateAdmin, (req: AuthRequest, res: Response) => {
+app.put(['/api/cms/settings', '/api/settings'], authenticateAdmin, async (req: AuthRequest, res: Response) => {
   siteSettings = {
     ...siteSettings,
     ...req.body
   };
-  saveJson('settings.json', siteSettings);
-  res.json({ success: true, message: 'Atelier site settings updated.', settings: siteSettings });
+  const persistRes = await saveJsonAsync('settings.json', siteSettings);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({
+      error: persistRes.error || 'Failed to persist site settings to Supabase.'
+    });
+  }
+  res.json({
+    success: true,
+    message: 'Atelier site settings updated.',
+    settings: siteSettings,
+    persistedToDb: persistRes.ok
+  });
 });
 
 // Media & Artwork File Upload (Supabase Storage when configured, or Base64/local /uploads/)
@@ -4300,7 +4392,8 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
 // ==========================================
 
 // Public SEO Settings for Frontend Client
-app.get('/api/seo', (_req: Request, res: Response) => {
+app.get('/api/seo', async (_req: Request, res: Response) => {
+  await refreshSeoFromSupabase();
   res.json({
     success: true,
     seo: {
@@ -4318,8 +4411,8 @@ app.get('/api/seo', (_req: Request, res: Response) => {
 app.get(
   '/api/cms/seo',
   authenticateAdmin,
-  (_req: AuthRequest, res: Response) => {
-
+  async (_req: AuthRequest, res: Response) => {
+    await refreshSeoFromSupabase();
     const audit = runSeoAudit(fullSeoData, products, journalArticles);
     res.json({
       success: true,
@@ -4334,7 +4427,7 @@ app.put(
   '/api/cms/seo',
   authenticateAdmin,
   requireSuperAdmin,
-  (req: AuthRequest, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const update = req.body;
     if (!update || typeof update !== 'object') {
       return res.status(400).json({ error: 'Invalid SEO payload.' });
@@ -4349,14 +4442,20 @@ app.put(
     if (update.sitemap) fullSeoData.sitemap = { ...fullSeoData.sitemap, ...update.sitemap };
     if (Array.isArray(update.redirects)) fullSeoData.redirects = update.redirects;
 
-    saveJson('seo.json', fullSeoData);
+    const persistRes = await saveJsonAsync('seo.json', fullSeoData);
+    if (process.env.VERCEL && !persistRes.ok) {
+      return res.status(persistRes.skipped ? 503 : 500).json({
+        error: persistRes.error || 'Failed to persist SEO settings to Supabase.'
+      });
+    }
 
     const audit = runSeoAudit(fullSeoData, products, journalArticles);
     res.json({
       success: true,
       message: 'Atelier SEO architecture updated successfully.',
       seo: fullSeoData,
-      audit
+      audit,
+      persistedToDb: persistRes.ok
     });
   }
 );
@@ -4365,14 +4464,16 @@ app.put(
 app.get(
   '/api/cms/seo/audit',
   authenticateAdmin,
-  (_req: AuthRequest, res: Response) => {
+  async (_req: AuthRequest, res: Response) => {
+    await refreshSeoFromSupabase();
     const audit = runSeoAudit(fullSeoData, products, journalArticles);
     res.json({ success: true, audit });
   }
 );
 
 // Admin Redirects List
-app.get('/api/cms/seo/redirects', authenticateAdmin, (_req: AuthRequest, res: Response) => {
+app.get('/api/cms/seo/redirects', authenticateAdmin, async (_req: AuthRequest, res: Response) => {
+  await refreshSeoFromSupabase();
   res.json({ success: true, redirects: fullSeoData.redirects });
 });
 
@@ -4380,7 +4481,7 @@ app.get('/api/cms/seo/redirects', authenticateAdmin, (_req: AuthRequest, res: Re
 app.post(
   '/api/cms/seo/redirects',
   authenticateAdmin,
-  (req: AuthRequest, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const { sourceUrl, targetUrl, statusCode, note } = req.body;
     if (!sourceUrl || !targetUrl) {
       return res.status(400).json({ error: 'Source URL and Target URL are required.' });
@@ -4399,7 +4500,12 @@ app.post(
     };
 
     fullSeoData.redirects.unshift(newRedirect);
-    saveJson('seo.json', fullSeoData);
+    const persistRes = await saveJsonAsync('seo.json', fullSeoData);
+    if (process.env.VERCEL && !persistRes.ok) {
+      return res.status(persistRes.skipped ? 503 : 500).json({
+        error: persistRes.error || 'Failed to persist redirect rule to Supabase.'
+      });
+    }
     res.status(201).json({ success: true, message: 'Redirect rule created.', redirect: newRedirect });
   }
 );
@@ -4408,7 +4514,7 @@ app.post(
 app.put(
   '/api/cms/seo/redirects/:id',
   authenticateAdmin,
-  (req: AuthRequest, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const { id } = req.params;
     const index = fullSeoData.redirects.findIndex((r: any) => r.id === id);
     if (index === -1) {
@@ -4416,7 +4522,12 @@ app.put(
     }
 
     fullSeoData.redirects[index] = { ...fullSeoData.redirects[index], ...req.body };
-    saveJson('seo.json', fullSeoData);
+    const persistRes = await saveJsonAsync('seo.json', fullSeoData);
+    if (process.env.VERCEL && !persistRes.ok) {
+      return res.status(persistRes.skipped ? 503 : 500).json({
+        error: persistRes.error || 'Failed to persist redirect update to Supabase.'
+      });
+    }
     res.json({ success: true, message: 'Redirect updated.', redirect: fullSeoData.redirects[index] });
   }
 );
@@ -4425,10 +4536,15 @@ app.put(
 app.delete(
   '/api/cms/seo/redirects/:id',
   authenticateAdmin,
-  (req: AuthRequest, res: Response) => {
+  async (req: AuthRequest, res: Response) => {
     const { id } = req.params;
     fullSeoData.redirects = fullSeoData.redirects.filter((r: any) => r.id !== id);
-    saveJson('seo.json', fullSeoData);
+    const persistRes = await saveJsonAsync('seo.json', fullSeoData);
+    if (process.env.VERCEL && !persistRes.ok) {
+      return res.status(persistRes.skipped ? 503 : 500).json({
+        error: persistRes.error || 'Failed to persist redirect deletion to Supabase.'
+      });
+    }
     res.json({ success: true, message: 'Redirect rule removed.' });
   }
 );
