@@ -69,7 +69,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {
         id: 'slide-2',
         mediaType: 'image',
-        mediaUrl: '/uploads/products/morpankh-botanical-candle-crimson-lifestyle.jpg',
+        mediaUrl: '/uploads/products/morpankh-botanical-candle-teal-lifestyle.jpg',
         eyebrow: 'Warmth & Ambience',
         heading: 'Hand-Poured Candles',
         italicWord: 'for Quiet Evenings',
@@ -750,7 +750,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
             <div className="aspect-[4/5] overflow-hidden border border-[#E5DDD0] bg-[#F3ECE2] mt-6">
               <img
-                src="/uploads/products/zari-filigree-mirror-tray-lifestyle.jpg"
+                src="/uploads/products/zari-filigree-mirror-hamper-lifestyle.jpg"
                 alt="Zari Filigree Gold Mirror-Base Tray"
                 loading="lazy"
                 decoding="async"

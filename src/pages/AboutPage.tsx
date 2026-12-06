@@ -129,7 +129,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="reveal bg-[#FFFDF9] border border-[#E5DDD0] p-7 flex flex-col">
               <div className="aspect-[16/10] overflow-hidden mb-5 bg-[#F3ECE2] border border-[#E5DDD0]">
                 <img
-                  src="/uploads/products/morpankh-botanical-candle-crimson-lifestyle.jpg"
+                  src="/uploads/products/morpankh-botanical-candle-teal-lifestyle.jpg"
                   alt="Sajavat scented botanical candles and decorative holders"
                   loading="lazy"
                   decoding="async"
@@ -185,7 +185,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="reveal bg-[#FFFDF9] border border-[#E5DDD0] p-7 flex flex-col">
               <div className="aspect-[16/10] overflow-hidden mb-5 bg-[#F3ECE2] border border-[#E5DDD0]">
                 <img
-                  src="/uploads/products/zari-filigree-mirror-tray-lifestyle.jpg"
+                  src="/uploads/products/zari-filigree-mirror-hamper-lifestyle.jpg"
                   alt="Sajavat gift-ready home accents and festive centerpieces"
                   loading="lazy"
                   decoding="async"

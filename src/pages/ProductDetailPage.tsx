@@ -1282,7 +1282,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 },
                 {
                   author: 'Zari Filigree Mirror Tray',
-                  img: '/uploads/products/zari-filigree-mirror-tray-main.jpg'
+                  img: '/uploads/products/zari-filigree-mirror-hamper-main.jpg'
                 },
                 {
                   author: 'Indigo Ceramic Bowls',
