@@ -151,28 +151,50 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pt-2">
             <div className="lg:col-span-8 flex flex-col gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1F1D1B]">
-                {selectedCategory !== 'all' ? 'Artisanal Collection' : 'Curated Catalogue 2025'}
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6E1B2A]">
+                {selectedCategory !== 'all' ? 'Curated Collection' : 'Sajavat Catalogue'}
               </span>
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1F1D1B] tracking-tight">
-                {selectedCategory !== 'all'
-                  ? `${categories.find((c) => c.id === selectedCategory)?.label || 'Artisan Collection'} — Handcrafted Brassware`
-                  : 'The Home & Celebration Collection'}
+                {selectedCategory === 'diyas-candle-holders'
+                  ? 'Diyas, Brass Urlis & Decorative Candle Holders'
+                  : selectedCategory === 'candles-fragrance'
+                  ? 'Decorative & Scented Candles for Home'
+                  : selectedCategory === 'festive-decorations'
+                  ? 'Festive Decorations & Hanging Lamps'
+                  : selectedCategory === 'home-accents'
+                  ? 'Home Accents & Statement Pieces'
+                  : selectedCategory === 'table-decor'
+                  ? 'Table Décor & Centerpiece Accents'
+                  : selectedCategory === 'gifts-hampers'
+                  ? 'Thoughtful Gifts & Celebration Hampers'
+                  : selectedCategory === 'under-699'
+                  ? 'Home Décor & Gifts Under ₹699'
+                  : selectedCategory === 'bestsellers'
+                  ? 'Bestselling Home Décor Pieces'
+                  : selectedCategory === 'new-arrivals'
+                  ? 'New Arrivals for Everyday Living'
+                  : selectedCategory === 'thoughtful-gifting'
+                  ? 'Thoughtful Home Décor Gifts'
+                  : selectedCategory === 'everyday-essentials'
+                  ? 'Everyday Home Essentials'
+                  : 'Home Décor & Lifestyle Collection'}
               </h1>
               <p className="text-sm sm:text-base text-[#5E5852] max-w-2xl leading-relaxed mt-1">
                 {selectedCategory === 'diyas-candle-holders'
-                  ? 'Shop handcrafted solid brass diyas, akhand jyotis, and contemporary candelabras sand-cast by master artisans in Moradabad for radiant celebrations.'
+                  ? 'Explore brass urlis, ceramic lotus tealight holders, filigree hurricane lanterns, and crystal candle stands crafted to bring warm light into living rooms and pooja corners.'
                   : selectedCategory === 'candles-fragrance'
-                  ? 'Discover soot-free cold-pressed botanical soy candles infused with pure Mysore sandalwood, saffron stigmas, and divine floral oils.'
+                  ? 'Discover hand-painted botanical soy tin candles, unscented dining pillars, glass hurricane sets, and flameless real-wax LED candles for calm everyday ambience.'
                   : selectedCategory === 'festive-decorations'
-                  ? 'Elevate festive foyers and mandirs with everlasting Chanderi organza garlands, cast temple bells, and auspicious doorway torans.'
+                  ? 'Brighten doorways, balconies, and mandirs with lightweight woven gold wire lanterns, beaded kalash diyas, and handcrafted hanging lotus lamps.'
                   : selectedCategory === 'home-accents'
-                  ? 'Heirloom virgin brass urlis, carved peacock bowls, and sculptural centerpieces forged for floating fresh flowers and glowing tealights.'
+                  ? 'Shop distinctive pedestal urlis, crystal globe night lamps, warm LED flame lamps, and sculptural tabletop showpieces for shelves and consoles.'
                   : selectedCategory === 'table-decor'
-                  ? 'Curate memorable festive dinner tables with Ayurvedic kansa tableware, hand-etched brass coasters, and gold-embroidered table linens.'
+                  ? 'Style coffee and dining tables with hand-painted stoneware ceramic serving bowls, brushed gold taper candle holders, and brass tripod pedestal stands.'
                   : selectedCategory === 'gifts-hampers'
-                  ? 'Royal festive hampers curated in handcrafted wine-burgundy velvet trunks with brass hardware and personalized wax-sealed greeting cards.'
-                  : 'Handcrafted brass diyas, pure soy candles, sculptural table accents, and festive décor thoughtfully made to elevate your living spaces with quiet Indian warmth.'}
+                  ? 'Ready-to-gift home décor sets including mirror-base filigree serving baskets and stained-glass lantern trios for housewarmings, weddings, and festive hosting.'
+                  : selectedCategory === 'under-699'
+                  ? 'Affordable home décor and gifting pieces priced at ₹599–₹699—from pearl-bordered filigree tealight diyas to hanging lotus accents and crystal holders.'
+                  : 'Discover thoughtfully curated home décor, candles, decorative lights, tableware, and celebration accents designed to make every corner feel like home.'}
               </p>
             </div>
 

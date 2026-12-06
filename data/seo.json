@@ -60,7 +60,7 @@
       ],
       "canonicalUrl": "https://sajavat.shop/shop",
       "metaRobots": "index, follow",
-      "ogImage": "https://sajavat.shop/uploads/products/zari-filigree-mirror-tray-lifestyle.jpg",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-lifestyle.jpg",
       "priority": 0.95,
       "changefreq": "daily"
     },
@@ -140,7 +140,7 @@
       ],
       "canonicalUrl": "https://sajavat.shop/care-guide",
       "metaRobots": "index, follow",
-      "ogImage": "https://sajavat.shop/uploads/products/hammered-brass-urli-main.jpg",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-lifestyle.jpg",
       "priority": 0.65,
       "changefreq": "monthly"
     },
@@ -326,7 +326,7 @@
       ],
       "canonicalUrl": "https://sajavat.shop/shop?category=home-accents",
       "metaRobots": "index, follow",
-      "ogImage": "https://sajavat.shop/uploads/products/neelkanth-peacock-teal-urli-main.jpg",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
       "h1Override": "Home Accents & Statement Pieces",
       "seoContentIntro": "Curated statement pieces including pedestal urlis, warm LED accent lamps, tribal-inspired brass showpieces and sculptural tabletop accents for shelves and consoles.",
       "priority": 0.85,
@@ -348,7 +348,7 @@
       ],
       "canonicalUrl": "https://sajavat.shop/shop?category=festive-decorations",
       "metaRobots": "index, follow",
-      "ogImage": "https://sajavat.shop/uploads/products/zari-golden-mesh-lotus-lamp-main.jpg",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
       "h1Override": "Festive Decorations & Hanging Lamps",
       "seoContentIntro": "Lightweight hanging lotus diyas, woven gold wire kalash lanterns and tassel accents crafted for Indian entryways, balconies and festive corners.",
       "priority": 0.85,
@@ -392,7 +392,7 @@
       ],
       "canonicalUrl": "https://sajavat.shop/shop?category=gifts-hampers",
       "metaRobots": "index, follow",
-      "ogImage": "https://sajavat.shop/uploads/products/zari-filigree-mirror-tray-main.jpg",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
       "h1Override": "Thoughtful Gifts & Celebration Hampers",
       "seoContentIntro": "Ready-to-gift home décor sets including mirror-base filigree serving baskets and multi-piece lantern trios for housewarmings, weddings and festive hosting.",
       "priority": 0.85,
@@ -1086,115 +1086,185 @@
     }
   },
   "articles": {
-    "art-01": {
-      "articleId": "art-01",
-      "title": "Festive Foyer Styling: Urlis, Floating Petals & Brass Diyas | Sajavat",
-      "description": "Transform your home entrance into a tranquil sanctuary with hand-chiseled brass urlis, floating marigolds, and asymmetric brass candlelight.",
-      "focusKeyword": "festive foyer urli styling guide",
-      "slug": "festive-foyer-styling-guide",
-      "imageAlt": "Handcrafted solid brass urli with floating marigolds and glowing brass diyas in festive foyer",
-      "canonicalUrl": "https://sajavat.shop/journal/festive-foyer-styling-guide",
-      "metaRobots": "index, follow"
+    "budget-home-decor-ideas": {
+      "articleId": "budget-home-decor-ideas",
+      "slug": "budget-home-decor-ideas",
+      "title": "15 Budget Home Decor Ideas to Refresh Your Space | Sajavat",
+      "description": "Discover 15 budget home decor ideas to refresh your living room and bedroom. Explore affordable decorative accents, candles and styling tips.",
+      "focusKeyword": "budget home decor ideas",
+      "secondaryKeywords": [
+        "affordable home decor ideas",
+        "low budget home decoration",
+        "simple home decor ideas",
+        "budget living room decor",
+        "affordable home decor items"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/budget-home-decor-ideas",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/morpankh-botanical-candle-teal-lifestyle.jpg",
+      "altText": "Warm Indian living room refreshed with budget home decor accents and botanical tin candles"
     },
-    "art-02": {
-      "articleId": "art-02",
-      "title": "Vastu Brass Urli Placement: Water, Directions & Deepam Rules | Sajavat",
-      "description": "Harness Ishanya North-East directions, water element flow, and sacred brass deepams to invite peace and wealth according to classical Vastu.",
-      "focusKeyword": "vastu brass urli placement",
-      "slug": "vastu-brass-urli-placement-guide",
-      "imageAlt": "Traditional brass urli placed in North-East corner with floating marigolds and serene reflection",
-      "canonicalUrl": "https://sajavat.shop/journal/vastu-brass-urli-placement-guide",
-      "metaRobots": "index, follow"
+    "coffee-table-decoration-ideas": {
+      "articleId": "coffee-table-decoration-ideas",
+      "slug": "coffee-table-decoration-ideas",
+      "title": "10 Coffee Table Decoration Ideas for Living Rooms | Sajavat",
+      "description": "Discover 10 coffee table decoration ideas using candles, trays, bowls and decorative accents to create a stylish and inviting living room.",
+      "focusKeyword": "coffee table decoration ideas",
+      "secondaryKeywords": [
+        "coffee table decor items",
+        "coffee table styling ideas",
+        "coffee table centerpiece ideas",
+        "living room table decor",
+        "decorative tray for coffee table"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/coffee-table-decoration-ideas",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/zari-filigree-mirror-hamper-lifestyle.jpg",
+      "altText": "Living room coffee table styled with a gold mirror-base tray, candles, and books"
     },
-    "art-03": {
-      "articleId": "art-03",
-      "title": "Inside Moradabad Foundries: 400-Year Heritage of Sand-Cast Brass | Sajavat",
-      "description": "Explore the 11 sacred stages of Moradabad sand-casting bell-metal and master hand-chiseling with iron chheni for enduring festive heirlooms.",
-      "focusKeyword": "moradabad brass foundry history",
-      "slug": "moradabad-brass-heritage",
-      "imageAlt": "Moradabad brass artisan chiseling intricate patterns on solid brass vessel in historic atelier",
-      "canonicalUrl": "https://sajavat.shop/journal/moradabad-brass-heritage",
-      "metaRobots": "index, follow"
+    "candle-decoration-ideas-for-home": {
+      "articleId": "candle-decoration-ideas-for-home",
+      "slug": "candle-decoration-ideas-for-home",
+      "title": "Candle Decoration Ideas for Every Room in Your Home | Sajavat",
+      "description": "Explore beautiful candle decoration ideas for your living room, bedroom and dining table. Simple ways to style candles safely at home.",
+      "focusKeyword": "candle decoration ideas for home",
+      "secondaryKeywords": [
+        "candle styling ideas",
+        "candle decor for living room",
+        "candle decoration for bedroom",
+        "pillar candle decoration",
+        "decorative candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/candle-decoration-ideas-for-home",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/amber-glass-hurricane-candles-lifestyle.jpg",
+      "altText": "Candle decoration ideas featuring amber glass pillar candles and brass pedestals in an Indian home"
     },
-    "art-04": {
-      "articleId": "art-04",
-      "title": "Brass Patina & Ritual Care: Cleaning with Tamarind & Pitambari | Sajavat",
-      "description": "Master chemical-free brass cleaning using natural tamarind pulp, lemon, and Pitambari to preserve golden luster without scratching metal.",
-      "focusKeyword": "how to clean brass diyas patina care",
-      "slug": "brass-patina-care-restoration-guide",
-      "imageAlt": "Traditional brass deepam being gently polished with natural paste to restore golden luster",
-      "canonicalUrl": "https://sajavat.shop/journal/brass-patina-care-restoration-guide",
-      "metaRobots": "index, follow"
+    "dining-table-decor-ideas": {
+      "articleId": "dining-table-decor-ideas",
+      "slug": "dining-table-decor-ideas",
+      "title": "12 Dining Table Decor Ideas for Hosting | Sajavat",
+      "description": "Looking for dining table decor ideas? Discover table settings, unscented candles, ceramic bowls and centerpiece ideas for everyday & festive meals.",
+      "focusKeyword": "dining table decor ideas",
+      "secondaryKeywords": [
+        "dining table decoration ideas",
+        "table setting ideas at home",
+        "dining table centerpiece ideas",
+        "dining table styling",
+        "candle centerpiece ideas"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/dining-table-decor-ideas",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/indigo-ceramic-serving-bowls-lifestyle.jpg",
+      "altText": "Hand-painted indigo ceramic serving bowls styled on an Indian dining table"
     },
-    "art-05": {
-      "articleId": "art-05",
-      "title": "Why Botanical Soy & Mysore Sandalwood Matter for Festive Wellness | Sajavat",
-      "description": "Avoid petroleum paraffin fumes during celebrations. Learn how clean-burning soy wax and distilled Mysore sandalwood purify indoor air.",
-      "focusKeyword": "clean botanical soy candles sandalwood",
-      "slug": "botanical-fragrance-clean-lighting",
-      "imageAlt": "Clean burning botanical soy candle in hand-hammered brass vessel with natural sandalwood notes",
-      "canonicalUrl": "https://sajavat.shop/journal/botanical-fragrance-clean-lighting",
-      "metaRobots": "index, follow"
+    "small-balcony-decoration-ideas": {
+      "articleId": "small-balcony-decoration-ideas",
+      "slug": "small-balcony-decoration-ideas",
+      "title": "10 Small Balcony Decoration Ideas for Indian Homes | Sajavat",
+      "description": "Transform your small balcony with simple decoration ideas. Explore warm lanterns, hanging diyas and easy styling tips for a cosy corner.",
+      "focusKeyword": "small balcony decoration ideas",
+      "secondaryKeywords": [
+        "balcony decor ideas for small spaces",
+        "small balcony design",
+        "balcony lighting ideas",
+        "budget balcony makeover",
+        "balcony decoration items"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/small-balcony-decoration-ideas",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/jharokha-brass-amber-lantern-main.jpg",
+      "altText": "Compact Indian apartment balcony lit with a brass and amber glass hurricane lantern"
     },
-    "art-06": {
-      "articleId": "art-06",
-      "title": "Royal Festive Table: Layering Kansa Bronze, Hand-Etched Brass | Sajavat",
-      "description": "Curate an unforgettable celebratory feast tablescape with Ayurvedic bronze Kansa thalis, raw oat linens, and low-profile rivers of candlelight.",
-      "focusKeyword": "luxury festive table decor brassware kansa",
-      "slug": "setting-the-festive-feast",
-      "imageAlt": "Imperial festive dining tablescape with raw linen runners, solid brass tableware and glowing candles",
-      "canonicalUrl": "https://sajavat.shop/journal/setting-the-festive-feast",
-      "metaRobots": "index, follow"
+    "pooja-room-decoration-ideas": {
+      "articleId": "pooja-room-decoration-ideas",
+      "slug": "pooja-room-decoration-ideas",
+      "title": "12 Pooja Room Decoration Ideas with Diyas & Lights | Sajavat",
+      "description": "Explore pooja room decoration ideas with brass diyas, hanging lotus lamps and warm lighting to create a peaceful mandir space at home.",
+      "focusKeyword": "pooja room decoration ideas",
+      "secondaryKeywords": [
+        "small pooja room decor",
+        "pooja room lighting ideas",
+        "mandir decoration at home",
+        "diya decoration ideas",
+        "pooja room decorative items"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/pooja-room-decoration-ideas",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-lifestyle.jpg",
+      "altText": "Peaceful Indian pooja room decorated with a Mayura brass urli and glowing tealights"
     },
-    "art-07": {
-      "articleId": "art-07",
-      "title": "The Art of the Thoughtful Keepsake: Why Heirlooms Outlive Hampers | Sajavat",
-      "description": "Move beyond disposable cellophane baskets. Explore why solid bell-metal brassware and Lokta wax-sealed trunks create everlasting festive memories.",
-      "focusKeyword": "luxury diwali gift hamper corporate gifting",
-      "slug": "art-of-the-thoughtful-keepsake",
-      "imageAlt": "Luxury velvet keepsake gift hamper with solid brass diya, botanical soy candle, and wax sealed card",
-      "canonicalUrl": "https://sajavat.shop/journal/art-of-the-thoughtful-keepsake",
-      "metaRobots": "index, follow"
+    "diwali-decoration-ideas-at-home": {
+      "articleId": "diwali-decoration-ideas-at-home",
+      "slug": "diwali-decoration-ideas-at-home",
+      "title": "15 Diwali Decoration Ideas at Home with Diyas | Sajavat",
+      "description": "Make your home festive with 15 Diwali decoration ideas. Discover brass urlis, hurricane lanterns, candles and warm lighting inspiration.",
+      "focusKeyword": "Diwali decoration ideas at home",
+      "secondaryKeywords": [
+        "Diwali home decor ideas",
+        "Diwali diya decoration",
+        "Diwali lighting ideas",
+        "Diwali table decor ideas",
+        "Diwali decorations for living room"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/diwali-decoration-ideas-at-home",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-lifestyle.jpg",
+      "altText": "Diwali decoration ideas at home with brass filigree lanterns, urlis and festive candles"
     },
-    "art-08": {
-      "articleId": "art-08",
-      "title": "How to Decorate a Living Room on a Budget | Sajavat",
-      "description": "7 high-impact Indian home décor ideas to refresh your living room on a budget using marble trays, brass coasters, and warm candle lighting.",
-      "focusKeyword": "how to decorate a living room on a budget",
-      "slug": "how-to-decorate-living-room-on-a-budget",
-      "imageAlt": "Budget-friendly Indian living room styling with marble tray, candle, and brass accents",
-      "canonicalUrl": "https://sajavat.shop/journal/how-to-decorate-living-room-on-a-budget",
-      "metaRobots": "index, follow"
+    "table-showpiece-ideas": {
+      "articleId": "table-showpiece-ideas",
+      "slug": "table-showpiece-ideas",
+      "title": "10 Table Showpiece Ideas to Elevate Home Decor | Sajavat",
+      "description": "Discover 10 table showpiece ideas for your living room and dining area. Style consoles and centre tables with thoughtful decorative accents.",
+      "focusKeyword": "table showpiece ideas",
+      "secondaryKeywords": [
+        "table decor items",
+        "decorative items for living room table",
+        "centre table decoration ideas",
+        "tabletop decor",
+        "decorative accents for home"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/table-showpiece-ideas",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/dhokra-tribal-boatmen-showpiece-lifestyle.jpg",
+      "altText": "Dhokra tribal brass boatmen showpiece styled on an Indian living room console table"
     },
-    "art-09": {
-      "articleId": "art-09",
-      "title": "How to Choose Decorative Candles: Soy vs Beeswax Guide | Sajavat",
-      "description": "Compare soy wax, pure beeswax, cotton wicks, and Indian botanical fragrances like gulab, chandan, and mogra to choose the best decorative candles.",
-      "focusKeyword": "how to choose decorative candles",
-      "slug": "how-to-choose-decorative-candles",
-      "imageAlt": "Botanical soy and beeswax decorative candles in ceramic and amber glass vessels",
-      "canonicalUrl": "https://sajavat.shop/journal/how-to-choose-decorative-candles",
-      "metaRobots": "index, follow"
+    "housewarming-gift-ideas-under-700": {
+      "articleId": "housewarming-gift-ideas-under-700",
+      "slug": "housewarming-gift-ideas-under-700",
+      "title": "10 Housewarming Gift Ideas Under ₹700 in India | Sajavat",
+      "description": "Looking for thoughtful housewarming gifts under ₹700? Discover verified ₹599–₹699 candles, tealight diyas and home décor gifts at Sajavat.",
+      "focusKeyword": "housewarming gift ideas",
+      "secondaryKeywords": [
+        "housewarming gifts under 700",
+        "affordable housewarming gifts",
+        "home decor gifts under 700",
+        "griha pravesh gift ideas",
+        "gifts for new home"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/housewarming-gift-ideas-under-700",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/surya-crystal-crown-tealight-lifestyle.jpg",
+      "altText": "Surya faceted gold and crystal crown tealight holder as a thoughtful housewarming gift under ₹700"
     },
-    "art-10": {
-      "articleId": "art-10",
-      "title": "Festive Home Decoration Ideas for Indian Homes | Sajavat",
-      "description": "Practical festive decoration ideas for Diwali and celebrations across your main entrance, mandir, and dining table using torans, diyas, and candles.",
-      "focusKeyword": "festive home decoration ideas",
-      "slug": "festive-home-decoration-ideas-indian-homes",
-      "imageAlt": "Festive Indian home entrance and mandir styled with marigold toran and brass diyas",
-      "canonicalUrl": "https://sajavat.shop/journal/festive-home-decoration-ideas-indian-homes",
-      "metaRobots": "index, follow"
-    },
-    "art-11": {
-      "articleId": "art-11",
-      "title": "Decorative Gift Ideas for Diwali, Weddings & Housewarmings | Sajavat",
-      "description": "Meaningful home décor gifting ideas including brass coasters, marble platters, scented candles, and curated celebration gift boxes across India.",
-      "focusKeyword": "decorative gift ideas home decor gifting",
-      "slug": "decorative-gift-ideas-every-occasion",
-      "imageAlt": "Curated home decor gift box with brassware and scented candles by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/journal/decorative-gift-ideas-every-occasion",
-      "metaRobots": "index, follow"
+    "decorative-lighting-ideas-for-home": {
+      "articleId": "decorative-lighting-ideas-for-home",
+      "slug": "decorative-lighting-ideas-for-home",
+      "title": "12 Decorative Lighting Ideas for a Cosy Home | Sajavat",
+      "description": "Discover 12 decorative lighting ideas for your home. Explore warm LED accent lamps, crystal globes, and lanterns for living rooms & bedrooms.",
+      "focusKeyword": "decorative lighting ideas for home",
+      "secondaryKeywords": [
+        "home lighting decoration ideas",
+        "warm lighting ideas for living room",
+        "ambient lighting for home",
+        "decorative lights for bedroom",
+        "festive lighting ideas"
+      ],
+      "canonicalUrl": "https://sajavat.shop/journal/decorative-lighting-ideas-for-home",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/engraved-deer-crystal-globe-lamp-lifestyle.jpg",
+      "altText": "3D laser-engraved crystal globe night lamp casting a warm ambient glow on a bedside table"
     }
   },
   "redirects": [
