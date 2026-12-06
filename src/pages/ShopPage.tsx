@@ -31,6 +31,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
   const categories = [
     { id: 'all', label: 'All Products', count: products.length },
+    { id: 'bestsellers', label: 'Bestsellers', count: products.filter(p => p.bestseller).length },
+    { id: 'new-arrivals', label: 'New Arrivals', count: products.filter(p => !p.bestseller).length || products.length },
+    { id: 'under-699', label: 'Under ₹699', count: products.filter(p => p.price <= 699).length },
+    { id: 'thoughtful-gifting', label: 'Thoughtful Gifting', count: products.filter(p => p.category === 'gifts-hampers' || p.category === 'candles-fragrance').length },
+    { id: 'everyday-essentials', label: 'Everyday Essentials', count: products.filter(p => p.category === 'table-decor' || p.category === 'home-accents').length },
     { id: 'diyas-candle-holders', label: 'Diyas & Candle Holders', count: products.filter(p => p.category === 'diyas-candle-holders').length },
     { id: 'candles-fragrance', label: 'Candles & Fragrance', count: products.filter(p => p.category === 'candles-fragrance').length },
     { id: 'festive-decorations', label: 'Festive Decorations', count: products.filter(p => p.category === 'festive-decorations').length },
@@ -39,7 +44,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     { id: 'gifts-hampers', label: 'Gifts & Hampers', count: products.filter(p => p.category === 'gifts-hampers').length }
   ];
 
-  const materials = ['Pure Brass', 'Soy Wax', 'Ceramic', 'Marble Inlay', 'Teakwood'];
+  const materials = ['Brass', 'Soy Wax', 'Ceramic', 'Crystal', 'Iron', 'Glass'];
 
   const toggleMaterial = (mat: string) => {
     setSelectedMaterials(prev =>
@@ -64,9 +69,22 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const filteredProducts = useMemo(() => {
     let list = [...products];
 
-    // Category
+    // Category or Curated Collection
     if (selectedCategory && selectedCategory !== 'all') {
-      list = list.filter(p => p.category === selectedCategory);
+      if (selectedCategory === 'bestsellers') {
+        list = list.filter(p => p.bestseller);
+      } else if (selectedCategory === 'new-arrivals') {
+        const nonBest = list.filter(p => !p.bestseller);
+        list = nonBest.length > 0 ? nonBest : list;
+      } else if (selectedCategory === 'under-699') {
+        list = list.filter(p => p.price <= 699);
+      } else if (selectedCategory === 'thoughtful-gifting') {
+        list = list.filter(p => p.category === 'gifts-hampers' || p.category === 'candles-fragrance');
+      } else if (selectedCategory === 'everyday-essentials') {
+        list = list.filter(p => p.category === 'table-decor' || p.category === 'home-accents');
+      } else {
+        list = list.filter(p => p.category === selectedCategory);
+      }
     }
 
     // Material
@@ -78,10 +96,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     if (priceRanges.length > 0) {
       list = list.filter(p => {
         return priceRanges.some(range => {
-          if (range === 'under-1500') return p.price < 1500;
-          if (range === '1500-3000') return p.price >= 1500 && p.price <= 3000;
-          if (range === '3000-5000') return p.price > 3000 && p.price <= 5000;
-          if (range === 'above-5000') return p.price > 5000;
+          if (range === 'under-699') return p.price <= 699;
+          if (range === '700-1499') return p.price >= 700 && p.price <= 1499;
+          if (range === '1500-2499') return p.price >= 1500 && p.price <= 2499;
+          if (range === 'above-2500') return p.price >= 2500;
           return true;
         });
       });
@@ -164,11 +182,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   workspace_premium
                 </span>
                 <div className="flex flex-col text-left">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#1F1D1B]">
-                    Artisanal Promise
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6E1B2A]">
+                    Thoughtful Curation
                   </span>
                   <span className="text-xs text-[#1F1D1B] font-medium">
-                    100% Hand-forged &amp; Sustainable
+                    Prepaid Store · Pan-India Tracked Shipping
                   </span>
                 </div>
               </div>
@@ -329,10 +347,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               </span>
               <div className="flex flex-col space-y-1.5 text-xs">
                 {[
-                  { id: 'under-1500', label: 'Under ₹1,500', count: 4 },
-                  { id: '1500-3000', label: '₹1,500 – ₹3,000', count: 6 },
-                  { id: '3000-5000', label: '₹3,000 – ₹5,000', count: 3 },
-                  { id: 'above-5000', label: 'Above ₹5,000', count: 1 }
+                  { id: 'under-699', label: 'Under ₹699', count: products.filter(p => p.price <= 699).length },
+                  { id: '700-1499', label: '₹700 – ₹1,499', count: products.filter(p => p.price >= 700 && p.price <= 1499).length },
+                  { id: '1500-2499', label: '₹1,500 – ₹2,499', count: products.filter(p => p.price >= 1500 && p.price <= 2499).length },
+                  { id: 'above-2500', label: '₹2,500 & Above', count: products.filter(p => p.price >= 2500).length }
                 ].map(r => (
                   <label
                     key={r.id}

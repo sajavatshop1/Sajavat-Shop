@@ -27,6 +27,17 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [activeSlide, setActiveSlide] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
   const [videoMuted, setVideoMuted] = useState(true);
+  const [recentReviews, setRecentReviews] = useState<Array<{ id: string; author: string; city?: string; rating: number; title?: string; comment: string; productId?: string }>>([]);
+
+  useEffect(() => {
+    fetch('/api/reviews')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const list = Array.isArray(data?.reviews) ? data.reviews : [];
+        setRecentReviews(list.slice(0, 3));
+      })
+      .catch(() => {});
+  }, []);
 
   const heroSlides: HeroSlide[] = useMemo(() => {
     const fallbackSlides: HeroSlide[] = [
@@ -34,28 +45,36 @@ export const HomePage: React.FC<HomePageProps> = ({
         id: 'slide-1',
         mediaType: 'image',
         mediaUrl:
-          siteSettings?.heroImage ||
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuBMdGqTs8sIYaCbwDopmf31fHBsgPr8c1G59yDq68RsY96FN2KBGJHFTh-_MjF-q-wbNJ6jd6GrcJb_C_MDLONDbcXFq2fq4UNXEWsYZzBy_3CqkmhoiXaktJlof8y-EYiHth2oLamIIvsjVlPoFnNr6TpAhkIzGEAYOLqFDhNkcphMGn6ck0k6x_omVH3wk1zbeoAEcRPRwrKTmn-lutDS3lpehMqn7UBPHmuwfO323OrViLB4dPOjgA',
-        eyebrow: 'Handcrafted Home & Festive Décor',
-        heading: siteSettings?.heroHeading || 'Beautiful Home Décor & Festive Decorations',
-        italicWord: siteSettings?.heroItalicWord || 'for Every Celebration',
+          siteSettings?.heroImage && !siteSettings.heroImage.includes('googleusercontent.com')
+            ? siteSettings.heroImage
+            : '/uploads/products/mayura-brass-urli-lifestyle.jpg',
+        eyebrow: 'Home Décor & Lifestyle',
+        heading:
+          siteSettings?.heroHeading && siteSettings.heroHeading !== 'Make Every Moment'
+            ? siteSettings.heroHeading
+            : 'The Little Details That Make a House',
+        italicWord:
+          siteSettings?.heroItalicWord && siteSettings.heroItalicWord !== 'Beautiful.'
+            ? siteSettings.heroItalicWord
+            : 'Feel Like Home.',
         subtitle:
-          siteSettings?.heroSubtitle ||
-          'Handcrafted brass diyas, botanical soy and beeswax candles, marble platters, and festive accents crafted for modern Indian homes.',
-        primaryBtnText: siteSettings?.heroPrimaryBtnText || 'Shop Now',
+          siteSettings?.heroSubtitle && !siteSettings.heroSubtitle.includes('Moradabad')
+            ? siteSettings.heroSubtitle
+            : 'Discover thoughtfully curated home décor and lifestyle pieces that bring warmth, beauty and personality into your everyday spaces.',
+        primaryBtnText: siteSettings?.heroPrimaryBtnText || 'Explore Collection',
         primaryCategory: 'all',
-        secondaryBtnText: siteSettings?.heroSecondaryBtnText || 'Explore Collections',
-        secondaryCategory: 'diyas-candle-holders'
+        secondaryBtnText: 'Our Story',
+        secondaryCategory: 'our-story'
       },
       {
         id: 'slide-2',
         mediaType: 'image',
-        mediaUrl: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1920&q=80',
-        eyebrow: 'Clean-Burning Botanicals',
-        heading: 'Soy & Beeswax Candles',
+        mediaUrl: '/uploads/products/morpankh-botanical-candle-crimson-lifestyle.jpg',
+        eyebrow: 'Warmth & Ambience',
+        heading: 'Hand-Poured Candles',
         italicWord: 'for Quiet Evenings',
         subtitle:
-          'Hand-poured with cotton wicks and notes of Mysore sandalwood, gulab, and night-blooming mogra.',
+          'Botanical tin candles, ceramic tealight holders, and ambient accents crafted to brighten your everyday corners.',
         primaryBtnText: 'Shop Candles',
         primaryCategory: 'candles-fragrance',
         secondaryBtnText: 'Explore All',
@@ -64,12 +83,12 @@ export const HomePage: React.FC<HomePageProps> = ({
       {
         id: 'slide-3',
         mediaType: 'image',
-        mediaUrl: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1920&q=80',
-        eyebrow: 'Marble, Brass & Gifting',
+        mediaUrl: '/uploads/products/indigo-ceramic-serving-bowls-lifestyle.jpg',
+        eyebrow: 'Tableware & Hosting',
         heading: 'Elevated Tableware &',
-        italicWord: 'Celebration Gifts',
+        italicWord: 'Thoughtful Gifts',
         subtitle:
-          'Hand-beaten brass coasters, marble inlay platters, and curated celebration boxes delivered across India.',
+          'Hand-painted ceramic bowls, mirror-base filigree trays, and celebration finds delivered across India.',
         primaryBtnText: 'Explore Table Décor',
         primaryCategory: 'table-decor',
         secondaryBtnText: 'Shop Gift Boxes',
@@ -291,8 +310,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <button
                 type="button"
-                onClick={() => onSelectCategory(currentSlide.secondaryCategory || 'diyas-candle-holders')}
-                className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-transparent text-[#FFFFFF] border border-[#FFFFFF]/80 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#FFFFFF] hover:text-[#1F1D1B] transition-colors btn-press"
+                onClick={() => {
+                  if (currentSlide.secondaryCategory === 'our-story') {
+                    setCurrentView('our-story');
+                  } else {
+                    onSelectCategory(currentSlide.secondaryCategory || 'diyas-candle-holders');
+                  }
+                }}
+                className="inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-transparent text-[#FFFFFF] border border-[#FFFFFF]/80 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#FFFFFF] hover:text-[#6E1B2A] transition-colors btn-press"
               >
                 <span>{currentSlide.secondaryBtnText || 'Explore Collections'}</span>
               </button>
@@ -710,27 +735,173 @@ export const HomePage: React.FC<HomePageProps> = ({
         </section>
       )}
 
-      {/* ─── 7. ATELIER PROMISE PILLARS ─── */}
-      <section className="w-full py-10 bg-[#1F1D1B] text-[#FAF8F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { icon: 'handyman', title: 'Artisan Crafted', desc: 'Hand-finished by Moradabad, Jaipur & Khurja makers' },
-            { icon: 'local_shipping', title: 'Insured Pan-India Delivery', desc: 'Protective multi-layer packaging on every piece' },
-            { icon: 'redeem', title: 'Gift-Ready Presentation', desc: 'Curated hampers and festive keepsake boxes' },
-            { icon: 'verified', title: 'Direct Studio Pricing', desc: 'Small-batch quality without middleman markups' }
-          ].map((pillar) => (
-            <div key={pillar.title} className="flex items-start gap-3">
-              <span className="material-symbols-outlined text-[22px] text-[#D4AF37] shrink-0 mt-0.5">
-                {pillar.icon}
-              </span>
-              <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F5]">
-                  {pillar.title}
-                </h3>
-                <p className="text-[11px] text-[#D8D1C7] mt-1 leading-relaxed">{pillar.desc}</p>
-              </div>
+      {/* ─── 6. EDITORIAL OUR STORY SECTION ─── */}
+      <section className="w-full py-16 bg-[#FAF7F2] border-t border-[#E5DDD0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div className="aspect-[4/5] overflow-hidden border border-[#E5DDD0] bg-[#F3ECE2]">
+              <img
+                src="/uploads/products/kamal-ceramic-lotus-tealight-lifestyle.jpg"
+                alt="Kamal Ceramic Lotus tealights in a warm living room"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
             </div>
-          ))}
+            <div className="aspect-[4/5] overflow-hidden border border-[#E5DDD0] bg-[#F3ECE2] mt-6">
+              <img
+                src="/uploads/products/zari-filigree-mirror-tray-lifestyle.jpg"
+                alt="Zari Filigree Gold Mirror-Base Tray"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 space-y-4">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#B68D40] block">
+              Our Story
+            </span>
+            <h2 className="font-serif text-2xl sm:text-4xl text-[#6E1B2A] leading-snug">
+              A Little More About Sajavat
+            </h2>
+            <p className="text-sm text-[#4A443F] leading-relaxed">
+              Some things simply make a space feel like home. A warm candle, a beautifully styled table, or a little detail that makes you smile every time you walk past it.
+            </p>
+            <p className="text-sm text-[#4A443F] leading-relaxed">
+              At Sajavat, we bring together thoughtfully selected home décor and lifestyle pieces that add warmth, character, and charm to everyday spaces—without feeling complicated or out of reach.
+            </p>
+            <p className="font-serif italic text-lg text-[#6E1B2A] pt-1">
+              &ldquo;Make Every Corner Feel Like Yours.&rdquo;
+            </p>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentView('our-story');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 px-7 py-3 bg-[#6E1B2A] text-[#FAF7F2] text-xs font-semibold uppercase tracking-[0.18em] hover:bg-[#571420] transition-colors cursor-pointer"
+              >
+                <span>Discover Sajavat</span>
+                <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 7. WHY SHOP WITH SAJAVAT (TRUST & PREPAID CLARITY) ─── */}
+      <section className="w-full py-12 bg-[#6E1B2A] text-[#FAF7F2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E4C78D] block mb-1">
+              Why Shop With Sajavat
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#FFFDF9]">
+              Thoughtful Pieces, Transparent Care
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: 'auto_awesome',
+                title: 'Curated For Everyday Homes',
+                desc: 'Candles, decorative lights, tableware, and accents chosen to feel warm and effortless.'
+              },
+              {
+                icon: 'verified_user',
+                title: 'Secure Prepaid Checkout',
+                desc: 'Online-only store accepting UPI, Visa, MasterCard & NetBanking (no COD) for fast, smooth dispatch.'
+              },
+              {
+                icon: 'local_shipping',
+                title: 'Free Shipping Above ₹2,999',
+                desc: 'Pan-India tracked delivery with protective cushioning on every parcel.'
+              },
+              {
+                icon: 'support_agent',
+                title: 'Direct Concierge Support',
+                desc: 'Prompt assistance for transit damage, styling questions, and gift orders.'
+              }
+            ].map((pillar) => (
+              <div key={pillar.title} className="flex items-start gap-3 p-4 bg-[#FFFDF9]/5 border border-[#E4C78D]/20">
+                <span className="material-symbols-outlined text-[22px] text-[#E4C78D] shrink-0 mt-0.5">
+                  {pillar.icon}
+                </span>
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFDF9]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-[11px] text-[#FAF7F2]/80 mt-1 leading-relaxed">{pillar.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 8. CUSTOMER REVIEWS & PATRON FEEDBACK ─── */}
+      <section className="w-full py-14 bg-[#FFFDF9] border-t border-[#E5DDD0]" ref={reviewsRef as React.RefObject<HTMLElement>}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#B68D40] block mb-1">
+                Customer Reviews
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B]">
+                In Real Homes
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelectCategory('all')}
+              className="text-xs font-semibold uppercase tracking-wider text-[#6E1B2A] hover:text-[#B68D40] mt-2 sm:mt-0 inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Browse All Pieces</span>
+              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+            </button>
+          </div>
+
+          {recentReviews.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {recentReviews.map((rev) => (
+                <div key={rev.id} className="bg-[#FAF7F2] border border-[#E5DDD0] p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-1 text-[#B68D40] mb-3">
+                      {Array.from({ length: Math.max(1, Math.min(5, Math.round(rev.rating || 5))) }).map((_, idx) => (
+                        <span key={idx} className="material-symbols-outlined text-[16px]">star</span>
+                      ))}
+                    </div>
+                    {rev.title && <h3 className="font-serif text-base text-[#1F1D1B] mb-2">{rev.title}</h3>}
+                    <p className="text-xs text-[#4A443F] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
+                  </div>
+                  <div className="pt-4 mt-4 border-t border-[#E5DDD0] text-[11px] text-[#5E5852]">
+                    <span className="font-semibold text-[#1F1D1B]">{rev.author}</span>
+                    {rev.city ? ` · ${rev.city}` : ''}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-[#FAF7F2] border border-[#E5DDD0] p-8 sm:p-10 text-center max-w-3xl mx-auto">
+              <span className="material-symbols-outlined text-3xl text-[#B68D40] mb-2">rate_review</span>
+              <h3 className="font-serif text-xl text-[#1F1D1B] mb-2">
+                Verified Buyer Reviews Appear Here
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5E5852] leading-relaxed mb-5">
+                We only publish authentic reviews submitted by Sajavat customers on our product pages—never fabricated quotes. Explore any piece to read specifications or leave your feedback after delivery.
+              </p>
+              <button
+                type="button"
+                onClick={() => onSelectCategory('all')}
+                className="px-6 py-2.5 bg-[#6E1B2A] text-[#FAF7F2] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#571420] transition-colors cursor-pointer"
+              >
+                Explore Products
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

@@ -674,7 +674,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               },
               {
                 q: 'Do you offer Cash on Delivery (COD)?',
-                a: 'Yes. COD is supported across all serviceable Indian pin codes for orders up to ₹10,000. For security and fraud prevention, we verify orders via a quick 4-digit SMS OTP upon checkout.'
+                a: 'Sajavat currently operates as a prepaid-only online store and does not offer Cash on Delivery. Completing your order via UPI, Visa/MasterCard, or NetBanking allows us to pack and dispatch your order promptly with tracked delivery.'
               },
               {
                 q: 'Are your botanical candles safe for children and pets?',

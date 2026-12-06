@@ -124,10 +124,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
       {/* ── Top Rotating Announcement Bar ── */}
       {siteSettings?.announcementEnabled !== false && (
         <div
-          className="w-full py-2 px-4 text-center text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] flex items-center justify-center gap-3"
+          className="w-full py-2 px-4 text-center text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] flex items-center justify-center gap-3 border-b border-[#B68D40]/30"
           style={{
-            backgroundColor: siteSettings?.announcementBg || '#1F1D1B',
-            color: siteSettings?.announcementTextColor || '#FAF8F5'
+            backgroundColor: siteSettings?.announcementBg && siteSettings.announcementBg !== '#1F1D1B' ? siteSettings.announcementBg : '#6E1B2A',
+            color: siteSettings?.announcementTextColor || '#FAF7F2'
           }}
         >
           {announcementList.length > 1 && (
@@ -158,8 +158,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
       {/* ── Main Sticky Header ── */}
       <header
-        className={`sticky top-0 z-40 bg-white/96 backdrop-blur-md border-b border-[#D8D1C7] transition-all duration-300 ${
-          scrolled ? 'shadow-[0_2px_20px_-4px_rgba(20,20,19,0.08)]' : ''
+        className={`sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#E5DDD0] transition-all duration-300 ${
+          scrolled ? 'shadow-[0_2px_20px_-4px_rgba(110,27,42,0.08)]' : ''
         }`}
       >
         <div
@@ -286,11 +286,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                         ))}
                       </div>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#D8D1C7]">
-                      <p className="text-[10px] text-[#5E5852] mb-2 tracking-normal normal-case font-normal">We accept</p>
+                    <div className="mt-4 pt-3 border-t border-[#E5DDD0]">
+                      <p className="text-[10px] text-[#5E5852] mb-2 tracking-normal normal-case font-normal">Prepaid Store · Accepted Payments</p>
                       <div className="flex items-center gap-2 flex-wrap">
-                        {['UPI', 'Visa', 'MC', 'NetBanking', 'COD'].map(m => (
-                          <span key={m} className="text-[9px] font-bold bg-white border border-[#D8D1C7] text-[#1F1D1B] px-2 py-0.5 rounded-sm ">
+                        {['UPI', 'Visa', 'MC', 'NetBanking'].map(m => (
+                          <span key={m} className="text-[9px] font-bold bg-white border border-[#E5DDD0] text-[#6E1B2A] px-2 py-0.5 rounded-sm">
                             {m}
                           </span>
                         ))}

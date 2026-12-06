@@ -365,7 +365,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
           </span>
 
           <span className="tracking-wide">
-            UPI · Visa · MasterCard · NetBanking · Cash on Delivery
+            Prepaid Store · UPI · Visa · MasterCard · NetBanking
           </span>
         </div>
       </div>

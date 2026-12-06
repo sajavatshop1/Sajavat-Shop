@@ -601,7 +601,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       <span className="text-[#1F1D1B] font-semibold">
                         ✓ Delivering to {pincodeResult.pincode} ({pincodeResult.city}):{' '}
                       </span>
-                      Guaranteed arrival within {pincodeResult.estimatedDays} via {pincodeResult.partner}. Cash on delivery available.
+                      Estimated arrival within {pincodeResult.estimatedDays} via {pincodeResult.partner}. Prepaid orders only (UPI, Cards &amp; NetBanking).
                     </>
                   ) : (
                     pincodeResult.message
@@ -674,7 +674,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleAccordion('spec4')}
-                  className="w-full flex items-center justify-between text-left text-xs uppercase tracking-wider text-[#1F1D1B] hover:text-[#1F1D1B]"
+                  className="w-full flex items-center justify-between text-left text-xs uppercase tracking-wider text-[#1F1D1B] hover:text-[#6E1B2A]"
                 >
                   <span>In the Box</span>
                   <span className="material-symbols-outlined text-[18px]">
@@ -685,6 +685,33 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   <p className="pt-2 text-xs text-[#5E5852] leading-relaxed animate-in fade-in duration-200">
                     {product.specifications.inTheBox}
                   </p>
+                )}
+              </div>
+
+              {/* Accordion 5: Shipping, Prepaid & Transit Replacement */}
+              <div className="py-3">
+                <button
+                  type="button"
+                  onClick={() => toggleAccordion('shipping')}
+                  className="w-full flex items-center justify-between text-left text-xs uppercase tracking-wider text-[#1F1D1B] hover:text-[#6E1B2A]"
+                >
+                  <span>Shipping &amp; Replacement Policy</span>
+                  <span className="material-symbols-outlined text-[18px]">
+                    {expandedAccordion === 'shipping' ? 'expand_less' : 'expand_more'}
+                  </span>
+                </button>
+                {expandedAccordion === 'shipping' && (
+                  <div className="pt-2 text-xs text-[#5E5852] leading-relaxed space-y-1.5 animate-in fade-in duration-200">
+                    <p>
+                      <strong className="text-[#1F1D1B]">Shipping:</strong> Complimentary pan-India shipping on orders above ₹2,999 (₹150 flat courier charge below ₹2,999). Typical delivery in 2–6 business days.
+                    </p>
+                    <p>
+                      <strong className="text-[#1F1D1B]">Payment:</strong> Prepaid-only store accepting UPI, Visa, MasterCard &amp; NetBanking (no Cash on Delivery).
+                    </p>
+                    <p>
+                      <strong className="text-[#1F1D1B]">Transit Protection:</strong> In the rare event of transit breakage, share unboxing photos via WhatsApp or email concierge upon delivery for prompt replacement support.
+                    </p>
+                  </div>
                 )}
               </div>
             </div>
@@ -1466,6 +1493,24 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
         </div>
       )}
+
+      {/* Sticky Mobile Add to Bag Bar */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-md border-t border-[#E5DDD0] px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div className="min-w-0">
+          <p className="font-serif text-sm text-[#1F1D1B] truncate">{product.name}</p>
+          <p className="text-xs font-bold text-[#6E1B2A]">
+            ₹{(product.price * quantity).toLocaleString('en-IN')}
+          </p>
+        </div>
+        <button
+          type="button"
+          disabled={product.stock <= 0}
+          onClick={handleAddToBag}
+          className="shrink-0 px-5 py-2.5 bg-[#6E1B2A] hover:bg-[#571420] text-[#FAF7F2] text-[11px] font-semibold uppercase tracking-[0.14em] disabled:opacity-50 cursor-pointer"
+        >
+          {product.stock <= 0 ? 'Sold Out' : 'Add to Bag'}
+        </button>
+      </div>
     </div>
   );
 };

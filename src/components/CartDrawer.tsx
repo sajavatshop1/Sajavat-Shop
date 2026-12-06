@@ -248,26 +248,26 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             )}
 
             {/* ── Security & Trust Strip ── */}
-            <div className="border border-[#D8D1C7] rounded-sm bg-[#FAF8F5] px-3 py-2.5">
+            <div className="border border-[#E5DDD0] rounded-sm bg-[#FAF7F2] px-3 py-2.5">
               <div className="flex items-center justify-center gap-1.5 mb-2">
-                <span className="material-symbols-outlined text-[14px] text-[#2D7A2D]">verified_user</span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2D7A2D]">100% Safe &amp; Secure Checkout</span>
+                <span className="material-symbols-outlined text-[14px] text-[#6E1B2A]">verified_user</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6E1B2A]">Secure Prepaid Checkout</span>
               </div>
               <div className="flex items-center justify-center gap-2 flex-wrap mb-2">
-                {['UPI', 'Visa', 'MasterCard', 'Net Banking', 'COD'].map(method => (
-                  <span key={method} className="text-[9px] font-bold bg-white border border-[#D8D1C7] text-[#1F1D1B] px-2 py-0.5 rounded ">
+                {['UPI', 'Visa', 'MasterCard', 'Net Banking'].map(method => (
+                  <span key={method} className="text-[9px] font-bold bg-white border border-[#E5DDD0] text-[#1F1D1B] px-2 py-0.5 rounded">
                     {method}
                   </span>
                 ))}
               </div>
               <div className="flex items-center justify-center gap-4">
                 {[
-                  { icon: 'lock', label: '256-bit SSL' },
-                  { icon: 'inventory_2', label: 'Insured Shipping' },
-                  { icon: 'workspace_premium', label: '100% Genuine' },
+                  { icon: 'lock', label: 'Prepaid Only' },
+                  { icon: 'inventory_2', label: 'Careful Packing' },
+                  { icon: 'local_shipping', label: 'Pan-India Tracked' },
                 ].map(b => (
                   <div key={b.label} className="flex items-center gap-1 text-[#5E5852]">
-                    <span className="material-symbols-outlined text-[12px]">{b.icon}</span>
+                    <span className="material-symbols-outlined text-[12px] text-[#B68D40]">{b.icon}</span>
                     <span className="text-[9px] font-medium tracking-wide uppercase">{b.label}</span>
                   </div>
                 ))}

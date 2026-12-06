@@ -929,10 +929,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </div>
             </div>
 
-            {/* Payment Method Selector */}
+            {/* Payment Method Selector (Prepaid Only) */}
             <div className="flex flex-col gap-2 pt-1">
+              <div className="p-2.5 bg-[#FAF7F2] border border-[#E5DDD0] rounded text-[11px] text-[#4A443F] leading-relaxed">
+                <strong className="text-[#6E1B2A]">Prepaid-Only Store:</strong> Cash on Delivery is not available. Pay securely online via UPI, Card, or NetBanking for faster packing and tracked dispatch.
+              </div>
               <span className="text-[10px] uppercase tracking-wider text-[#5E5852] font-semibold">
-                Payment Gateway Mode
+                Select Prepaid Payment Method
               </span>
 
               <div className="flex flex-col gap-1.5 text-xs">
@@ -1001,27 +1004,6 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   <span className="material-symbols-outlined text-[18px] text-[#5E5852]">
                     account_balance
                   </span>
-                </label>
-
-                {/* 4. Cash on Delivery */}
-                <label
-                  className={`flex items-center justify-between p-2.5 rounded border cursor-pointer transition-colors ${
-                    paymentMethod === 'cod'
-                      ? 'border-[#1F1D1B] bg-[#FAF8F5]'
-                      : 'border-[#D8D1C7] hover:border-[#1F1D1B]'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="radio"
-                      name="payment-method"
-                      checked={paymentMethod === 'cod'}
-                      onChange={() => setPaymentMethod('cod')}
-                      className="accent-[#800020]"
-                    />
-                    <span className="font-medium text-[#1F1D1B]">Cash on Delivery</span>
-                  </div>
-                  <span className="text-[10px] text-[#1F1D1B] font-semibold">OTP Verified</span>
                 </label>
               </div>
             </div>
