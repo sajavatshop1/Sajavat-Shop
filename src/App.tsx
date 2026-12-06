@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { CartProvider, useCart } from './context/CartContext';
 import { Product, JournalArticle, Order, SiteSettings, Review } from './types';
 import { INITIAL_JOURNAL_ARTICLES } from './data/mockData';
@@ -15,18 +15,18 @@ import { OrderLookupModal } from './components/OrderLookupModal';
 import { Toast } from './components/Toast';
 import { SeoHead } from './components/SeoHead';
 
-// Pages
+// Eagerly loaded Homepage for fastest LCP; secondary/admin routes code-split via React.lazy
 import { HomePage } from './pages/HomePage';
-import { ShopPage } from './pages/ShopPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
-import { JournalPage } from './pages/JournalPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { CmsPage } from './pages/CmsPage';
-import { StoreMapPage } from './pages/StoreMapPage';
-import { PolicyPage } from './pages/PolicyPage';
+const ShopPage = lazy(() => import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage })));
+const OrderConfirmationPage = lazy(() => import('./pages/OrderConfirmationPage').then((m) => ({ default: m.OrderConfirmationPage })));
+const JournalPage = lazy(() => import('./pages/JournalPage').then((m) => ({ default: m.JournalPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const CmsPage = lazy(() => import('./pages/CmsPage').then((m) => ({ default: m.CmsPage })));
+const StoreMapPage = lazy(() => import('./pages/StoreMapPage').then((m) => ({ default: m.StoreMapPage })));
+const PolicyPage = lazy(() => import('./pages/PolicyPage').then((m) => ({ default: m.PolicyPage })));
 
 
 
@@ -610,6 +610,13 @@ function AppContent() {
 
       {/* Main Page View Switching */}
       <main className="flex-grow">
+        <Suspense
+          fallback={
+            <div className="min-h-[60vh] flex items-center justify-center bg-[#FAF7F2] text-[#6E1B2A] text-xs uppercase tracking-[0.2em]">
+              Loading Sajavat…
+            </div>
+          }
+        >
         {currentView === 'home' && (
           <HomePage
             products={products}
@@ -742,6 +749,7 @@ function AppContent() {
             </div>
           </div>
         )}
+        </Suspense>
       </main>
 
       {/* Global Wine Burgundy Footer */}

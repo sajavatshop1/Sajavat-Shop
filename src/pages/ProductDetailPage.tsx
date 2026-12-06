@@ -369,10 +369,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </div>
               <div>
                 <h4 className="font-serif text-base text-[#1F1D1B] font-medium leading-snug">
-                  Master Craftsmanship of {product.craftHeritage}
+                  Carefully Curated &amp; Packed
                 </h4>
                 <p className="text-xs text-[#5E5852] mt-1 leading-relaxed">
-                  Undergoes 14 distinct artisanal stages: sand casting, lathe turning, chisel carver engraving, and traditional tamarind-seed buffing.
+                  Inspected before dispatch and packed in multi-layer protective cushioning for safe pan-India delivery.
                 </p>
               </div>
             </div>
@@ -1266,33 +1266,35 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           {/* Patron Styling Gallery (#SajavatMoments) */}
           <div className="flex flex-col gap-3 mt-6 pt-10 border-t border-[#D8D1C7]">
             <div className="flex items-center justify-between text-xs uppercase tracking-widest text-[#5E5852]">
-              <span className="font-semibold text-[#1F1D1B]">Patron Galleries</span>
-              <span>Shared with #SajavatMoments</span>
+              <span className="font-semibold text-[#1F1D1B]">Styling Inspiration</span>
+              <span>@sajavat.shop_</span>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 {
-                  author: 'Pooja M., Bangalore',
-                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUwtQA7_QighM3h1uf6nh-t4JV0qpqmIc55kYuRCDhtq75qiubp4q9Jz2zAbomtWVdS96UzPNBSSQgY1Wso1A3gsAHupcRxCZfWgMc5-asw_YHBNqz3QTSgDZYbjnAnI8aQCy9eIwKl4h41kTqvMo56m8cWtAOVL1NG8qekYvZA2EdsL7mQSdzi7mYigz5QjZU6Pd6COtrpKM5yj_0GJogAYQO-_mdq-NAktr-C3DbkLVeqIpi4lbxog'
+                  author: 'Mayura Brass Urli Styling',
+                  img: '/uploads/products/mayura-brass-urli-lifestyle.jpg'
                 },
                 {
-                  author: 'Ananya R., Mumbai',
-                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBYZVlHKlVaIpi7r3NtPZ6Yez3JkAIUnMszQK-JhtfOg5sUC0ZH4Z7AcnkLxCwxtqEcw4Tk1oJKX5LERv5REShOeB0dnHfgcSNXNc--CR31PbT2ZoDSDk8R0zQSxgeBwybz3Jk2odm4br8HkWrYyzAyIt_RXDBtznXUOTVn-fiEiJtw0zz9qEPM9RCi29WQUEfXUlGbCX_tsbJO2GTVzjafnaUk5Gt0eA4L0A8I_LEj_y8Rz8yEykXbZw'
+                  author: 'Kamal Lotus Tealights',
+                  img: '/uploads/products/kamal-ceramic-lotus-tealight-lifestyle.jpg'
                 },
                 {
-                  author: 'Kabir D., New Delhi',
-                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD6VzXnnqUrY4ca-RXxqDHqFytwG_prMivqtYblvit1jr2K7mGRikEM7s2avI_wBFv0cY6zVmoa9vuqKM64L8I8TJysVtTOS8ZmhAQZ3f61nrfbzRP-FwXFx8oyCAM6TfH0NYXDDYl_A7eF5O9tp1-wZkXyZsiPvX94sGJakqr27Tj7mz5x0Vi2mqzHF2grgU--4-CD0XfNgDX1F5oDBOEz_ENhOe1MAbuQf4UztcG9TD6U0T5XNU2z6g'
+                  author: 'Zari Filigree Mirror Tray',
+                  img: '/uploads/products/zari-filigree-mirror-tray-main.jpg'
                 },
                 {
-                  author: 'Meenakshi S., Jaipur',
-                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCx4ksbTsMozfdVk8k3l4Ks11iUgWRnyTx4J44rTZUR2jW1tts7WuZ9LPg6_O3u8F1lyt4B0s4iBUVP4B3bN0_kphO8MJkI7br_E0Orp1efW5tI8UViVy1RClTgN4DpPqpLTrF900e6K1xP9FzYyTcHHMkdw_ENF9wbJc1pDuZp-h5G9z_SkA2u3owNZZJ4KAHOaKjr5Fvl1HWKB6w06Kon6kql8WTZleWSgtrDM3JQo5JiZdDY1KALxQ'
+                  author: 'Indigo Ceramic Bowls',
+                  img: '/uploads/products/indigo-ceramic-serving-bowls-lifestyle.jpg'
                 }
               ].map(item => (
                 <div key={item.author} className="group relative rounded overflow-hidden aspect-square bg-[#EFEBE4]">
                   <img
                     src={item.img}
                     alt={item.author}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-[#1F1D1B]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
