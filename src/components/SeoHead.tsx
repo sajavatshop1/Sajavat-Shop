@@ -175,63 +175,15 @@ export function SeoHead({
         name: 'Sajavat Home Décor & Festive Decoration Collections',
         description: 'Curated home décor, brass diyas, scented candles, festive decorations, and celebration gift boxes.',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Diyas & Candle Holders', url: `${origin}/shop?category=diyas-candle-holders`, description: 'Handcrafted brass diyas, terracotta-copper diyas, and hammered dhoop censers' },
-          { '@type': 'ListItem', position: 2, name: 'Candles & Fragrance', url: `${origin}/shop?category=candles-fragrance`, description: 'Artisanal ceramic, soy, and beeswax candles plus sacred living room mists' },
-          { '@type': 'ListItem', position: 3, name: 'Festive Decorations', url: `${origin}/shop?category=festive-decorations`, description: 'Carved brass hanging bells and marigold festive door torans' },
-          { '@type': 'ListItem', position: 4, name: 'Home Accents', url: `${origin}/shop?category=home-accents`, description: 'Marble and brass inlay serving platters, trays, and engraved brass accents' },
-          { '@type': 'ListItem', position: 5, name: 'Table Décor', url: `${origin}/shop?category=table-decor`, description: 'Hand-beaten brass coasters and artisanal brass napkin rings' },
-          { '@type': 'ListItem', position: 6, name: 'Gifts & Hampers', url: `${origin}/shop?category=gifts-hampers`, description: 'Curated celebration gift boxes for Diwali, weddings, and housewarmings' }
+          { '@type': 'ListItem', position: 1, name: 'Diyas & Candle Holders', url: `${origin}/shop?category=diyas-candle-holders`, description: 'Brass urlis, ceramic lotus tealight holders, filigree hurricane lanterns and crystal candle stands' },
+          { '@type': 'ListItem', position: 2, name: 'Candles & Fragrance', url: `${origin}/shop?category=candles-fragrance`, description: 'Hand-painted botanical soy tin candles, pillar candles and flameless real-wax LED sets' },
+          { '@type': 'ListItem', position: 3, name: 'Festive Decorations', url: `${origin}/shop?category=festive-decorations`, description: 'Hanging lotus diyas, woven gold wire kalash lanterns and festive doorway accents' },
+          { '@type': 'ListItem', position: 4, name: 'Home Accents', url: `${origin}/shop?category=home-accents`, description: 'Pedestal urlis, crystal globe night lamps, brass showpieces and tabletop accents' },
+          { '@type': 'ListItem', position: 5, name: 'Table Décor', url: `${origin}/shop?category=table-decor`, description: 'Hand-painted ceramic serving bowls, gold taper holders and brass pedestal stands' },
+          { '@type': 'ListItem', position: 6, name: 'Gifts & Hampers', url: `${origin}/shop?category=gifts-hampers`, description: 'Mirror-base filigree serving baskets and stained-glass lantern gift sets' }
         ]
       };
       schemaGraph.push(itemListSchema);
-
-      // AEO: FAQPage schema for homepage FAQ section (matches visible FAQ on HomePage)
-      const homeFaqSchema = {
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'What are the best home decoration items for a festive Indian home?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The most versatile festive home decoration items include handcrafted brass diyas for entryways and mandirs, scented soy or beeswax candles for living rooms, marigold and brass torans for doorways, and marble or brass serving accents for coffee tables.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How do I clean and maintain handcrafted brass diyas and home accents?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Clean brass diyas, platters, and accents with a natural paste of tamarind pulp and fine salt or Pitambari powder, buff gently with a soft microfiber cloth, rinse with lukewarm water, and pat completely dry. Avoid steel wool or harsh chemical cleaners.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How do I choose decorative candles for my living room or puja space?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Choose clean-burning soy wax or pure beeswax candles with unbleached cotton wicks for minimal soot. Warm notes like Mysore sandalwood, gulab, and mogra suit evening living spaces and meditation corners.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What decorative items make thoughtful gifts for Diwali and housewarmings?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Curated celebration gift boxes such as The Ananda Celebration Gift Box, brass diya pairs, hand-beaten brass coaster sets, and artisanal scented candles make practical, long-lasting gifts for Diwali, weddings, and housewarmings.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Does Sajavat offer free shipping across India?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes, Sajavat offers complimentary pan-India shipping on orders above ₹2,999. Orders under ₹2,999 carry a flat ₹150 shipping fee, with dispatch in protective multi-layer packaging.'
-            }
-          }
-        ]
-      };
-      schemaGraph.push(homeFaqSchema);
     } else if (currentView === 'shop') {
       const isFiltered = selectedCategory && selectedCategory !== 'all' && categories[selectedCategory];
       if (isFiltered) {
@@ -420,15 +372,15 @@ export function SeoHead({
         };
         schemaGraph.push(blogSchema);
       }
-    } else if (currentView === 'about') {
-      const aboutPage = pages.about || DEFAULT_PAGES_SEO.about;
+    } else if (currentView === 'about' || currentView === 'our-story') {
+      const aboutPage = pages['our-story'] || pages.about || DEFAULT_PAGES_SEO.about;
       title = aboutPage.title;
       description = aboutPage.description;
       focusKeywords = [aboutPage.focusKeyword, ...(aboutPage.secondaryKeywords || [])].join(', ');
-      canonicalUrl = aboutPage.canonicalUrl || `${origin}/about`;
+      canonicalUrl = aboutPage.canonicalUrl || `${origin}/our-story`;
       ogImage = aboutPage.ogImage || global.defaultOgImage;
       metaRobots = aboutPage.metaRobots || 'index, follow';
-      breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Our Heritage', item: canonicalUrl });
+      breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Our Story', item: canonicalUrl });
     } else if (currentView === 'contact') {
       const contactPage = pages.contact || DEFAULT_PAGES_SEO.contact;
       title = contactPage.title;
@@ -541,9 +493,8 @@ export function SeoHead({
       element.setAttribute('content', content);
     };
 
-    // 2. Standard Search Meta
+    // 2. Standard Search Meta (omit deprecated meta keywords tag)
     setMetaTag('name', 'description', description);
-    setMetaTag('name', 'keywords', focusKeywords);
     // Use extended robots directives for public pages to maximize indexing
     const extendedRobots = metaRobots === 'index, follow'
       ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'

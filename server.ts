@@ -4305,6 +4305,7 @@ app.get('/sitemap.xml', (_req: Request, res: Response) => {
   // 1. Static Pages
   if (fullSeoData.sitemap.includeStaticPages) {
     Object.values(fullSeoData.pages).forEach((page: any) => {
+      if (page.pageKey === 'about' && fullSeoData.pages['our-story']) return;
       const pagePath = page.slug ? `/${encodeURIComponent(page.slug)}` : '/';
       const absImg = toAbsoluteSitemapImageUrl(baseUrl, page.ogImage);
       xml += `  <url>\n`;
@@ -4611,12 +4612,13 @@ function injectRouteSeoIntoHtml(html: string, req: Request): string {
       extraBody = `<h1>Shop Home Décor &amp; Festive Decoration Items</h1><p>${escapeXml(description)}</p>`;
     }
   } else {
-    const pageKey = cleanPath.replace(/^\//, '');
-    const pageSeo = fullSeoData.pages?.[pageKey];
+    const rawKey = cleanPath.replace(/^\//, '');
+    const pageKey = rawKey === 'about' ? 'our-story' : rawKey;
+    const pageSeo = fullSeoData.pages?.[pageKey] || fullSeoData.pages?.[rawKey];
     if (pageSeo) {
       title = pageSeo.title;
       description = pageSeo.description;
-      canonical = `${baseUrl}/${pageKey}`;
+      canonical = pageSeo.canonicalUrl || `${baseUrl}/${pageKey}`;
       ogImage = pageSeo.ogImage || ogImage;
       extraBody = `<h1>${escapeXml(pageSeo.pageLabel)}</h1><p>${escapeXml(description)}</p>`;
     }
@@ -4686,7 +4688,23 @@ async function startServer() {
   });
 }
 
-if (!process.env.VERCEL) {
+if (process.env.VERCEL) {
+  app.get('*', (req: Request, res: Response, next) => {
+    if (req.path.startsWith('/api')) return next();
+    const activeRedir = Array.isArray(fullSeoData.redirects)
+      ? fullSeoData.redirects.find((r: any) => r.active && r.sourceUrl === req.path)
+      : null;
+    if (activeRedir) {
+      return res.redirect(activeRedir.statusCode === 302 ? 302 : 301, activeRedir.targetUrl);
+    }
+    const distPath = path.join(PROJECT_ROOT, 'dist', 'index.html');
+    if (fs.existsSync(distPath)) {
+      const distHtml = fs.readFileSync(distPath, 'utf-8');
+      return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(injectRouteSeoIntoHtml(distHtml, req));
+    }
+    next();
+  });
+} else {
   startServer().catch(err => {
     console.error('Failed to start server:', err);
     process.exit(1);

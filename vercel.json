@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/index.ts": {
-      "includeFiles": "data/**"
+      "includeFiles": "{data/**,dist/index.html}"
     }
   },
   "rewrites": [
@@ -18,8 +18,8 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!api/.*).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|assets/|uploads/|.*\\.(?:js|css|png|jpg|jpeg|webp|gif|svg|ico|json|html|webmanifest|txt|xml|woff2?)).*)",
+      "destination": "/api/index"
     }
   ]
 }

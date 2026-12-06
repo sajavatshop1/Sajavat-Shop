@@ -2,9 +2,9 @@
   "global": {
     "siteName": "Sajavat",
     "titleSeparator": " | ",
-    "defaultTitle": "Sajavat – Home Décor & Festive Decoration Items Online",
-    "defaultDescription": "Shop handcrafted home décor, festive decoration items, brass diyas, scented candles, marble platters, and celebration gift boxes online at Sajavat. Pan-India delivery.",
-    "defaultOgImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
+    "defaultTitle": "Home Décor & Decorative Items Online in India | Sajavat",
+    "defaultDescription": "Discover beautiful home décor, decorative candles, diyas, table accents and thoughtful gifts at Sajavat. Shop elegant pieces for every corner of your home.",
+    "defaultOgImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-lifestyle.jpg",
     "twitterHandle": "@sajavatatelier",
     "googleSiteVerification": "",
     "bingSiteVerification": "",
@@ -25,529 +25,1064 @@
   },
   "pages": {
     "home": {
-      "pageId": "home",
-      "pageLabel": "Homepage (Storefront)",
-      "title": "Sajavat – Home Décor & Festive Decoration Items Online",
-      "description": "Shop handcrafted home décor, festive decoration items, brass diyas, scented soy & beeswax candles, and celebration gifts online at Sajavat. Free shipping above ₹2,999 across India.",
-      "focusKeyword": "home decor items online",
-      "secondaryKeywords": [
-        "festive decoration items",
-        "diwali decoration items",
-        "decorative diyas",
-        "decorative candles",
-        "home decor gifting"
-      ],
+      "pageKey": "home",
+      "pageLabel": "Homepage",
       "slug": "",
+      "title": "Home Décor & Decorative Items Online in India | Sajavat",
+      "description": "Discover beautiful home décor, decorative candles, diyas, table accents and thoughtful gifts at Sajavat. Shop elegant pieces for every corner of your home.",
+      "focusKeyword": "home decor online India",
+      "secondaryKeywords": [
+        "home decor items online",
+        "decorative items for home",
+        "affordable home decor",
+        "home decoration products",
+        "home accessories online"
+      ],
       "canonicalUrl": "https://sajavat.shop/",
-      "ogTitle": "Sajavat – Home Décor & Festive Decoration Items Online",
-      "ogDescription": "Thoughtfully crafted brass diyas, decorative candles, festive torans, and home accents delivered across India.",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "Store",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-lifestyle.jpg",
       "priority": 1,
-      "changefreq": "daily",
-      "lastModified": "2026-11-30T12:55:14.319Z"
+      "changefreq": "daily"
     },
     "shop": {
-      "pageId": "shop",
-      "pageLabel": "Shop Catalogue & Collections",
-      "title": "Shop Home Décor, Brass Diyas, Candles & Festive Items Online | Sajavat",
-      "description": "Browse Sajavat’s curated collection of handcrafted brass diyas, scented soy and beeswax candles, marble platters, festive torans, and gift boxes. Free shipping above ₹2,999.",
-      "focusKeyword": "home decoration items",
-      "secondaryKeywords": [
-        "decorative items for home",
-        "modern home decor accessories",
-        "traditional home decor",
-        "festive home decoration"
-      ],
+      "pageKey": "shop",
+      "pageLabel": "Shop All Home Décor",
       "slug": "shop",
+      "title": "Shop Home Décor, Candles, Diyas & Gifts Online | Sajavat",
+      "description": "Browse Sajavat home décor items online: brass urlis, botanical soy candles, crystal tealight holders, table décor and thoughtful gifts across India.",
+      "focusKeyword": "shop home decor online",
+      "secondaryKeywords": [
+        "home decor store India",
+        "buy decorative items online",
+        "candles and diyas online",
+        "home accents India",
+        "festive decor shop"
+      ],
       "canonicalUrl": "https://sajavat.shop/shop",
-      "ogTitle": "Shop Home Décor & Festive Decoration Items | Sajavat",
-      "ogDescription": "Explore handcrafted brass diyas, botanical candles, festive door torans, and celebration gifts.",
-      "ogImage": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "CollectionPage",
-      "priority": 0.9,
-      "changefreq": "daily",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "ogImage": "https://sajavat.shop/uploads/products/zari-filigree-mirror-tray-lifestyle.jpg",
+      "priority": 0.95,
+      "changefreq": "daily"
     },
     "about": {
-      "pageId": "about",
-      "pageLabel": "Our Story & Moradabad Guild",
-      "title": "Our Heritage – Handcrafted Indian Home Décor Artisans | Sajavat",
-      "description": "Learn how Sajavat works with skilled brass, terracotta, marble, and candle artisans in Moradabad and across India to craft timeless home décor and festive decorations.",
-      "focusKeyword": "indian artisanal home decor brand",
-      "secondaryKeywords": [
-        "moradabad brass craft",
-        "handcrafted home decor india",
-        "sajavat story"
-      ],
+      "pageKey": "about",
+      "pageLabel": "Our Story",
       "slug": "about",
-      "canonicalUrl": "https://sajavat.shop/about",
-      "ogTitle": "Our Heritage – Handcrafted Indian Home Décor | Sajavat",
-      "ogDescription": "Preserving authentic Indian brassware, terracotta, and botanical candle craft for modern homes.",
-      "ogImage": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
+      "title": "Our Story — Thoughtful Home Décor Brand in India | Sajavat",
+      "description": "A little more about Sajavat: discover how we curate warm candles, decorative lights, tableware and home accents to make every corner feel like yours.",
+      "focusKeyword": "about Sajavat",
+      "secondaryKeywords": [
+        "Sajavat home decor",
+        "home decor brand India",
+        "Sajavat story",
+        "affordable home decor brand",
+        "Indian lifestyle decor"
+      ],
+      "canonicalUrl": "https://sajavat.shop/our-story",
       "metaRobots": "index, follow",
-      "schemaType": "AboutPage",
-      "priority": 0.7,
-      "changefreq": "monthly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "ogImage": "https://sajavat.shop/uploads/products/kamal-ceramic-lotus-tealight-lifestyle.jpg",
+      "priority": 0.85,
+      "changefreq": "monthly"
     },
     "journal": {
-      "pageId": "journal",
-      "pageLabel": "The Sajavat Journal",
-      "title": "Home Décor & Festive Styling Guides – The Sajavat Journal",
-      "description": "Practical guides on festive home decoration, living room styling on a budget, choosing decorative candles, brass care, and celebration gifting ideas.",
-      "focusKeyword": "festive home decoration ideas",
-      "secondaryKeywords": [
-        "home decor ideas",
-        "diwali decoration ideas",
-        "how to decorate a living room on a budget"
-      ],
+      "pageKey": "journal",
+      "pageLabel": "Sajavat Journal",
       "slug": "journal",
+      "title": "Home Styling & Décor Guides — The Sajavat Journal",
+      "description": "Explore practical Indian home décor ideas, coffee table styling tips, candle care, festive lighting and housewarming gift inspiration on the Sajavat Journal.",
+      "focusKeyword": "home decor blog India",
+      "secondaryKeywords": [
+        "home styling tips",
+        "candle decoration ideas",
+        "festive home decor guide",
+        "living room styling India",
+        "diwali decor ideas"
+      ],
       "canonicalUrl": "https://sajavat.shop/journal",
-      "ogTitle": "The Sajavat Journal – Home Décor & Festive Styling Guides",
-      "ogDescription": "Inspiration, buying guides, and step-by-step styling ideas for Indian homes.",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "Blog",
+      "ogImage": "https://sajavat.shop/uploads/products/morpankh-botanical-candle-teal-lifestyle.jpg",
       "priority": 0.8,
-      "changefreq": "weekly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "changefreq": "weekly"
     },
     "contact": {
-      "pageId": "contact",
+      "pageKey": "contact",
       "pageLabel": "Contact & Concierge",
-      "title": "Contact Sajavat – Order Support & Corporate Gifting | India",
-      "description": "Reach Sajavat concierge for order assistance, custom festive gifting, or home décor guidance. Available Mon–Sat, 10:00 AM–7:00 PM IST.",
-      "focusKeyword": "contact sajavat india",
-      "secondaryKeywords": [
-        "sajavat customer care",
-        "corporate festive gifting india",
-        "home decor support"
-      ],
       "slug": "contact",
+      "title": "Contact Sajavat Concierge — Orders & Gifting Support",
+      "description": "Reach Sajavat Concierge via WhatsApp, email or phone for styling guidance, order assistance, custom gifting enquiries and store directions.",
+      "focusKeyword": "contact Sajavat",
+      "secondaryKeywords": [
+        "Sajavat customer support",
+        "Sajavat WhatsApp concierge",
+        "home decor gifting enquiry",
+        "Sajavat store location",
+        "Sajavat help"
+      ],
       "canonicalUrl": "https://sajavat.shop/contact",
-      "ogTitle": "Contact Sajavat Concierge",
-      "ogDescription": "Order assistance, bulk festive gifting inquiries, and décor support across India.",
-      "ogImage": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "ContactPage",
-      "priority": 0.6,
-      "changefreq": "monthly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
+      "priority": 0.7,
+      "changefreq": "monthly"
     },
     "care-guide": {
-      "pageId": "care-guide",
+      "pageKey": "care-guide",
       "pageLabel": "Brass & Candle Care Guide",
-      "title": "How to Clean Brass Diyas & Care for Soy Candles | Sajavat",
-      "description": "Step-by-step guide to cleaning handcrafted brass diyas, censers, and marble platters at home, plus soy and beeswax candle burning tips.",
-      "focusKeyword": "how to clean brass diyas at home",
-      "secondaryKeywords": [
-        "brass care guide",
-        "soy candle care tips",
-        "pitambari brass cleaning"
-      ],
       "slug": "care-guide",
+      "title": "Brass, Crystal & Soy Candle Care Guide | Sajavat",
+      "description": "Learn simple, safe ways to clean brass urlis, preserve crystal tealight holders and trim soy candle wicks for clean indoor burning.",
+      "focusKeyword": "brass and candle care guide",
+      "secondaryKeywords": [
+        "how to clean brass urli",
+        "soy candle care tips",
+        "crystal holder cleaning",
+        "prevent candle tunnelling",
+        "home decor maintenance"
+      ],
       "canonicalUrl": "https://sajavat.shop/care-guide",
-      "ogTitle": "Brass & Candle Care Guide | Sajavat",
-      "ogDescription": "Keep your brass diyas, marble trays, and botanical candles looking luminous.",
-      "ogImage": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "FAQPage",
-      "priority": 0.7,
-      "changefreq": "monthly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "ogImage": "https://sajavat.shop/uploads/products/hammered-brass-urli-main.jpg",
+      "priority": 0.65,
+      "changefreq": "monthly"
     },
     "shipping-policy": {
-      "pageId": "shipping-policy",
+      "pageKey": "shipping-policy",
       "pageLabel": "Shipping & Delivery Policy",
-      "title": "Shipping & Delivery Policy – Pan-India Delivery | Sajavat",
-      "description": "Free shipping across India on orders above ₹2,999. Standard delivery in 2–6 business days with protective multi-layer packaging.",
-      "focusKeyword": "sajavat shipping policy india",
-      "secondaryKeywords": [
-        "home decor delivery india",
-        "free shipping threshold"
-      ],
       "slug": "shipping-policy",
+      "title": "Pan-India Shipping & Delivery Policy | Sajavat",
+      "description": "Read Sajavat shipping timelines, ₹2,999 free-shipping threshold, multi-layer protective packing and tracked courier delivery details across India.",
+      "focusKeyword": "Sajavat shipping policy",
+      "secondaryKeywords": [
+        "pan India home decor shipping",
+        "free shipping above 2999",
+        "prepaid order dispatch",
+        "Sajavat delivery time",
+        "courier tracking"
+      ],
       "canonicalUrl": "https://sajavat.shop/shipping-policy",
-      "ogTitle": "Shipping & Delivery Policy | Sajavat",
-      "ogDescription": "Pan-India delivery timelines, protective packaging, and shipping charges.",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "WebPage",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
       "priority": 0.5,
-      "changefreq": "monthly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "changefreq": "monthly"
     },
     "return-policy": {
-      "pageId": "return-policy",
-      "pageLabel": "Return & Refund Policy",
-      "title": "Return, Exchange & Transit Damage Policy | Sajavat",
-      "description": "Read Sajavat’s return, exchange, and transit damage replacement policy for handcrafted home décor, brassware, and candles.",
-      "focusKeyword": "sajavat return refund policy",
+      "pageKey": "return-policy",
+      "pageLabel": "Return & Replacement Policy",
+      "slug": "return-policy",
+      "title": "Returns, Refunds & Transit Replacement Policy | Sajavat",
+      "description": "Review Sajavat return guidelines, transit damage replacement steps and refund process for online prepaid home décor orders across India.",
+      "focusKeyword": "Sajavat return policy",
       "secondaryKeywords": [
         "transit damage replacement",
-        "home decor exchange policy"
+        "home decor refund policy",
+        "Sajavat order replacement",
+        "broken item support",
+        "prepaid order refund"
       ],
-      "slug": "return-policy",
       "canonicalUrl": "https://sajavat.shop/return-policy",
-      "ogTitle": "Return & Refund Policy | Sajavat",
-      "ogDescription": "Transparent return, exchange, and transit damage support.",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "WebPage",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
       "priority": 0.5,
-      "changefreq": "monthly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "changefreq": "monthly"
     },
     "privacy-policy": {
-      "pageId": "privacy-policy",
+      "pageKey": "privacy-policy",
       "pageLabel": "Privacy Policy",
-      "title": "Privacy Policy – Data Protection & Cookies | Sajavat",
-      "description": "Learn how Sajavat collects, uses, and protects your personal information, order details, and payment privacy.",
-      "focusKeyword": "sajavat privacy policy",
-      "secondaryKeywords": [
-        "data privacy india ecommerce",
-        "cookie policy"
-      ],
       "slug": "privacy-policy",
+      "title": "Privacy Policy & Data Protection | Sajavat",
+      "description": "Understand how Sajavat Decor LLP collects, protects and uses customer order, contact and account information responsibly.",
+      "focusKeyword": "Sajavat privacy policy",
+      "secondaryKeywords": [
+        "Sajavat data privacy",
+        "customer data protection",
+        "ecommerce privacy India",
+        "Sajavat Decor LLP",
+        "account security"
+      ],
       "canonicalUrl": "https://sajavat.shop/privacy-policy",
-      "ogTitle": "Privacy Policy | Sajavat",
-      "ogDescription": "How Sajavat protects your personal information and privacy.",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "WebPage",
-      "priority": 0.4,
-      "changefreq": "yearly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
+      "priority": 0.3,
+      "changefreq": "yearly"
     },
     "terms-and-conditions": {
-      "pageId": "terms-and-conditions",
+      "pageKey": "terms-and-conditions",
       "pageLabel": "Terms & Conditions",
-      "title": "Terms & Conditions of Use | Sajavat",
-      "description": "Terms and conditions governing purchases, pricing, handcrafted product variations, and website usage on sajavat.shop.",
-      "focusKeyword": "sajavat terms and conditions",
-      "secondaryKeywords": [
-        "ecommerce terms of service india"
-      ],
       "slug": "terms-and-conditions",
+      "title": "Terms & Conditions of Sale | Sajavat",
+      "description": "Read the official terms and conditions governing website use, prepaid orders, pricing and intellectual property for Sajavat Decor LLP.",
+      "focusKeyword": "Sajavat terms and conditions",
+      "secondaryKeywords": [
+        "Sajavat Decor LLP terms",
+        "online order terms India",
+        "prepaid store terms",
+        "website terms of use",
+        "Sajavat legal"
+      ],
       "canonicalUrl": "https://sajavat.shop/terms-and-conditions",
-      "ogTitle": "Terms & Conditions | Sajavat",
-      "ogDescription": "Terms of sale and website usage for Sajavat.",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "WebPage",
-      "priority": 0.4,
-      "changefreq": "yearly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
+      "priority": 0.3,
+      "changefreq": "yearly"
     },
     "faqs": {
-      "pageId": "faqs",
+      "pageKey": "faqs",
       "pageLabel": "Frequently Asked Questions",
-      "title": "FAQs – Home Décor, Brass Care, Shipping & Gifting | Sajavat",
-      "description": "Answers to common questions about Sajavat home décor, brass diyas, soy candles, India shipping, returns, and festive gifting.",
-      "focusKeyword": "sajavat faqs home decor",
-      "secondaryKeywords": [
-        "brass diya care faq",
-        "festive decor questions"
-      ],
       "slug": "faqs",
+      "title": "Frequently Asked Questions — Orders & Care | Sajavat",
+      "description": "Find quick answers on prepaid online payments, shipping charges, delivery timelines, soy candle care and gifting orders at Sajavat.",
+      "focusKeyword": "Sajavat FAQs",
+      "secondaryKeywords": [
+        "prepaid order FAQ",
+        "Sajavat shipping FAQ",
+        "brass and candle FAQ",
+        "corporate gifting FAQ",
+        "order tracking help"
+      ],
       "canonicalUrl": "https://sajavat.shop/faqs",
-      "ogTitle": "Frequently Asked Questions | Sajavat",
-      "ogDescription": "Quick answers on products, brass care, shipping, and gifting.",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
-      "ogType": "website",
-      "twitterCard": "summary_large_image",
       "metaRobots": "index, follow",
-      "schemaType": "FAQPage",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
       "priority": 0.6,
-      "changefreq": "monthly",
-      "lastModified": "2026-11-30T12:55:14.322Z"
+      "changefreq": "monthly"
+    },
+    "our-story": {
+      "pageKey": "our-story",
+      "pageLabel": "Our Story",
+      "slug": "our-story",
+      "title": "Our Story — Thoughtful Home Décor Brand in India | Sajavat",
+      "description": "A little more about Sajavat: discover how we curate warm candles, decorative lights, tableware and home accents to make every corner feel like yours.",
+      "focusKeyword": "about Sajavat",
+      "secondaryKeywords": [
+        "Sajavat home decor",
+        "home decor brand India",
+        "Sajavat story",
+        "affordable home decor brand",
+        "Indian lifestyle decor"
+      ],
+      "canonicalUrl": "https://sajavat.shop/our-story",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/kamal-ceramic-lotus-tealight-lifestyle.jpg",
+      "priority": 0.85,
+      "changefreq": "monthly"
     }
   },
   "categories": {
     "diyas-candle-holders": {
-      "categoryId": "diyas-candle-holders",
+      "categoryKey": "diyas-candle-holders",
       "categoryLabel": "Diyas & Candle Holders",
-      "title": "Artisanal Brass Diyas & Luxury Candle Holders | Sajavat",
-      "description": "Shop handcrafted brass diyas, akhand jyotis, and contemporary candle holders forged in Moradabad for radiant festive celebrations.",
-      "focusKeyword": "brass diyas candle holders",
-      "h1Override": "Handcrafted Brass Diyas & Temple Candle Holders",
-      "seoContentIntro": "Bring divine illumination into your sacred living spaces with our Moradabad sand-cast brass lamps and akhand jyoti vessels.",
       "slug": "diyas-candle-holders",
+      "title": "Decorative Diyas, Brass Urlis & Candle Holders | Sajavat",
+      "description": "Shop decorative diyas online, brass urlis, crystal tealight holders and hurricane lanterns at Sajavat. Warm lighting accents delivered across India.",
+      "focusKeyword": "decorative diyas online",
+      "secondaryKeywords": [
+        "brass diyas for home",
+        "decorative candle holders",
+        "brass urli bowl",
+        "tealight candle holders",
+        "festive diyas India"
+      ],
       "canonicalUrl": "https://sajavat.shop/shop?category=diyas-candle-holders",
-      "ogImage": "https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?auto=format&fit=crop&w=1200&q=80",
       "metaRobots": "index, follow",
-      "priority": 0.85,
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
+      "h1Override": "Diyas, Urlis & Decorative Candle Holders",
+      "seoContentIntro": "Explore brass urlis, ceramic lotus tealight holders, filigree hurricane lanterns and crystal candle stands designed to cast a warm glow across living rooms and pooja corners.",
+      "priority": 0.9,
       "changefreq": "weekly"
     },
     "candles-fragrance": {
-      "categoryId": "candles-fragrance",
+      "categoryKey": "candles-fragrance",
       "categoryLabel": "Candles & Fragrance",
-      "title": "Kashmiri Botanical Soy Candles & Mysore Sandalwood Aromas | Sajavat",
-      "description": "Discover clean-burning botanical soy candles infused with pure Mysore sandalwood, saffron stigmas, and cold-pressed botanical oils.",
-      "focusKeyword": "botanical soy candles sandalwood",
-      "h1Override": "Botanical Soy Candles & Scented Aromatics",
-      "seoContentIntro": "Transform your home into a sanctuary of peace with non-toxic, soot-free soy wax candles scented with natural Indian botanicals.",
       "slug": "candles-fragrance",
+      "title": "Decorative & Scented Candles for Home Décor | Sajavat",
+      "description": "Explore decorative candles for home: hand-painted botanical soy tin candles, gold-dipped pillar candles and flameless LED wax sets at Sajavat.",
+      "focusKeyword": "decorative candles for home",
+      "secondaryKeywords": [
+        "scented candles online India",
+        "botanical tin candles",
+        "pillar candles for living room",
+        "flameless LED candles",
+        "festive shaped candles"
+      ],
       "canonicalUrl": "https://sajavat.shop/shop?category=candles-fragrance",
-      "ogImage": "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1200&q=80",
       "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/morpankh-botanical-candle-teal-main.jpg",
+      "h1Override": "Candles & Home Fragrance",
+      "seoContentIntro": "Discover hand-painted botanical soy tin candles, unscented dining pillars, glass hurricane sets and flameless real-wax LED candles crafted for calm everyday ambience.",
+      "priority": 0.9,
+      "changefreq": "weekly"
+    },
+    "home-accents": {
+      "categoryKey": "home-accents",
+      "categoryLabel": "Home Accents",
+      "slug": "home-accents",
+      "title": "Home Accents, Showpieces & Accent Lamps Online | Sajavat",
+      "description": "Shop distinctive home accents online in India: pedestal urlis, crystal globe night lamps, brass showpieces and sculptural tabletop decor at Sajavat.",
+      "focusKeyword": "home accents online India",
+      "secondaryKeywords": [
+        "table showpiece items",
+        "decorative accents for living room",
+        "pedestal urli",
+        "crystal night lamp",
+        "centerpiece bowl India"
+      ],
+      "canonicalUrl": "https://sajavat.shop/shop?category=home-accents",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/neelkanth-peacock-teal-urli-main.jpg",
+      "h1Override": "Home Accents & Statement Pieces",
+      "seoContentIntro": "Curated statement pieces including pedestal urlis, warm LED accent lamps, tribal-inspired brass showpieces and sculptural tabletop accents for shelves and consoles.",
       "priority": 0.85,
       "changefreq": "weekly"
     },
     "festive-decorations": {
-      "categoryId": "festive-decorations",
+      "categoryKey": "festive-decorations",
       "categoryLabel": "Festive Decorations",
-      "title": "Festive Door Torans, Brass Bells & Temple Garland Décor | Sajavat",
-      "description": "Elevate festive foyers and mandirs with everlasting Chanderi organza garlands, cast temple bells, and auspicious doorway torans.",
-      "focusKeyword": "festive decorations door torans brass bells",
-      "h1Override": "Artisanal Festive Garlands & Doorway Décor",
-      "seoContentIntro": "Welcome Lakshmi and auspicious beginnings with melodious brass bell drapes and artisan-strung festive garlands.",
       "slug": "festive-decorations",
+      "title": "Festive Decorations & Hanging Lotus Diyas Online | Sajavat",
+      "description": "Brighten doorways, balconies and pooja rooms with Sajavat festive decorations—woven gold wire lanterns, beaded kalash diyas and hanging lotus lamps.",
+      "focusKeyword": "festive home decorations online",
+      "secondaryKeywords": [
+        "hanging lotus diya",
+        "Diwali hanging lanterns",
+        "puja room hanging decor",
+        "gold wire kalash lantern",
+        "balcony festive lights"
+      ],
       "canonicalUrl": "https://sajavat.shop/shop?category=festive-decorations",
-      "ogImage": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80",
       "metaRobots": "index, follow",
-      "priority": 0.85,
-      "changefreq": "weekly"
-    },
-    "home-accents": {
-      "categoryId": "home-accents",
-      "categoryLabel": "Home Accents",
-      "title": "Moradabad Hand-Chiseled Brass Urlis & Royal Centerpieces | Sajavat",
-      "description": "Shop heavyweight virgin brass urlis sculpted for floating marigolds and scented candles. Heritage craftsmanship for luxury Indian living.",
-      "focusKeyword": "brass urlis home accents centerpiece",
-      "h1Override": "Handcrafted Brass Urlis & Sculptural Centerpieces",
-      "seoContentIntro": "Command visual reverence in your foyer or coffee table with our signature hand-hammered and peacock-chiseled brass urlis.",
-      "slug": "home-accents",
-      "canonicalUrl": "https://sajavat.shop/shop?category=home-accents",
-      "ogImage": "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=80",
-      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/zari-golden-mesh-lotus-lamp-main.jpg",
+      "h1Override": "Festive Decorations & Hanging Lamps",
+      "seoContentIntro": "Lightweight hanging lotus diyas, woven gold wire kalash lanterns and tassel accents crafted for Indian entryways, balconies and festive corners.",
       "priority": 0.85,
       "changefreq": "weekly"
     },
     "table-decor": {
-      "categoryId": "table-decor",
+      "categoryKey": "table-decor",
       "categoryLabel": "Table Décor",
-      "title": "Artisan Brass Coasters, Festive Runners & Table Accents | Sajavat",
-      "description": "Curate memorable festive dinner tables with Ayurvedic kansa tableware, hand-etched brass coasters, and gold-embroidered table linens.",
-      "focusKeyword": "festive table decor brass tableware",
-      "h1Override": "Festive Tableware & Artisanal Dining Accents",
-      "seoContentIntro": "Impart imperial grace to Diwali feasts and festive gatherings with hand-beaten bronze and brass tableware.",
       "slug": "table-decor",
+      "title": "Table Décor, Ceramic Bowls & Candle Stands | Sajavat",
+      "description": "Style coffee and dining tables with Sajavat table décor: hand-painted ceramic serving bowls, gold taper candle holders and brass pedestal stands.",
+      "focusKeyword": "table decor items online",
+      "secondaryKeywords": [
+        "dining table decor India",
+        "ceramic serving bowls",
+        "gold taper candle holders",
+        "brass candle pedestal stands",
+        "centre table styling"
+      ],
       "canonicalUrl": "https://sajavat.shop/shop?category=table-decor",
-      "ogImage": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80",
       "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/indigo-ceramic-serving-bowls-main.jpg",
+      "h1Override": "Table Décor & Centerpiece Accents",
+      "seoContentIntro": "Thoughtfully proportioned pieces for coffee tables, consoles and dining settings—from hand-painted stoneware serving bowls to brushed gold taper and pedestal stands.",
       "priority": 0.85,
       "changefreq": "weekly"
     },
     "gifts-hampers": {
-      "categoryId": "gifts-hampers",
+      "categoryKey": "gifts-hampers",
       "categoryLabel": "Gifts & Hampers",
-      "title": "Curated Royal Festive Hampers & Velvet Gift Trunks | Sajavat",
-      "description": "Luxurious gift boxes featuring handcrafted brassware, wild raw honey, Kashmiri saffron, and soy candles in imperial velvet trunks.",
-      "focusKeyword": "luxury diwali gift hamper corporate gifting",
-      "h1Override": "Royal Festive Hampers & Curated Gift Trunks",
-      "seoContentIntro": "Presented in keepsake wine-burgundy velvet trunks with brass hardware and personalized wax seals for royal gifting.",
       "slug": "gifts-hampers",
+      "title": "Festive Gift Hampers & Home Décor Gifts | Sajavat",
+      "description": "Explore thoughtful home décor gifts and hampers at Sajavat—mirror-base zari serving baskets and stained-glass lantern sets for housewarmings & weddings.",
+      "focusKeyword": "home decor gift hampers India",
+      "secondaryKeywords": [
+        "housewarming gift ideas",
+        "Diwali gift hampers online",
+        "wedding return gifts decor",
+        "mirror serving basket gift",
+        "lantern gift set"
+      ],
       "canonicalUrl": "https://sajavat.shop/shop?category=gifts-hampers",
-      "ogImage": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1200&q=80",
       "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/zari-filigree-mirror-tray-main.jpg",
+      "h1Override": "Thoughtful Gifts & Celebration Hampers",
+      "seoContentIntro": "Ready-to-gift home décor sets including mirror-base filigree serving baskets and multi-piece lantern trios for housewarmings, weddings and festive hosting.",
       "priority": 0.85,
       "changefreq": "weekly"
     }
   },
   "products": {
-    "kashi-temple-diya": {
-      "productId": "kashi-temple-diya",
-      "title": "Kashi Temple Brass Handcrafted Diya (Pair) | Sajavat",
-      "description": "Handcrafted solid brass Kashi temple diya pair with traditional engravings for puja rooms, Diwali decoration, and festive lighting. Ships across India.",
-      "focusKeyword": "brass temple diya pair",
-      "slug": "kashi-temple-diya",
-      "imageAlt": "Kashi Temple Brass Handcrafted Diya pair by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/kashi-temple-diya",
-      "metaRobots": "index, follow"
+    "mayura-peacock-brass-urli": {
+      "productId": "mayura-peacock-brass-urli",
+      "slug": "mayura-peacock-brass-urli",
+      "title": "Mayura Peacock Brass Urli with 9 Tealight Holders | Sajavat",
+      "description": "Shop Mayura Peacock Brass Urli with 9 Tealight Holders (₹2,499) crafted in Hand-Hammered Brass (14 in Diameter × 3.5 in Height). A statement festive.",
+      "focusKeyword": "mayura peacock brass urli with 9 tealight holders online",
+      "secondaryKeywords": [
+        "mayura peacock brass urli with 9 tealight holders",
+        "hand-hammered brass diyas & candle holders",
+        "buy mayura peacock brass urli with 9 tealight holders India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/mayura-peacock-brass-urli",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/mayura-brass-urli-main.jpg",
+      "altText": "Mayura Peacock Brass Urli with 9 Tealight Holders in Hand-Hammered Brass — Diyas & Candle Holders by Sajavat"
     },
-    "gulab-chandan-candle": {
-      "productId": "gulab-chandan-candle",
-      "title": "Gulab & Chandan Artisanal Ceramic Candle | Sajavat",
-      "description": "Hand-poured botanical soy candle scented with rose and sandalwood in a reusable ceramic vessel for calm living rooms and gifting.",
-      "focusKeyword": "gulab chandan ceramic candle",
-      "slug": "gulab-chandan-candle",
-      "imageAlt": "Gulab and Chandan artisanal ceramic scented candle by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/gulab-chandan-candle",
-      "metaRobots": "index, follow"
+    "morpankh-tin-soy-candle": {
+      "productId": "morpankh-tin-soy-candle",
+      "slug": "morpankh-tin-soy-candle",
+      "title": "Morpankh Hand-Painted Botanical Soy Candle — | Sajavat",
+      "description": "Shop Morpankh Hand-Painted Botanical Soy Candle — Peacock Teal (₹899) crafted in Soy Wax & Painted Tin (4 in Diameter × 2.8 in Height). Hand-poured natural.",
+      "focusKeyword": "morpankh hand-painted botanical soy candle — peacock teal online",
+      "secondaryKeywords": [
+        "morpankh hand-painted botanical soy candle — peacock teal",
+        "soy wax candles & fragrance",
+        "buy morpankh hand-painted botanical soy candle — peacock teal India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/morpankh-tin-soy-candle",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/morpankh-botanical-candle-teal-main.jpg",
+      "altText": "Morpankh Hand-Painted Botanical Soy Candle — Peacock Teal in Soy Wax & Painted Tin — Candles & Fragrance by Sajavat"
     },
-    "padma-marble-platter": {
-      "productId": "padma-marble-platter",
-      "title": "Padma Marble & Brass Inlay Serving Platter | Sajavat",
-      "description": "Hand-crafted white marble serving platter with brass inlay for coffee tables, festive entertaining, and modern home décor.",
-      "focusKeyword": "marble brass inlay serving platter",
-      "slug": "padma-marble-platter",
-      "imageAlt": "Padma marble and brass inlay serving platter by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/padma-marble-platter",
-      "metaRobots": "index, follow"
+    "surya-mandala-tin-candle": {
+      "productId": "surya-mandala-tin-candle",
+      "slug": "surya-mandala-tin-candle",
+      "title": "Surya Mandala Hand-Painted Botanical Soy Candle — | Sajavat",
+      "description": "Shop Surya Mandala Hand-Painted Botanical Soy Candle — Mustard Gold (₹899) crafted in Soy Wax & Painted Tin (4 in Diameter × 2.8 in Height). A warm.",
+      "focusKeyword": "surya mandala hand-painted botanical soy candle — mustard gold on",
+      "secondaryKeywords": [
+        "surya mandala hand-painted botanical soy candle — mustard gold",
+        "soy wax candles & fragrance",
+        "buy surya mandala hand-painted botanical soy candle — mustard gold India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/surya-mandala-tin-candle",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/surya-mandala-candle-mustard-main.jpg",
+      "altText": "Surya Mandala Hand-Painted Botanical Soy Candle — Mustard Gold in Soy Wax & Painted Tin — Candles & Fragrance by Sajavat"
     },
-    "hastakala-brass-coasters": {
-      "productId": "hastakala-brass-coasters",
-      "title": "Hastakala Hand-Beaten Brass Coasters (Set of 4) | Sajavat",
-      "description": "Set of 4 hand-hammered solid brass coasters to elevate dining tables, festive hosting, and housewarming gift hampers.",
-      "focusKeyword": "hand beaten brass coasters set",
-      "slug": "hastakala-brass-coasters",
-      "imageAlt": "Hastakala hand-beaten brass coasters set of 4 by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/hastakala-brass-coasters",
-      "metaRobots": "index, follow"
+    "padma-mandala-tin-candle": {
+      "productId": "padma-mandala-tin-candle",
+      "slug": "padma-mandala-tin-candle",
+      "title": "Padma Mandala Hand-Painted Tin Candle — Ivory | Sajavat",
+      "description": "Shop Padma Mandala Hand-Painted Tin Candle — Ivory & Rose (₹899) crafted in Soy Wax & Painted Tin (4 in Diameter × 2.8 in Height). Delicate lotus-petal.",
+      "focusKeyword": "padma mandala hand-painted tin candle — ivory & rose online",
+      "secondaryKeywords": [
+        "padma mandala hand-painted tin candle — ivory & rose",
+        "soy wax candles & fragrance",
+        "buy padma mandala hand-painted tin candle — ivory & rose India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/padma-mandala-tin-candle",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/padma-mandala-candle-ivory-main.jpg",
+      "altText": "Padma Mandala Hand-Painted Tin Candle — Ivory & Rose in Soy Wax & Painted Tin — Candles & Fragrance by Sajavat"
     },
-    "ananda-gift-box": {
-      "productId": "ananda-gift-box",
-      "title": "The Ananda Celebration Gift Box – Festive Décor Hamper | Sajavat",
-      "description": "Curated celebration gift box with handcrafted brassware and artisanal festive accents for Diwali, weddings, and corporate gifting.",
-      "focusKeyword": "festive celebration gift box india",
-      "slug": "ananda-gift-box",
-      "imageAlt": "The Ananda Celebration Gift Box with brass decor by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/ananda-gift-box",
-      "metaRobots": "index, follow"
+    "zari-filigree-mirror-hamper": {
+      "productId": "zari-filigree-mirror-hamper",
+      "slug": "zari-filigree-mirror-hamper",
+      "title": "Zari Filigree Gold Mirror-Base Hamper & Serving | Sajavat",
+      "description": "Shop Zari Filigree Gold Mirror-Base Hamper & Serving Basket (₹1,799) crafted in Gold-Finish Iron & Mirror Glass (12 in Diameter × 11 in Handle Height). An.",
+      "focusKeyword": "zari filigree gold mirror-base hamper & serving basket online",
+      "secondaryKeywords": [
+        "zari filigree gold mirror-base hamper & serving basket",
+        "gold-finish iron gifts & hampers",
+        "buy zari filigree gold mirror-base hamper & serving basket India",
+        "gifts & hampers online",
+        "Sajavat gifts & hampers"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/zari-filigree-mirror-hamper",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/zari-filigree-mirror-hamper-main.jpg",
+      "altText": "Zari Filigree Gold Mirror-Base Hamper & Serving Basket in Gold-Finish Iron & Mirror Glass — Gifts & Hampers by Sajavat"
     },
-    "mitti-tamra-diya-set": {
-      "productId": "mitti-tamra-diya-set",
-      "title": "Mitti & Tamra Diya Set of 4 – Terracotta & Copper Diyas | Sajavat",
-      "description": "Set of 4 handcrafted terracotta and copper-lined diyas for Diwali doorway lighting, balcony décor, and eco-friendly celebrations.",
-      "focusKeyword": "terracotta copper diya set diwali",
-      "slug": "mitti-tamra-diya-set",
-      "imageAlt": "Mitti and Tamra terracotta and copper diya set of 4 by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/mitti-tamra-diya-set",
-      "metaRobots": "index, follow"
+    "kamal-ceramic-lotus-tealights": {
+      "productId": "kamal-ceramic-lotus-tealights",
+      "slug": "kamal-ceramic-lotus-tealights",
+      "title": "Kamal Ceramic Lotus Tealight Holders (Set of 5) | Sajavat",
+      "description": "Shop Kamal Ceramic Lotus Tealight Holders (Set of 5) (₹1,199) crafted in Glazed Ivory Ceramic (4 in Diameter × 2 in Height each). A serene set of five.",
+      "focusKeyword": "kamal ceramic lotus tealight holders online",
+      "secondaryKeywords": [
+        "kamal ceramic lotus tealight holders (set of 5)",
+        "glazed ivory ceramic diyas & candle holders",
+        "buy kamal ceramic lotus tealight holders India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/kamal-ceramic-lotus-tealights",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/kamal-ceramic-lotus-tealight-set.jpg",
+      "altText": "Kamal Ceramic Lotus Tealight Holders (Set of 5) in Glazed Ivory Ceramic — Diyas & Candle Holders by Sajavat"
     },
-    "madhu-beeswax-votive": {
-      "productId": "madhu-beeswax-votive",
-      "title": "Madhu Beeswax Votive Triad – Natural Decorative Candles | Sajavat",
-      "description": "Trio of clean-burning pure beeswax votive candles with warm honey aroma for dining tables, festive corners, and mindful gifting.",
-      "focusKeyword": "pure beeswax votive candles india",
-      "slug": "madhu-beeswax-votive",
-      "imageAlt": "Madhu pure beeswax votive candle triad by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/madhu-beeswax-votive",
-      "metaRobots": "index, follow"
+    "neelkanth-teal-pedestal-urli": {
+      "productId": "neelkanth-teal-pedestal-urli",
+      "slug": "neelkanth-teal-pedestal-urli",
+      "title": "Neelkanth Peacock Teal & Gold Cutout Pedestal Urli | Sajavat",
+      "description": "Shop Neelkanth Peacock Teal & Gold Cutout Pedestal Urli (₹1,999) crafted in Powder-Coated Iron & Gold Leaf Finish (11 in Diameter × 9 in Total Height). An.",
+      "focusKeyword": "neelkanth peacock teal & gold cutout pedestal urli online",
+      "secondaryKeywords": [
+        "neelkanth peacock teal & gold cutout pedestal urli",
+        "powder-coated iron home accents",
+        "buy neelkanth peacock teal & gold cutout pedestal urli India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/neelkanth-teal-pedestal-urli",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/neelkanth-teal-gold-pedestal-urli.jpg",
+      "altText": "Neelkanth Peacock Teal & Gold Cutout Pedestal Urli in Powder-Coated Iron & Gold Leaf Finish — Home Accents by Sajavat"
     },
-    "nazakat-brass-napkin-rings": {
-      "productId": "nazakat-brass-napkin-rings",
-      "title": "Nazakat Brass Napkin Rings (Set of 6) – Table Décor | Sajavat",
-      "description": "Set of 6 handcrafted solid brass napkin rings designed for festive dinner tables, celebratory hosting, and dining décor.",
-      "focusKeyword": "brass napkin rings set india",
-      "slug": "nazakat-brass-napkin-rings",
-      "imageAlt": "Nazakat handcrafted brass napkin rings set of 6 by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/nazakat-brass-napkin-rings",
-      "metaRobots": "index, follow"
+    "deer-crystal-globe-lamp": {
+      "productId": "deer-crystal-globe-lamp",
+      "slug": "deer-crystal-globe-lamp",
+      "title": "3D Laser-Engraved Deer Crystal Globe Night Lamp | Sajavat",
+      "description": "Shop 3D Laser-Engraved Deer Crystal Globe Night Lamp (₹799) crafted in K9 Optical Crystal & Beechwood (3.15 in Sphere on 2.75 in Wood Base). A luminous 3D.",
+      "focusKeyword": "3d laser-engraved deer crystal globe night lamp online",
+      "secondaryKeywords": [
+        "3d laser-engraved deer crystal globe night lamp",
+        "k9 optical crystal home accents",
+        "buy 3d laser-engraved deer crystal globe night lamp India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/deer-crystal-globe-lamp",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/engraved-deer-crystal-globe-lamp.jpg",
+      "altText": "3D Laser-Engraved Deer Crystal Globe Night Lamp in K9 Optical Crystal & Beechwood — Home Accents by Sajavat"
     },
-    "surya-brass-bell": {
-      "productId": "surya-brass-bell",
-      "title": "Surya Carved Brass Hanging Bell & Diya | Sajavat",
-      "description": "Traditional carved brass hanging bell with integrated diya for mandirs, foyers, and auspicious festive entrance decoration.",
-      "focusKeyword": "brass hanging bell diya",
-      "slug": "surya-brass-bell",
-      "imageAlt": "Surya carved brass hanging bell and diya by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/surya-brass-bell",
-      "metaRobots": "index, follow"
+    "jharokha-brass-amber-lantern": {
+      "productId": "jharokha-brass-amber-lantern",
+      "slug": "jharokha-brass-amber-lantern",
+      "title": "Jharokha Filigree Brass & Amber Glass Hurricane | Sajavat",
+      "description": "Shop Jharokha Filigree Brass & Amber Glass Hurricane Lantern (₹1,699) crafted in Pierced Brass-Finish Iron & Amber Glass (5.5 in Base × 12 in Height).",
+      "focusKeyword": "jharokha filigree brass & amber glass hurricane lantern online",
+      "secondaryKeywords": [
+        "jharokha filigree brass & amber glass hurricane lantern",
+        "pierced brass-finish iron diyas & candle holders",
+        "buy jharokha filigree brass & amber glass hurricane lantern India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/jharokha-brass-amber-lantern",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/jharokha-brass-amber-lantern-main.jpg",
+      "altText": "Jharokha Filigree Brass & Amber Glass Hurricane Lantern in Pierced Brass-Finish Iron & Amber Glass — Diyas & Candle Holders by Sajavat"
     },
-    "mogra-midnight-candle": {
-      "productId": "mogra-midnight-candle",
-      "title": "Mogra Midnight Soy Candle in Fluted Amber Glass | Sajavat",
-      "description": "Hand-poured soy wax candle infused with night-blooming mogra jasmine in a fluted amber glass jar for serene home ambience.",
-      "focusKeyword": "mogra soy candle amber glass",
-      "slug": "mogra-midnight-candle",
-      "imageAlt": "Mogra Midnight soy candle in fluted amber glass by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/mogra-midnight-candle",
-      "metaRobots": "index, follow"
+    "noor-crystal-stemmed-holder": {
+      "productId": "noor-crystal-stemmed-holder",
+      "slug": "noor-crystal-stemmed-holder",
+      "title": "Noor Crystal Sphere Stemmed Candle Holder with | Sajavat",
+      "description": "Shop Noor Crystal Sphere Stemmed Candle Holder with Gold Leaves (₹1,499) crafted in Faceted K9 Crystal & Gold-Plated Iron (5 in Globe × 11.5 in Height). An.",
+      "focusKeyword": "noor crystal sphere stemmed candle holder with gold leaves online",
+      "secondaryKeywords": [
+        "noor crystal sphere stemmed candle holder with gold leaves",
+        "faceted k9 crystal diyas & candle holders",
+        "buy noor crystal sphere stemmed candle holder with gold leaves India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/noor-crystal-stemmed-holder",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/noor-crystal-stemmed-holder-main.jpg",
+      "altText": "Noor Crystal Sphere Stemmed Candle Holder with Gold Leaves in Faceted K9 Crystal & Gold-Plated Iron — Diyas & Candle Holders by Sajavat"
     },
-    "royal-marigold-toran": {
-      "productId": "royal-marigold-toran",
-      "title": "Royal Marigold & Brass Festive Door Toran | Sajavat",
-      "description": "Reusable handcrafted marigold and brass bell doorway toran for Diwali entrance decoration, housewarmings, and weddings.",
-      "focusKeyword": "marigold brass festive door toran",
-      "slug": "royal-marigold-toran",
-      "imageAlt": "Royal Marigold and brass festive doorway toran by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/royal-marigold-toran",
-      "metaRobots": "index, follow"
+    "hammered-brass-floating-urli": {
+      "productId": "hammered-brass-floating-urli",
+      "slug": "hammered-brass-floating-urli",
+      "title": "Moradabad Hand-Hammered Pure Brass Floating Urli | Sajavat",
+      "description": "Shop Moradabad Hand-Hammered Pure Brass Floating Urli Bowl (₹2,199) crafted in Pure Hammered Brass (12 in Diameter × 4 in Height). A timeless Moradabad.",
+      "focusKeyword": "moradabad hand-hammered pure brass floating urli bowl online",
+      "secondaryKeywords": [
+        "moradabad hand-hammered pure brass floating urli bowl",
+        "pure hammered brass home accents",
+        "buy moradabad hand-hammered pure brass floating urli bowl India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/hammered-brass-floating-urli",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/hammered-brass-floating-urli-main.jpg",
+      "altText": "Moradabad Hand-Hammered Pure Brass Floating Urli Bowl in Pure Hammered Brass — Home Accents by Sajavat"
     },
-    "sandalwood-soy-tealights": {
-      "productId": "sandalwood-soy-tealights",
-      "title": "Sandalwood Soy Tealights (Set of 12) | Sajavat",
-      "description": "Set of 12 soot-free sandalwood scented soy tealights for urlis, candle holders, Diwali lanterns, and evening table settings.",
-      "focusKeyword": "sandalwood soy tealights set",
-      "slug": "sandalwood-soy-tealights",
-      "imageAlt": "Sandalwood scented soy tealights set of 12 by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/sandalwood-soy-tealights",
-      "metaRobots": "index, follow"
+    "chandrakala-crescent-tealights": {
+      "productId": "chandrakala-crescent-tealights",
+      "slug": "chandrakala-crescent-tealights",
+      "title": "Chandrakala Crescent Moon Gold & Crystal Tealight | Sajavat",
+      "description": "Shop Chandrakala Crescent Moon Gold & Crystal Tealight Holders (Set of 2) (₹1,299) crafted in Gold-Finish Iron & Cut Crystal (6.5 in Width × 6.5 in Height.",
+      "focusKeyword": "chandrakala crescent moon gold & crystal tealight holders online",
+      "secondaryKeywords": [
+        "chandrakala crescent moon gold & crystal tealight holders (set of 2)",
+        "gold-finish iron diyas & candle holders",
+        "buy chandrakala crescent moon gold & crystal tealight holders India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/chandrakala-crescent-tealights",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/chandrakala-crescent-tealight-pair.jpg",
+      "altText": "Chandrakala Crescent Moon Gold & Crystal Tealight Holders (Set of 2) in Gold-Finish Iron & Cut Crystal — Diyas & Candle Holders by Sajavat"
     },
-    "padma-marble-serving-tray": {
-      "productId": "padma-marble-serving-tray",
-      "title": "Padma Marble Serving Tray with Brass Handles | Sajavat",
-      "description": "Polished white marble tray fitted with handcrafted brass handles for coffee table styling, tea service, and luxury gifting.",
-      "focusKeyword": "marble serving tray brass handles",
-      "slug": "padma-marble-serving-tray",
-      "imageAlt": "Padma white marble serving tray with brass handles by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/padma-marble-serving-tray",
-      "metaRobots": "index, follow"
+    "kamal-deepam-elevated-urli": {
+      "productId": "kamal-deepam-elevated-urli",
+      "slug": "kamal-deepam-elevated-urli",
+      "title": "Kamal Deepam Elevated Lotus Urli with 8 Diya Ring | Sajavat",
+      "description": "Shop Kamal Deepam Elevated Lotus Urli with 8 Diya Ring Holders (₹2,799) crafted in Antique Gold Brass-Finish Metal (15 in Span × 10 in Center Lotus Height).",
+      "focusKeyword": "kamal deepam elevated lotus urli with 8 diya ring holders online",
+      "secondaryKeywords": [
+        "kamal deepam elevated lotus urli with 8 diya ring holders",
+        "antique gold brass-finish metal diyas & candle holders",
+        "buy kamal deepam elevated lotus urli with 8 diya ring holders India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/kamal-deepam-elevated-urli",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/kamal-deepam-elevated-urli-main.jpg",
+      "altText": "Kamal Deepam Elevated Lotus Urli with 8 Diya Ring Holders in Antique Gold Brass-Finish Metal — Diyas & Candle Holders by Sajavat"
     },
-    "ghee-phool-wicks": {
-      "productId": "ghee-phool-wicks",
-      "title": "Hand-Twisted Ghee Phool Wicks (Pack of 60) | Sajavat",
-      "description": "Pack of 60 ready-to-light hand-twisted cotton phool batti wicks infused with pure cow ghee for daily aarti and festive diyas.",
-      "focusKeyword": "ghee phool batti wicks diya",
-      "slug": "ghee-phool-wicks",
-      "imageAlt": "Hand-twisted ghee phool wicks pack of 60 for diyas by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/ghee-phool-wicks",
-      "metaRobots": "index, follow"
+    "sindoor-crimson-pillar-candles": {
+      "productId": "sindoor-crimson-pillar-candles",
+      "slug": "sindoor-crimson-pillar-candles",
+      "title": "Sindoor Crimson Unscented Pillar Candles (Set of | Sajavat",
+      "description": "Shop Sindoor Crimson Unscented Pillar Candles (Set of 3) (₹749) crafted in Refined Soy-Blend Wax (3 in Dia × 4 in, 6 in & 8 in Heights). A graduated trio of.",
+      "focusKeyword": "sindoor crimson unscented pillar candles online",
+      "secondaryKeywords": [
+        "sindoor crimson unscented pillar candles (set of 3)",
+        "refined soy-blend wax candles & fragrance",
+        "buy sindoor crimson unscented pillar candles India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/sindoor-crimson-pillar-candles",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/sindoor-crimson-pillar-candles-set.jpg",
+      "altText": "Sindoor Crimson Unscented Pillar Candles (Set of 3) in Refined Soy-Blend Wax — Candles & Fragrance by Sajavat"
     },
-    "kannauj-mogra-mist": {
-      "productId": "kannauj-mogra-mist",
-      "title": "Kannauj Mogra Sacred Living Mist (100ml) | Sajavat",
-      "description": "Natural Kannauj mogra floral room and linen mist crafted to refresh living rooms, prayer corners, and festive guest spaces.",
-      "focusKeyword": "kannauj mogra room mist india",
-      "slug": "kannauj-mogra-mist",
-      "imageAlt": "Kannauj Mogra sacred living room mist 100ml by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/kannauj-mogra-mist",
-      "metaRobots": "index, follow"
+    "dapper-bulldog-butler-tray": {
+      "productId": "dapper-bulldog-butler-tray",
+      "slug": "dapper-bulldog-butler-tray",
+      "title": "Dapper French Bulldog Butler Serving Tray Figurine | Sajavat",
+      "description": "Shop Dapper French Bulldog Butler Serving Tray Figurine (₹2,299) crafted in Hand-Painted Polyresin & Gold Steel Tray (10 in Height × 4 in Base). A.",
+      "focusKeyword": "dapper french bulldog butler serving tray figurine online",
+      "secondaryKeywords": [
+        "dapper french bulldog butler serving tray figurine",
+        "hand-painted polyresin home accents",
+        "buy dapper french bulldog butler serving tray figurine India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/dapper-bulldog-butler-tray",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/dapper-bulldog-butler-tray.jpg",
+      "altText": "Dapper French Bulldog Butler Serving Tray Figurine in Hand-Painted Polyresin & Gold Steel Tray — Home Accents by Sajavat"
     },
-    "brass-matchbox-sleeve": {
-      "productId": "brass-matchbox-sleeve",
-      "title": "Engraved Brass Long Matchbox Sleeve | Sajavat",
-      "description": "Hand-engraved solid brass matchbox cover designed to pair with scented candles, brass diyas, and coffee table décor.",
-      "focusKeyword": "engraved brass matchbox sleeve",
-      "slug": "brass-matchbox-sleeve",
-      "imageAlt": "Engraved solid brass long matchbox sleeve by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/brass-matchbox-sleeve",
-      "metaRobots": "index, follow"
+    "tara-crystal-tea-light-lantern": {
+      "productId": "tara-crystal-tea-light-lantern",
+      "slug": "tara-crystal-tea-light-lantern",
+      "title": "Tara Faceted Crystal Tea Light Lantern with Handle | Sajavat",
+      "description": "Shop Tara Faceted Crystal Tea Light Lantern with Handle (₹999) crafted in K9 Cut Crystal & Champagne Metal Frame (4.5 in Diameter × 4.5 in Bowl (8 in with.",
+      "focusKeyword": "tara faceted crystal tea light lantern with handle online",
+      "secondaryKeywords": [
+        "tara faceted crystal tea light lantern with handle",
+        "k9 cut crystal diyas & candle holders",
+        "buy tara faceted crystal tea light lantern with handle India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/tara-crystal-tea-light-lantern",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/tara-crystal-lantern-main.jpg",
+      "altText": "Tara Faceted Crystal Tea Light Lantern with Handle in K9 Cut Crystal & Champagne Metal Frame — Diyas & Candle Holders by Sajavat"
     },
-    "dhoop-daan-censer": {
-      "productId": "dhoop-daan-censer",
-      "title": "Dhoop Daan Hand-Hammered Brass Censer | Sajavat",
-      "description": "Traditional hand-hammered brass dhoop daan censer with heat-safe handle for sambrani, loban, and daily puja rituals.",
-      "focusKeyword": "hand hammered brass dhoop daan",
-      "slug": "dhoop-daan-censer",
-      "imageAlt": "Dhoop Daan hand-hammered brass censer by Sajavat",
-      "canonicalUrl": "https://sajavat.shop/products/dhoop-daan-censer",
-      "metaRobots": "index, follow"
+    "flameless-ivory-led-pillars": {
+      "productId": "flameless-ivory-led-pillars",
+      "slug": "flameless-ivory-led-pillars",
+      "title": "Flameless Ivory Melted-Edge LED Pillar Candles | Sajavat",
+      "description": "Shop Flameless Ivory Melted-Edge LED Pillar Candles (Set of 3) (₹1,099) crafted in Real Wax Shell & Warm LED (3 in Dia × 4 in, 5 in & 6 in Heights). A.",
+      "focusKeyword": "flameless ivory melted-edge led pillar candles online",
+      "secondaryKeywords": [
+        "flameless ivory melted-edge led pillar candles (set of 3)",
+        "real wax shell candles & fragrance",
+        "buy flameless ivory melted-edge led pillar candles India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/flameless-ivory-led-pillars",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/flameless-ivory-led-pillars-main.jpg",
+      "altText": "Flameless Ivory Melted-Edge LED Pillar Candles (Set of 3) in Real Wax Shell & Warm LED — Candles & Fragrance by Sajavat"
+    },
+    "amber-glass-hurricane-candles": {
+      "productId": "amber-glass-hurricane-candles",
+      "slug": "amber-glass-hurricane-candles",
+      "title": "Amber Glass Hurricane Pillar Candles (Set of 3) | Sajavat",
+      "description": "Shop Amber Glass Hurricane Pillar Candles (Set of 3) (₹1,599) crafted in Tinted Borosilicate Glass & Wax (3.2 in Dia × 4 in, 5 in & 6 in Heights). Three.",
+      "focusKeyword": "amber glass hurricane pillar candles online",
+      "secondaryKeywords": [
+        "amber glass hurricane pillar candles (set of 3)",
+        "tinted borosilicate glass candles & fragrance",
+        "buy amber glass hurricane pillar candles India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/amber-glass-hurricane-candles",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/amber-glass-hurricane-candles-main.jpg",
+      "altText": "Amber Glass Hurricane Pillar Candles (Set of 3) in Tinted Borosilicate Glass & Wax — Candles & Fragrance by Sajavat"
+    },
+    "jharokha-brass-crimson-lantern": {
+      "productId": "jharokha-brass-crimson-lantern",
+      "slug": "jharokha-brass-crimson-lantern",
+      "title": "Jharokha Filigree Brass & Crimson Glass Hurricane | Sajavat",
+      "description": "Shop Jharokha Filigree Brass & Crimson Glass Hurricane Lantern (₹1,699) crafted in Pierced Brass-Finish Iron & Crimson Glass (5.5 in Base × 12 in Height). A.",
+      "focusKeyword": "jharokha filigree brass & crimson glass hurricane lantern online",
+      "secondaryKeywords": [
+        "jharokha filigree brass & crimson glass hurricane lantern",
+        "pierced brass-finish iron diyas & candle holders",
+        "buy jharokha filigree brass & crimson glass hurricane lantern India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/jharokha-brass-crimson-lantern",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/jharokha-brass-crimson-lantern-main.jpg",
+      "altText": "Jharokha Filigree Brass & Crimson Glass Hurricane Lantern in Pierced Brass-Finish Iron & Crimson Glass — Diyas & Candle Holders by Sajavat"
+    },
+    "jharokha-brass-cobalt-lantern": {
+      "productId": "jharokha-brass-cobalt-lantern",
+      "slug": "jharokha-brass-cobalt-lantern",
+      "title": "Jharokha Filigree Brass & Royal Cobalt Glass | Sajavat",
+      "description": "Shop Jharokha Filigree Brass & Royal Cobalt Glass Hurricane Lantern (₹1,699) crafted in Pierced Brass-Finish Iron & Cobalt Glass (5.5 in Base × 12 in.",
+      "focusKeyword": "jharokha filigree brass & royal cobalt glass hurricane lantern on",
+      "secondaryKeywords": [
+        "jharokha filigree brass & royal cobalt glass hurricane lantern",
+        "pierced brass-finish iron diyas & candle holders",
+        "buy jharokha filigree brass & royal cobalt glass hurricane lantern India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/jharokha-brass-cobalt-lantern",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/jharokha-brass-cobalt-lantern-main.jpg",
+      "altText": "Jharokha Filigree Brass & Royal Cobalt Glass Hurricane Lantern in Pierced Brass-Finish Iron & Cobalt Glass — Diyas & Candle Holders by Sajavat"
+    },
+    "jharokha-brass-lantern-trio": {
+      "productId": "jharokha-brass-lantern-trio",
+      "slug": "jharokha-brass-lantern-trio",
+      "title": "Jharokha Filigree Brass & Stained Glass Lanterns | Sajavat",
+      "description": "Shop Jharokha Filigree Brass & Stained Glass Lanterns (Set of 3) (₹4,499) crafted in Pierced Brass-Finish Iron & Stained Glass (5.5 in Base × 12 in Height.",
+      "focusKeyword": "jharokha filigree brass & stained glass lanterns online",
+      "secondaryKeywords": [
+        "jharokha filigree brass & stained glass lanterns (set of 3)",
+        "pierced brass-finish iron gifts & hampers",
+        "buy jharokha filigree brass & stained glass lanterns India",
+        "gifts & hampers online",
+        "Sajavat gifts & hampers"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/jharokha-brass-lantern-trio",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/jharokha-brass-lantern-trio-main.jpg",
+      "altText": "Jharokha Filigree Brass & Stained Glass Lanterns (Set of 3) in Pierced Brass-Finish Iron & Stained Glass — Gifts & Hampers by Sajavat"
+    },
+    "kamal-brass-amber-votives": {
+      "productId": "kamal-brass-amber-votives",
+      "slug": "kamal-brass-amber-votives",
+      "title": "Kamal Brass Lotus Petal & Amber Glass Votive | Sajavat",
+      "description": "Shop Kamal Brass Lotus Petal & Amber Glass Votive Holders (Set of 2) (₹1,399) crafted in Sculpted Brass-Finish Iron & Amber Glass (5.5 in Diameter × 4.5 in.",
+      "focusKeyword": "kamal brass lotus petal & amber glass votive holders online",
+      "secondaryKeywords": [
+        "kamal brass lotus petal & amber glass votive holders (set of 2)",
+        "sculpted brass-finish iron diyas & candle holders",
+        "buy kamal brass lotus petal & amber glass votive holders India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/kamal-brass-amber-votives",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/kamal-brass-amber-votive-pair-main.jpg",
+      "altText": "Kamal Brass Lotus Petal & Amber Glass Votive Holders (Set of 2) in Sculpted Brass-Finish Iron & Amber Glass — Diyas & Candle Holders by Sajavat"
+    },
+    "marigold-saffron-pedestal-urli": {
+      "productId": "marigold-saffron-pedestal-urli",
+      "slug": "marigold-saffron-pedestal-urli",
+      "title": "Kesari Saffron & Gold Cutout Pedestal Urli | Sajavat",
+      "description": "Shop Kesari Saffron & Gold Cutout Pedestal Urli (₹1,999) crafted in Powder-Coated Iron & Gold Finish (11 in Diameter × 9 in Total Height). Vibrant.",
+      "focusKeyword": "kesari saffron & gold cutout pedestal urli online",
+      "secondaryKeywords": [
+        "kesari saffron & gold cutout pedestal urli",
+        "powder-coated iron home accents",
+        "buy kesari saffron & gold cutout pedestal urli India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/marigold-saffron-pedestal-urli",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/marigold-saffron-pedestal-urli-main.jpg",
+      "altText": "Kesari Saffron & Gold Cutout Pedestal Urli in Powder-Coated Iron & Gold Finish — Home Accents by Sajavat"
+    },
+    "zari-hanging-lotus-lamp": {
+      "productId": "zari-hanging-lotus-lamp",
+      "slug": "zari-hanging-lotus-lamp",
+      "title": "Zari Golden Mesh Hanging Lotus Lamp with Beaded | Sajavat",
+      "description": "Shop Zari Golden Mesh Hanging Lotus Lamp with Beaded Tassel (₹1,299) crafted in Woven Gold Wire Mesh & Beaded Chain (8 in Lotus Dia × 28 in Hanging Drop). A.",
+      "focusKeyword": "zari golden mesh hanging lotus lamp with beaded tassel online",
+      "secondaryKeywords": [
+        "zari golden mesh hanging lotus lamp with beaded tassel",
+        "woven gold wire mesh festive decorations",
+        "buy zari golden mesh hanging lotus lamp with beaded tassel India",
+        "festive decorations online",
+        "Sajavat festive decorations"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/zari-hanging-lotus-lamp",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/zari-golden-mesh-hanging-lotus-lamp.jpg",
+      "altText": "Zari Golden Mesh Hanging Lotus Lamp with Beaded Tassel in Woven Gold Wire Mesh & Beaded Chain — Festive Decorations by Sajavat"
+    },
+    "gulabi-hanging-lotus-diya": {
+      "productId": "gulabi-hanging-lotus-diya",
+      "slug": "gulabi-hanging-lotus-diya",
+      "title": "Gulabi Handcrafted Pink Yarn Hanging Lotus Diya | Sajavat",
+      "description": "Shop Gulabi Handcrafted Pink Yarn Hanging Lotus Diya with Tassel (₹699) crafted in Hand-Wrapped Cotton Yarn, Gold Beads & Brass Cup (6.5 in Lotus Dia × 18.",
+      "focusKeyword": "gulabi handcrafted pink yarn hanging lotus diya with tassel onlin",
+      "secondaryKeywords": [
+        "gulabi handcrafted pink yarn hanging lotus diya with tassel",
+        "hand-wrapped cotton yarn, gold beads festive decorations",
+        "buy gulabi handcrafted pink yarn hanging lotus diya with tassel India",
+        "festive decorations online",
+        "Sajavat festive decorations"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/gulabi-hanging-lotus-diya",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/gulabi-hanging-lotus-diya-main.jpg",
+      "altText": "Gulabi Handcrafted Pink Yarn Hanging Lotus Diya with Tassel in Hand-Wrapped Cotton Yarn, Gold Beads & Brass Cup — Festive Decorations by Sajavat"
+    },
+    "kala-mandala-tin-candle": {
+      "productId": "kala-mandala-tin-candle",
+      "slug": "kala-mandala-tin-candle",
+      "title": "Kala Mandala Botanical Soy Candle — Cobalt | Sajavat",
+      "description": "Shop Kala Mandala Botanical Soy Candle — Cobalt & Magenta (₹899) crafted in Soy Wax & Painted Tin (4 in Diameter × 2.8 in Height). A striking.",
+      "focusKeyword": "kala mandala botanical soy candle — cobalt & magenta online",
+      "secondaryKeywords": [
+        "kala mandala botanical soy candle — cobalt & magenta",
+        "soy wax candles & fragrance",
+        "buy kala mandala botanical soy candle — cobalt & magenta India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/kala-mandala-tin-candle",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/kala-mandala-candle-cobalt-main.jpg",
+      "altText": "Kala Mandala Botanical Soy Candle — Cobalt & Magenta in Soy Wax & Painted Tin — Candles & Fragrance by Sajavat"
+    },
+    "surya-crystal-crown-tealight": {
+      "productId": "surya-crystal-crown-tealight",
+      "slug": "surya-crystal-crown-tealight",
+      "title": "Surya Faceted Gold & Crystal Crown Tealight Holder | Sajavat",
+      "description": "Shop Surya Faceted Gold & Crystal Crown Tealight Holder (₹699) crafted in K9 Cut Crystal & Gold-Plated Iron (4 in Diameter × 3.2 in Height). A compact.",
+      "focusKeyword": "surya faceted gold & crystal crown tealight holder online",
+      "secondaryKeywords": [
+        "surya faceted gold & crystal crown tealight holder",
+        "k9 cut crystal diyas & candle holders",
+        "buy surya faceted gold & crystal crown tealight holder India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/surya-crystal-crown-tealight",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/surya-crystal-crown-tealight-main.jpg",
+      "altText": "Surya Faceted Gold & Crystal Crown Tealight Holder in K9 Cut Crystal & Gold-Plated Iron — Diyas & Candle Holders by Sajavat"
+    },
+    "amber-glass-led-flame-lamp": {
+      "productId": "amber-glass-led-flame-lamp",
+      "slug": "amber-glass-led-flame-lamp",
+      "title": "Amber Glass Hurricane LED Flame Accent Lamp | Sajavat",
+      "description": "Shop Amber Glass Hurricane LED Flame Accent Lamp (₹949) crafted in Tinted Amber Glass & Warm LED Core (3.5 in Diameter × 7.5 in Height). A sleek honey-amber.",
+      "focusKeyword": "amber glass hurricane led flame accent lamp online",
+      "secondaryKeywords": [
+        "amber glass hurricane led flame accent lamp",
+        "tinted amber glass home accents",
+        "buy amber glass hurricane led flame accent lamp India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/amber-glass-led-flame-lamp",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/amber-glass-led-flame-lamp-main.jpg",
+      "altText": "Amber Glass Hurricane LED Flame Accent Lamp in Tinted Amber Glass & Warm LED Core — Home Accents by Sajavat"
+    },
+    "moti-pearl-filigree-diya": {
+      "productId": "moti-pearl-filigree-diya",
+      "slug": "moti-pearl-filigree-diya",
+      "title": "Moti Pearl-Bordered Gold Filigree Tealight Diya | Sajavat",
+      "description": "Shop Moti Pearl-Bordered Gold Filigree Tealight Diya (₹599) crafted in Pierced Gold Metal & Faux Pearl Halo (4.5 in Outer Dia × 2.2 in Height). A jewel-like.",
+      "focusKeyword": "moti pearl-bordered gold filigree tealight diya online",
+      "secondaryKeywords": [
+        "moti pearl-bordered gold filigree tealight diya",
+        "pierced gold metal diyas & candle holders",
+        "buy moti pearl-bordered gold filigree tealight diya India",
+        "diyas & candle holders online",
+        "Sajavat diyas & candle holders"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/moti-pearl-filigree-diya",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/moti-pearl-filigree-diya-main.jpg",
+      "altText": "Moti Pearl-Bordered Gold Filigree Tealight Diya in Pierced Gold Metal & Faux Pearl Halo — Diyas & Candle Holders by Sajavat"
+    },
+    "sona-ombre-gold-pillars": {
+      "productId": "sona-ombre-gold-pillars",
+      "slug": "sona-ombre-gold-pillars",
+      "title": "Sona Metallic Gold-Dipped Ivory Pillar Candles | Sajavat",
+      "description": "Shop Sona Metallic Gold-Dipped Ivory Pillar Candles (Set of 3) (₹999) crafted in Refined Ivory Wax & Gold Shimmer Dip (3 in Dia × 4 in, 5 in & 6 in.",
+      "focusKeyword": "sona metallic gold-dipped ivory pillar candles online",
+      "secondaryKeywords": [
+        "sona metallic gold-dipped ivory pillar candles (set of 3)",
+        "refined ivory wax candles & fragrance",
+        "buy sona metallic gold-dipped ivory pillar candles India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/sona-ombre-gold-pillars",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/sona-ombre-gold-pillars-main.jpg",
+      "altText": "Sona Metallic Gold-Dipped Ivory Pillar Candles (Set of 3) in Refined Ivory Wax & Gold Shimmer Dip — Candles & Fragrance by Sajavat"
+    },
+    "arched-brass-tripod-stands": {
+      "productId": "arched-brass-tripod-stands",
+      "slug": "arched-brass-tripod-stands",
+      "title": "Arched Brass Tripod Candle Pedestal Stands (Set | Sajavat",
+      "description": "Shop Arched Brass Tripod Candle Pedestal Stands (Set of 2) (₹1,499) crafted in Brushed Gold-Finish Iron (5.5 in Plate Dia × 3.5 in & 4.5 in Heights). A.",
+      "focusKeyword": "arched brass tripod candle pedestal stands online",
+      "secondaryKeywords": [
+        "arched brass tripod candle pedestal stands (set of 2)",
+        "brushed gold-finish iron table décor",
+        "buy arched brass tripod candle pedestal stands India",
+        "table décor online",
+        "Sajavat table décor"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/arched-brass-tripod-stands",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/arched-brass-tripod-stands-main.jpg",
+      "altText": "Arched Brass Tripod Candle Pedestal Stands (Set of 2) in Brushed Gold-Finish Iron — Table Décor by Sajavat"
+    },
+    "loop-gold-taper-holders": {
+      "productId": "loop-gold-taper-holders",
+      "slug": "loop-gold-taper-holders",
+      "title": "Minimalist Loop-Base Gold Taper Candle Holders | Sajavat",
+      "description": "Shop Minimalist Loop-Base Gold Taper Candle Holders (Set of 5) (₹1,899) crafted in Brushed Gold-Finish Iron (Graduated 6 in to 11.5 in Heights). An.",
+      "focusKeyword": "minimalist loop-base gold taper candle holders online",
+      "secondaryKeywords": [
+        "minimalist loop-base gold taper candle holders (set of 5)",
+        "brushed gold-finish iron table décor",
+        "buy minimalist loop-base gold taper candle holders India",
+        "table décor online",
+        "Sajavat table décor"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/loop-gold-taper-holders",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/loop-gold-taper-holders-main.jpg",
+      "altText": "Minimalist Loop-Base Gold Taper Candle Holders (Set of 5) in Brushed Gold-Finish Iron — Table Décor by Sajavat"
+    },
+    "dhokra-tribal-boatmen-showpiece": {
+      "productId": "dhokra-tribal-boatmen-showpiece",
+      "slug": "dhokra-tribal-boatmen-showpiece",
+      "title": "Dhokra Tribal Brass Boatmen & Tea-Light Pen Stand | Sajavat",
+      "description": "Shop Dhokra Tribal Brass Boatmen & Tea-Light Pen Stand Showpiece (₹2,399) crafted in Hand-Painted Antique Gold Iron & Brass Accent (12 in Length × 8.5 in.",
+      "focusKeyword": "dhokra tribal brass boatmen & tea-light pen stand showpiece onlin",
+      "secondaryKeywords": [
+        "dhokra tribal brass boatmen & tea-light pen stand showpiece",
+        "hand-painted antique gold iron home accents",
+        "buy dhokra tribal brass boatmen & tea-light pen stand showpiece India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/dhokra-tribal-boatmen-showpiece",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/dhokra-tribal-boatmen-showpiece-main.jpg",
+      "altText": "Dhokra Tribal Brass Boatmen & Tea-Light Pen Stand Showpiece in Hand-Painted Antique Gold Iron & Brass Accent — Home Accents by Sajavat"
+    },
+    "zari-kalash-wire-lantern": {
+      "productId": "zari-kalash-wire-lantern",
+      "slug": "zari-kalash-wire-lantern",
+      "title": "Zari Woven Gold Wire Kalash Tealight Lantern with | Sajavat",
+      "description": "Shop Zari Woven Gold Wire Kalash Tealight Lantern with Tassel (₹1,199) crafted in Woven Gold Wire & Brass Collar (6.5 in Dia × 15 in Hanging Height). A.",
+      "focusKeyword": "zari woven gold wire kalash tealight lantern with tassel online",
+      "secondaryKeywords": [
+        "zari woven gold wire kalash tealight lantern with tassel",
+        "woven gold wire festive decorations",
+        "buy zari woven gold wire kalash tealight lantern with tassel India",
+        "festive decorations online",
+        "Sajavat festive decorations"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/zari-kalash-wire-lantern",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/zari-kalash-wire-lantern-main.jpg",
+      "altText": "Zari Woven Gold Wire Kalash Tealight Lantern with Tassel in Woven Gold Wire & Brass Collar — Festive Decorations by Sajavat"
+    },
+    "gta-vi-wall-scroll-poster": {
+      "productId": "gta-vi-wall-scroll-poster",
+      "slug": "gta-vi-wall-scroll-poster",
+      "title": "Vice City Collector Edition Vertical Wall Scroll | Sajavat",
+      "description": "Shop Vice City Collector Edition Vertical Wall Scroll Tapestry (30 × 12 in) (₹599) crafted in Matte Canvas & Solid Hanging Rods (30 in Height × 12 in.",
+      "focusKeyword": "vice city collector edition vertical wall scroll tapestry (30 × 1",
+      "secondaryKeywords": [
+        "vice city collector edition vertical wall scroll tapestry (30 × 12 in)",
+        "matte canvas home accents",
+        "buy vice city collector edition vertical wall scroll tapestry (30 × 12 in) India",
+        "home accents online",
+        "Sajavat home accents"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/gta-vi-wall-scroll-poster",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/gta-vi-wall-scroll-poster-lifestyle.jpg",
+      "altText": "Vice City Collector Edition Vertical Wall Scroll Tapestry (30 × 12 in) in Matte Canvas & Solid Hanging Rods — Home Accents by Sajavat"
+    },
+    "zari-teardrop-hanging-diya": {
+      "productId": "zari-teardrop-hanging-diya",
+      "slug": "zari-teardrop-hanging-diya",
+      "title": "Zari Woven Gold Wire Teardrop Hanging Diya | Sajavat",
+      "description": "Shop Zari Woven Gold Wire Teardrop Hanging Diya Lantern with Tassel (₹1,249) crafted in Woven Gold Wire & Brass Beaded Chain (6 in Width × 18 in Drop). An.",
+      "focusKeyword": "zari woven gold wire teardrop hanging diya lantern with tassel on",
+      "secondaryKeywords": [
+        "zari woven gold wire teardrop hanging diya lantern with tassel",
+        "woven gold wire festive decorations",
+        "buy zari woven gold wire teardrop hanging diya lantern with tassel India",
+        "festive decorations online",
+        "Sajavat festive decorations"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/zari-teardrop-hanging-diya",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/zari-teardrop-hanging-diya-main.jpg",
+      "altText": "Zari Woven Gold Wire Teardrop Hanging Diya Lantern with Tassel in Woven Gold Wire & Brass Beaded Chain — Festive Decorations by Sajavat"
+    },
+    "motichoor-laddu-candles-set": {
+      "productId": "motichoor-laddu-candles-set",
+      "slug": "motichoor-laddu-candles-set",
+      "title": "Motichoor Laddu Silver-Leaf Festive Scented | Sajavat",
+      "description": "Shop Motichoor Laddu Silver-Leaf Festive Scented Candles (Set of 6) (₹599) crafted in Hand-Moulded Soy Wax & Silver Foil Accent (2 in Diameter each).",
+      "focusKeyword": "motichoor laddu silver-leaf festive scented candles online",
+      "secondaryKeywords": [
+        "motichoor laddu silver-leaf festive scented candles (set of 6)",
+        "hand-moulded soy wax candles & fragrance",
+        "buy motichoor laddu silver-leaf festive scented candles India",
+        "candles & fragrance online",
+        "Sajavat candles & fragrance"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/motichoor-laddu-candles-set",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/motichoor-laddu-candles-main.jpg",
+      "altText": "Motichoor Laddu Silver-Leaf Festive Scented Candles (Set of 6) in Hand-Moulded Soy Wax & Silver Foil Accent — Candles & Fragrance by Sajavat"
+    },
+    "indigo-ceramic-serving-bowls": {
+      "productId": "indigo-ceramic-serving-bowls",
+      "slug": "indigo-ceramic-serving-bowls",
+      "title": "Handcrafted Indigo & Ivory Floral Ceramic Serving | Sajavat",
+      "description": "Shop Handcrafted Indigo & Ivory Floral Ceramic Serving Bowls (Set of 3) (₹1,799) crafted in Hand-Painted Stoneware Ceramic (16 cm, 18 cm & 20 cm Dia × 5 cm.",
+      "focusKeyword": "handcrafted indigo & ivory floral ceramic serving bowls online",
+      "secondaryKeywords": [
+        "handcrafted indigo & ivory floral ceramic serving bowls (set of 3)",
+        "hand-painted stoneware ceramic table décor",
+        "buy handcrafted indigo & ivory floral ceramic serving bowls India",
+        "table décor online",
+        "Sajavat table décor"
+      ],
+      "canonicalUrl": "https://sajavat.shop/products/indigo-ceramic-serving-bowls",
+      "metaRobots": "index, follow",
+      "ogImage": "https://sajavat.shop/uploads/products/indigo-ceramic-serving-bowls-main.jpg",
+      "altText": "Handcrafted Indigo & Ivory Floral Ceramic Serving Bowls (Set of 3) in Hand-Painted Stoneware Ceramic — Table Décor by Sajavat"
     }
   },
   "articles": {
