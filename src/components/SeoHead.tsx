@@ -17,6 +17,7 @@ interface SeoHeadProps {
   siteSettings?: SiteSettings;
   seoDataOverride?: FullSeoData;
   productReviews?: Review[];
+  seoVersion?: number;
 }
 
 export function SeoHead({
@@ -26,7 +27,8 @@ export function SeoHead({
   selectedCategory = 'all',
   siteSettings,
   seoDataOverride,
-  productReviews
+  productReviews,
+  seoVersion = 0
 }: SeoHeadProps) {
   const [seoConfig, setSeoConfig] = useState<FullSeoData>(seoDataOverride || INITIAL_FULL_SEO_DATA);
 
@@ -37,7 +39,7 @@ export function SeoHead({
       return;
     }
 
-    fetch('/api/seo')
+    fetch('/api/seo', { cache: 'no-store' })
       .then((res) => {
         if (res.ok) return res.json();
         throw new Error('Failed to load SEO configuration');
@@ -53,7 +55,7 @@ export function SeoHead({
       .catch((err) => {
         console.warn('Using client fallback SEO presets:', err);
       });
-  }, [seoDataOverride]);
+  }, [seoDataOverride, seoVersion]);
 
   // Compute live meta attributes depending on current active view
   useEffect(() => {

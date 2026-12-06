@@ -1475,8 +1475,93 @@ app.get('/api/supabase/health', async (_req: Request, res: Response) => {
 // REST API ENDPOINTS
 // ==========================================
 
+async function refreshProductsFromSupabase(): Promise<void> {
+  const status = getSupabaseStatus();
+  if (!status.configured) return;
+  try {
+    const supabase = createSupabaseAdmin() || createSupabasePublic();
+    const { data: prodRows, error: prodErr } = await supabase
+      .from('products')
+      .select('*')
+      .order('created_at', { ascending: true });
+    if (!prodErr && Array.isArray(prodRows) && prodRows.length > 0) {
+      products.splice(
+        0,
+        products.length,
+        ...prodRows.map((p: any) => ({
+          id: p.id,
+          name: p.name,
+          sku: p.sku,
+          category: p.category,
+          categoryLabel: p.category_label,
+          price: Number(p.price),
+          originalPrice: p.original_price != null ? Number(p.original_price) : undefined,
+          material: p.material || '',
+          craftHeritage: p.craft_heritage || '',
+          weight: p.weight || '',
+          dimensions: p.dimensions || '',
+          stock: Number(p.stock ?? 0),
+          featured: Boolean(p.featured),
+          bestseller: Boolean(p.bestseller),
+          highlightCategory: p.highlight_category || undefined,
+          rating: Number(p.rating ?? 5.0),
+          reviewsCount: Number(p.reviews_count ?? 0),
+          images: p.images || { main: '', lifestyle: '' },
+          description: p.description || '',
+          specifications: p.specifications || [],
+          pairings: p.pairings || [],
+          finishes: p.finishes || []
+        }))
+      );
+    }
+  } catch {}
+}
+
+async function refreshJournalFromSupabase(): Promise<void> {
+  const status = getSupabaseStatus();
+  if (!status.configured) return;
+  try {
+    const supabase = createSupabaseAdmin() || createSupabasePublic();
+    const { data: artRows, error: artErr } = await supabase
+      .from('journal_articles')
+      .select('*')
+      .order('created_at', { ascending: true });
+    if (!artErr && Array.isArray(artRows) && artRows.length > 0) {
+      journalArticles.splice(
+        0,
+        journalArticles.length,
+        ...artRows.map((a: any) => ({
+          id: a.id,
+          title: a.title,
+          subtitle: a.subtitle || '',
+          slug: a.slug,
+          category: a.category,
+          categoryLabel: a.category_label,
+          readTime: a.read_time || '5 min read',
+          author: a.author,
+          authorTitle: a.author_title || '',
+          authorBio: a.author_bio || '',
+          date: a.date_label || '',
+          publishedIsoDate: a.published_iso_date || undefined,
+          modifiedIsoDate: a.modified_iso_date || undefined,
+          image: a.image || '',
+          imageAlt: a.image_alt || a.title || '',
+          essayNumber: a.essay_number || '',
+          leadExcerpt: a.lead_excerpt || '',
+          keyTakeaways: a.key_takeaways || [],
+          content: a.content || [],
+          tags: a.tags || [],
+          featuredProductIds: a.featured_product_ids || [],
+          faqs: a.faqs || []
+        }))
+      );
+    }
+  } catch {}
+}
+
 // 1. Products API
-app.get('/api/products', (req: Request, res: Response) => {
+app.get('/api/products', async (req: Request, res: Response) => {
+  await refreshProductsFromSupabase();
   const { category, minPrice, maxPrice, material, inStock, search, sort } = req.query;
 
   let result = [...products];
@@ -1549,7 +1634,8 @@ app.get('/api/products/:id', (req: Request, res: Response) => {
 });
 
 // 2. Journal API
-app.get('/api/journal', (req: Request, res: Response) => {
+app.get('/api/journal', async (req: Request, res: Response) => {
+  await refreshJournalFromSupabase();
   const { category, search } = req.query;
   let articles = [...journalArticles];
 

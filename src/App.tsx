@@ -88,6 +88,8 @@ function AppContent() {
   const [selectedArticle, setSelectedArticle] = useState<JournalArticle | undefined>(undefined);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
   const [activeProductReviews, setActiveProductReviews] = useState<Review[]>([]);
+  const [seoVersion, setSeoVersion] = useState(0);
+  const [liveCategorySeo, setLiveCategorySeo] = useState<Record<string, { h1Override?: string; seoContentIntro?: string }>>({});
   const [siteSettings, setSiteSettings] = useState<SiteSettings | undefined>(() => {
     try {
       const saved = localStorage.getItem('sajavat_site_settings');
@@ -98,7 +100,7 @@ function AppContent() {
 
   // Fetch site settings
   const refreshSettings = () => {
-    fetch('/api/settings')
+    fetch('/api/settings', { cache: 'no-store' })
       .then((res) => {
         const ct = (res.headers.get('content-type') || '').toLowerCase();
         if (res.ok && ct.includes('application/json')) return res.json();
@@ -116,7 +118,7 @@ function AppContent() {
   };
 
   const refreshJournal = () => {
-    fetch('/api/journal')
+    fetch('/api/journal', { cache: 'no-store' })
       .then((res) => {
         const ct = (res.headers.get('content-type') || '').toLowerCase();
         if (res.ok && ct.includes('application/json')) return res.json();
@@ -136,11 +138,36 @@ function AppContent() {
       });
   };
 
+  const refreshSeo = () => {
+    setSeoVersion((v) => v + 1);
+    fetch('/api/seo', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('SEO configuration unavailable'))))
+      .then((data) => {
+        if (data?.seo?.categories && typeof data.seo.categories === 'object') {
+          setLiveCategorySeo(data.seo.categories);
+        }
+        if (!data?.seo?.products || typeof data.seo.products !== 'object') return;
+        setProductSlugs((current) => {
+          const next = { ...current };
+          Object.entries(data.seo.products as Record<string, { slug?: unknown }>).forEach(([productId, config]) => {
+            if (typeof config.slug === 'string' && config.slug.trim()) {
+              next[productId] = config.slug.trim();
+            }
+          });
+          return next;
+        });
+      })
+      .catch(() => {
+        // Static SEO defaults remain available when the API is not running.
+      });
+  };
+
   // Fetch live products & journal articles from Express backend
   const refreshProducts = () => {
     refreshSettings();
     refreshJournal();
-    fetch('/api/products')
+    refreshSeo();
+    fetch('/api/products', { cache: 'no-store' })
       .then((res) => {
         const ct = (res.headers.get('content-type') || '').toLowerCase();
         if (res.ok && ct.includes('application/json')) return res.json();
@@ -569,6 +596,7 @@ function AppContent() {
         selectedCategory={selectedCategory}
         siteSettings={siteSettings}
         productReviews={activeProductReviews}
+        seoVersion={seoVersion}
       />
 
       {/* Global Navigation Header */}
@@ -601,6 +629,7 @@ function AppContent() {
             setSelectedCategory={handleSelectCategory}
             onSelectProduct={handleSelectProduct}
             setCurrentView={navigateToView}
+            categorySeo={liveCategorySeo}
           />
         )}
 

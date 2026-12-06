@@ -9,6 +9,7 @@ interface ShopPageProps {
   setSelectedCategory: (category: string) => void;
   onSelectProduct: (product: Product) => void;
   setCurrentView: (view: string) => void;
+  categorySeo?: Record<string, { h1Override?: string; seoContentIntro?: string }>;
 }
 
 export const ShopPage: React.FC<ShopPageProps> = ({
@@ -16,7 +17,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   selectedCategory,
   setSelectedCategory,
   onSelectProduct,
-  setCurrentView
+  setCurrentView,
+  categorySeo
 }) => {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
   const productGridRef = useScrollRevealAll();
@@ -155,7 +157,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 {selectedCategory !== 'all' ? 'Curated Collection' : 'Sajavat Catalogue'}
               </span>
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1F1D1B] tracking-tight">
-                {selectedCategory === 'diyas-candle-holders'
+                {categorySeo?.[selectedCategory]?.h1Override || (
+                  selectedCategory === 'diyas-candle-holders'
                   ? 'Diyas, Brass Urlis & Decorative Candle Holders'
                   : selectedCategory === 'candles-fragrance'
                   ? 'Decorative & Scented Candles for Home'
@@ -177,10 +180,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   ? 'Thoughtful Home Décor Gifts'
                   : selectedCategory === 'everyday-essentials'
                   ? 'Everyday Home Essentials'
-                  : 'Home Décor & Lifestyle Collection'}
+                  : 'Home Décor & Lifestyle Collection'
+                )}
               </h1>
               <p className="text-sm sm:text-base text-[#5E5852] max-w-2xl leading-relaxed mt-1">
-                {selectedCategory === 'diyas-candle-holders'
+                {categorySeo?.[selectedCategory]?.seoContentIntro || (
+                  selectedCategory === 'diyas-candle-holders'
                   ? 'Explore brass urlis, ceramic lotus tealight holders, filigree hurricane lanterns, and crystal candle stands crafted to bring warm light into living rooms and pooja corners.'
                   : selectedCategory === 'candles-fragrance'
                   ? 'Discover hand-painted botanical soy tin candles, unscented dining pillars, glass hurricane sets, and flameless real-wax LED candles for calm everyday ambience.'
@@ -194,7 +199,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   ? 'Ready-to-gift home décor sets including mirror-base filigree serving baskets and stained-glass lantern trios for housewarmings, weddings, and festive hosting.'
                   : selectedCategory === 'under-699'
                   ? 'Affordable home décor and gifting pieces priced at ₹599–₹699—from pearl-bordered filigree tealight diyas to hanging lotus accents and crystal holders.'
-                  : 'Discover thoughtfully curated home décor, candles, decorative lights, tableware, and celebration accents designed to make every corner feel like home.'}
+                  : 'Discover thoughtfully curated home décor, candles, decorative lights, tableware, and celebration accents designed to make every corner feel like home.'
+                )}
               </p>
             </div>
 
