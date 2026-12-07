@@ -3688,8 +3688,14 @@ app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requi
   products[index] = {
     ...existing,
     ...updates,
-    price: updates.price !== undefined ? Number(updates.price) : existing.price,
-    stock: updates.stock !== undefined ? Math.max(0, Number(updates.stock)) : existing.stock
+    price: updates.price !== undefined ? Math.max(0, Math.round(Number(updates.price) || 0)) : existing.price,
+    originalPrice:
+      updates.originalPrice !== undefined
+        ? updates.originalPrice
+          ? Math.max(0, Math.round(Number(updates.originalPrice)))
+          : undefined
+        : existing.originalPrice,
+    stock: updates.stock !== undefined ? Math.max(0, Math.round(Number(updates.stock) || 0)) : existing.stock
   };
 
   const persistRes = await saveJsonAsync('products.json', products);

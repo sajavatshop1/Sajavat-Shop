@@ -4214,7 +4214,10 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     min={0}
                     value={editingProduct.originalPrice || ''}
                     onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, originalPrice: Number(e.target.value) })
+                      setEditingProduct({
+                        ...editingProduct,
+                        originalPrice: e.target.value ? Number(e.target.value) : undefined
+                      })
                     }
                     className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
                   />
