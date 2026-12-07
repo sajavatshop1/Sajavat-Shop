@@ -1395,35 +1395,43 @@ async function hydrateFromSupabase(): Promise<void> {
 
     const { data: artRows, error: artErr } = await supabase.from('journal_articles').select('*');
     if (!artErr && Array.isArray(artRows) && artRows.length > 0) {
+      const localById = new Map(journalArticles.map((j) => [j.id, j]));
       journalArticles.splice(
         0,
         journalArticles.length,
-        ...artRows.map((a: any) => ({
-          id: a.id,
-          title: a.title,
-          subtitle: a.subtitle,
-          slug: a.slug,
-          category: a.category,
-          categoryLabel: a.category_label,
-          readTime: a.read_time,
-          author: a.author,
-          authorTitle: a.author_title,
-          authorBio: a.author_bio,
-          date: a.date_label,
-          publishedIsoDate: a.published_iso_date,
-          modifiedIsoDate: a.modified_iso_date,
-          image: a.image,
-          imageAlt: a.image_alt || a.title,
-          essayNumber: a.essay_number || '',
-          leadExcerpt: a.lead_excerpt,
-          keyTakeaways: a.key_takeaways || [],
-          content: a.content || [],
-          tags: a.tags || [],
-          featuredProductIds: a.featured_product_ids || [],
-          faqs: a.faqs || []
-        }))
+        ...artRows.map((a: any) => {
+          const local = localById.get(a.id) as any;
+          return {
+            id: a.id,
+            title: a.title,
+            subtitle: a.subtitle,
+            slug: a.slug,
+            category: a.category,
+            categoryLabel: a.category_label,
+            readTime: a.read_time,
+            author: a.author,
+            authorTitle: a.author_title,
+            authorBio: a.author_bio,
+            date: a.date_label,
+            publishedIsoDate: a.published_iso_date,
+            modifiedIsoDate: a.modified_iso_date,
+            image: a.image,
+            imageAlt: a.image_alt || local?.imageAlt || a.title,
+            essayNumber: a.essay_number || local?.essayNumber || '',
+            leadExcerpt: a.lead_excerpt,
+            keyTakeaways: a.key_takeaways || local?.keyTakeaways || [],
+            content: a.content || local?.content || [],
+            sections: local?.sections,
+            mentionedProductIds: local?.mentionedProductIds || a.featured_product_ids || [],
+            tags: a.tags || [],
+            featuredProductIds: a.featured_product_ids || [],
+            faqs: a.faqs || local?.faqs || []
+          };
+        })
       );
       console.log(`[Supabase] Hydrated ${journalArticles.length} journal articles from Postgres.`);
+    } else if (!artErr && Array.isArray(artRows) && artRows.length === 0 && journalArticles.length > 0 && createSupabaseAdmin()) {
+      await persistToSupabase('journal.json', journalArticles);
     }
 
     const { data: settingsRow } = await supabase
@@ -1433,6 +1441,8 @@ async function hydrateFromSupabase(): Promise<void> {
       .maybeSingle();
     if (settingsRow?.data && typeof settingsRow.data === 'object') {
       siteSettings = { ...siteSettings, ...(settingsRow.data as Record<string, any>) };
+    } else if (!settingsRow && createSupabaseAdmin()) {
+      await persistToSupabase('settings.json', siteSettings);
     }
 
     const { data: seoRow } = await supabase
@@ -1442,6 +1452,8 @@ async function hydrateFromSupabase(): Promise<void> {
       .maybeSingle();
     if (seoRow?.data && typeof seoRow.data === 'object') {
       fullSeoData = { ...fullSeoData, ...(seoRow.data as Record<string, any>) };
+    } else if (!seoRow && createSupabaseAdmin()) {
+      await persistToSupabase('seo.json', fullSeoData);
     }
   } catch (err) {
     console.warn('[Supabase] Hydration skipped (using local JSON fallback):', (err as Error).message);
@@ -3590,7 +3602,7 @@ app.get('/api/cms/products', authenticateAdmin, (req: AuthRequest, res: Response
 });
 
 // Create New Product
-app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuperAdmin, (req: AuthRequest, res: Response) => {
+app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
   const {
     name,
     sku,
@@ -3649,7 +3661,10 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
   };
 
   products.unshift(newProduct);
-  saveJson('products.json', products);
+  const persistRes = await saveJsonAsync('products.json', products);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to save product to Supabase.' });
+  }
   res.status(201).json({
     success: true,
     message: `Product "${newProduct.name}" added to catalogue.`,
@@ -3659,7 +3674,7 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
 });
 
 // Update Existing Product
-app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requireSuperAdmin, (req: AuthRequest, res: Response) => {
+app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const index = products.findIndex(p => p.id === id);
 
@@ -3677,7 +3692,10 @@ app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requi
     stock: updates.stock !== undefined ? Math.max(0, Number(updates.stock)) : existing.stock
   };
 
-  saveJson('products.json', products);
+  const persistRes = await saveJsonAsync('products.json', products);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update product in Supabase.' });
+  }
 
   res.json({
     success: true,
@@ -3688,7 +3706,7 @@ app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requi
 });
 
 // Quick Stock Adjustment
-app.patch(['/api/cms/products/:id/stock', '/api/products/:id/stock'], authenticateAdmin, requireSuperAdmin, (req: AuthRequest, res: Response) => {
+app.patch(['/api/cms/products/:id/stock', '/api/products/:id/stock'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const { stock, delta } = req.body;
 
@@ -3703,13 +3721,16 @@ app.patch(['/api/cms/products/:id/stock', '/api/products/:id/stock'], authentica
     product.stock = Math.max(0, product.stock + Math.floor(delta));
   }
 
-  saveJson('products.json', products);
+  const persistRes = await saveJsonAsync('products.json', products);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update stock in Supabase.' });
+  }
 
   res.json({ success: true, stock: product.stock, message: `Stock updated for ${product.name}` });
 });
 
 // Toggle Featured / Bestseller
-app.patch(['/api/cms/products/:id/toggle-featured', '/api/products/:id/toggle-featured'], authenticateAdmin, requireSuperAdmin, (req: AuthRequest, res: Response) => {
+app.patch(['/api/cms/products/:id/toggle-featured', '/api/products/:id/toggle-featured'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const { field } = req.body; // 'featured' | 'bestseller'
 
@@ -3724,13 +3745,16 @@ app.patch(['/api/cms/products/:id/toggle-featured', '/api/products/:id/toggle-fe
     product.bestseller = !product.bestseller;
   }
 
-  saveJson('products.json', products);
+  const persistRes = await saveJsonAsync('products.json', products);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update product flag in Supabase.' });
+  }
 
   res.json({ success: true, product });
 });
 
 // Delete Product
-app.delete(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requireSuperAdmin, (req: AuthRequest, res: Response) => {
+app.delete(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const index = products.findIndex(p => p.id === id);
 
@@ -3739,8 +3763,8 @@ app.delete(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, re
   }
 
   const removed = products.splice(index, 1)[0];
-  saveJson('products.json', products);
-  void createSupabaseAdmin()?.from('products').delete().eq('id', id);
+  await saveJsonAsync('products.json', products);
+  await createSupabaseAdmin()?.from('products').delete().eq('id', id);
   res.json({
     success: true,
     message: `Removed ${removed.name} from catalog.`,
@@ -3896,7 +3920,7 @@ app.delete('/api/cms/inquiries/:id', authenticateAdmin, (req: AuthRequest, res: 
 // ==========================================
 
 // Create Journal Article (Supports both /api/cms/journal and /api/journal)
-app.post(['/api/cms/journal', '/api/journal'], authenticateAdmin, (req: AuthRequest, res: Response) => {
+app.post(['/api/cms/journal', '/api/journal'], authenticateAdmin, async (req: AuthRequest, res: Response) => {
   const { title, category, categoryLabel, readTime, author, authorTitle, leadExcerpt, content, image } = req.body;
 
   if (!title || !leadExcerpt) {
@@ -3922,12 +3946,15 @@ app.post(['/api/cms/journal', '/api/journal'], authenticateAdmin, (req: AuthRequ
   };
 
   journalArticles.unshift(newArticle);
-  saveJson('journal.json', journalArticles);
+  const persistRes = await saveJsonAsync('journal.json', journalArticles);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to publish article to Supabase.' });
+  }
   res.status(201).json({ success: true, message: 'Journal article published.', article: newArticle, ...newArticle });
 });
 
 // Update Journal Article (Supports both /api/cms/journal/:id and /api/journal/:id)
-app.put(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, (req: AuthRequest, res: Response) => {
+app.put(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const index = journalArticles.findIndex(a => a.id === id);
 
@@ -3940,12 +3967,15 @@ app.put(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, (req: A
     ...req.body
   };
 
-  saveJson('journal.json', journalArticles);
+  const persistRes = await saveJsonAsync('journal.json', journalArticles);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update article in Supabase.' });
+  }
   res.json({ success: true, message: 'Article updated.', article: journalArticles[index], ...journalArticles[index] });
 });
 
 // Delete Journal Article (Supports both /api/cms/journal/:id and /api/journal/:id)
-app.delete(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, (req: AuthRequest, res: Response) => {
+app.delete(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const index = journalArticles.findIndex(a => a.id === id);
 
@@ -3954,8 +3984,8 @@ app.delete(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, (req
   }
 
   journalArticles.splice(index, 1);
-  saveJson('journal.json', journalArticles);
-  void createSupabaseAdmin()?.from('journal_articles').delete().eq('id', id);
+  await saveJsonAsync('journal.json', journalArticles);
+  await createSupabaseAdmin()?.from('journal_articles').delete().eq('id', id);
   res.json({ success: true, message: 'Article deleted.' });
 });
 

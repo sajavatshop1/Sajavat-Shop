@@ -3406,7 +3406,10 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
               products={productsList}
               journalArticles={articlesList}
               currentUser={currentUser}
-              onRefreshSite={() => authToken && loadDashboardData(authToken)}
+              onRefreshSite={() => {
+                if (authToken) loadDashboardData(authToken);
+                onProductsUpdated?.();
+              }}
             />
           )}
 
