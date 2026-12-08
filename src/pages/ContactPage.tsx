@@ -1,14 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { SajavatLogo } from '../components/SajavatLogo';
 import { CommutesMap } from '../components/CommutesMap';
+import { SupportPageShell } from '../components/SupportPageShell';
 import { SiteSettings } from '../types';
-import { useScrollRevealAll } from '../hooks/useScrollReveal';
 
 interface ContactPageProps {
   setCurrentView: (view: string) => void;
   onSelectCategory?: (category: string) => void;
-  initialTab?: 'form' | 'care' | 'shipping' | 'returns' | 'faqs';
   siteSettings?: SiteSettings;
 }
 
@@ -22,13 +20,10 @@ interface FormState {
 export const ContactPage: React.FC<ContactPageProps> = ({
   setCurrentView,
   onSelectCategory,
-  initialTab = 'form',
   siteSettings
 }) => {
   const { showToast, setIsOrderLookupOpen } = useCart();
-  const contactRevealRef = useScrollRevealAll();
 
-  const [activeTab, setActiveTab] = useState<'form' | 'care' | 'shipping' | 'returns' | 'faqs'>(initialTab);
   const [formData, setFormData] = useState<FormState>({
     name: '',
     email: '',
@@ -42,13 +37,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [submittedReference, setSubmittedReference] = useState<string | null>(null);
   const [submittedData, setSubmittedData] = useState<FormState | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
-
-  // Sync tab if initialTab changes
-  useEffect(() => {
-    if (initialTab) {
-      setActiveTab(initialTab);
-    }
-  }, [initialTab]);
 
   const validate = (): boolean => {
     const newErrors: Partial<Record<keyof FormState, string>> = {};
@@ -147,54 +135,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   };
 
   return (
-    <div ref={contactRevealRef} className="min-h-screen bg-[#FFFFFF] pt-6 sm:pt-10 pb-24 text-[#1F1D1B]">
-      {/* Editorial Header Section */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8 sm:mb-12">
-        <div className="mb-4 flex justify-center">
-          <SajavatLogo variant="badge" size="md" showTagline={false} />
-        </div>
-        <span className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#9C6B3F] block mb-2">
-          Atelier Concierge
-        </span>
-        <h1 className="font-serif text-3xl sm:text-5xl text-[#1F1D1B] mb-3 leading-tight">
-          We Are Here to Assist You
-        </h1>
-        <p className="text-sm sm:text-base text-[#5E5852] max-w-xl mx-auto leading-relaxed">
-          For styling guidance, festive curations, custom gifting, or order inquiries, reach out to our team.
-        </p>
-      </div>
-
-      {/* Clean Minimalist Tabs Bar */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-10">
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar gap-1 sm:gap-2 p-1.5 bg-[#F5EFE6] rounded-full border border-[#E8DFD5] max-w-fit mx-auto">
-          {[
-            { id: 'form', label: 'Contact Us' },
-            { id: 'care', label: 'Care Guide' },
-            { id: 'shipping', label: 'Shipping & Delivery' },
-            { id: 'returns', label: 'Transit & Breakage' },
-            { id: 'faqs', label: 'FAQs' }
-          ].map(tab => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id as 'form' | 'care' | 'shipping' | 'returns' | 'faqs')}
-              className={`px-4 sm:px-5 py-2 rounded-full text-xs font-medium tracking-wide transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-[#1F1D1B] text-white '
-                  : 'text-[#5E5852] hover:text-[#1F1D1B] hover:bg-white/60'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Main Content Area */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* TAB 1: FORM & CONCIERGE CHANNELS */}
-        {activeTab === 'form' && (
-          <>
+    <SupportPageShell activeSlug="contact" setCurrentView={setCurrentView}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left 7 Cols: The Form or Success State */}
             {/* Left 7 Cols: The Form or Success State */}
@@ -515,194 +456,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
           </div>
           <CommutesMap />
-          </>
-        )}
-
-        {/* TAB 2: BRASS & CANDLE CARE GUIDE */}
-        {activeTab === 'care' && (
-          <div className="max-w-4xl mx-auto space-y-8">
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#1F1D1B] block mb-2">
-                Heirloom Longevity
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-4">
-                The Sacred Care of Virgin Bell-Metal &amp; Cast Brass
-              </h2>
-              <p className="text-sm text-[#5E5852] leading-relaxed mb-8">
-                Pure Indian brass is alive. Over weeks of burning oils and exposure to festive air, it naturally gathers a gentle golden oxidation known as patina. To preserve or revive its mirror-gold brilliance, we honor ancient organic rituals rather than abrasive synthetic chemicals.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#D8D1C7]">
-                <div className="bg-[#FFFFFF] p-5 rounded-none border border-[#D8D1C7]">
-                  <div className="flex items-center gap-2 mb-2 text-[#1F1D1B] font-semibold text-sm">
-                    <span className="material-symbols-outlined text-[20px]">spa</span>
-                    <span>The Organic Tamarind Ritual</span>
-                  </div>
-                  <p className="text-xs text-[#5E5852] leading-relaxed">
-                    Knead soaked wet tamarind pulp with a pinch of rock salt. Gently rub across the chiseled engravings of your urli or diya. Allow it to sit for 3 minutes, then rinse with lukewarm water and buff dry immediately with a clean flannel cloth.
-                  </p>
-                </div>
-
-                <div className="bg-[#FFFFFF] p-5 rounded-none border border-[#D8D1C7]">
-                  <div className="flex items-center gap-2 mb-2 text-[#1F1D1B] font-semibold text-sm">
-                    <span className="material-symbols-outlined text-[20px]">warning</span>
-                    <span>What to Strictly Avoid</span>
-                  </div>
-                  <p className="text-xs text-[#5E5852] leading-relaxed">
-                    Never use steel wool, abrasive scouring pads, or dishwasher cycles. Avoid chlorine bleach or harsh industrial toilet cleaners, which cause irreversible pitting and strip the protective lacquer finish.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Candle Care */}
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#9C6B3F] block mb-2">
-                Botanical Living
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-4">
-                Memory Burn &amp; Candle Care
-              </h2>
-              <div className="space-y-4 text-sm text-[#5E5852] leading-relaxed">
-                <p>
-                  Our candles are poured with 100% farm-sourced cold-pressed soy wax and unbleached cotton wicks. Soy wax has a &ldquo;memory&rdquo; that dictates every subsequent burn.
-                </p>
-                <ul className="space-y-3 list-disc pl-5 text-xs text-[#5E5852]">
-                  <li>
-                    <strong className="text-[#1F1D1B]">The First Burn is Crucial:</strong> On your first lighting, allow the candle to burn for 2 to 3 consecutive hours until the wax pool liquefies completely to the edges of the jar. This prevents tunneling.
-                  </li>
-                  <li>
-                    <strong className="text-[#1F1D1B]">Trim the Wick:</strong> Always trim the charred wick tip to approximately 5mm before re-lighting. This ensures a clean, steady flame and zero dark soot on your walls or brass lanterns.
-                  </li>
-                  <li>
-                    <strong className="text-[#1F1D1B]">Extinguishing with Dignity:</strong> Snuff the flame using a bell snuffer or dip the wick gently into the liquid wax pool with a tool before straightening it, preventing lingering smoke in your sacred prayer room.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 3: SHIPPING & DELIVERY */}
-        {activeTab === 'shipping' && (
-          <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#1F1D1B] block mb-2">
-                Pan-India Logistics
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-4">
-                Festive Shipping &amp; White-Glove Packaging
-              </h2>
-              <p className="text-sm text-[#5E5852] leading-relaxed mb-6">
-                We understand the reverence of festive preparations. Every heirloom parcel leaves our Jaipur and Moradabad studios cushioned in 5-ply shock-absorbing honeycomb Kraft paper and biodegradable cornstarch peanuts.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-[#D8D1C7]">
-                <div className="p-4 bg-[#FFFFFF] rounded-none border border-[#D8D1C7]">
-                  <strong className="text-[#1F1D1B] font-serif block text-sm mb-1">Metros &amp; Tier 1</strong>
-                  <span className="text-xs text-[#1F1D1B] font-semibold block mb-2">2 – 4 Business Days</span>
-                  <p className="text-[11px] text-[#5E5852]">Delhi NCR, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune, Ahmedabad.</p>
-                </div>
-
-                <div className="p-4 bg-[#FFFFFF] rounded-none border border-[#D8D1C7]">
-                  <strong className="text-[#1F1D1B] font-serif block text-sm mb-1">Rest of India</strong>
-                  <span className="text-xs text-[#1F1D1B] font-semibold block mb-2">4 – 6 Business Days</span>
-                  <p className="text-[11px] text-[#5E5852]">Covering over 28,000 PIN codes via Bluedart Apex and Delhivery Priority Surface.</p>
-                </div>
-
-                <div className="p-4 bg-[#FFFFFF] rounded-none border border-[#D8D1C7]">
-                  <strong className="text-[#1F1D1B] font-serif block text-sm mb-1">Complimentary Shipping</strong>
-                  <span className="text-xs text-[#1F1D1B] font-semibold block mb-2">All Orders Over ₹2,999</span>
-                  <p className="text-[11px] text-[#5E5852]">Orders under ₹2,999 incur a flat nominal courier charge of ₹150 pan-India.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 4: RETURNS & EXCHANGES */}
-        {activeTab === 'returns' && (
-          <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#1F1D1B] block mb-2">
-                Peace of Mind
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#1F1D1B] mb-4">
-                Transit Safety &amp; Damage Protection
-              </h2>
-              <p className="text-sm text-[#5E5852] leading-relaxed mb-6">
-                Every artisanal brass urli, diya, and handcrafted décor heirloom is securely packed in reinforced, damage-resistant materials. In the rare event of transit mishandling, our concierge handles it with immediate priority.
-              </p>
-
-              <div className="space-y-4 text-xs sm:text-sm text-[#5E5852]">
-                <div className="p-4 bg-[#FFFFFF] rounded-none border border-[#D8D1C7]">
-                  <strong className="text-[#1F1D1B] block mb-1">1. Transit Damage or Breakage Assistance</strong>
-                  <p className="text-xs leading-relaxed">
-                    If any artifact arrives with transit damage, simply WhatsApp or email our concierge upon delivery with photographs of the packaging and affected piece. Our team will verify and resolve it promptly with white-glove support.
-                  </p>
-                </div>
-
-                <div className="p-4 bg-[#FFFFFF] rounded-none border border-[#D8D1C7]">
-                  <strong className="text-[#1F1D1B] block mb-1">2. Handcrafted Variations are Natural</strong>
-                  <p className="text-xs leading-relaxed">
-                    Please note that slight hammer marks, chiseled indentations, and subtle tonal nuances on virgin brass are the authentic signatures of hand-casting by our master guild craftsmen, rather than industrial defects.
-                  </p>
-                </div>
-
-                <div className="p-4 bg-[#FFFFFF] rounded-none border border-[#D8D1C7]">
-                  <strong className="text-[#1F1D1B] block mb-1">3. Custom &amp; Bespoke Engravings</strong>
-                  <p className="text-xs leading-relaxed">
-                    Customized bulk orders, corporate engraved pieces, or bespoke wedding favors are non-returnable once crafted, except in cases of transit damage.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 5: FAQS */}
-        {activeTab === 'faqs' && (
-          <div className="max-w-4xl mx-auto space-y-4">
-            {[
-              {
-                q: 'Are Sajavat brass items made from solid virgin brass?',
-                a: 'Yes, 100%. We never dilute our bell-metal with cheap scrap aluminum or thin sheet metal. Our urlis and diyas are heavy, solid castings sculpted using the traditional lost-wax or sand-casting techniques in Moradabad.'
-              },
-              {
-                q: 'Can I request customized corporate gift hampers for Diwali or weddings?',
-                a: 'Certainly! Our atelier curates bespoke velvet-lined wooden gift boxes with custom laser engravings, brass thalis, hand-dipped saffron incense, and personalized handwritten calligraphy notes. Minimum order quantity is 25 sets.'
-              },
-              {
-                q: 'Do you offer Cash on Delivery (COD)?',
-                a: 'Sajavat currently operates as a prepaid-only online store and does not offer Cash on Delivery. Completing your order via UPI, Visa/MasterCard, or NetBanking allows us to pack and dispatch your order promptly with tracked delivery.'
-              },
-              {
-                q: 'Are your botanical candles safe for children and pets?',
-                a: 'Our candles are free from petroleum paraffin, synthetic phthalates, lead wicks, and synthetic dyes. They burn clean with non-toxic soy wax and therapeutic-grade botanical oils.'
-              },
-              {
-                q: 'How can I track my order once it ships?',
-                a: 'As soon as your shipment is dispatched, you will receive an SMS and email with live tracking details. You can also click "Track Order" in the footer or top navigation at any time to enter your order number.'
-              }
-            ].map((faq, i) => (
-              <details
-                key={i}
-                className="group bg-white rounded-none border border-[#D8D1C7] p-5  transition-all"
-              >
-                <summary className="font-serif text-base text-[#1F1D1B] cursor-pointer flex items-center justify-between list-none font-medium">
-                  <span>{faq.q}</span>
-                  <span className="material-symbols-outlined text-[20px] text-[#1F1D1B] group-open:rotate-180 transition-transform">
-                    expand_more
-                  </span>
-                </summary>
-                <p className="text-xs sm:text-sm text-[#5E5852] mt-3 pt-3 border-t border-[#D8D1C7] leading-relaxed">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
+    </SupportPageShell>
   );
 };

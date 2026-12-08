@@ -433,6 +433,20 @@ export function SeoHead({
         ]
       };
       schemaGraph.push(faqSchema);
+    } else if (currentView === 'shipping-delivery') {
+      title = 'Shipping & Delivery Timelines | Sajavat';
+      description = 'Pan-India festive shipping timelines, 5-ply shock-proof packaging, and complimentary shipping over ₹2,999 from Sajavat.';
+      canonicalUrl = `${origin}/shipping-delivery`;
+      ogImage = global.defaultOgImage;
+      metaRobots = 'index, follow';
+      breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Shipping & Delivery', item: canonicalUrl });
+    } else if (currentView === 'transit-breakage') {
+      title = 'Transit Safety & Breakage Protection | Sajavat';
+      description = 'Learn how Sajavat protects handcrafted brassware and decor in transit and provides priority concierge damage assistance.';
+      canonicalUrl = `${origin}/transit-breakage`;
+      ogImage = global.defaultOgImage;
+      metaRobots = 'index, follow';
+      breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Transit & Breakage', item: canonicalUrl });
     } else if (
       currentView === 'shipping-policy' ||
       currentView === 'return-policy' ||

@@ -26,6 +26,10 @@ const OrderConfirmationPage = lazy(() => import('./pages/OrderConfirmationPage')
 const JournalPage = lazy(() => import('./pages/JournalPage').then((m) => ({ default: m.JournalPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const CareGuidePage = lazy(() => import('./pages/CareGuidePage').then((m) => ({ default: m.CareGuidePage })));
+const ShippingDeliveryPage = lazy(() => import('./pages/ShippingDeliveryPage').then((m) => ({ default: m.ShippingDeliveryPage })));
+const TransitBreakagePage = lazy(() => import('./pages/TransitBreakagePage').then((m) => ({ default: m.TransitBreakagePage })));
+const FaqsPage = lazy(() => import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage })));
 const CmsPage = lazy(() => import('./pages/CmsPage').then((m) => ({ default: m.CmsPage })));
 const StoreMapPage = lazy(() => import('./pages/StoreMapPage').then((m) => ({ default: m.StoreMapPage })));
 const PolicyPage = lazy(() => import('./pages/PolicyPage').then((m) => ({ default: m.PolicyPage })));
@@ -302,16 +306,32 @@ function AppContent() {
 
       if (p === '/contact') {
         const tab = searchParams.get('tab');
-        setContactTab(
-          tab === 'care' || tab === 'shipping' || tab === 'returns' || tab === 'faqs' ? tab : 'form'
-        );
-        setCurrentView('contact');
+        if (tab === 'care') {
+          setCurrentView('care-guide');
+        } else if (tab === 'shipping') {
+          setCurrentView('shipping-delivery');
+        } else if (tab === 'returns') {
+          setCurrentView('transit-breakage');
+        } else if (tab === 'faqs') {
+          setCurrentView('faqs');
+        } else {
+          setCurrentView('contact');
+        }
         return;
       }
 
       if (p === '/care-guide') {
-        setContactTab('care');
-        setCurrentView('contact');
+        setCurrentView('care-guide');
+        return;
+      }
+
+      if (p === '/shipping-delivery') {
+        setCurrentView('shipping-delivery');
+        return;
+      }
+
+      if (p === '/transit-breakage') {
+        setCurrentView('transit-breakage');
         return;
       }
 
@@ -459,13 +479,17 @@ function AppContent() {
       }
 
       if (view === 'contact' || view === 'customer-care') {
-        setContactTab('form');
         setCurrentView('contact');
         history.pushState(null, '', '/contact');
       } else if (view === 'care-guide') {
-        setContactTab('care');
-        setCurrentView('contact');
+        setCurrentView('care-guide');
         history.pushState(null, '', '/care-guide');
+      } else if (view === 'shipping-delivery') {
+        setCurrentView('shipping-delivery');
+        history.pushState(null, '', '/shipping-delivery');
+      } else if (view === 'transit-breakage') {
+        setCurrentView('transit-breakage');
+        history.pushState(null, '', '/transit-breakage');
       } else if (view === 'shipping-guide' || view === 'shipping-policy') {
         setCurrentView('shipping-policy');
         history.pushState(null, '', '/shipping-policy');
@@ -767,9 +791,24 @@ function AppContent() {
           <ContactPage
             setCurrentView={navigateToView}
             onSelectCategory={handleSelectCategory}
-            initialTab={contactTab}
             siteSettings={siteSettings}
           />
+        )}
+
+        {currentView === 'care-guide' && (
+          <CareGuidePage setCurrentView={navigateToView} />
+        )}
+
+        {currentView === 'shipping-delivery' && (
+          <ShippingDeliveryPage setCurrentView={navigateToView} />
+        )}
+
+        {currentView === 'transit-breakage' && (
+          <TransitBreakagePage setCurrentView={navigateToView} />
+        )}
+
+        {currentView === 'faqs' && (
+          <FaqsPage setCurrentView={navigateToView} />
         )}
 
         {currentView === 'store-map' && (
@@ -779,8 +818,7 @@ function AppContent() {
         {(currentView === 'shipping-policy' ||
           currentView === 'return-policy' ||
           currentView === 'privacy-policy' ||
-          currentView === 'terms-and-conditions' ||
-          currentView === 'faqs') && (
+          currentView === 'terms-and-conditions') && (
           <PolicyPage
             type={currentView}
             setCurrentView={navigateToView}
