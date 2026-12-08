@@ -36,7 +36,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     clearCart,
     showToast,
     setActiveOrderId,
-    customer
+    customer,
+    updateCustomerPreferences
   } = useCart();
 
   // Recipient & Address Details form state
@@ -60,6 +61,21 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         if (customer.defaultAddress.state) setState(customer.defaultAddress.state);
         if (customer.defaultAddress.pincode) setPincode(customer.defaultAddress.pincode);
         if (customer.defaultAddress.landmark) setLandmark(customer.defaultAddress.landmark);
+      }
+      if (customer.savedPaymentPreference) {
+        if (
+          customer.savedPaymentPreference.method === 'upi' ||
+          customer.savedPaymentPreference.method === 'card' ||
+          customer.savedPaymentPreference.method === 'netbanking'
+        ) {
+          setPaymentMethod(customer.savedPaymentPreference.method);
+        }
+        if (customer.savedPaymentPreference.bankName) {
+          setSelectedBank(customer.savedPaymentPreference.bankName);
+        }
+        if (customer.savedPaymentPreference.cardLast4) {
+          setCardMaskedNumber(`•••• •••• •••• ${customer.savedPaymentPreference.cardLast4}`);
+        }
       }
     }
   }, [customer]);
@@ -100,6 +116,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   // Netbanking bank
   const [selectedBank, setSelectedBank] = useState('HDFC');
+  const [saveDetailsForFuture, setSaveDetailsForFuture] = useState(true);
 
   // COD OTP
   const [codOtp, setCodOtp] = useState('');
@@ -124,6 +141,35 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     if (!fullName || !email || !phone || !address || !pincode) {
       showToast('Please complete all delivery address fields.');
       return;
+    }
+
+    if (customer && saveDetailsForFuture) {
+      const digitsOnly = cardNumber.replace(/\D/g, '');
+      const cardLast4 = digitsOnly.length >= 4 ? digitsOnly.slice(-4) : customer.savedPaymentPreference?.cardLast4;
+      const cardLabel = digitsOnly.startsWith('4')
+        ? 'Visa'
+        : digitsOnly.startsWith('5')
+          ? 'Mastercard'
+          : digitsOnly.length >= 4
+            ? 'RuPay'
+            : customer.savedPaymentPreference?.cardLabel;
+
+      void updateCustomerPreferences({
+        name: fullName,
+        phone,
+        defaultAddress: {
+          address,
+          city,
+          state,
+          pincode,
+          ...(landmark ? { landmark } : {})
+        },
+        savedPaymentPreference: {
+          method: paymentMethod === 'cod' ? 'upi' : paymentMethod,
+          ...(paymentMethod === 'netbanking' ? { bankName: selectedBank } : {}),
+          ...(paymentMethod === 'card' && cardLast4 ? { cardLast4, ...(cardLabel ? { cardLabel } : {}) } : {})
+        }
+      });
     }
 
     setProcessingOrder(true);
@@ -938,6 +984,19 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 Select Prepaid Payment Method
               </span>
 
+              {customer?.savedPaymentPreference && (
+                <div className="px-2.5 py-1.5 rounded bg-[#FAF7F2] border border-[#E5DDD0] text-[11px] text-[#4A443F] flex items-center justify-between gap-2">
+                  <span>
+                    Saved preference:{' '}
+                    <strong className="text-[#1F1D1B] uppercase">
+                      {customer.savedPaymentPreference.method}
+                      {customer.savedPaymentPreference.bankName ? ` (${customer.savedPaymentPreference.bankName})` : ''}
+                      {customer.savedPaymentPreference.cardLast4 ? ` (•••• ${customer.savedPaymentPreference.cardLast4})` : ''}
+                    </strong>
+                  </span>
+                </div>
+              )}
+
               <div className="flex flex-col gap-1.5 text-xs">
                 {/* 1. UPI */}
                 <label
@@ -1007,6 +1066,20 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 </label>
               </div>
             </div>
+
+            {customer && (
+              <label className="flex items-start gap-2 text-[11px] text-[#5E5852] cursor-pointer select-none pt-1">
+                <input
+                  type="checkbox"
+                  checked={saveDetailsForFuture}
+                  onChange={(e) => setSaveDetailsForFuture(e.target.checked)}
+                  className="mt-0.5 accent-[#800020]"
+                />
+                <span>
+                  Save my delivery address &amp; payment preference ({paymentMethod === 'netbanking' ? `${selectedBank} NetBanking` : paymentMethod.toUpperCase()}) to my account for faster future orders.
+                </span>
+              </label>
+            )}
 
             {/* Complete Order Button */}
             <button

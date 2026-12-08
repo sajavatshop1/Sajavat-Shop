@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Product, CartItem, Customer } from '../types';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { Product, CartItem, Customer, CustomerAddress, CustomerCartItem, CustomerPaymentPreference } from '../types';
 import { CATALOGUE_PRODUCTS } from '../data/catalogue';
 
 interface CouponState {
@@ -33,6 +33,8 @@ interface CartContextType {
   wishlist: string[];
   toggleWishlist: (productId: string) => void;
   isWishlisted: (productId: string) => boolean;
+  recentlyViewed: string[];
+  trackProductView: (productId: string) => void;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   isWishlistOpen: boolean;
@@ -51,6 +53,13 @@ interface CartContextType {
   customerToken: string | null;
   setCustomerAuth: (token: string, customer: Customer) => void;
   customerLogout: () => void;
+  updateCustomerPreferences: (updates: {
+    defaultAddress?: CustomerAddress;
+    savedAddresses?: CustomerAddress[];
+    savedPaymentPreference?: CustomerPaymentPreference;
+    phone?: string;
+    name?: string;
+  }) => Promise<Customer | null>;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -96,6 +105,19 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return [];
   });
 
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('sajavat_recently_viewed');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed.filter((id): id is string => typeof id === 'string');
+      }
+    } catch {
+      // fallback
+    }
+    return [];
+  });
+
   const [coupon, setCoupon] = useState<CouponState | null>(null);
 
   const [shippingSpeed, setShippingSpeed] = useState<'express' | 'priority'>('express');
@@ -123,14 +145,90 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return null;
   });
 
+  const skipNextSyncRef = useRef(false);
+  const hydratedTokenRef = useRef<string | null>(null);
+
+  const hydrateFromCustomerProfile = useCallback((customerData: Customer) => {
+    const catalogueById = new Map(CATALOGUE_PRODUCTS.map((product) => [product.id, product]));
+    skipNextSyncRef.current = true;
+
+    if (Array.isArray(customerData.wishlist) && customerData.wishlist.length > 0) {
+      setWishlist(prev => Array.from(new Set([...customerData.wishlist!, ...prev])).slice(0, 100));
+    }
+
+    if (Array.isArray(customerData.recentlyViewed) && customerData.recentlyViewed.length > 0) {
+      setRecentlyViewed(prev => Array.from(new Set([...prev, ...customerData.recentlyViewed!])).slice(0, 12));
+    }
+
+    if (Array.isArray(customerData.cart) && customerData.cart.length > 0) {
+      setCart(prev => {
+        const merged = [...prev];
+        for (const savedItem of customerData.cart as CustomerCartItem[]) {
+          const product = catalogueById.get(savedItem.productId);
+          if (!product) continue;
+          const idx = merged.findIndex(
+            item => item.product.id === savedItem.productId && item.finish === savedItem.finish
+          );
+          if (idx === -1) {
+            merged.push({
+              product,
+              quantity: Math.max(1, Math.min(product.stock || 10, savedItem.quantity || 1)),
+              ...(savedItem.finish ? { finish: savedItem.finish } : {}),
+              giftWrap: Boolean(savedItem.giftWrap)
+            });
+          } else {
+            merged[idx] = {
+              ...merged[idx],
+              quantity: Math.min(product.stock || 10, Math.max(merged[idx].quantity, savedItem.quantity || 1)),
+              giftWrap: merged[idx].giftWrap || Boolean(savedItem.giftWrap)
+            };
+          }
+        }
+        return merged;
+      });
+    }
+  }, []);
+
   const setCustomerAuth = (token: string, customerData: Customer) => {
+    hydratedTokenRef.current = token;
     setCustomerToken(token);
     setCustomer(customerData);
+    hydrateFromCustomerProfile(customerData);
     try {
       localStorage.setItem('sajavat_patron_token', token);
       localStorage.setItem('sajavat_patron_profile', JSON.stringify(customerData));
     } catch {}
   };
+
+  const updateCustomerPreferences = useCallback(async (updates: {
+    defaultAddress?: CustomerAddress;
+    savedAddresses?: CustomerAddress[];
+    savedPaymentPreference?: CustomerPaymentPreference;
+    phone?: string;
+    name?: string;
+  }): Promise<Customer | null> => {
+    if (!customerToken) return null;
+    try {
+      const res = await fetch('/api/customer/state', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${customerToken}`
+        },
+        body: JSON.stringify(updates)
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data?.customer) {
+        setCustomer(data.customer);
+        try {
+          localStorage.setItem('sajavat_patron_profile', JSON.stringify(data.customer));
+        } catch {}
+        return data.customer;
+      }
+    } catch {}
+    return null;
+  }, [customerToken]);
 
   const customerLogout = async () => {
     if (customerToken) {
@@ -141,6 +239,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
       } catch {}
     }
+    hydratedTokenRef.current = null;
     setCustomerToken(null);
     setCustomer(null);
     try {
@@ -149,7 +248,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {}
   };
 
-  // Validate active customer session on boot
+  // Validate active customer session on boot and restore saved state
   useEffect(() => {
     if (!customerToken) return;
     fetch('/api/customer/me', {
@@ -161,11 +260,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       })
       .then(data => {
         if (data && data.customer) {
+          hydratedTokenRef.current = customerToken;
           setCustomer(data.customer);
+          hydrateFromCustomerProfile(data.customer);
           localStorage.setItem('sajavat_patron_profile', JSON.stringify(data.customer));
         }
       })
       .catch(() => {
+        hydratedTokenRef.current = null;
         setCustomerToken(null);
         setCustomer(null);
         try {
@@ -173,7 +275,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           localStorage.removeItem('sajavat_patron_profile');
         } catch {}
       });
-  }, [customerToken]);
+  }, [customerToken, hydrateFromCustomerProfile]);
 
   const [toast, setToast] = useState<ToastState>({
     message: '',
@@ -194,6 +296,55 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     localStorage.setItem('sajavat_wishlist', JSON.stringify(wishlist));
   }, [wishlist]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('sajavat_recently_viewed', JSON.stringify(recentlyViewed));
+    } catch {}
+  }, [recentlyViewed]);
+
+  // Debounced sync of wishlist, cart, and recently viewed to Supabase-backed customer profile
+  useEffect(() => {
+    if (!customerToken || hydratedTokenRef.current !== customerToken) return;
+    if (skipNextSyncRef.current) {
+      skipNextSyncRef.current = false;
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      const serializedCart: CustomerCartItem[] = cart.map(item => ({
+        productId: item.product.id,
+        quantity: item.quantity,
+        ...(item.finish ? { finish: item.finish } : {}),
+        ...(item.giftWrap ? { giftWrap: true } : {})
+      }));
+
+      fetch('/api/customer/state', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${customerToken}`
+        },
+        body: JSON.stringify({
+          wishlist,
+          cart: serializedCart,
+          recentlyViewed
+        })
+      })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (data?.customer) {
+            setCustomer(data.customer);
+            try {
+              localStorage.setItem('sajavat_patron_profile', JSON.stringify(data.customer));
+            } catch {}
+          }
+        })
+        .catch(() => {});
+    }, 600);
+
+    return () => clearTimeout(timer);
+  }, [cart, wishlist, recentlyViewed, customerToken]);
 
   const addToCart = (product: Product, quantity = 1, finish?: string, giftWrap = false) => {
     setCart(prev => {
@@ -258,6 +409,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const isWishlisted = (productId: string) => wishlist.includes(productId);
+
+  const trackProductView = useCallback((productId: string) => {
+    if (!productId) return;
+    setRecentlyViewed(prev => {
+      if (prev[0] === productId) return prev;
+      return [productId, ...prev.filter(id => id !== productId)].slice(0, 12);
+    });
+  }, []);
 
   // Subtotal & Calculations
   const itemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
@@ -342,6 +501,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         wishlist,
         toggleWishlist,
         isWishlisted,
+        recentlyViewed,
+        trackProductView,
         isCartOpen,
         setIsCartOpen,
         isWishlistOpen,
@@ -359,7 +520,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         customer,
         customerToken,
         setCustomerAuth,
-        customerLogout
+        customerLogout,
+        updateCustomerPreferences
       }}
     >
       {children}

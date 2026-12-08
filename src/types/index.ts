@@ -424,6 +424,22 @@ export interface CustomerAddress {
   landmark?: string;
 }
 
+export interface CustomerCartItem {
+  productId: string;
+  quantity: number;
+  finish?: string;
+  giftWrap?: boolean;
+}
+
+export interface CustomerPaymentPreference {
+  method: 'upi' | 'card' | 'netbanking';
+  upiId?: string;
+  bankName?: string;
+  cardLabel?: string;
+  cardLast4?: string;
+  updatedAt?: string;
+}
+
 export interface Customer {
   id: string;
   name: string;
@@ -435,6 +451,11 @@ export interface Customer {
   createdAt: string;
   lastLogin?: string;
   defaultAddress?: CustomerAddress;
+  savedAddresses?: CustomerAddress[];
+  wishlist?: string[];
+  cart?: CustomerCartItem[];
+  recentlyViewed?: string[];
+  savedPaymentPreference?: CustomerPaymentPreference;
   orderIds?: string[];
 }
 

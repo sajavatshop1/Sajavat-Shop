@@ -1206,6 +1206,22 @@ export interface CustomerAddress {
   landmark?: string;
 }
 
+export interface CustomerCartItem {
+  productId: string;
+  quantity: number;
+  finish?: string;
+  giftWrap?: boolean;
+}
+
+export interface CustomerPaymentPreference {
+  method: 'upi' | 'card' | 'netbanking';
+  upiId?: string;
+  bankName?: string;
+  cardLabel?: string;
+  cardLast4?: string;
+  updatedAt?: string;
+}
+
 export interface Customer {
   id: string;
   name: string;
@@ -1217,6 +1233,11 @@ export interface Customer {
   createdAt: string;
   lastLogin?: string;
   defaultAddress?: CustomerAddress;
+  savedAddresses?: CustomerAddress[];
+  wishlist?: string[];
+  cart?: CustomerCartItem[];
+  recentlyViewed?: string[];
+  savedPaymentPreference?: CustomerPaymentPreference;
   orderIds?: string[];
 }
 
@@ -1303,6 +1324,118 @@ function authenticateCustomer(req: CustomerAuthRequest, res: Response, next: () 
   req.customer = customer;
   req.customerSession = session;
   next();
+}
+
+function sanitizeAddress(raw: any): CustomerAddress | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const address = typeof raw.address === 'string' ? raw.address.trim().slice(0, 300) : '';
+  const city = typeof raw.city === 'string' ? raw.city.trim().slice(0, 100) : '';
+  const state = typeof raw.state === 'string' ? raw.state.trim().slice(0, 100) : '';
+  const pincode = typeof raw.pincode === 'string' ? raw.pincode.trim().slice(0, 12) : '';
+  const landmark = typeof raw.landmark === 'string' ? raw.landmark.trim().slice(0, 150) : undefined;
+  if (!address && !city && !pincode) return undefined;
+  return { address, city, state, pincode, ...(landmark ? { landmark } : {}) };
+}
+
+function sanitizePaymentPreference(raw: any): CustomerPaymentPreference | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const method = raw.method === 'upi' || raw.method === 'card' || raw.method === 'netbanking' ? raw.method : null;
+  if (!method) return undefined;
+  const upiId = typeof raw.upiId === 'string' ? raw.upiId.trim().slice(0, 100) : undefined;
+  const bankName = typeof raw.bankName === 'string' ? raw.bankName.trim().slice(0, 100) : undefined;
+  const cardLabel = typeof raw.cardLabel === 'string' ? raw.cardLabel.trim().slice(0, 40) : undefined;
+  const cardLast4 = typeof raw.cardLast4 === 'string' && /^\d{4}$/.test(raw.cardLast4.trim())
+    ? raw.cardLast4.trim()
+    : undefined;
+  return {
+    method,
+    ...(upiId ? { upiId } : {}),
+    ...(bankName ? { bankName } : {}),
+    ...(cardLabel ? { cardLabel } : {}),
+    ...(cardLast4 ? { cardLast4 } : {}),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function serializeCustomerProfile(customer: Customer) {
+  const savedAddresses = Array.isArray(customer.savedAddresses)
+    ? customer.savedAddresses
+    : customer.defaultAddress
+      ? [customer.defaultAddress]
+      : [];
+  return {
+    id: customer.id,
+    name: customer.name,
+    email: customer.email,
+    avatar: customer.avatar,
+    phone: customer.phone,
+    authProvider: customer.authProvider,
+    createdAt: customer.createdAt,
+    lastLogin: customer.lastLogin,
+    defaultAddress: customer.defaultAddress,
+    savedAddresses,
+    wishlist: Array.isArray(customer.wishlist) ? customer.wishlist : [],
+    cart: Array.isArray(customer.cart) ? customer.cart : [],
+    recentlyViewed: Array.isArray(customer.recentlyViewed) ? customer.recentlyViewed : [],
+    savedPaymentPreference: customer.savedPaymentPreference
+  };
+}
+
+async function hydrateCustomerFromSupabase(customer: Customer): Promise<Customer> {
+  try {
+    const supabaseAdmin = createSupabaseAdmin();
+    if (!supabaseAdmin || !customer.email) return customer;
+    const { data, error } = await supabaseAdmin
+      .from('customer_profiles')
+      .select('*')
+      .eq('email', customer.email.toLowerCase())
+      .maybeSingle();
+    if (error || !data) return customer;
+
+    if (data.name && (!customer.name || customer.name === 'Esteemed Patron' || customer.name === customer.email.split('@')[0])) {
+      customer.name = data.name;
+    }
+    if (data.phone && !customer.phone) customer.phone = data.phone;
+    if (data.avatar && !customer.avatar) customer.avatar = data.avatar;
+    if (Array.isArray(data.wishlist)) customer.wishlist = data.wishlist;
+    if (Array.isArray(data.cart)) customer.cart = data.cart;
+    if (Array.isArray(data.recently_viewed)) customer.recentlyViewed = data.recently_viewed;
+    if (data.default_address) customer.defaultAddress = data.default_address;
+    if (Array.isArray(data.saved_addresses)) customer.savedAddresses = data.saved_addresses;
+    if (data.saved_payment_preference) customer.savedPaymentPreference = data.saved_payment_preference;
+  } catch (err) {
+    console.warn('hydrateCustomerFromSupabase warning:', err);
+  }
+  return customer;
+}
+
+async function saveCustomerProfileToSupabase(customer: Customer): Promise<void> {
+  try {
+    const supabaseAdmin = createSupabaseAdmin();
+    if (!supabaseAdmin || !customer.email) return;
+    await supabaseAdmin
+      .from('customer_profiles')
+      .upsert(
+        {
+          email: customer.email.toLowerCase(),
+          id: customer.id,
+          name: customer.name || null,
+          phone: customer.phone || null,
+          avatar: customer.avatar || null,
+          auth_provider: customer.authProvider || null,
+          wishlist: Array.isArray(customer.wishlist) ? customer.wishlist : [],
+          cart: Array.isArray(customer.cart) ? customer.cart : [],
+          recently_viewed: Array.isArray(customer.recentlyViewed) ? customer.recentlyViewed : [],
+          default_address: customer.defaultAddress || null,
+          saved_addresses: Array.isArray(customer.savedAddresses) ? customer.savedAddresses : [],
+          saved_payment_preference: customer.savedPaymentPreference || null,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: 'email' }
+      );
+  } catch (err) {
+    console.warn('saveCustomerProfileToSupabase warning:', err);
+  }
 }
 
 // Pending OTP store for COD verification
@@ -2523,6 +2656,8 @@ app.post('/api/customer/auth/google', async (req: Request, res: Response) => {
     customer.lastLogin = new Date().toISOString();
   }
 
+  await hydrateCustomerFromSupabase(customer);
+
   // Link any matching orders placed under this email
   for (const order of ordersStore.values()) {
     if (order.customer?.email?.toLowerCase() === cleanEmail) {
@@ -2534,6 +2669,7 @@ app.post('/api/customer/auth/google', async (req: Request, res: Response) => {
     }
   }
 
+  await saveCustomerProfileToSupabase(customer);
   syncCustomersToFile();
   syncOrdersToFile();
 
@@ -2558,22 +2694,12 @@ app.post('/api/customer/auth/google', async (req: Request, res: Response) => {
       ? 'Google Sign-Up successful! Welcome to the Sajavat Atelier Circle.'
       : 'Google Sign-In successful. Welcome back!',
     token,
-    customer: {
-      id: customer.id,
-      name: customer.name,
-      email: customer.email,
-      avatar: customer.avatar,
-      phone: customer.phone,
-      authProvider: customer.authProvider,
-      createdAt: customer.createdAt,
-      lastLogin: customer.lastLogin,
-      defaultAddress: customer.defaultAddress
-    }
+    customer: serializeCustomerProfile(customer)
   });
 });
 
 // 10.5.2 Email Quick Sign-Up / Sign-In fallback
-app.post('/api/customer/auth/email', (req: Request, res: Response) => {
+app.post('/api/customer/auth/email', async (req: Request, res: Response) => {
   const { email, name, phone } = req.body;
   if (!email || !email.includes('@')) {
     return res.status(400).json({ error: 'Valid email address is required.' });
@@ -2611,6 +2737,8 @@ app.post('/api/customer/auth/email', (req: Request, res: Response) => {
     customer.lastLogin = new Date().toISOString();
   }
 
+  await hydrateCustomerFromSupabase(customer);
+
   // Link matching orders
   for (const order of ordersStore.values()) {
     if (order.customer?.email?.toLowerCase() === cleanEmail) {
@@ -2622,52 +2750,121 @@ app.post('/api/customer/auth/email', (req: Request, res: Response) => {
     }
   }
 
+  await saveCustomerProfileToSupabase(customer);
   syncCustomersToFile();
   syncOrdersToFile();
 
-  const token = `patron_${crypto.randomBytes(32).toString('hex')}`;
   const expiresAt = Date.now() + 30 * 24 * 60 * 60 * 1000;
-  customerSessionsStore.set(token, {
-    token,
+  const sessionBase = {
     customerId: customer.id,
     email: customer.email,
     name: customer.name,
     expiresAt
+  };
+  const token = signCustomerSessionToken(sessionBase);
+  customerSessionsStore.set(token, {
+    token,
+    ...sessionBase
   });
 
   res.json({
     success: true,
     isNewSignup,
     token,
-    customer: {
-      id: customer.id,
-      name: customer.name,
-      email: customer.email,
-      avatar: customer.avatar,
-      phone: customer.phone,
-      authProvider: customer.authProvider,
-      createdAt: customer.createdAt,
-      lastLogin: customer.lastLogin,
-      defaultAddress: customer.defaultAddress
-    }
+    customer: serializeCustomerProfile(customer)
   });
 });
 
 // 10.5.3 Get Current Patron Profile
-app.get('/api/customer/me', authenticateCustomer, (req: CustomerAuthRequest, res: Response) => {
+app.get('/api/customer/me', authenticateCustomer, async (req: CustomerAuthRequest, res: Response) => {
   const customer = req.customer!;
+  await hydrateCustomerFromSupabase(customer);
   res.json({
-    customer: {
-      id: customer.id,
-      name: customer.name,
-      email: customer.email,
-      avatar: customer.avatar,
-      phone: customer.phone,
-      authProvider: customer.authProvider,
-      createdAt: customer.createdAt,
-      lastLogin: customer.lastLogin,
-      defaultAddress: customer.defaultAddress
+    customer: serializeCustomerProfile(customer)
+  });
+});
+
+// 10.5.3b Sync Patron Session State (wishlist, cart, recently viewed, addresses, safe payment preference)
+app.put('/api/customer/state', authenticateCustomer, async (req: CustomerAuthRequest, res: Response) => {
+  const customer = req.customer!;
+  await hydrateCustomerFromSupabase(customer);
+
+  const {
+    wishlist,
+    cart,
+    recentlyViewed,
+    defaultAddress,
+    savedAddresses,
+    savedPaymentPreference,
+    phone,
+    name
+  } = req.body || {};
+
+  if (typeof name === 'string' && name.trim()) {
+    customer.name = name.trim().slice(0, 120);
+  }
+  if (typeof phone === 'string' && phone.trim()) {
+    customer.phone = phone.trim().slice(0, 25);
+  }
+  if (Array.isArray(wishlist)) {
+    customer.wishlist = Array.from(
+      new Set(wishlist.filter((id: unknown): id is string => typeof id === 'string' && id.trim().length > 0))
+    ).slice(0, 100);
+  }
+  if (Array.isArray(cart)) {
+    customer.cart = cart
+      .filter((item: any) => item && typeof item.productId === 'string' && Number(item.quantity) > 0)
+      .slice(0, 50)
+      .map((item: any) => ({
+        productId: item.productId.trim(),
+        quantity: Math.max(1, Math.min(99, Math.floor(Number(item.quantity)))),
+        ...(typeof item.finish === 'string' && item.finish ? { finish: item.finish.slice(0, 80) } : {}),
+        ...(typeof item.giftWrap === 'boolean' ? { giftWrap: item.giftWrap } : {})
+      }));
+  }
+  if (Array.isArray(recentlyViewed)) {
+    customer.recentlyViewed = Array.from(
+      new Set(recentlyViewed.filter((id: unknown): id is string => typeof id === 'string' && id.trim().length > 0))
+    ).slice(0, 20);
+  }
+
+  const cleanDefaultAddr = sanitizeAddress(defaultAddress);
+  if (cleanDefaultAddr) {
+    customer.defaultAddress = cleanDefaultAddr;
+    const existingList = Array.isArray(customer.savedAddresses) ? customer.savedAddresses : [];
+    const deduped = [
+      cleanDefaultAddr,
+      ...existingList.filter(
+        (a) => a.address.toLowerCase() !== cleanDefaultAddr.address.toLowerCase() || a.pincode !== cleanDefaultAddr.pincode
+      )
+    ].slice(0, 5);
+    customer.savedAddresses = deduped;
+  }
+
+  if (Array.isArray(savedAddresses)) {
+    const cleaned = savedAddresses
+      .map(sanitizeAddress)
+      .filter((a): a is CustomerAddress => Boolean(a))
+      .slice(0, 5);
+    customer.savedAddresses = cleaned;
+    if (!customer.defaultAddress && cleaned.length > 0) {
+      customer.defaultAddress = cleaned[0];
     }
+  }
+
+  if (savedPaymentPreference !== undefined) {
+    const cleanPref = sanitizePaymentPreference(savedPaymentPreference);
+    if (cleanPref) {
+      customer.savedPaymentPreference = cleanPref;
+    }
+  }
+
+  await saveCustomerProfileToSupabase(customer);
+  syncCustomersToFile();
+
+  res.json({
+    success: true,
+    customer: serializeCustomerProfile(customer)
   });
 });
 

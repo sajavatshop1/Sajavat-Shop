@@ -22,7 +22,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   onReviewsLoaded,
   orderingEnabled = true
 }) => {
-  const { addToCart, toggleWishlist, isWishlisted, setIsCartOpen, showToast } = useCart();
+  const { addToCart, toggleWishlist, isWishlisted, setIsCartOpen, showToast, trackProductView } = useCart();
+
+  useEffect(() => {
+    trackProductView(product.id);
+  }, [product.id, trackProductView]);
 
   // Active view image
   const galleryViews = [
