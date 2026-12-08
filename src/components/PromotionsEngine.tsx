@@ -384,6 +384,211 @@ export const PromotionsProvider: React.FC<PromotionsProviderProps> = ({
 
 export const usePromotions = () => useContext(PromotionsContext);
 
+function selectAbVariant(candidates: PromoBanner[]): PromoBanner | undefined {
+  if (candidates.length === 0) return undefined;
+  const top = candidates[0];
+  if (!top.abGroupId) return top;
+
+  const groupPeers = candidates.filter((b) => b.abGroupId === top.abGroupId);
+  if (groupPeers.length <= 1) return top;
+
+  const storageKey = `sajavat_ab_${top.abGroupId}`;
+  try {
+    const savedId = localStorage.getItem(storageKey);
+    const saved = groupPeers.find((p) => p.id === savedId);
+    if (saved) return saved;
+
+    const split = Math.max(1, Math.min(99, Number(groupPeers[0].abTrafficSplit ?? 50)));
+    const roll = Math.random() * 100;
+    const chosen = roll < split ? groupPeers[0] : groupPeers[1];
+    localStorage.setItem(storageKey, chosen.id);
+    return chosen;
+  } catch {
+    return top;
+  }
+}
+
+export interface BannerCreativeRendererProps {
+  banner: Partial<PromoBanner>;
+  viewportMode?: 'desktop' | 'tablet' | 'mobile';
+  onCtaClick?: () => void;
+  className?: string;
+}
+
+export const BannerCreativeRenderer: React.FC<BannerCreativeRendererProps> = ({
+  banner,
+  viewportMode,
+  onCtaClick,
+  className = ''
+}) => {
+  const isMobile = viewportMode
+    ? viewportMode === 'mobile'
+    : typeof window !== 'undefined' && window.innerWidth < 768;
+
+  const imgSrc = isMobile
+    ? banner.mobileImage || banner.desktopImage
+    : banner.desktopImage || banner.mobileImage;
+
+  const style = banner.styleConfig || {};
+  const radiusClass =
+    style.borderRadius === 'none'
+      ? 'rounded-none'
+      : style.borderRadius === 'lg'
+        ? 'rounded-lg'
+        : style.borderRadius === 'full'
+          ? 'rounded-3xl'
+          : 'rounded-2xl';
+
+  const heightClass =
+    style.bannerHeight === 'compact'
+      ? 'min-h-[160px] sm:min-h-[190px]'
+      : style.bannerHeight === 'tall'
+        ? 'min-h-[280px] sm:min-h-[360px]'
+        : style.bannerHeight === 'hero'
+          ? 'min-h-[340px] sm:min-h-[440px]'
+          : 'min-h-[210px] sm:min-h-[260px]';
+
+  const objectPos =
+    style.imagePosition === 'top'
+      ? 'object-top'
+      : style.imagePosition === 'bottom'
+        ? 'object-bottom'
+        : style.imagePosition === 'left'
+          ? 'object-left'
+          : style.imagePosition === 'right'
+            ? 'object-right'
+            : 'object-center';
+
+  const vAlignClass =
+    style.contentVerticalAlign === 'top'
+      ? 'items-start'
+      : style.contentVerticalAlign === 'bottom'
+        ? 'items-end'
+        : 'items-center';
+
+  const hAlignClass =
+    style.textAlign === 'center'
+      ? 'justify-center text-center'
+      : style.textAlign === 'right'
+        ? 'justify-end text-right'
+        : 'justify-start text-left';
+
+  const headingClass =
+    style.headingSize === 'sm'
+      ? 'text-lg sm:text-xl'
+      : style.headingSize === 'md'
+        ? 'text-xl sm:text-2xl'
+        : style.headingSize === 'xl'
+          ? 'text-2xl sm:text-4xl md:text-5xl'
+          : 'text-xl sm:text-3xl';
+
+  const overlayColor = style.overlayColor || '#1A1614';
+  const overlayOpacity = typeof style.overlayOpacity === 'number' ? style.overlayOpacity : 65;
+  const textColor = style.textColor || (imgSrc ? '#FFFFFF' : '#1A1614');
+  const ctaBg = style.ctaBgColor || '#800020';
+  const ctaText = style.ctaTextColor || '#FFFFFF';
+
+  const ctaBtn = banner.ctaText ? (
+    <button
+      type="button"
+      onClick={onCtaClick}
+      style={{ backgroundColor: ctaBg, color: ctaText }}
+      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-opacity hover:opacity-90 shadow shrink-0 cursor-pointer"
+    >
+      {banner.ctaText}
+      <ArrowRight className="w-3.5 h-3.5" />
+    </button>
+  ) : null;
+
+  return (
+    <div
+      className={`relative overflow-hidden border border-[#E5DDD0] bg-[#FAF7F2] shadow-sm ${radiusClass} ${heightClass} ${
+        style.bannerWidth === 'full' ? 'w-full' : ''
+      } ${className}`}
+    >
+      {imgSrc && (
+        <img
+          src={imgSrc}
+          alt={banner.altText || banner.title || 'Promotional banner'}
+          className={`absolute inset-0 w-full h-full object-cover ${objectPos}`}
+          loading="lazy"
+        />
+      )}
+
+      {imgSrc && overlayOpacity > 0 && (
+        <div
+          className="absolute inset-0"
+          style={{ backgroundColor: overlayColor, opacity: overlayOpacity / 100 }}
+        />
+      )}
+
+      <div
+        className={`relative z-10 w-full h-full ${heightClass} flex ${vAlignClass} ${hAlignClass} p-5 sm:p-8`}
+        style={{ color: textColor }}
+      >
+        <div
+          className={`w-full ${
+            style.ctaPosition === 'inline_right'
+              ? 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'
+              : 'max-w-2xl space-y-2'
+          }`}
+        >
+          <div className={`space-y-2 ${style.textAlign === 'center' ? 'mx-auto' : ''}`}>
+            {(style.badgeText || style.discountLabel) && (
+              <div
+                className={`flex flex-wrap gap-2 ${
+                  style.textAlign === 'center'
+                    ? 'justify-center'
+                    : style.textAlign === 'right'
+                      ? 'justify-end'
+                      : 'justify-start'
+                }`}
+              >
+                {style.badgeText && (
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#D4AF37] text-[#1A1614]">
+                    {style.badgeText}
+                  </span>
+                )}
+                {style.discountLabel && (
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#800020] text-white">
+                    {style.discountLabel}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {banner.subtitle && (
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
+                {banner.subtitle}
+              </p>
+            )}
+
+            {banner.title && (
+              <h3 className={`font-serif font-semibold leading-tight ${headingClass}`}>
+                {banner.title}
+              </h3>
+            )}
+
+            {banner.description && (
+              <p className="text-xs sm:text-sm leading-relaxed opacity-90">{banner.description}</p>
+            )}
+
+            {style.ctaPosition !== 'inline_right' && style.ctaPosition !== 'bottom_right' && ctaBtn && (
+              <div className="pt-2">{ctaBtn}</div>
+            )}
+          </div>
+
+          {style.ctaPosition === 'inline_right' && ctaBtn}
+        </div>
+
+        {style.ctaPosition === 'bottom_right' && ctaBtn && (
+          <div className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8">{ctaBtn}</div>
+        )}
+      </div>
+    </div>
+  );
+};
+
 interface PromoBannerSlotProps {
   placement: BannerPlacement;
   category?: string;
@@ -398,12 +603,12 @@ export const PromoBannerSlot: React.FC<PromoBannerSlotProps> = ({
   className = ''
 }) => {
   const { banners } = usePromotions();
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop'
   );
 
   useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth < 768);
+    const onResize = () => setViewportMode(window.innerWidth < 768 ? 'mobile' : 'desktop');
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
   }, []);
@@ -413,7 +618,7 @@ export const PromoBannerSlot: React.FC<PromoBannerSlotProps> = ({
     .filter((b) => !b.targetCategory || !category || b.targetCategory === category || category === 'all')
     .sort((a, b) => a.priority - b.priority);
 
-  const banner = matching[0];
+  const banner = selectAbVariant(matching);
 
   useEffect(() => {
     if (banner) {
@@ -422,8 +627,6 @@ export const PromoBannerSlot: React.FC<PromoBannerSlotProps> = ({
   }, [banner?.id]);
 
   if (!banner) return null;
-
-  const imgSrc = isMobile ? (banner.mobileImage || banner.desktopImage) : (banner.desktopImage || banner.mobileImage);
 
   const handleBannerClick = () => {
     trackPromoEvent({ campaignId: banner.id, campaignKind: 'banner', eventType: 'click' });
@@ -434,46 +637,11 @@ export const PromoBannerSlot: React.FC<PromoBannerSlotProps> = ({
   };
 
   return (
-    <div
-      className={`relative overflow-hidden rounded-2xl border border-[#E5DDD0] bg-[#FAF7F2] shadow-sm ${className}`}
-    >
-      {imgSrc && (
-        <img
-          src={imgSrc}
-          alt={banner.title}
-          className="w-full h-44 sm:h-56 md:h-64 object-cover"
-          loading="lazy"
-        />
-      )}
-      <div className={`${imgSrc ? 'bg-gradient-to-r from-[#1A1614]/85 via-[#1A1614]/65 to-transparent text-white absolute inset-0 flex items-center' : 'p-6 sm:p-8 text-[#1A1614]'}`}>
-        <div className="p-5 sm:p-8 max-w-xl space-y-2">
-          {banner.subtitle && (
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
-              {banner.subtitle}
-            </p>
-          )}
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-serif font-semibold leading-tight">
-            {banner.title}
-          </h3>
-          {banner.description && (
-            <p className={`text-xs sm:text-sm leading-relaxed ${imgSrc ? 'text-white/85' : 'text-[#5E5852]'}`}>
-              {banner.description}
-            </p>
-          )}
-          {banner.ctaText && (
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={handleBannerClick}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#800020] hover:bg-[#66001A] text-white text-xs sm:text-sm font-medium transition-colors shadow"
-              >
-                {banner.ctaText}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+    <BannerCreativeRenderer
+      banner={banner}
+      viewportMode={viewportMode}
+      onCtaClick={handleBannerClick}
+      className={banner.styleConfig?.bannerWidth === 'full' ? 'w-full' : className}
+    />
   );
 };

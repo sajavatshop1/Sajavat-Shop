@@ -41,7 +41,10 @@ const PLACEMENT_LABELS: Record<BannerPlacement, string> = {
   homepage_secondary: 'Homepage Secondary Banner',
   category_page: 'Category Page Banner',
   product_page: 'Product Page Banner',
-  promotional_section: 'Promotional Section'
+  collection_page: 'Collection Page Banner',
+  special_offer: 'Special Offer Section',
+  promotional_section: 'Promotional Section',
+  custom: 'Custom Placement'
 };
 
 const POPUP_TYPE_LABELS: Record<PopupCampaignType, string> = {

@@ -10,8 +10,13 @@ const VALID_PLACEMENTS = new Set([
   'homepage_secondary',
   'category_page',
   'product_page',
-  'promotional_section'
+  'collection_page',
+  'special_offer',
+  'promotional_section',
+  'custom'
 ]);
+
+const VALID_BANNER_STATUSES = new Set(['active', 'inactive', 'draft', 'scheduled']);
 
 const VALID_POPUP_TYPES = new Set([
   'welcome',
@@ -28,21 +33,35 @@ const VALID_FREQUENCY_MODES = new Set(['once_per_session', 'daily', 'weekly', 'c
 const VALID_EVENT_TYPES = new Set(['impression', 'click', 'dismiss', 'conversion']);
 
 function mapBannerRow(row: any) {
+  const status = VALID_BANNER_STATUSES.has(row.status)
+    ? row.status
+    : row.is_active
+      ? 'active'
+      : 'inactive';
   return {
     id: row.id,
+    internalName: row.internal_name || row.title,
     title: row.title,
     subtitle: row.subtitle || '',
     description: row.description || '',
     desktopImage: row.desktop_image || '',
     mobileImage: row.mobile_image || '',
+    altText: row.alt_text || row.title || '',
     ctaText: row.cta_text || '',
     ctaUrl: row.cta_url || '',
     placement: row.placement || 'homepage_secondary',
     targetCategory: row.target_category || '',
     startDate: row.start_date || null,
     endDate: row.end_date || null,
-    isActive: Boolean(row.is_active),
+    isActive: Boolean(row.is_active) && status !== 'draft' && status !== 'inactive',
+    status,
     priority: Number(row.priority ?? 10),
+    campaignTag: row.campaign_tag || '',
+    abGroupId: row.ab_group_id || '',
+    abVariantLabel: row.ab_variant_label || '',
+    abTrafficSplit: Number(row.ab_traffic_split ?? 50),
+    styleConfig: row.style_config || {},
+    versionHistory: Array.isArray(row.version_history) ? row.version_history : [],
     createdAt: row.created_at,
     updatedAt: row.updated_at
   };
@@ -178,21 +197,38 @@ export function createPromotionsRouter({ authenticateAdmin }: PromotionsRouterDe
       ? b.id.trim()
       : `bnr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
+    const status = VALID_BANNER_STATUSES.has(b.status)
+      ? b.status
+      : b.isActive === false
+        ? 'inactive'
+        : b.startDate && new Date(b.startDate).getTime() > Date.now()
+          ? 'scheduled'
+          : 'active';
+
     const payload = {
       id,
+      internal_name: typeof b.internalName === 'string' && b.internalName.trim() ? b.internalName.trim().slice(0, 160) : b.title.trim().slice(0, 160),
       title: b.title.trim().slice(0, 160),
       subtitle: typeof b.subtitle === 'string' ? b.subtitle.trim().slice(0, 240) : '',
       description: typeof b.description === 'string' ? b.description.trim().slice(0, 600) : '',
       desktop_image: typeof b.desktopImage === 'string' ? b.desktopImage.trim() : '',
       mobile_image: typeof b.mobileImage === 'string' ? b.mobileImage.trim() : '',
+      alt_text: typeof b.altText === 'string' ? b.altText.trim().slice(0, 200) : '',
       cta_text: typeof b.ctaText === 'string' ? b.ctaText.trim().slice(0, 80) : '',
       cta_url: typeof b.ctaUrl === 'string' ? b.ctaUrl.trim().slice(0, 300) : '',
       placement,
       target_category: typeof b.targetCategory === 'string' ? b.targetCategory.trim().slice(0, 80) : '',
       start_date: b.startDate || null,
       end_date: b.endDate || null,
-      is_active: b.isActive !== false,
+      status,
+      is_active: status === 'active' || status === 'scheduled',
       priority: Number.isFinite(Number(b.priority)) ? Math.max(1, Math.min(999, Math.floor(Number(b.priority)))) : 10,
+      campaign_tag: typeof b.campaignTag === 'string' ? b.campaignTag.trim().slice(0, 80) : '',
+      ab_group_id: typeof b.abGroupId === 'string' ? b.abGroupId.trim().slice(0, 80) : '',
+      ab_variant_label: typeof b.abVariantLabel === 'string' ? b.abVariantLabel.trim().slice(0, 10) : '',
+      ab_traffic_split: Number.isFinite(Number(b.abTrafficSplit)) ? Math.max(1, Math.min(99, Math.floor(Number(b.abTrafficSplit)))) : 50,
+      style_config: b.styleConfig && typeof b.styleConfig === 'object' ? b.styleConfig : {},
+      version_history: [],
       updated_at: new Date().toISOString()
     };
 
@@ -201,28 +237,66 @@ export function createPromotionsRouter({ authenticateAdmin }: PromotionsRouterDe
     res.status(201).json({ success: true, banner: mapBannerRow(data) });
   });
 
-  // Admin: Update Banner
+  // Admin: Update Banner (automatically records version snapshot)
   router.put('/api/cms/promotions/banners/:id', authenticateAdmin, async (req: Request, res: Response) => {
     const supabase = createSupabaseAdmin();
     if (!supabase) return res.status(503).json({ error: 'Supabase admin client not configured.' });
 
     const { id } = req.params;
+    const { data: existing } = await supabase.from('promo_banners').select('*').eq('id', id).maybeSingle();
     const b = req.body || {};
     const updates: Record<string, any> = { updated_at: new Date().toISOString() };
+
+    if (typeof b.internalName === 'string') updates.internal_name = b.internalName.trim().slice(0, 160);
     if (typeof b.title === 'string' && b.title.trim()) updates.title = b.title.trim().slice(0, 160);
     if (typeof b.subtitle === 'string') updates.subtitle = b.subtitle.trim().slice(0, 240);
     if (typeof b.description === 'string') updates.description = b.description.trim().slice(0, 600);
     if (typeof b.desktopImage === 'string') updates.desktop_image = b.desktopImage.trim();
     if (typeof b.mobileImage === 'string') updates.mobile_image = b.mobileImage.trim();
+    if (typeof b.altText === 'string') updates.alt_text = b.altText.trim().slice(0, 200);
     if (typeof b.ctaText === 'string') updates.cta_text = b.ctaText.trim().slice(0, 80);
     if (typeof b.ctaUrl === 'string') updates.cta_url = b.ctaUrl.trim().slice(0, 300);
     if (VALID_PLACEMENTS.has(b.placement)) updates.placement = b.placement;
     if (typeof b.targetCategory === 'string') updates.target_category = b.targetCategory.trim().slice(0, 80);
     if (b.startDate !== undefined) updates.start_date = b.startDate || null;
     if (b.endDate !== undefined) updates.end_date = b.endDate || null;
-    if (typeof b.isActive === 'boolean') updates.is_active = b.isActive;
+    if (VALID_BANNER_STATUSES.has(b.status)) {
+      updates.status = b.status;
+      updates.is_active = b.status === 'active' || b.status === 'scheduled';
+    } else if (typeof b.isActive === 'boolean') {
+      updates.is_active = b.isActive;
+      updates.status = b.isActive ? 'active' : 'inactive';
+    }
     if (b.priority !== undefined && Number.isFinite(Number(b.priority))) {
       updates.priority = Math.max(1, Math.min(999, Math.floor(Number(b.priority))));
+    }
+    if (typeof b.campaignTag === 'string') updates.campaign_tag = b.campaignTag.trim().slice(0, 80);
+    if (typeof b.abGroupId === 'string') updates.ab_group_id = b.abGroupId.trim().slice(0, 80);
+    if (typeof b.abVariantLabel === 'string') updates.ab_variant_label = b.abVariantLabel.trim().slice(0, 10);
+    if (b.abTrafficSplit !== undefined && Number.isFinite(Number(b.abTrafficSplit))) {
+      updates.ab_traffic_split = Math.max(1, Math.min(99, Math.floor(Number(b.abTrafficSplit))));
+    }
+    if (b.styleConfig && typeof b.styleConfig === 'object') {
+      updates.style_config = b.styleConfig;
+    }
+
+    if (existing) {
+      const prevHistory = Array.isArray(existing.version_history) ? existing.version_history : [];
+      const snapshot = {
+        versionId: `ver_${Date.now()}`,
+        savedAt: existing.updated_at || new Date().toISOString(),
+        status: existing.status || (existing.is_active ? 'active' : 'inactive'),
+        title: existing.title,
+        subtitle: existing.subtitle || '',
+        description: existing.description || '',
+        desktopImage: existing.desktop_image || '',
+        mobileImage: existing.mobile_image || '',
+        ctaText: existing.cta_text || '',
+        ctaUrl: existing.cta_url || '',
+        placement: existing.placement || 'homepage_secondary',
+        styleConfig: existing.style_config || {}
+      };
+      updates.version_history = [snapshot, ...prevHistory].slice(0, 10);
     }
 
     const { data, error } = await supabase
@@ -233,6 +307,163 @@ export function createPromotionsRouter({ authenticateAdmin }: PromotionsRouterDe
       .single();
     if (error) return res.status(500).json({ error: error.message });
     res.json({ success: true, banner: mapBannerRow(data) });
+  });
+
+  // Admin: Duplicate Banner as Draft
+  router.post('/api/cms/promotions/banners/:id/duplicate', authenticateAdmin, async (req: Request, res: Response) => {
+    const supabase = createSupabaseAdmin();
+    if (!supabase) return res.status(503).json({ error: 'Supabase admin client not configured.' });
+
+    const { data: src, error: fetchErr } = await supabase
+      .from('promo_banners')
+      .select('*')
+      .eq('id', req.params.id)
+      .single();
+    if (fetchErr || !src) return res.status(404).json({ error: 'Banner not found.' });
+
+    const copyId = `bnr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const copyPayload = {
+      id: copyId,
+      internal_name: `${src.internal_name || src.title} (Copy)`.slice(0, 160),
+      title: src.title,
+      subtitle: src.subtitle,
+      description: src.description,
+      desktop_image: src.desktop_image,
+      mobile_image: src.mobile_image,
+      alt_text: src.alt_text,
+      cta_text: src.cta_text,
+      cta_url: src.cta_url,
+      placement: src.placement,
+      target_category: src.target_category,
+      start_date: src.start_date,
+      end_date: src.end_date,
+      status: 'draft',
+      is_active: false,
+      priority: Number(src.priority ?? 10) + 1,
+      campaign_tag: src.campaign_tag,
+      ab_group_id: src.ab_group_id,
+      ab_variant_label: src.ab_variant_label === 'A' ? 'B' : src.ab_variant_label,
+      ab_traffic_split: src.ab_traffic_split,
+      style_config: src.style_config || {},
+      version_history: [],
+      updated_at: new Date().toISOString()
+    };
+
+    const { data, error } = await supabase.from('promo_banners').insert(copyPayload).select('*').single();
+    if (error) return res.status(500).json({ error: error.message });
+    res.status(201).json({ success: true, banner: mapBannerRow(data) });
+  });
+
+  // Admin: Restore Banner Version
+  router.post('/api/cms/promotions/banners/:id/restore-version', authenticateAdmin, async (req: Request, res: Response) => {
+    const supabase = createSupabaseAdmin();
+    if (!supabase) return res.status(503).json({ error: 'Supabase admin client not configured.' });
+
+    const { versionId } = req.body || {};
+    const { data: existing, error: fetchErr } = await supabase
+      .from('promo_banners')
+      .select('*')
+      .eq('id', req.params.id)
+      .single();
+    if (fetchErr || !existing) return res.status(404).json({ error: 'Banner not found.' });
+
+    const history = Array.isArray(existing.version_history) ? existing.version_history : [];
+    const target = history.find((v: any) => v.versionId === versionId);
+    if (!target) return res.status(404).json({ error: 'Version snapshot not found.' });
+
+    const { data, error } = await supabase
+      .from('promo_banners')
+      .update({
+        title: target.title,
+        subtitle: target.subtitle || '',
+        description: target.description || '',
+        desktop_image: target.desktopImage || '',
+        mobile_image: target.mobileImage || '',
+        cta_text: target.ctaText || '',
+        cta_url: target.ctaUrl || '',
+        placement: VALID_PLACEMENTS.has(target.placement) ? target.placement : existing.placement,
+        style_config: target.styleConfig || {},
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', req.params.id)
+      .select('*')
+      .single();
+    if (error) return res.status(500).json({ error: error.message });
+    res.json({ success: true, banner: mapBannerRow(data) });
+  });
+
+  // Admin: Bulk Status Update (Activate / Deactivate / Draft)
+  router.post('/api/cms/promotions/banners/bulk-status', authenticateAdmin, async (req: Request, res: Response) => {
+    const supabase = createSupabaseAdmin();
+    if (!supabase) return res.status(503).json({ error: 'Supabase admin client not configured.' });
+
+    const { ids, status } = req.body || {};
+    if (!Array.isArray(ids) || ids.length === 0 || !VALID_BANNER_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Valid banner ids array and status are required.' });
+    }
+
+    const { error } = await supabase
+      .from('promo_banners')
+      .update({
+        status,
+        is_active: status === 'active' || status === 'scheduled',
+        updated_at: new Date().toISOString()
+      })
+      .in('id', ids);
+    if (error) return res.status(500).json({ error: error.message });
+    res.json({ success: true });
+  });
+
+  // Admin: Broken Destination URL Checker
+  router.post('/api/cms/promotions/check-url', authenticateAdmin, async (req: Request, res: Response) => {
+    const { url } = req.body || {};
+    if (!url || typeof url !== 'string' || !url.trim()) {
+      return res.json({ valid: false, reason: 'Destination URL is empty.' });
+    }
+    const clean = url.trim();
+    if (clean.startsWith('/')) {
+      const knownPrefixes = [
+        '/',
+        '/shop',
+        '/product/',
+        '/journal',
+        '/about',
+        '/contact',
+        '/care-guide',
+        '/shipping-delivery',
+        '/transit-breakage',
+        '/faqs',
+        '/store-map',
+        '/checkout',
+        '/shipping-policy',
+        '/return-policy',
+        '/privacy-policy',
+        '/terms-and-conditions'
+      ];
+      const matches = clean === '/' || knownPrefixes.some((p) => p !== '/' && clean.startsWith(p));
+      return res.json({
+        valid: matches,
+        reason: matches ? 'Valid internal Sajavat route.' : 'Unrecognized internal route path.'
+      });
+    }
+
+    if (!/^https?:\/\//i.test(clean)) {
+      return res.json({ valid: false, reason: 'URL must start with / or https://' });
+    }
+
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4000);
+      const r = await fetch(clean, { method: 'HEAD', signal: controller.signal });
+      clearTimeout(timeout);
+      return res.json({
+        valid: r.ok || r.status === 405,
+        status: r.status,
+        reason: r.ok ? `Reachable (HTTP ${r.status})` : `Returned HTTP ${r.status}`
+      });
+    } catch (err: any) {
+      return res.json({ valid: false, reason: err?.message || 'Unable to reach URL.' });
+    }
   });
 
   // Admin: Delete Banner
@@ -361,7 +592,7 @@ export function createPromotionsRouter({ authenticateAdmin }: PromotionsRouterDe
     const supabase = createSupabaseAdmin();
     if (!supabase) return res.status(503).json({ error: 'Supabase admin client not configured.' });
 
-    const { startDate, endDate, type = 'all', status = 'all' } = req.query as Record<string, string>;
+    const { startDate, endDate, type = 'all', status = 'all', placement = 'all', campaignTag = 'all' } = req.query as Record<string, string>;
 
     let eventsQuery = supabase.from('promo_events').select('*');
     if (startDate) eventsQuery = eventsQuery.gte('created_at', new Date(startDate).toISOString());
@@ -402,17 +633,24 @@ export function createPromotionsRouter({ authenticateAdmin }: PromotionsRouterDe
     const campaigns: any[] = [];
 
     for (const b of bannerRows || []) {
-      const campaignStatus = getCampaignScheduleStatus(b.is_active, b.start_date, b.end_date);
+      const campaignStatus = b.status === 'draft'
+        ? 'draft'
+        : getCampaignScheduleStatus(b.is_active, b.start_date, b.end_date);
       if (type !== 'all' && type !== 'banner') continue;
       if (status !== 'all' && status !== campaignStatus) continue;
+      if (placement !== 'all' && b.placement !== placement) continue;
+      if (campaignTag !== 'all' && (b.campaign_tag || '') !== campaignTag) continue;
       const st = statsByCampaign.get(b.id) || { impressions: 0, visitors: new Set(), clicks: 0, conversions: 0, revenue: 0 };
       const ctr = st.impressions > 0 ? Number(((st.clicks / st.impressions) * 100).toFixed(2)) : 0;
       const conversionRate = st.clicks > 0 ? Number(((st.conversions / st.clicks) * 100).toFixed(2)) : 0;
       campaigns.push({
         campaignId: b.id,
         campaignKind: 'banner',
-        name: b.title,
+        name: b.internal_name || b.title,
         campaignType: b.placement,
+        placement: b.placement,
+        campaignTag: b.campaign_tag || '',
+        abVariantLabel: b.ab_variant_label || '',
         status: campaignStatus,
         impressions: st.impressions,
         uniqueVisitors: st.visitors.size,

@@ -56,6 +56,7 @@ import { SajavatLogo } from '../components/SajavatLogo';
 import { CmsSeoSection } from '../components/cms/CmsSeoSection';
 import { CmsPromotionsSection } from '../components/cms/CmsPromotionsSection';
 import { CmsAnalyticsSection } from '../components/cms/CmsAnalyticsSection';
+import { CmsBrandingBannerStudio } from '../components/cms/CmsBrandingBannerStudio';
 import { INITIAL_PRODUCTS, INITIAL_JOURNAL_ARTICLES } from '../data/mockData';
 
 // Robust JSON fetcher that safely detects HTML responses from static hosts (Vercel, Netlify, etc.)
@@ -2960,12 +2961,36 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
 
           {/* ================= TAB 6: STOREFRONT BRANDING & SETTINGS ================= */}
           {activeTab === 'site-settings' && (
-            <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-8">
+              {authToken && (
+                <CmsBrandingBannerStudio
+                  authToken={authToken}
+                  siteSettings={siteSettings}
+                  onSaveSiteSettings={async (nextSettings) => {
+                    const res = await safeFetchJson('/api/settings', {
+                      method: 'PUT',
+                      headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${authToken}`
+                      },
+                      body: JSON.stringify(nextSettings)
+                    });
+                    if (!res.ok) {
+                      throw new Error(res.error || 'Failed to save branding settings');
+                    }
+                    const saved = res.data?.settings || res.data || nextSettings;
+                    setSiteSettings(saved);
+                    localStorage.setItem('sajavat_site_settings', JSON.stringify(saved));
+                    onProductsUpdated?.();
+                  }}
+                />
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-stone-200">
                 <div>
-                  <h2 className="font-serif text-2xl text-stone-900 font-medium">Storefront Branding & Content</h2>
+                  <h2 className="font-serif text-2xl text-stone-900 font-medium">Core Storefront Hero &amp; Announcement Settings</h2>
                   <p className="text-xs text-stone-500">
-                    Control banner messaging, hero headlines, logo, shipping threshold, and concierge links live.
+                    Control announcement bar, default homepage hero slides, checkout toggle, and concierge details.
                   </p>
                 </div>
               </div>

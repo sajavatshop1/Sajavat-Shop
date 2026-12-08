@@ -271,6 +271,22 @@ export interface SiteSettings {
   freeShippingThreshold: number;
   orderingEnabled?: boolean;
   orderingPausedMessage?: string;
+  brandingDesign?: BrandingDesignConfig;
+}
+
+export interface BrandingDesignConfig {
+  primaryColor: string;
+  secondaryColor: string;
+  headingFont: 'Cormorant Garamond' | 'Playfair Display' | 'Cinzel' | 'Georgia';
+  bodyFont: 'Plus Jakarta Sans' | 'Inter' | 'Lato' | 'System UI';
+  buttonStyle: 'solid' | 'outline' | 'pill';
+  ctaBgColor: string;
+  ctaTextColor: string;
+  borderRadius: 'none' | 'md' | 'xl' | '2xl' | 'full';
+  promoBadgeBg: string;
+  promoBadgeText: string;
+  discountLabelBg: string;
+  discountLabelText: string;
 }
 
 export interface PageSeoConfig {
@@ -465,10 +481,35 @@ export type BannerPlacement =
   | 'homepage_secondary'
   | 'category_page'
   | 'product_page'
-  | 'promotional_section';
+  | 'collection_page'
+  | 'special_offer'
+  | 'promotional_section'
+  | 'custom';
 
-export interface PromoBanner {
-  id: string;
+export type BannerStatus = 'active' | 'inactive' | 'draft' | 'scheduled';
+
+export interface BannerStyleConfig {
+  imagePosition?: 'center' | 'top' | 'bottom' | 'left' | 'right';
+  textAlign?: 'left' | 'center' | 'right';
+  contentVerticalAlign?: 'top' | 'center' | 'bottom';
+  ctaPosition?: 'below' | 'inline_right' | 'bottom_right';
+  textColor?: string;
+  headingSize?: 'sm' | 'md' | 'lg' | 'xl';
+  overlayColor?: string;
+  overlayOpacity?: number; // 0 to 90
+  bannerHeight?: 'compact' | 'medium' | 'tall' | 'hero';
+  bannerWidth?: 'contained' | 'full';
+  borderRadius?: 'none' | 'lg' | '2xl' | 'full';
+  ctaBgColor?: string;
+  ctaTextColor?: string;
+  badgeText?: string;
+  discountLabel?: string;
+}
+
+export interface BannerVersionSnapshot {
+  versionId: string;
+  savedAt: string;
+  status: BannerStatus;
   title: string;
   subtitle?: string;
   description?: string;
@@ -477,11 +518,33 @@ export interface PromoBanner {
   ctaText?: string;
   ctaUrl?: string;
   placement: BannerPlacement;
+  styleConfig?: BannerStyleConfig;
+}
+
+export interface PromoBanner {
+  id: string;
+  internalName?: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  desktopImage?: string;
+  mobileImage?: string;
+  altText?: string;
+  ctaText?: string;
+  ctaUrl?: string;
+  placement: BannerPlacement;
   targetCategory?: string;
   startDate?: string | null;
   endDate?: string | null;
   isActive: boolean;
+  status?: BannerStatus;
   priority: number;
+  campaignTag?: string;
+  abGroupId?: string;
+  abVariantLabel?: 'A' | 'B' | string;
+  abTrafficSplit?: number;
+  styleConfig?: BannerStyleConfig;
+  versionHistory?: BannerVersionSnapshot[];
   createdAt?: string;
   updatedAt?: string;
 }
