@@ -60,7 +60,9 @@ export const CmsAnalyticsSection: React.FC<CmsAnalyticsSectionProps> = ({ authTo
   const [psLoading, setPsLoading] = useState(false);
 
   // GA4 state
-  const [ga4Status, setGa4Status] = useState<Ga4IntegrationStatus & { hasOAuthTokens?: boolean }>({
+  const [ga4Status, setGa4Status] = useState<
+    Ga4IntegrationStatus & { hasOAuthTokens?: boolean; redirectUri?: string }
+  >({
     oauthConfigured: false,
     isConnected: false
   });
@@ -915,6 +917,27 @@ export const CmsAnalyticsSection: React.FC<CmsAnalyticsSectionProps> = ({ authTo
                 Configure <code className="font-mono">GOOGLE_CLIENT_ID</code> and{' '}
                 <code className="font-mono">GOOGLE_CLIENT_SECRET</code> in your server environment variables to enable Google OAuth 2.0 sign-in for GA4.
               </p>
+            </div>
+          )}
+
+          {ga4Status.redirectUri && (
+            <div className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] text-xs text-[#4A443F] space-y-1.5">
+              <p className="font-semibold text-[#1A1614]">
+                Authorized Redirect URI (Add this exact URL in Google Cloud Console → OAuth 2.0 Client)
+              </p>
+              <div className="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-[#E5DDD0]">
+                <code className="font-mono text-[11px] text-[#800020] break-all">{ga4Status.redirectUri}</code>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(ga4Status.redirectUri || '').catch(() => {});
+                    setGa4Msg({ type: 'success', text: 'Redirect URI copied to clipboard.' });
+                  }}
+                  className="px-2.5 py-1 rounded border border-[#E5DDD0] text-[11px] font-medium hover:border-[#800020]"
+                >
+                  Copy
+                </button>
+              </div>
             </div>
           )}
 

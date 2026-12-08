@@ -804,19 +804,31 @@ export function createAnalyticsRouter({ authenticateAdmin, getProducts, getOrder
   // Google Analytics 4 OAuth 2.0 & Data API
   // =====================================
 
-  router.get('/api/cms/analytics/ga4/status', authenticateAdmin, async (_req: Request, res: Response) => {
+  const resolveGa4RedirectUri = (req: Request): string => {
+    if (process.env.GOOGLE_GA4_REDIRECT_URI && process.env.GOOGLE_GA4_REDIRECT_URI.trim()) {
+      return process.env.GOOGLE_GA4_REDIRECT_URI.trim();
+    }
+    const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+    const host = req.get('host') || '';
+    const proto = forwardedProto || (host.includes('localhost') || host.startsWith('127.0.0.1') ? 'http' : req.protocol || 'https');
+    return `${proto}://${host}/api/cms/analytics/ga4/callback`;
+  };
+
+  router.get('/api/cms/analytics/ga4/status', authenticateAdmin, async (req: Request, res: Response) => {
     const clientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '';
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET || '';
     const oauthConfigured = Boolean(clientId && clientSecret);
+    const redirectUri = resolveGa4RedirectUri(req);
 
     const supabase = createSupabaseAdmin();
     if (!supabase) {
-      return res.json({ oauthConfigured, isConnected: false });
+      return res.json({ oauthConfigured, isConnected: false, redirectUri });
     }
 
     const { data } = await supabase.from('analytics_integrations').select('*').eq('id', 'ga4').maybeSingle();
     res.json({
       oauthConfigured,
+      redirectUri,
       isConnected: Boolean(data?.is_connected),
       hasOAuthTokens: Boolean(data?.access_token || data?.refresh_token),
       googleEmail: data?.google_email || null,
@@ -836,8 +848,7 @@ export function createAnalyticsRouter({ authenticateAdmin, getProducts, getOrder
       });
     }
 
-    const origin = `${req.protocol}://${req.get('host')}`;
-    const redirectUri = `${origin}/api/cms/analytics/ga4/callback`;
+    const redirectUri = resolveGa4RedirectUri(req);
     const params = new URLSearchParams({
       client_id: clientId,
       redirect_uri: redirectUri,
@@ -850,7 +861,7 @@ export function createAnalyticsRouter({ authenticateAdmin, getProducts, getOrder
       ].join(' ')
     });
 
-    res.json({ url: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}` });
+    res.json({ url: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`, redirectUri });
   });
 
   router.get('/api/cms/analytics/ga4/callback', async (req: Request, res: Response) => {
@@ -862,8 +873,7 @@ export function createAnalyticsRouter({ authenticateAdmin, getProducts, getOrder
 
     const clientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '';
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET || '';
-    const origin = `${req.protocol}://${req.get('host')}`;
-    const redirectUri = `${origin}/api/cms/analytics/ga4/callback`;
+    const redirectUri = resolveGa4RedirectUri(req);
 
     try {
       const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
