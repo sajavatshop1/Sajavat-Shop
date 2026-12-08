@@ -51,6 +51,88 @@ function loadJson<T>(filename: string, fallback: T): T {
   return fallback;
 }
 
+function toSupabaseProductRow(p: any) {
+  return {
+    id: p.id,
+    name: p.name,
+    sku: p.sku,
+    category: p.category,
+    category_label: p.categoryLabel,
+    price: p.price,
+    original_price: p.originalPrice ?? null,
+    material: p.material || '',
+    craft_heritage: p.craftHeritage || '',
+    weight: p.weight || '',
+    dimensions: p.dimensions || '',
+    stock: p.stock ?? 0,
+    featured: Boolean(p.featured),
+    bestseller: Boolean(p.bestseller),
+    highlight_category: p.highlightCategory ?? null,
+    rating: p.rating ?? 5.0,
+    reviews_count: p.reviewsCount ?? 0,
+    images: p.images || {},
+    description: p.description || '',
+    specifications: p.specifications || [],
+    pairings: p.pairings || [],
+    finishes: p.finishes || [],
+    updated_at: new Date().toISOString()
+  };
+}
+
+function toSupabaseArticleRow(a: any) {
+  return {
+    id: a.id,
+    title: a.title,
+    subtitle: a.subtitle || '',
+    slug: a.slug,
+    category: a.category,
+    category_label: a.categoryLabel,
+    read_time: a.readTime || '5 min read',
+    author: a.author,
+    author_title: a.authorTitle || '',
+    author_bio: a.authorBio || '',
+    date_label: a.date || '',
+    published_iso_date: a.publishedIsoDate || null,
+    modified_iso_date: a.modifiedIsoDate || null,
+    image: a.image || '',
+    lead_excerpt: a.leadExcerpt || '',
+    key_takeaways: a.keyTakeaways || [],
+    content: a.content || [],
+    tags: a.tags || [],
+    featured_product_ids: a.featuredProductIds || [],
+    faqs: a.faqs || [],
+    updated_at: new Date().toISOString()
+  };
+}
+
+async function persistSingleProductToSupabase(p: any): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
+  const admin = createSupabaseAdmin();
+  if (!admin) {
+    return {
+      ok: false,
+      skipped: true,
+      error: 'SUPABASE_SECRET_KEY is missing in environment variables, so changes cannot be saved to Postgres.'
+    };
+  }
+  const { error } = await admin.from('products').upsert(toSupabaseProductRow(p), { onConflict: 'id' });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+async function persistSingleArticleToSupabase(a: any): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
+  const admin = createSupabaseAdmin();
+  if (!admin) {
+    return {
+      ok: false,
+      skipped: true,
+      error: 'SUPABASE_SECRET_KEY is missing in environment variables, so changes cannot be saved to Postgres.'
+    };
+  }
+  const { error } = await admin.from('journal_articles').upsert(toSupabaseArticleRow(a), { onConflict: 'id' });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
 async function persistToSupabase(
   filename: string,
   data: unknown
@@ -3617,6 +3699,7 @@ app.get('/api/cms/products', authenticateAdmin, async (req: AuthRequest, res: Re
 
 // Create New Product
 app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshProductsFromSupabase();
   const {
     name,
     sku,
@@ -3675,7 +3758,8 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
   };
 
   products.unshift(newProduct);
-  const persistRes = await saveJsonAsync('products.json', products);
+  saveLocalJsonOnly('products.json', products);
+  const persistRes = await persistSingleProductToSupabase(newProduct);
   if (process.env.VERCEL && !persistRes.ok) {
     return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to save product to Supabase.' });
   }
@@ -3689,6 +3773,7 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
 
 // Update Existing Product
 app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshProductsFromSupabase();
   const { id } = req.params;
   const index = products.findIndex(p => p.id === id);
 
@@ -3712,7 +3797,8 @@ app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requi
     stock: updates.stock !== undefined ? Math.max(0, Math.round(Number(updates.stock) || 0)) : existing.stock
   };
 
-  const persistRes = await saveJsonAsync('products.json', products);
+  saveLocalJsonOnly('products.json', products);
+  const persistRes = await persistSingleProductToSupabase(products[index]);
   if (process.env.VERCEL && !persistRes.ok) {
     return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update product in Supabase.' });
   }
@@ -3727,6 +3813,7 @@ app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requi
 
 // Quick Stock Adjustment
 app.patch(['/api/cms/products/:id/stock', '/api/products/:id/stock'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshProductsFromSupabase();
   const { id } = req.params;
   const { stock, delta } = req.body;
 
@@ -3741,7 +3828,8 @@ app.patch(['/api/cms/products/:id/stock', '/api/products/:id/stock'], authentica
     product.stock = Math.max(0, product.stock + Math.floor(delta));
   }
 
-  const persistRes = await saveJsonAsync('products.json', products);
+  saveLocalJsonOnly('products.json', products);
+  const persistRes = await persistSingleProductToSupabase(product);
   if (process.env.VERCEL && !persistRes.ok) {
     return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update stock in Supabase.' });
   }
@@ -3751,6 +3839,7 @@ app.patch(['/api/cms/products/:id/stock', '/api/products/:id/stock'], authentica
 
 // Toggle Featured / Bestseller
 app.patch(['/api/cms/products/:id/toggle-featured', '/api/products/:id/toggle-featured'], authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshProductsFromSupabase();
   const { id } = req.params;
   const { field } = req.body; // 'featured' | 'bestseller'
 
@@ -3765,7 +3854,8 @@ app.patch(['/api/cms/products/:id/toggle-featured', '/api/products/:id/toggle-fe
     product.bestseller = !product.bestseller;
   }
 
-  const persistRes = await saveJsonAsync('products.json', products);
+  saveLocalJsonOnly('products.json', products);
+  const persistRes = await persistSingleProductToSupabase(product);
   if (process.env.VERCEL && !persistRes.ok) {
     return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update product flag in Supabase.' });
   }
@@ -3966,7 +4056,8 @@ app.post(['/api/cms/journal', '/api/journal'], authenticateAdmin, async (req: Au
   };
 
   journalArticles.unshift(newArticle);
-  const persistRes = await saveJsonAsync('journal.json', journalArticles);
+  saveLocalJsonOnly('journal.json', journalArticles);
+  const persistRes = await persistSingleArticleToSupabase(newArticle);
   if (process.env.VERCEL && !persistRes.ok) {
     return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to publish article to Supabase.' });
   }
@@ -3975,6 +4066,7 @@ app.post(['/api/cms/journal', '/api/journal'], authenticateAdmin, async (req: Au
 
 // Update Journal Article (Supports both /api/cms/journal/:id and /api/journal/:id)
 app.put(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshJournalFromSupabase();
   const { id } = req.params;
   const index = journalArticles.findIndex(a => a.id === id);
 
@@ -3987,7 +4079,8 @@ app.put(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, async (
     ...req.body
   };
 
-  const persistRes = await saveJsonAsync('journal.json', journalArticles);
+  saveLocalJsonOnly('journal.json', journalArticles);
+  const persistRes = await persistSingleArticleToSupabase(journalArticles[index]);
   if (process.env.VERCEL && !persistRes.ok) {
     return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to update article in Supabase.' });
   }
@@ -4197,6 +4290,7 @@ app.get('/api/settings', async (_req: Request, res: Response) => {
 
 // Admin Update Site Settings
 app.put(['/api/cms/settings', '/api/settings'], authenticateAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshSiteSettingsFromSupabase();
   siteSettings = {
     ...siteSettings,
     ...req.body
@@ -4565,6 +4659,7 @@ app.put(
   authenticateAdmin,
   requireSuperAdmin,
   async (req: AuthRequest, res: Response) => {
+    await refreshSeoFromSupabase();
     const update = req.body;
     if (!update || typeof update !== 'object') {
       return res.status(400).json({ error: 'Invalid SEO payload.' });
