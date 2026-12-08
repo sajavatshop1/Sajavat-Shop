@@ -1640,7 +1640,8 @@ app.get('/api/products', async (req: Request, res: Response) => {
   });
 });
 
-app.get('/api/products/:id', (req: Request, res: Response) => {
+app.get('/api/products/:id', async (req: Request, res: Response) => {
+  await refreshProductsFromSupabase();
   const product = products.find(p => p.id === req.params.id);
   if (!product) {
     return res.status(404).json({ error: 'Product not found in Sajavat atelier archives.' });
@@ -3581,7 +3582,8 @@ app.get(['/api/cms/dashboard', '/api/cms/metrics'], authenticateAdmin, (_req: Au
 // ==========================================
 
 // Get All Products for CMS (with filters)
-app.get('/api/cms/products', authenticateAdmin, (req: AuthRequest, res: Response) => {
+app.get('/api/cms/products', authenticateAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshProductsFromSupabase();
   const { search, category, stockStatus } = req.query;
 
   let list = [...products];
