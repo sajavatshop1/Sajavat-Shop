@@ -9,6 +9,8 @@ import {
   createAdminClient as createSupabaseAdmin,
   getSupabaseStatus
 } from './utils/supabase/server.js';
+import { createPromotionsRouter } from './server/promotionsRoutes.js';
+import { createAnalyticsRouter } from './server/analyticsRoutes.js';
 
 dotenv.config();
 
@@ -4976,6 +4978,16 @@ app.delete(
     }
     res.json({ success: true, message: 'Redirect rule removed.' });
   }
+);
+
+// Mount Promotions & Analytics Routers
+app.use(createPromotionsRouter({ authenticateAdmin }));
+app.use(
+  createAnalyticsRouter({
+    authenticateAdmin,
+    getProducts: () => products,
+    getOrders: () => Array.from(ordersStore.values())
+  })
 );
 
 // ==========================================

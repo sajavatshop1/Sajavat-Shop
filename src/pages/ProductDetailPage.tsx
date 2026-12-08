@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Product, PincodeCheckResult, Review, ReviewsSummary } from '../types';
 import { useCart } from '../context/CartContext';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface ProductDetailPageProps {
   product: Product;
@@ -26,7 +27,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   useEffect(() => {
     trackProductView(product.id);
-  }, [product.id, trackProductView]);
+    trackAnalyticsEvent({
+      eventName: 'product_view',
+      productId: product.id,
+      productName: product.name,
+      category: product.category
+    });
+  }, [product.id, product.name, product.category, trackProductView]);
 
   // Active view image
   const galleryViews = [

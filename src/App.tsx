@@ -14,6 +14,8 @@ import { SearchModal } from './components/SearchModal';
 import { OrderLookupModal } from './components/OrderLookupModal';
 import { Toast } from './components/Toast';
 import { SeoHead } from './components/SeoHead';
+import { PromotionsProvider, PromoBannerSlot } from './components/PromotionsEngine';
+import { trackAnalyticsEvent } from './utils/analytics';
 
 // Eagerly loaded Homepage for fastest LCP; secondary/admin routes code-split via React.lazy
 import { HomePage } from './pages/HomePage';
@@ -584,7 +586,58 @@ function AppContent() {
     return () => window.removeEventListener('scroll', updateProgress);
   }, []);
 
+  // Track page views & engagement duration asynchronously
+  useEffect(() => {
+    const startMs = Date.now();
+    const path = window.location.pathname || '/';
+    trackAnalyticsEvent({
+      eventName: 'page_view',
+      pagePath: path,
+      pageTitle: document.title,
+      productId: currentView === 'product-detail' ? selectedProduct?.id : undefined,
+      productName: currentView === 'product-detail' ? selectedProduct?.name : undefined,
+      category: currentView === 'shop' ? selectedCategory : selectedProduct?.category
+    });
+    return () => {
+      const elapsed = Date.now() - startMs;
+      if (elapsed > 1500) {
+        trackAnalyticsEvent({
+          eventName: 'engagement',
+          pagePath: path,
+          engagementMs: elapsed
+        });
+      }
+    };
+  }, [currentView, selectedCategory, selectedProduct?.id]);
+
+  const handlePromoUrlNavigation = (url: string) => {
+    if (!url) return;
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (url.startsWith('/shop')) {
+      navigateToView('shop');
+    } else if (url.startsWith('/journal')) {
+      navigateToView('journal');
+    } else if (url.startsWith('/checkout')) {
+      navigateToView('checkout');
+    } else if (url.startsWith('/about')) {
+      navigateToView('about');
+    } else if (url.startsWith('/contact')) {
+      navigateToView('contact');
+    } else {
+      navigateToView('home');
+    }
+  };
+
   return (
+    <PromotionsProvider
+      currentView={currentView}
+      selectedCategory={selectedCategory}
+      selectedProductId={selectedProduct?.id}
+      onNavigateUrl={handlePromoUrlNavigation}
+    >
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1F1D1B]">
       {/* Scroll Progress Indicator */}
       <div id="scroll-progress" aria-hidden="true" />
@@ -618,39 +671,50 @@ function AppContent() {
           }
         >
         {currentView === 'home' && (
-          <HomePage
-            products={products}
-            journalArticles={journalArticles}
-            setCurrentView={navigateToView}
-            onSelectProduct={handleSelectProduct}
-            onSelectArticle={handleSelectArticle}
-            onSelectCategory={handleSelectCategory}
-            siteSettings={siteSettings}
-          />
+          <>
+            <PromoBannerSlot placement="homepage_hero" onNavigateUrl={handlePromoUrlNavigation} className="max-w-7xl mx-auto px-4 sm:px-6 mt-4" />
+            <HomePage
+              products={products}
+              journalArticles={journalArticles}
+              setCurrentView={navigateToView}
+              onSelectProduct={handleSelectProduct}
+              onSelectArticle={handleSelectArticle}
+              onSelectCategory={handleSelectCategory}
+              siteSettings={siteSettings}
+            />
+            <PromoBannerSlot placement="homepage_secondary" onNavigateUrl={handlePromoUrlNavigation} className="max-w-7xl mx-auto px-4 sm:px-6 my-8" />
+            <PromoBannerSlot placement="promotional_section" onNavigateUrl={handlePromoUrlNavigation} className="max-w-7xl mx-auto px-4 sm:px-6 mb-8" />
+          </>
         )}
 
         {currentView === 'shop' && (
-          <ShopPage
-            products={products}
-            selectedCategory={selectedCategory}
-            setSelectedCategory={handleSelectCategory}
-            onSelectProduct={handleSelectProduct}
-            setCurrentView={navigateToView}
-            categorySeo={liveCategorySeo}
-          />
+          <>
+            <PromoBannerSlot placement="category_page" category={selectedCategory} onNavigateUrl={handlePromoUrlNavigation} className="max-w-7xl mx-auto px-4 sm:px-6 mt-4" />
+            <ShopPage
+              products={products}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={handleSelectCategory}
+              onSelectProduct={handleSelectProduct}
+              setCurrentView={navigateToView}
+              categorySeo={liveCategorySeo}
+            />
+          </>
         )}
 
         {currentView === 'product-detail' && selectedProduct && (
-          <ProductDetailPage
-            product={selectedProduct}
-            allProducts={products}
-            onSelectProduct={handleSelectProduct}
-            setCurrentView={navigateToView}
-            journalArticles={journalArticles}
-            onSelectArticle={handleSelectArticle}
-            onReviewsLoaded={setActiveProductReviews}
-            orderingEnabled={siteSettings?.orderingEnabled !== false}
-          />
+          <>
+            <PromoBannerSlot placement="product_page" category={selectedProduct.category} onNavigateUrl={handlePromoUrlNavigation} className="max-w-7xl mx-auto px-4 sm:px-6 mt-4" />
+            <ProductDetailPage
+              product={selectedProduct}
+              allProducts={products}
+              onSelectProduct={handleSelectProduct}
+              setCurrentView={navigateToView}
+              journalArticles={journalArticles}
+              onSelectArticle={handleSelectArticle}
+              onReviewsLoaded={setActiveProductReviews}
+              orderingEnabled={siteSettings?.orderingEnabled !== false}
+            />
+          </>
         )}
 
         {currentView === 'checkout' && (
@@ -774,6 +838,7 @@ function AppContent() {
       <OrderLookupModal onViewOrderDetails={handleViewOrderDetails} />
       <Toast />
     </div>
+    </PromotionsProvider>
   );
 }
 

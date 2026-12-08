@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { Product, CartItem, Customer, CustomerAddress, CustomerCartItem, CustomerPaymentPreference } from '../types';
 import { CATALOGUE_PRODUCTS } from '../data/catalogue';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface CouponState {
   code: string;
@@ -357,6 +358,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return updated;
       }
       return [...prev, { product, quantity, finish, giftWrap }];
+    });
+    trackAnalyticsEvent({
+      eventName: 'add_to_cart',
+      productId: product.id,
+      productName: product.name,
+      category: product.category,
+      revenue: product.price * quantity
     });
     showToast(`"${product.name}" added to your celebration bag.`);
   };

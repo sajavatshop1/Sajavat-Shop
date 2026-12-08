@@ -47,11 +47,15 @@ import {
   Mail,
   MapPin,
   Globe,
-  ShieldCheck
+  ShieldCheck,
+  Megaphone,
+  BarChart3
 } from 'lucide-react';
 import { Product, JournalArticle, Order, ContactInquiry, AdminUser, CmsDashboardMetrics, SiteSettings } from '../types';
 import { SajavatLogo } from '../components/SajavatLogo';
 import { CmsSeoSection } from '../components/cms/CmsSeoSection';
+import { CmsPromotionsSection } from '../components/cms/CmsPromotionsSection';
+import { CmsAnalyticsSection } from '../components/cms/CmsAnalyticsSection';
 import { INITIAL_PRODUCTS, INITIAL_JOURNAL_ARTICLES } from '../data/mockData';
 
 // Robust JSON fetcher that safely detects HTML responses from static hosts (Vercel, Netlify, etc.)
@@ -212,9 +216,17 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     | 'site-settings'
     | 'media-manager'
     | 'seo'
+    | 'promotions'
+    | 'analytics'
     | 'staff'
     | 'credentials';
-  const [activeTab, setActiveTab] = useState<CmsTab>('dashboard');
+  const [activeTab, setActiveTab] = useState<CmsTab>(() => {
+    if (typeof window !== 'undefined') {
+      const qs = window.location.search;
+      if (qs.includes('ga4=') || qs.includes('ga4_error=')) return 'analytics';
+    }
+    return 'dashboard';
+  });
 
   // Data stores
   const [dashboardMetrics, setDashboardMetrics] = useState<CmsDashboardMetrics | null>(null);
@@ -2002,6 +2014,42 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   Audit
                 </span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('promotions')}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  activeTab === 'promotions'
+                    ? 'bg-[#991B1B] text-white shadow-sm border border-[#D4AF37]'
+                    : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <Megaphone className={`w-4 h-4 ${activeTab === 'promotions' ? 'text-[#D4AF37]' : 'text-stone-500'}`} />
+                  <span>Promotions</span>
+                </div>
+                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-bold">
+                  Campaigns
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('analytics')}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  activeTab === 'analytics'
+                    ? 'bg-[#991B1B] text-white shadow-sm border border-[#D4AF37]'
+                    : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <BarChart3 className={`w-4 h-4 ${activeTab === 'analytics' ? 'text-[#D4AF37]' : 'text-stone-500'}`} />
+                  <span>Analytics</span>
+                </div>
+                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-300 font-bold">
+                  GA4
+                </span>
+              </button>
             </div>
 
             <div className="pt-2 border-t border-stone-200 mt-2">
@@ -3411,6 +3459,16 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 onProductsUpdated?.();
               }}
             />
+          )}
+
+          {/* ================= TAB: PROMOTIONS & CAMPAIGN MANAGEMENT ================= */}
+          {activeTab === 'promotions' && authToken && (
+            <CmsPromotionsSection authToken={authToken} products={productsList} />
+          )}
+
+          {/* ================= TAB: WEBSITE ANALYTICS & PERFORMANCE ================= */}
+          {activeTab === 'analytics' && authToken && (
+            <CmsAnalyticsSection authToken={authToken} />
           )}
 
           {/* ================= TAB 7: CONCIERGE INQUIRIES ================= */}

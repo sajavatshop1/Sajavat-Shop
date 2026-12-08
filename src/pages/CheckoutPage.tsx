@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { Product, Order } from '../types';
 import { SajavatLogo } from '../components/SajavatLogo';
+import { getLastClickedPromo, trackAnalyticsEvent, trackPromoEvent } from '../utils/analytics';
 
 interface CheckoutPageProps {
   allProducts: Product[];
@@ -117,6 +118,32 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   // Netbanking bank
   const [selectedBank, setSelectedBank] = useState('HDFC');
   const [saveDetailsForFuture, setSaveDetailsForFuture] = useState(true);
+
+  React.useEffect(() => {
+    if (cart.length > 0) {
+      trackAnalyticsEvent({ eventName: 'begin_checkout', revenue: total });
+    }
+  }, []);
+
+  const completeOrderWithTracking = (confirmedOrder: Order) => {
+    const orderTotal = confirmedOrder.pricing?.total ?? total;
+    trackAnalyticsEvent({
+      eventName: 'purchase',
+      orderId: confirmedOrder.id,
+      revenue: orderTotal
+    });
+    const lastPromo = getLastClickedPromo();
+    if (lastPromo) {
+      trackPromoEvent({
+        campaignId: lastPromo.campaignId,
+        campaignKind: lastPromo.campaignKind,
+        eventType: 'conversion',
+        revenue: orderTotal,
+        orderId: confirmedOrder.id
+      });
+    }
+    onOrderSuccess(confirmedOrder);
+  };
 
   // COD OTP
   const [codOtp, setCodOtp] = useState('');
@@ -268,7 +295,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         clearCart();
         setActiveGatewayModal(null);
         showToast('Payment confirmed! Order placed successfully.');
-        onOrderSuccess(confirmedOrder);
+        completeOrderWithTracking(confirmedOrder);
       }
     } catch {
       showToast('Unable to verify UPI payment. Please try again.');
@@ -338,7 +365,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       clearCart();
       setActiveGatewayModal(null);
       showToast('Card authenticated! Order confirmed.');
-      onOrderSuccess(confirmedOrder);
+      completeOrderWithTracking(confirmedOrder);
     } catch {
       setCardError('Authentication service unavailable.');
     }
@@ -363,7 +390,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         clearCart();
         setActiveGatewayModal(null);
         showToast('Netbanking transaction cleared!');
-        onOrderSuccess(confirmedOrder);
+        completeOrderWithTracking(confirmedOrder);
       }
     } catch {
       showToast('Netbanking verification failed.');
@@ -397,7 +424,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       clearCart();
       setActiveGatewayModal(null);
       showToast('Mobile verified! Order confirmed for Cash on Delivery.');
-      onOrderSuccess(confirmedOrder);
+      completeOrderWithTracking(confirmedOrder);
     } catch {
       setCodError('Verification failed. Please retry.');
     }

@@ -459,3 +459,139 @@ export interface Customer {
   orderIds?: string[];
 }
 
+// --- Promotions & Campaign Management ---
+export type BannerPlacement =
+  | 'homepage_hero'
+  | 'homepage_secondary'
+  | 'category_page'
+  | 'product_page'
+  | 'promotional_section';
+
+export interface PromoBanner {
+  id: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  desktopImage?: string;
+  mobileImage?: string;
+  ctaText?: string;
+  ctaUrl?: string;
+  placement: BannerPlacement;
+  targetCategory?: string;
+  startDate?: string | null;
+  endDate?: string | null;
+  isActive: boolean;
+  priority: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export type PopupCampaignType =
+  | 'welcome'
+  | 'exit_intent'
+  | 'cart_abandonment'
+  | 'inactivity'
+  | 'returning_visitor'
+  | 'festive'
+  | 'free_shipping'
+  | 'limited_time';
+
+export type PopupFrequencyMode = 'once_per_session' | 'daily' | 'weekly' | 'custom';
+
+export interface PopupTargetingRules {
+  visitorType?: 'all' | 'new' | 'returning';
+  firstTimeVisitOnly?: boolean;
+  minTimeOnSiteSeconds?: number;
+  minScrollPercent?: number;
+  exitIntent?: boolean;
+  minPagesVisited?: number;
+  targetCategory?: string;
+  targetProductId?: string;
+  requireAddToCart?: boolean;
+  requireCartAbandonment?: boolean;
+  returningCustomerOnly?: boolean;
+}
+
+export interface PromoPopup {
+  id: string;
+  name: string;
+  campaignType: PopupCampaignType;
+  heading: string;
+  description?: string;
+  offerBadge?: string;
+  couponCode?: string;
+  imageUrl?: string;
+  ctaText?: string;
+  ctaUrl?: string;
+  startDate?: string | null;
+  endDate?: string | null;
+  isActive: boolean;
+  priority: number;
+  targetingLogic: 'AND' | 'OR';
+  targetingRules: PopupTargetingRules;
+  frequencyMode: PopupFrequencyMode;
+  maxImpressionsPerVisitor: number;
+  minIntervalHours: number;
+  respectConsent: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface PromoCampaignPerformance {
+  campaignId: string;
+  campaignKind: 'banner' | 'popup';
+  name: string;
+  campaignType: string;
+  status: 'active' | 'scheduled' | 'disabled' | 'expired';
+  impressions: number;
+  uniqueVisitors: number;
+  clicks: number;
+  ctr: number;
+  conversions: number;
+  conversionRate: number;
+  revenue: number;
+}
+
+// --- Website Analytics & Performance ---
+export type AnalyticsDateRange = 'today' | '7d' | '30d' | '90d' | 'custom';
+
+export interface AnalyticsKpiMetric {
+  value: number;
+  previousValue: number;
+  changePct: number | null;
+}
+
+export interface AnalyticsInsight {
+  id: string;
+  severity: 'info' | 'opportunity' | 'warning';
+  category: 'product' | 'acquisition' | 'funnel' | 'campaign' | 'technical';
+  title: string;
+  description: string;
+  actionLabel?: string;
+}
+
+export interface Ga4IntegrationStatus {
+  oauthConfigured: boolean;
+  isConnected: boolean;
+  googleEmail?: string | null;
+  propertyId?: string | null;
+  propertyName?: string | null;
+  lastSyncedAt?: string | null;
+  lastError?: string | null;
+}
+
+export interface PageSpeedReport {
+  url: string;
+  strategy: 'mobile' | 'desktop';
+  fetchedAt: string;
+  performanceScore: number | null;
+  lcpMs: number | null;
+  inpMs: number | null;
+  clsScore: number | null;
+  fcpMs: number | null;
+  ttfbMs: number | null;
+  opportunities: Array<{ id: string; title: string; displayValue?: string; score: number | null }>;
+  error?: string;
+}
+
+
