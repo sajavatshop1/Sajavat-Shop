@@ -40,9 +40,9 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
 
   return (
     <footer className="w-full bg-[#FAF8F5] text-[#1F1D1B] border-t border-[#D8D1C7]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10">
         {/* ── 1. Minimalist Newsletter Strip ("Be In The Know" — Good Earth Style) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[#D8D1C7] items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-8 sm:pb-12 border-b border-[#D8D1C7] items-end">
           <div className="lg:col-span-5 space-y-2">
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9C6B3F] block">
               Be In The Know
@@ -98,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
         </div>
 
         {/* ── 2. Clean 4-Column Navigation Architecture ── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10 py-8 sm:py-12">
           {/* Col 1: About Sajavat */}
           <div className="flex flex-col space-y-3">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5E5852]">

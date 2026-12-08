@@ -198,7 +198,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left 7 Cols: The Form or Success State */}
             {/* Left 7 Cols: The Form or Success State */}
-            <div className="lg:col-span-7 bg-white rounded-none border border-[#EDE3D6] p-7 sm:p-10 ">
+            <div className="lg:col-span-7 bg-white rounded-none border border-[#EDE3D6] p-5 sm:p-10 ">
               {submittedReference && submittedData ? (
                 /* SUCCESS STATE */
                 <div className="text-center py-6 sm:py-8">
@@ -406,7 +406,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
             {/* Right 5 Cols: Unified Atelier Concierge Card */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-none border border-[#EDE3D6] p-7 sm:p-8  space-y-6">
+              <div className="bg-white rounded-none border border-[#EDE3D6] p-5 sm:p-8 space-y-6">
                 <div>
                   <span className="text-[10px] font-semibold tracking-widest uppercase text-[#9C6B3F] block mb-1">
                     Direct Assistance
@@ -521,7 +521,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* TAB 2: BRASS & CANDLE CARE GUIDE */}
         {activeTab === 'care' && (
           <div className="max-w-4xl mx-auto space-y-8">
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-8 sm:p-12 ">
+            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
               <span className="text-xs font-semibold tracking-widest uppercase text-[#1F1D1B] block mb-2">
                 Heirloom Longevity
               </span>
@@ -556,7 +556,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             </div>
 
             {/* Candle Care */}
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-8 sm:p-12 ">
+            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
               <span className="text-xs font-semibold tracking-widest uppercase text-[#9C6B3F] block mb-2">
                 Botanical Living
               </span>
@@ -586,7 +586,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* TAB 3: SHIPPING & DELIVERY */}
         {activeTab === 'shipping' && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-8 sm:p-12 ">
+            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
               <span className="text-xs font-semibold tracking-widest uppercase text-[#1F1D1B] block mb-2">
                 Pan-India Logistics
               </span>
@@ -623,7 +623,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         {/* TAB 4: RETURNS & EXCHANGES */}
         {activeTab === 'returns' && (
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white rounded-none border border-[#D8D1C7] p-8 sm:p-12 ">
+            <div className="bg-white rounded-none border border-[#D8D1C7] p-5 sm:p-12">
               <span className="text-xs font-semibold tracking-widest uppercase text-[#1F1D1B] block mb-2">
                 Peace of Mind
               </span>

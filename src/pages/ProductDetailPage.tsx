@@ -279,20 +279,20 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     .slice(0, 3);
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full pb-20 lg:pb-0">
       {/* 1. Breadcrumb Nav */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-4 border-b border-[#D8D1C7]">
+      <section className="w-full px-4 sm:px-6 lg:px-8 py-3 sm:py-4 border-b border-[#D8D1C7]">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-wider text-[#5E5852]">
-          <nav aria-label="Breadcrumb" className="flex items-center space-x-2">
-            <button type="button" onClick={() => setCurrentView('home')} className="hover:text-[#1F1D1B]">
+          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 min-w-0 max-w-full">
+            <button type="button" onClick={() => setCurrentView('home')} className="hover:text-[#1F1D1B] shrink-0">
               Home
             </button>
-            <span className="opacity-50">/</span>
-            <button type="button" onClick={() => setCurrentView('shop')} className="hover:text-[#1F1D1B]">
+            <span className="opacity-50 shrink-0">/</span>
+            <button type="button" onClick={() => setCurrentView('shop')} className="hover:text-[#1F1D1B] shrink-0">
               Shop
             </button>
-            <span className="opacity-50">/</span>
-            <span className="text-[#1F1D1B] font-semibold">{product.name}</span>
+            <span className="opacity-50 shrink-0">/</span>
+            <span className="text-[#1F1D1B] font-semibold truncate">{product.name}</span>
           </nav>
           <div className="hidden sm:flex items-center gap-2 text-[#5E5852] font-medium tracking-widest text-[10px]">
             <span>{product.craftHeritage}</span>
@@ -303,8 +303,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       </section>
 
       {/* 2. Main Two-Column Product Split */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-10">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
           {/* Left Column: Gallery (7 cols) */}
           <div className="lg:col-span-7 flex flex-col gap-4">
             {/* Main Stage */}
@@ -720,7 +720,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       </section>
 
       {/* 3. Complete the Setting / Pairings */}
-      <section className="w-full border-t border-[#D8D1C7] py-16 px-4 sm:px-6 lg:px-8 bg-[#EFEBE4]/20">
+      <section className="w-full border-t border-[#D8D1C7] py-10 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#EFEBE4]/20">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row items-baseline justify-between gap-2 mb-8">
             <div>
@@ -793,7 +793,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       </section>
 
       {/* 4. Editorial Quote Banner */}
-      <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-[#1F1D1B] text-[#FAF8F5]">
+      <section className="w-full py-10 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#1F1D1B] text-[#FAF8F5]">
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center gap-4">
           <span className="material-symbols-outlined text-[#F3E6D5] text-[36px]">spa</span>
           <h3 className="font-serif text-2xl sm:text-3xl text-white tracking-wide italic font-normal leading-relaxed">
@@ -808,7 +808,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       </section>
 
       {/* 5. Verified Patron Reviews & Star Rating Section */}
-      <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-[#FFFDF9] border-t border-[#D8D1C7]" id="patron-reviews">
+      <section className="w-full py-10 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#FFFDF9] border-t border-[#D8D1C7]" id="patron-reviews">
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
           
           {/* Section Header */}
@@ -1161,7 +1161,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
           {/* Reviews List */}
           {filteredAndSortedReviews.length === 0 ? (
-            <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none p-12 text-center text-[#5E5852]">
+            <div className="bg-[#FFFFFF] border border-[#D8D1C7] rounded-none p-6 sm:p-12 text-center text-[#5E5852]">
               <p className="font-serif text-lg text-[#1F1D1B] mb-2">No reviews match the selected filter.</p>
               <p className="text-xs mb-4">Be the first to share your thoughts for this star rating!</p>
               <button

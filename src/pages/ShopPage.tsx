@@ -135,7 +135,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   return (
     <div className="flex flex-col w-full">
       {/* 1. Breadcrumbs & Category Hero */}
-      <section className="w-full bg-[#FAF8F5] px-4 sm:px-6 lg:px-8 pt-6 pb-12 border-b border-[#D8D1C7]">
+      <section className="w-full bg-[#FAF8F5] px-4 sm:px-6 lg:px-8 pt-5 pb-8 sm:pt-6 sm:pb-12 border-b border-[#D8D1C7]">
         <div className="max-w-7xl mx-auto flex flex-col gap-4">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#5E5852]">
             <button type="button" onClick={() => setCurrentView('home')} className="hover:text-[#1F1D1B] transition-colors">
@@ -242,7 +242,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       </section>
 
       {/* 2. Toolbar (Sticky top) */}
-      <section className="w-full bg-[#FFFFFF] px-4 sm:px-6 lg:px-8 py-3.5  sticky top-20 z-30 border-b border-[#D8D1C7]">
+      <section className="w-full bg-[#FFFFFF] px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 sticky top-16 z-30 border-b border-[#D8D1C7]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
             <span className="text-xs text-[#5E5852]">

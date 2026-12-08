@@ -23,7 +23,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* 1. Editorial Introductory Banner */}
       <section className="relative w-full overflow-hidden border-b border-[#E5DDD0] bg-[#6E1B2A] text-[#FAF7F2]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-6 px-6 sm:px-10 lg:px-14 py-14 sm:py-20">
+          <div className="lg:col-span-6 px-5 sm:px-10 lg:px-14 py-10 sm:py-20">
             <span className="inline-block text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E4C78D] border-b border-[#B68D40]/60 pb-1 mb-5">
               Our Story
             </span>
@@ -111,9 +111,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* 3. What Makes the Sajavat Collection Special */}
-      <section className="w-full bg-[#F3ECE2]/65 border-y border-[#E5DDD0] py-16 sm:py-20">
+      <section className="w-full bg-[#F3ECE2]/65 border-y border-[#E5DDD0] py-10 sm:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B68D40] block mb-2">
               Curated With Intention
             </span>
@@ -214,8 +214,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       </section>
 
       {/* 4. Final Editorial CTA */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="bg-[#6E1B2A] border border-[#B68D40]/40 p-10 sm:p-14 text-center text-[#FAF7F2]">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="bg-[#6E1B2A] border border-[#B68D40]/40 p-6 sm:p-14 text-center text-[#FAF7F2]">
           <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E4C78D] block mb-2">
             Make Every Corner Feel Like Yours
           </span>

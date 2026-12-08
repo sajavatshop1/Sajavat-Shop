@@ -219,7 +219,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* ─── 1. HERO CAROUSEL (IMAGE ANIMATION + VIDEO SUPPORT) ─── */}
       <section
-        className="relative w-full min-h-[500px] lg:min-h-[600px] flex items-end lg:items-center overflow-hidden bg-[#1F1D1B]"
+        className="relative w-full min-h-[460px] sm:min-h-[520px] lg:min-h-[600px] flex items-end lg:items-center overflow-hidden bg-[#1F1D1B]"
         onMouseEnter={() => setIsHeroPaused(true)}
         onMouseLeave={() => setIsHeroPaused(false)}
         aria-roledescription="carousel"
@@ -268,7 +268,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Active Slide Editorial Content */}
-        <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+        <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:py-20 w-full">
           <div key={currentSlide.id} className="max-w-xl text-[#FFFFFF] hero-stagger">
             <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.24em] text-[#EFEBE4] border-b border-[#C29B70] pb-1 mb-5">
               {currentSlide.eyebrow || 'Handcrafted Home & Festive Décor'}
@@ -444,7 +444,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ─── 4. TRENDING & BESTSELLERS (TABBED E-COMMERCE GRID) ─── */}
-      <section className="w-full py-14 bg-[#FFFFFF]" id="trending-products">
+      <section className="w-full py-10 sm:py-14 bg-[#FFFFFF]" id="trending-products">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div
@@ -736,9 +736,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       )}
 
       {/* ─── 6. EDITORIAL OUR STORY SECTION ─── */}
-      <section className="w-full py-16 bg-[#FAF7F2] border-t border-[#E5DDD0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+      <section className="w-full py-10 sm:py-16 bg-[#FAF7F2] border-t border-[#E5DDD0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
             <div className="aspect-[4/5] overflow-hidden border border-[#E5DDD0] bg-[#F3ECE2]">
               <img
                 src="/uploads/products/kamal-ceramic-lotus-tealight-lifestyle.jpg"
@@ -748,7 +748,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="aspect-[4/5] overflow-hidden border border-[#E5DDD0] bg-[#F3ECE2] mt-6">
+            <div className="aspect-[4/5] overflow-hidden border border-[#E5DDD0] bg-[#F3ECE2] mt-4 sm:mt-6">
               <img
                 src="/uploads/products/zari-filigree-mirror-hamper-lifestyle.jpg"
                 alt="Zari Filigree Gold Mirror-Base Tray"
@@ -843,7 +843,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ─── 8. CUSTOMER REVIEWS & PATRON FEEDBACK ─── */}
-      <section className="w-full py-14 bg-[#FFFDF9] border-t border-[#E5DDD0]" ref={reviewsRef as React.RefObject<HTMLElement>}>
+      <section className="w-full py-10 sm:py-14 bg-[#FFFDF9] border-t border-[#E5DDD0]" ref={reviewsRef as React.RefObject<HTMLElement>}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
             <div>
@@ -885,7 +885,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               ))}
             </div>
           ) : (
-            <div className="bg-[#FAF7F2] border border-[#E5DDD0] p-8 sm:p-10 text-center max-w-3xl mx-auto">
+            <div className="bg-[#FAF7F2] border border-[#E5DDD0] p-6 sm:p-10 text-center max-w-3xl mx-auto">
               <span className="material-symbols-outlined text-3xl text-[#B68D40] mb-2">rate_review</span>
               <h3 className="font-serif text-xl text-[#1F1D1B] mb-2">
                 Verified Buyer Reviews Appear Here
