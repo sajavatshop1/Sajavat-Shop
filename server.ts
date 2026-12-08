@@ -196,6 +196,18 @@ async function persistToSupabase(
   }
 }
 
+function saveLocalJsonOnly<T>(filename: string, data: T): void {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const filePath = path.join(DATA_DIR, filename);
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (err) {
+    console.warn(`Notice saving local JSON ${filename}:`, (err as Error).message);
+  }
+}
+
 function saveJson<T>(filename: string, data: T): void {
   void persistToSupabase(filename, data);
   try {
@@ -293,7 +305,7 @@ app.use((req: Request, res: Response, next) => {
 // SEO Architecture Store (persisted to data/seo.json)
 let fullSeoData = loadJson('seo.json', JSON.parse(JSON.stringify(INITIAL_FULL_SEO_DATA)));
 if (!fs.existsSync(path.join(DATA_DIR, 'seo.json'))) {
-  saveJson('seo.json', fullSeoData);
+  saveLocalJsonOnly('seo.json', fullSeoData);
 }
 
 // ─── X-Robots-Tag: noindex for ALL admin/CMS routes ─────────────────────────
@@ -1043,13 +1055,13 @@ const SEED_PRODUCTS: Product[] = [
 // Load persisted products from data/products.json (empty by default if missing)
 let products: Product[] = loadJson<Product[]>('products.json', []);
 if (!fs.existsSync(path.join(DATA_DIR, 'products.json'))) {
-  saveJson('products.json', products);
+  saveLocalJsonOnly('products.json', products);
 }
 
 // Initialize Journal Articles from data/journal.json (empty by default, no placeholder essays)
 let journalArticles: JournalArticle[] = loadJson<JournalArticle[]>('journal.json', []);
 if (!fs.existsSync(path.join(DATA_DIR, 'journal.json'))) {
-  saveJson('journal.json', journalArticles);
+  saveLocalJsonOnly('journal.json', journalArticles);
 }
 
 function toSlug(value: string): string {
@@ -4140,7 +4152,7 @@ let siteSettings: SiteSettings = loadJson<SiteSettings>('settings.json', {
   orderingPausedMessage: 'Online ordering is temporarily paused while we complete payment gateway integration. Please reach out via WhatsApp or Concierge to place an order.'
 });
 if (!fs.existsSync(path.join(DATA_DIR, 'settings.json'))) {
-  saveJson('settings.json', siteSettings);
+  saveLocalJsonOnly('settings.json', siteSettings);
 }
 
 async function refreshSiteSettingsFromSupabase(): Promise<void> {
