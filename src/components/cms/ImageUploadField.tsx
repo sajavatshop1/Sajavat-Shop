@@ -83,8 +83,7 @@ export async function validateAndUploadImage(
     },
     body: JSON.stringify({
       filename: uploadFilename,
-      contentBase64: base64,
-      mimeType: uploadMime
+      base64Data: base64
     })
   });
 

@@ -154,8 +154,7 @@ export const CmsPromotionsSection: React.FC<CmsPromotionsSectionProps> = ({ auth
         },
         body: JSON.stringify({
           filename: file.name,
-          contentBase64: base64,
-          mimeType: file.type
+          base64Data: base64
         })
       });
       const data = await res.json();
