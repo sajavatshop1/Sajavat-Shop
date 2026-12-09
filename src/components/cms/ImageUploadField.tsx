@@ -15,29 +15,65 @@ export async function validateAndUploadImage(
     throw new Error(`"${file.name}" exceeds the 10 MB size limit.`);
   }
 
-  // Read dimensions & base64
+  // Read dimensions and automatically optimize/compress so uploads stay well under serverless body limits
   const objectUrl = URL.createObjectURL(file);
   let width = 0;
   let height = 0;
+  let base64 = '';
+  let uploadMime = file.type;
+  let uploadFilename = file.name;
+
   try {
-    const dims = await new Promise<{ w: number; h: number }>((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve({ w: img.naturalWidth, h: img.naturalHeight });
-      img.onerror = () => reject(new Error(`Unable to read image "${file.name}".`));
-      img.src = objectUrl;
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = () => reject(new Error(`Unable to read image "${file.name}".`));
+      i.src = objectUrl;
     });
-    width = dims.w;
-    height = dims.h;
+
+    const encodeAt = (maxW: number, quality: number) => {
+      const scale = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0, w, h);
+      return { w, h, dataUrl: canvas.toDataURL('image/webp', quality) };
+    };
+
+    let encoded = encodeAt(1920, 0.84);
+    if (encoded && encoded.dataUrl.length > 2_800_000) {
+      encoded = encodeAt(1600, 0.72);
+    }
+    if (encoded && encoded.dataUrl.length > 2_800_000) {
+      encoded = encodeAt(1280, 0.65);
+    }
+
+    if (encoded && encoded.dataUrl.startsWith('data:image/')) {
+      width = encoded.w;
+      height = encoded.h;
+      base64 = encoded.dataUrl;
+      uploadMime = 'image/webp';
+      uploadFilename = file.name.replace(/\.[^.]+$/, '.webp');
+    } else {
+      width = img.naturalWidth;
+      height = img.naturalHeight;
+    }
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
 
-  const base64: string = await new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ''));
-    reader.onerror = () => reject(new Error(`Failed to read "${file.name}".`));
-    reader.readAsDataURL(file);
-  });
+  if (!base64) {
+    base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error(`Failed to read "${file.name}".`));
+      reader.readAsDataURL(file);
+    });
+  }
 
   const res = await fetch('/api/cms/upload', {
     method: 'POST',
@@ -46,17 +82,27 @@ export async function validateAndUploadImage(
       Authorization: `Bearer ${authToken}`
     },
     body: JSON.stringify({
-      filename: file.name,
+      filename: uploadFilename,
       contentBase64: base64,
-      mimeType: file.type
+      mimeType: uploadMime
     })
   });
+
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.includes('application/json')) {
+    const rawText = await res.text().catch(() => '');
+    if (res.status === 413 || rawText.toLowerCase().includes('entity too large')) {
+      throw new Error(`"${file.name}" is too large for the upload server. Please try a smaller image.`);
+    }
+    throw new Error(rawText || `Upload failed with HTTP ${res.status}.`);
+  }
+
   const data = await res.json();
   if (!res.ok || !data?.url) {
     throw new Error(data?.error || `Failed to upload "${file.name}".`);
   }
 
-  return { url: data.url, filename: file.name, width, height };
+  return { url: data.url, filename: uploadFilename, width, height };
 }
 
 interface ImageUploadFieldProps {
