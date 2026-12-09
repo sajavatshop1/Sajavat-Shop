@@ -28,6 +28,7 @@ import {
   PromoCampaignPerformance,
   PromoPopup
 } from '../../types';
+import { ImageUploadField } from './ImageUploadField';
 
 interface CmsPromotionsSectionProps {
   authToken: string;
@@ -917,56 +918,22 @@ export const CmsPromotionsSection: React.FC<CmsPromotionsSectionProps> = ({ auth
 
               {/* Desktop Image */}
               <div>
-                <label className="block font-medium mb-1">Desktop Banner Image</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={editingBanner.desktopImage || ''}
-                    onChange={(e) => setEditingBanner({ ...editingBanner, desktopImage: e.target.value })}
-                    placeholder="https://... or upload"
-                    className="flex-1 px-3 py-2 rounded-xl border border-[#E5DDD0]"
-                  />
-                  <label className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:border-[#800020]">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>{uploadingField === 'desktop' ? '...' : 'Upload'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (f) handleImageUpload(f, (url) => setEditingBanner((prev) => ({ ...prev, desktopImage: url })), 'desktop');
-                      }}
-                    />
-                  </label>
-                </div>
+                <ImageUploadField
+                  label="Desktop Banner Image"
+                  value={editingBanner.desktopImage || ''}
+                  authToken={authToken}
+                  onChange={(url) => setEditingBanner((prev) => ({ ...prev, desktopImage: url }))}
+                />
               </div>
 
               {/* Mobile Image */}
               <div>
-                <label className="block font-medium mb-1">Mobile Banner Image</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={editingBanner.mobileImage || ''}
-                    onChange={(e) => setEditingBanner({ ...editingBanner, mobileImage: e.target.value })}
-                    placeholder="https://... or upload"
-                    className="flex-1 px-3 py-2 rounded-xl border border-[#E5DDD0]"
-                  />
-                  <label className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer hover:border-[#800020]">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>{uploadingField === 'mobile' ? '...' : 'Upload'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (f) handleImageUpload(f, (url) => setEditingBanner((prev) => ({ ...prev, mobileImage: url })), 'mobile');
-                      }}
-                    />
-                  </label>
-                </div>
+                <ImageUploadField
+                  label="Mobile Banner Image"
+                  value={editingBanner.mobileImage || ''}
+                  authToken={authToken}
+                  onChange={(url) => setEditingBanner((prev) => ({ ...prev, mobileImage: url }))}
+                />
               </div>
 
               <div>
@@ -1225,29 +1192,12 @@ export const CmsPromotionsSection: React.FC<CmsPromotionsSectionProps> = ({ auth
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block font-medium mb-1">Creative Image</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={editingPopup.imageUrl || ''}
-                    onChange={(e) => setEditingPopup({ ...editingPopup, imageUrl: e.target.value })}
-                    className="flex-1 px-3 py-2 rounded-xl border border-[#E5DDD0]"
-                    placeholder="https://... or upload"
-                  />
-                  <label className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] cursor-pointer">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>{uploadingField === 'popup' ? '...' : 'Upload'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (f) handleImageUpload(f, (url) => setEditingPopup((prev) => ({ ...prev, imageUrl: url })), 'popup');
-                      }}
-                    />
-                  </label>
-                </div>
+                <ImageUploadField
+                  label="Creative Image"
+                  value={editingPopup.imageUrl || ''}
+                  authToken={authToken}
+                  onChange={(url) => setEditingPopup((prev) => ({ ...prev, imageUrl: url }))}
+                />
               </div>
               <div>
                 <label className="block font-medium mb-1">CTA Text</label>

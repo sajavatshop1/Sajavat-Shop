@@ -57,6 +57,7 @@ import { CmsSeoSection } from '../components/cms/CmsSeoSection';
 import { CmsPromotionsSection } from '../components/cms/CmsPromotionsSection';
 import { CmsAnalyticsSection } from '../components/cms/CmsAnalyticsSection';
 import { CmsBrandingBannerStudio } from '../components/cms/CmsBrandingBannerStudio';
+import { ImageUploadField, ProductGalleryUploader } from '../components/cms/ImageUploadField';
 import { INITIAL_PRODUCTS, INITIAL_JOURNAL_ARTICLES } from '../data/mockData';
 
 // Robust JSON fetcher that safely detects HTML responses from static hosts (Vercel, Netlify, etc.)
@@ -2966,6 +2967,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 <CmsBrandingBannerStudio
                   authToken={authToken}
                   siteSettings={siteSettings}
+                  currentUserName={currentUser?.username || 'Admin'}
                   onSaveSiteSettings={async (nextSettings) => {
                     const res = await safeFetchJson('/api/settings', {
                       method: 'PUT',
@@ -3172,48 +3174,12 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                     </div>
 
                     <div className="md:col-span-2">
-                      <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                        Hero Background Image URL
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={siteSettings.heroImage}
-                          onChange={(e) =>
-                            setSiteSettings({ ...siteSettings, heroImage: e.target.value })
-                          }
-                          placeholder="https://... or /uploads/..."
-                          className="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-4 py-2 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                        />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-stone-900 hover:bg-stone-700 text-white text-[11px] font-semibold rounded-xl cursor-pointer shrink-0">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>{isUploadingImage ? 'Uploading...' : 'Upload'}</span>
-                          <input
-                            type="file"
-                            accept="image/png,image/jpeg,image/webp,image/gif"
-                            disabled={isUploadingImage}
-                            onChange={(e) => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                uploadImageToBackend(file, (url) =>
-                                  setSiteSettings((prev) => ({ ...prev, heroImage: url }))
-                                );
-                              }
-                              e.target.value = '';
-                            }}
-                            className="hidden"
-                          />
-                        </label>
-                        {siteSettings.heroImage && (
-                          <div className="w-10 h-10 rounded-lg overflow-hidden border border-stone-300 shrink-0">
-                            <img
-                              src={siteSettings.heroImage}
-                              alt="Hero preview"
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                        )}
-                      </div>
+                      <ImageUploadField
+                        label="Hero Background Image"
+                        value={siteSettings.heroImage}
+                        authToken={authToken || ''}
+                        onChange={(url) => setSiteSettings((prev) => ({ ...prev, heroImage: url }))}
+                      />
                     </div>
 
                     <div className="md:col-span-2">
@@ -4087,94 +4053,12 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 />
               </div>
 
-              {/* Product Visual Links */}
-              <div className="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-3">
-                <p className="text-xs uppercase tracking-wider text-[#9B782E] font-bold">Visual Images</p>
-                <div>
-                  <label className="block text-xs text-stone-700 font-medium mb-1">
-                    Primary Studio Image URL *
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      required
-                      value={newProd.images?.main}
-                      onChange={(e) =>
-                        setNewProd({
-                          ...newProd,
-                          images: { ...(newProd.images as any), main: e.target.value }
-                        })
-                      }
-                      placeholder="https://... or /uploads/..."
-                      className="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900"
-                    />
-                    <label className="inline-flex items-center gap-1 px-3 py-2 bg-stone-900 hover:bg-stone-700 text-white text-[11px] font-semibold rounded-xl cursor-pointer shrink-0">
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{isUploadingImage ? '...' : 'Upload'}</span>
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp,image/gif"
-                        disabled={isUploadingImage}
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            uploadImageToBackend(file, (url) =>
-                              setNewProd((prev) => ({
-                                ...prev,
-                                images: { ...(prev.images as any), main: url }
-                              }))
-                            );
-                          }
-                          e.target.value = '';
-                        }}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs text-stone-700 font-medium mb-1">
-                    Contextual Lifestyle Setting Image URL
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={newProd.images?.lifestyle}
-                      onChange={(e) =>
-                        setNewProd({
-                          ...newProd,
-                          images: { ...(newProd.images as any), lifestyle: e.target.value }
-                        })
-                      }
-                      placeholder="https://... or /uploads/..."
-                      className="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900"
-                    />
-                    <label className="inline-flex items-center gap-1 px-3 py-2 bg-stone-900 hover:bg-stone-700 text-white text-[11px] font-semibold rounded-xl cursor-pointer shrink-0">
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{isUploadingImage ? '...' : 'Upload'}</span>
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp,image/gif"
-                        disabled={isUploadingImage}
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            uploadImageToBackend(file, (url) =>
-                              setNewProd((prev) => ({
-                                ...prev,
-                                images: { ...(prev.images as any), lifestyle: url }
-                              }))
-                            );
-                          }
-                          e.target.value = '';
-                        }}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-                </div>
-              </div>
+              {/* Product Gallery Multi-Image Uploader (4 Positions + Primary Selection) */}
+              <ProductGalleryUploader
+                images={(newProd.images as any) || { main: '' }}
+                authToken={authToken || ''}
+                onChange={(next) => setNewProd({ ...newProd, images: next })}
+              />
 
               <div className="flex items-center gap-6">
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -4330,85 +4214,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   />
                 </div>
 
-                <div className="sm:col-span-2">
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Main Photo URL
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={editingProduct.images.main}
-                      onChange={(e) =>
-                        setEditingProduct({
-                          ...editingProduct,
-                          images: { ...editingProduct.images, main: e.target.value }
-                        })
-                      }
-                      className="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                    />
-                    <label className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-stone-900 hover:bg-stone-700 text-white text-[11px] font-semibold rounded-xl cursor-pointer shrink-0">
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{isUploadingImage ? '...' : 'Upload'}</span>
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp,image/gif"
-                        disabled={isUploadingImage}
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            uploadImageToBackend(file, (url) =>
-                              setEditingProduct((prev) =>
-                                prev ? { ...prev, images: { ...prev.images, main: url } } : prev
-                              )
-                            );
-                          }
-                          e.target.value = '';
-                        }}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Lifestyle Photo URL
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={editingProduct.images.lifestyle || ''}
-                      onChange={(e) =>
-                        setEditingProduct({
-                          ...editingProduct,
-                          images: { ...editingProduct.images, lifestyle: e.target.value }
-                        })
-                      }
-                      className="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                    />
-                    <label className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-stone-900 hover:bg-stone-700 text-white text-[11px] font-semibold rounded-xl cursor-pointer shrink-0">
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{isUploadingImage ? '...' : 'Upload'}</span>
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp,image/gif"
-                        disabled={isUploadingImage}
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            uploadImageToBackend(file, (url) =>
-                              setEditingProduct((prev) =>
-                                prev ? { ...prev, images: { ...prev.images, lifestyle: url } } : prev
-                              )
-                            );
-                          }
-                          e.target.value = '';
-                        }}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-                </div>
+                <ProductGalleryUploader
+                  images={editingProduct.images}
+                  authToken={authToken || ''}
+                  onChange={(next) => setEditingProduct({ ...editingProduct, images: next })}
+                />
               </div>
 
               <div>
@@ -4884,40 +4694,13 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                  Cover Image URL *
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    required
-                    value={newBlog.coverImage}
-                    onChange={(e) => setNewBlog({ ...newBlog, coverImage: e.target.value })}
-                    placeholder="https://... or /uploads/..."
-                    className="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                  <label className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-stone-900 hover:bg-stone-700 text-white text-[11px] font-semibold rounded-xl cursor-pointer shrink-0">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>{isUploadingImage ? '...' : 'Upload'}</span>
-                    <input
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp,image/gif"
-                      disabled={isUploadingImage}
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          uploadImageToBackend(file, (url) =>
-                            setNewBlog((prev) => ({ ...prev, coverImage: url }))
-                          );
-                        }
-                        e.target.value = '';
-                      }}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-              </div>
+              <ImageUploadField
+                label="Cover Image"
+                required
+                value={newBlog.coverImage}
+                authToken={authToken || ''}
+                onChange={(url) => setNewBlog((prev) => ({ ...prev, coverImage: url }))}
+              />
 
               <div>
                 <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
@@ -5000,20 +4783,15 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                  Cover Image URL
-                </label>
-                <input
-                  type="url"
-                  required
-                  value={editingBlogArticle.image}
-                  onChange={(e) =>
-                    setEditingBlogArticle({ ...editingBlogArticle, image: e.target.value })
-                  }
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                />
-              </div>
+              <ImageUploadField
+                label="Cover Image"
+                required
+                value={editingBlogArticle.image}
+                authToken={authToken || ''}
+                onChange={(url) =>
+                  setEditingBlogArticle({ ...editingBlogArticle, image: url })
+                }
+              />
 
               <div>
                 <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">

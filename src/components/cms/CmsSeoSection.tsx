@@ -47,6 +47,7 @@ import {
   DEFAULT_ARTICLES_SEO,
   runSeoAudit
 } from '../../data/seoDefaults';
+import { ImageUploadField } from './ImageUploadField';
 
 interface CmsSeoSectionProps {
   authToken: string | null;
@@ -1060,13 +1061,11 @@ export function CmsSeoSection({
 
                 {/* 6. Social Share OpenGraph Image */}
                 <div>
-                  <label className="block text-xs font-bold text-stone-800 mb-1">Social Share Image (og:image)</label>
-                  <input
-                    type="text"
+                  <ImageUploadField
+                    label="Social Share Image (og:image)"
                     value={currentPage.ogImage || ''}
-                    onChange={(e) => updatePageSeo('ogImage', e.target.value)}
-                    placeholder="https://images.unsplash.com/..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
+                    authToken={authToken || ''}
+                    onChange={(url) => updatePageSeo('ogImage', url)}
                   />
                 </div>
               </div>
