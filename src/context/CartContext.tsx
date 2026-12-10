@@ -21,6 +21,7 @@ interface CartContextType {
   removeFromCart: (productId: string, finish?: string) => void;
   updateQuantity: (productId: string, finish: string | undefined, quantity: number) => void;
   toggleGiftWrap: (productId: string, finish?: string) => void;
+  syncCartProducts: (products: Product[]) => void;
   clearCart: () => void;
   itemCount: number;
   subtotal: number;
@@ -65,16 +66,31 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+function getLatestCatalogueProducts(): Product[] {
+  try {
+    const saved = localStorage.getItem('sajavat_local_products');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // fallback to static catalogue
+  }
+  return CATALOGUE_PRODUCTS;
+}
+
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Start a new visitor with an empty bag. Catalogue records, rather than duplicated
-  // snapshots, are the single source of truth for any items subsequently added.
+  const productsRef = useRef<Product[]>(getLatestCatalogueProducts());
+
+  // Start a new visitor with an empty bag. Live catalogue records, rather than
+  // stale snapshots, are the single source of truth for any items subsequently added.
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('sajavat_cart');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          const catalogueById = new Map(CATALOGUE_PRODUCTS.map((product) => [product.id, product]));
+          const catalogueById = new Map(productsRef.current.map((product) => [product.id, product]));
           return parsed
             .map((item): CartItem | null => {
               const product = catalogueById.get(item?.product?.id);
@@ -150,7 +166,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const hydratedTokenRef = useRef<string | null>(null);
 
   const hydrateFromCustomerProfile = useCallback((customerData: Customer) => {
-    const catalogueById = new Map(CATALOGUE_PRODUCTS.map((product) => [product.id, product]));
+    const catalogueById = new Map(productsRef.current.map((product) => [product.id, product]));
     skipNextSyncRef.current = true;
 
     if (Array.isArray(customerData.wishlist) && customerData.wishlist.length > 0) {
@@ -400,6 +416,35 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
   };
 
+  const syncCartProducts = useCallback((liveProducts: Product[]) => {
+    if (!Array.isArray(liveProducts) || liveProducts.length === 0) return;
+    productsRef.current = liveProducts;
+    const liveById = new Map(liveProducts.map((product) => [product.id, product]));
+    setCart((prev) => {
+      if (prev.length === 0) return prev;
+      let changed = false;
+      const next = prev.map((item) => {
+        const liveProduct = liveById.get(item.product.id);
+        if (!liveProduct) return item;
+        const nextQty = liveProduct.stock > 0 ? Math.min(item.quantity, liveProduct.stock) : item.quantity;
+        if (item.product !== liveProduct || nextQty !== item.quantity) {
+          changed = true;
+          return {
+            ...item,
+            product: liveProduct,
+            quantity: nextQty
+          };
+        }
+        return item;
+      });
+      if (changed) {
+        skipNextSyncRef.current = true;
+        return next;
+      }
+      return prev;
+    });
+  }, []);
+
   const clearCart = () => {
     setCart([]);
   };
@@ -496,6 +541,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         removeFromCart,
         updateQuantity,
         toggleGiftWrap,
+        syncCartProducts,
         clearCart,
         itemCount,
         subtotal,

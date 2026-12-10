@@ -591,25 +591,12 @@ function AppContent() {
     navigateToView('order-confirmation');
   };
 
-  // Dedicated Full-Page CMS Portal View
-  if (currentView === 'cms' || currentView === 'admin') {
-    return (
-      <div className="min-h-screen bg-[#FAF8F5]" data-cms-portal="true">
-        <SeoHead currentView={currentView} siteSettings={siteSettings} />
-        <CmsPage
-          setCurrentView={navigateToView}
-          onSelectProduct={handleSelectProduct}
-          onProductsUpdated={refreshProducts}
-        />
-        <Toast />
-      </div>
-    );
-  }
-
   // Scroll progress bar fallback for browsers without CSS animation-timeline: scroll()
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
+      currentView === 'cms' ||
+      currentView === 'admin' ||
       CSS.supports('animation-timeline', 'scroll()') ||
       !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
     ) {
@@ -625,10 +612,11 @@ function AppContent() {
     window.addEventListener('scroll', updateProgress, { passive: true });
     updateProgress();
     return () => window.removeEventListener('scroll', updateProgress);
-  }, []);
+  }, [currentView]);
 
   // Track page views & engagement duration asynchronously
   useEffect(() => {
+    if (currentView === 'cms' || currentView === 'admin') return;
     const startMs = Date.now();
     const path = window.location.pathname || '/';
     trackAnalyticsEvent({
@@ -650,6 +638,21 @@ function AppContent() {
       }
     };
   }, [currentView, selectedCategory, selectedProduct?.id]);
+
+  // Dedicated Full-Page CMS Portal View
+  if (currentView === 'cms' || currentView === 'admin') {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5]" data-cms-portal="true">
+        <SeoHead currentView={currentView} siteSettings={siteSettings} />
+        <CmsPage
+          setCurrentView={navigateToView}
+          onSelectProduct={handleSelectProduct}
+          onProductsUpdated={refreshProducts}
+        />
+        <Toast />
+      </div>
+    );
+  }
 
   const handlePromoUrlNavigation = (url: string) => {
     if (!url) return;
