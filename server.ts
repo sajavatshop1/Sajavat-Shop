@@ -3085,7 +3085,7 @@ app.get('/api/reviews/:productId', async (req: Request, res: Response) => {
   let revs = reviewsStore.get(productId) || [];
 
   const status = getSupabaseStatus();
-  if (revs.length === 0 && status.configured) {
+  if (status.configured) {
     try {
       const supabase = createSupabaseAdmin() || createSupabasePublic();
       const { data: revRows, error } = await supabase
@@ -3093,7 +3093,7 @@ app.get('/api/reviews/:productId', async (req: Request, res: Response) => {
         .select('*')
         .eq('product_id', productId)
         .order('created_at', { ascending: false });
-      if (!error && Array.isArray(revRows) && revRows.length > 0) {
+      if (!error && Array.isArray(revRows)) {
         revs = revRows.map((r: any) => ({
           id: r.id,
           productId: r.product_id,
@@ -3152,8 +3152,34 @@ app.post('/api/reviews', async (req: Request, res: Response) => {
     recommend: recommend !== false
   };
 
+  const status = getSupabaseStatus();
+  const admin = createSupabaseAdmin();
+  if (status.configured && admin) {
+    const { error: insertErr } = await admin.from('reviews').upsert(
+      {
+        id: newReview.id,
+        product_id: newReview.productId,
+        author: newReview.author,
+        city: newReview.city || '',
+        rating: newReview.rating,
+        title: newReview.title || '',
+        comment: newReview.comment,
+        date_label: newReview.date || 'Just now',
+        verified_purchase: Boolean(newReview.verifiedPurchase),
+        finish_purchased: newReview.finishPurchased || '',
+        helpful_count: 0,
+        recommend: newReview.recommend !== false
+      },
+      { onConflict: 'id' }
+    );
+    if (insertErr) {
+      console.error('[Reviews] Supabase insert error:', insertErr.message);
+      return res.status(500).json({ error: `Failed to save review: ${insertErr.message}` });
+    }
+  }
+
   const existingReviews = reviewsStore.get(productId) || [];
-  const updatedReviews = [newReview, ...existingReviews];
+  const updatedReviews = [newReview, ...existingReviews.filter((r) => r.id !== newReview.id)];
   reviewsStore.set(productId, updatedReviews);
   const persistRes = await syncReviewsToFileAsync();
 
@@ -3164,7 +3190,13 @@ app.post('/api/reviews', async (req: Request, res: Response) => {
   if (targetProduct) {
     targetProduct.rating = summary.averageRating;
     targetProduct.reviewsCount = summary.totalReviews;
-    await saveJsonAsync('products.json', products);
+    if (admin) {
+      await admin
+        .from('products')
+        .update({ rating: summary.averageRating, reviews_count: summary.totalReviews })
+        .eq('id', productId);
+    }
+    saveLocalJsonOnly('products.json', products);
   }
 
   res.json({
@@ -4377,14 +4409,15 @@ app.delete(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, asyn
 
 // Get All Reviews Across Products
 app.get('/api/cms/reviews', authenticateAdmin, async (_req: AuthRequest, res: Response) => {
-  if (reviewsStore.size === 0 && getSupabaseStatus().configured) {
+  if (getSupabaseStatus().configured) {
     try {
       const supabase = createSupabaseAdmin() || createSupabasePublic();
       const { data: revRows, error } = await supabase
         .from('reviews')
         .select('*')
         .order('created_at', { ascending: false });
-      if (!error && Array.isArray(revRows) && revRows.length > 0) {
+      if (!error && Array.isArray(revRows)) {
+        reviewsStore.clear();
         for (const r of revRows as any[]) {
           const mapped: Review = {
             id: r.id,
@@ -4479,12 +4512,30 @@ app.all('/api/cms/reviews/:id/status', authenticateAdmin, (req: AuthRequest, res
 app.delete('/api/cms/reviews/:id', authenticateAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   let deleted = false;
+  let affectedProductId: string | null = null;
+
+  const admin = createSupabaseAdmin();
+  if (admin) {
+    const { data: deletedRows, error: delErr } = await admin
+      .from('reviews')
+      .delete()
+      .eq('id', id)
+      .select('id, product_id');
+    if (delErr) {
+      return res.status(500).json({ error: `Failed to delete review: ${delErr.message}` });
+    }
+    if (Array.isArray(deletedRows) && deletedRows.length > 0) {
+      deleted = true;
+      affectedProductId = (deletedRows[0] as any).product_id || null;
+    }
+  }
 
   for (const [pId, rList] of reviewsStore.entries()) {
     const idx = rList.findIndex(r => r.id === id);
     if (idx !== -1) {
       rList.splice(idx, 1);
       reviewsStore.set(pId, rList);
+      affectedProductId = affectedProductId || pId;
       deleted = true;
       break;
     }
@@ -4494,10 +4545,23 @@ app.delete('/api/cms/reviews/:id', authenticateAdmin, async (req: AuthRequest, r
     return res.status(404).json({ error: 'Review not found.' });
   }
 
-  const admin = createSupabaseAdmin();
-  if (admin) {
-    await admin.from('reviews').delete().eq('id', id);
+  if (affectedProductId) {
+    const remaining = reviewsStore.get(affectedProductId) || [];
+    const summary = calculateReviewSummary(remaining);
+    const targetProduct = products.find(p => p.id === affectedProductId);
+    if (targetProduct) {
+      targetProduct.rating = summary.averageRating;
+      targetProduct.reviewsCount = summary.totalReviews;
+      if (admin) {
+        await admin
+          .from('products')
+          .update({ rating: summary.averageRating, reviews_count: summary.totalReviews })
+          .eq('id', affectedProductId);
+      }
+      saveLocalJsonOnly('products.json', products);
+    }
   }
+
   await syncReviewsToFileAsync();
   res.json({ success: true, message: 'Review deleted.' });
 });

@@ -1278,7 +1278,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     const newStatus = currentStatus === 'approved' ? 'pending' : 'approved';
 
     try {
-      await safeFetchJson(`/api/cms/reviews/${reviewId}/status`, {
+      const res = await safeFetchJson(`/api/cms/reviews/${reviewId}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1286,6 +1286,10 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
         },
         body: JSON.stringify({ status: newStatus })
       });
+      if (!res.ok) {
+        showNotification(res.error || 'Failed to update review status', 'error');
+        return;
+      }
 
       setReviewsList((prev) => prev.map((r) => (r.id === reviewId ? { ...r, status: newStatus } : r)));
       showNotification(`Review status toggled to "${newStatus}".`);
@@ -1300,10 +1304,14 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     if (!window.confirm('Delete this customer review permanently?')) return;
 
     try {
-      await safeFetchJson(`/api/cms/reviews/${reviewId}`, {
+      const res = await safeFetchJson(`/api/cms/reviews/${reviewId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${authToken}` }
       });
+      if (!res.ok) {
+        showNotification(res.error || 'Failed to delete review', 'error');
+        return;
+      }
 
       setReviewsList((prev) => prev.filter((r) => r.id !== reviewId));
       showNotification('Review deleted.');
