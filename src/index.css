@@ -54,6 +54,12 @@
   background-color: rgba(17, 16, 15, 0.96);
 }
 
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-white\/80,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-white\/70 {
+  background-color: rgba(26, 24, 22, 0.88);
+  color: var(--sajavat-ink);
+}
+
 :root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FAF8F5\],
 :root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FAF8F5\]\/60,
 :root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FAF7F2\],
@@ -87,6 +93,10 @@
 
 :root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#6E1B2A\] {
   color: #E4C78D;
+}
+
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-emerald-700 {
+  color: #34D399;
 }
 
 :root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FFFDF9\].text-\[\#6E1B2A\],
