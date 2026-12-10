@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { useScrollRevealAll } from '../hooks/useScrollReveal';
@@ -30,6 +30,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const [sortBy, setSortBy] = useState('featured');
   const [gridColumns, setGridColumns] = useState<3 | 4>(3);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 12;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, selectedMaterials, priceRanges, inStockOnly, sortBy]);
 
   const categories = [
     { id: 'all', label: 'All Products', count: products.length },
@@ -125,6 +131,17 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
     return list;
   }, [products, selectedCategory, selectedMaterials, priceRanges, inStockOnly, sortBy]);
+
+  useEffect(() => {
+    const container = productGridRef.current;
+    if (!container) return;
+    const raf = requestAnimationFrame(() => {
+      container.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+        el.classList.add('visible');
+      });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [currentPage, filteredProducts.length]);
 
   const activeFilterCount =
     (selectedCategory !== 'all' ? 1 : 0) +
@@ -481,7 +498,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   gridColumns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
                 } gap-x-6 gap-y-10 stagger-children`}
               >
-                {filteredProducts.map((p, idx) => (
+                {filteredProducts
+                  .slice((Math.min(currentPage, Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE))) - 1) * ITEMS_PER_PAGE, Math.min(currentPage, Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE))) * ITEMS_PER_PAGE)
+                  .map((p, idx) => (
                   <article key={p.id} className="group flex flex-col card-lift reveal">
 
                     <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden rounded-sm img-zoom">
@@ -582,47 +601,75 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
 
             {/* Pagination & Progress */}
-            <div className="flex flex-col items-center justify-center gap-4 pt-8 border-t border-[#D8D1C7]">
-              <div className="flex flex-col items-center gap-1.5 w-full max-w-xs text-center">
-                <span className="text-xs text-[#5E5852]">
-                  Showing {filteredProducts.length} of {products.length} mindful creations
-                </span>
-                <div className="w-full h-1 bg-[#E6D7C3] rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#1F1D1B] rounded-full"
-                    style={{ width: `${Math.min(100, Math.round((filteredProducts.length / products.length) * 100))}%` }}
-                  />
-                </div>
-              </div>
+            {filteredProducts.length > 0 && (() => {
+              const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+              const safePage = Math.min(currentPage, totalPages);
+              const startItem = (safePage - 1) * ITEMS_PER_PAGE + 1;
+              const endItem = Math.min(safePage * ITEMS_PER_PAGE, filteredProducts.length);
+              const goToPage = (page: number) => {
+                const next = Math.max(1, Math.min(totalPages, page));
+                setCurrentPage(next);
+                if (productGridRef.current) {
+                  const top = productGridRef.current.getBoundingClientRect().top + window.scrollY - 100;
+                  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                }
+              };
+              return (
+                <div className="flex flex-col items-center justify-center gap-4 pt-8 border-t border-[#D8D1C7]">
+                  <div className="flex flex-col items-center gap-1.5 w-full max-w-xs text-center">
+                    <span className="text-xs text-[#5E5852]">
+                      Showing {startItem}–{endItem} of {filteredProducts.length} mindful creations
+                    </span>
+                    <div className="w-full h-1 bg-[#E6D7C3] rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-[#1F1D1B] rounded-full transition-all duration-300"
+                        style={{ width: `${Math.min(100, Math.round((endItem / filteredProducts.length) * 100))}%` }}
+                      />
+                    </div>
+                  </div>
 
-              <div className="flex items-center gap-2 mt-2">
-                <button
-                  type="button"
-                  className="w-8 h-8 rounded bg-[#1F1D1B] text-white text-xs font-semibold"
-                >
-                  1
-                </button>
-                <button
-                  type="button"
-                  className="w-8 h-8 rounded bg-[#EFEBE4] text-[#1F1D1B] text-xs font-semibold hover:bg-[#1F1D1B] hover:text-white transition-colors"
-                >
-                  2
-                </button>
-                <button
-                  type="button"
-                  className="w-8 h-8 rounded bg-[#EFEBE4] text-[#1F1D1B] text-xs font-semibold hover:bg-[#1F1D1B] hover:text-white transition-colors"
-                >
-                  3
-                </button>
-                <button
-                  type="button"
-                  className="px-3 h-8 rounded bg-[#EFEBE4] text-[#1F1D1B] text-xs font-semibold hover:bg-[#1F1D1B] hover:text-white transition-colors flex items-center gap-1"
-                >
-                  <span>Next</span>
-                  <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-                </button>
-              </div>
-            </div>
+                  {totalPages > 1 && (
+                    <div className="flex items-center gap-2 mt-2 flex-wrap justify-center">
+                      {safePage > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => goToPage(safePage - 1)}
+                          className="px-3 h-8 rounded bg-[#EFEBE4] text-[#1F1D1B] text-xs font-semibold hover:bg-[#1F1D1B] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                        >
+                          <span className="material-symbols-outlined text-[14px]">chevron_left</span>
+                          <span>Prev</span>
+                        </button>
+                      )}
+                      {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                        <button
+                          key={pageNum}
+                          type="button"
+                          onClick={() => goToPage(pageNum)}
+                          aria-current={pageNum === safePage ? 'page' : undefined}
+                          className={`w-8 h-8 rounded text-xs font-semibold transition-colors cursor-pointer ${
+                            pageNum === safePage
+                              ? 'bg-[#1F1D1B] text-white'
+                              : 'bg-[#EFEBE4] text-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-white'
+                          }`}
+                        >
+                          {pageNum}
+                        </button>
+                      ))}
+                      {safePage < totalPages && (
+                        <button
+                          type="button"
+                          onClick={() => goToPage(safePage + 1)}
+                          className="px-3 h-8 rounded bg-[#EFEBE4] text-[#1F1D1B] text-xs font-semibold hover:bg-[#1F1D1B] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>Next</span>
+                          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </main>
         </div>
       </section>
