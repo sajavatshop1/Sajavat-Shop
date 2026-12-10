@@ -457,6 +457,17 @@ function AppContent() {
     };
   }, [products, journalArticles, productSlugs]);
 
+  // Keep backend admin / CMS portal locked to light theme regardless of storefront theme
+  useEffect(() => {
+    if (currentView === 'cms' || currentView === 'admin') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) {
+        meta.setAttribute('content', 'light');
+      }
+    }
+  }, [currentView]);
+
 
   // View navigation helper that ensures top scroll and seamless routing
   const navigateToView = (view: string) => {
@@ -577,7 +588,7 @@ function AppContent() {
   // Dedicated Full-Page CMS Portal View
   if (currentView === 'cms' || currentView === 'admin') {
     return (
-      <div className="min-h-screen bg-[#FAF8F5]">
+      <div className="min-h-screen bg-[#FAF8F5]" data-cms-portal="true">
         <SeoHead currentView={currentView} siteSettings={siteSettings} />
         <CmsPage
           setCurrentView={navigateToView}
@@ -662,7 +673,7 @@ function AppContent() {
       selectedProductId={selectedProduct?.id}
       onNavigateUrl={handlePromoUrlNavigation}
     >
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1F1D1B]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1F1D1B]" data-storefront="true">
       {/* Scroll Progress Indicator */}
       <div id="scroll-progress" aria-hidden="true" />
       {/* Real-Time Dynamic SEO Head (Title, Meta Description, Canonical, OG, Twitter, Schema) */}

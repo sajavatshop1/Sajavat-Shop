@@ -22,7 +22,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) {
   color-scheme: dark;
   --sajavat-bg: #11100F;
   --sajavat-surface: #1A1816;
@@ -38,82 +38,82 @@
   --sajavat-border-strong: #8A8279;
 }
 
-/* Clean Night Mode Surface Overrides (preserves hero & explicit dark overlays) */
-:root[data-theme="dark"] body,
-:root[data-theme="dark"] main,
-:root[data-theme="dark"] .bg-\[\#FFFFFF\],
-:root[data-theme="dark"] .bg-white {
+/* Clean Night Mode Surface Overrides (storefront only; never applies to CMS portal) */
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) body,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) main,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FFFFFF\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-white {
   background-color: var(--sajavat-bg);
   color: var(--sajavat-ink);
 }
 
-:root[data-theme="dark"] .bg-white\/96,
-:root[data-theme="dark"] .bg-white\/95,
-:root[data-theme="dark"] .bg-white\/90,
-:root[data-theme="dark"] .bg-\[\#FFFDF9\]\/95 {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-white\/96,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-white\/95,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-white\/90,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FFFDF9\]\/95 {
   background-color: rgba(17, 16, 15, 0.96);
 }
 
-:root[data-theme="dark"] .bg-\[\#FAF8F5\],
-:root[data-theme="dark"] .bg-\[\#FAF8F5\]\/60,
-:root[data-theme="dark"] .bg-\[\#FAF7F2\],
-:root[data-theme="dark"] .bg-\[\#FFFDF9\],
-:root[data-theme="dark"] .bg-\[\#FCFBF9\],
-:root[data-theme="dark"] .bg-\[\#FBF8F3\] {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FAF8F5\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FAF8F5\]\/60,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FAF7F2\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FFFDF9\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FCFBF9\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FBF8F3\] {
   background-color: var(--sajavat-surface);
   color: var(--sajavat-ink);
 }
 
-:root[data-theme="dark"] .bg-\[\#EFEBE4\],
-:root[data-theme="dark"] .bg-\[\#F3ECE2\],
-:root[data-theme="dark"] .bg-\[\#F3ECE2\]\/65,
-:root[data-theme="dark"] .bg-\[\#F5EFE6\] {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#EFEBE4\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#F3ECE2\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#F3ECE2\]\/65,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#F5EFE6\] {
   background-color: var(--sajavat-surface-alt);
   color: var(--sajavat-ink);
 }
 
-:root[data-theme="dark"] .text-\[\#1F1D1B\],
-:root[data-theme="dark"] .text-stone-900 {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#1F1D1B\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-stone-900 {
   color: var(--sajavat-ink);
 }
 
-:root[data-theme="dark"] .text-\[\#5E5852\],
-:root[data-theme="dark"] .text-\[\#4A443F\],
-:root[data-theme="dark"] .text-\[\#7A6E6A\],
-:root[data-theme="dark"] .text-\[\#8C7E7A\],
-:root[data-theme="dark"] .text-\[\#525252\] {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#5E5852\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#4A443F\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#7A6E6A\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#8C7E7A\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#525252\] {
   color: var(--sajavat-ink-muted);
 }
 
-:root[data-theme="dark"] .text-\[\#6E1B2A\] {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .text-\[\#6E1B2A\] {
   color: #E4C78D;
 }
 
-:root[data-theme="dark"] .bg-\[\#FFFDF9\].text-\[\#6E1B2A\],
-:root[data-theme="dark"] button.bg-\[\#FFFDF9\],
-:root[data-theme="dark"] a.bg-\[\#FFFDF9\] {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .bg-\[\#FFFDF9\].text-\[\#6E1B2A\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) button.bg-\[\#FFFDF9\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) a.bg-\[\#FFFDF9\] {
   background-color: #24211E;
   color: #F4F1EC;
 }
 
-:root[data-theme="dark"] .border-\[\#D8D1C7\],
-:root[data-theme="dark"] .border-\[\#E5DDD0\],
-:root[data-theme="dark"] .border-\[\#EDE3D6\],
-:root[data-theme="dark"] .border-\[\#EADBCC\],
-:root[data-theme="dark"] .border-\[\#E8DFD5\],
-:root[data-theme="dark"] .border-\[\#E6DDD3\],
-:root[data-theme="dark"] .border-\[\#F0E6D8\],
-:root[data-theme="dark"] .border-stone-200 {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#D8D1C7\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#E5DDD0\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#EDE3D6\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#EADBCC\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#E8DFD5\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#E6DDD3\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#F0E6D8\],
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-stone-200 {
   border-color: var(--sajavat-border);
 }
 
-:root[data-theme="dark"] .border-\[\#1F1D1B\] {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) .border-\[\#1F1D1B\] {
   border-color: var(--sajavat-ink);
 }
 
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] textarea,
-:root[data-theme="dark"] select {
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) input,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) textarea,
+:root[data-theme="dark"]:not(:has([data-cms-portal="true"])) select {
   background-color: var(--sajavat-surface);
   color: var(--sajavat-ink);
   border-color: var(--sajavat-border);
