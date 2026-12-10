@@ -37,7 +37,8 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
     customer,
     customerToken,
     setCustomerAuth,
-    customerLogout
+    customerLogout,
+    updateCustomerPreferences
   } = useCart();
 
   // Mode: Google Sign-In or Direct Order ID lookup
@@ -59,6 +60,56 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
   const [patronOrders, setPatronOrders] = useState<Order[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
   const [ordersError, setOrdersError] = useState('');
+
+  // Saved Delivery Address editor in profile
+  const [isEditingAddress, setIsEditingAddress] = useState(false);
+  const [savingAddress, setSavingAddress] = useState(false);
+  const [addrPhone, setAddrPhone] = useState('');
+  const [addrLine, setAddrLine] = useState('');
+  const [addrCity, setAddrCity] = useState('');
+  const [addrState, setAddrState] = useState('');
+  const [addrPincode, setAddrPincode] = useState('');
+  const [addrLandmark, setAddrLandmark] = useState('');
+
+  useEffect(() => {
+    if (customer) {
+      setAddrPhone(customer.phone || '');
+      setAddrLine(customer.defaultAddress?.address || '');
+      setAddrCity(customer.defaultAddress?.city || '');
+      setAddrState(customer.defaultAddress?.state || '');
+      setAddrPincode(customer.defaultAddress?.pincode || '');
+      setAddrLandmark(customer.defaultAddress?.landmark || '');
+    }
+  }, [customer]);
+
+  const handleSaveProfileAddress = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!addrLine.trim() || !addrCity.trim() || !addrState.trim() || !/^\d{6}$/.test(addrPincode.trim())) {
+      showToast('Please enter a complete address, city, state, and 6-digit PIN code.');
+      return;
+    }
+    setSavingAddress(true);
+    try {
+      const updated = await updateCustomerPreferences({
+        ...(addrPhone.trim() ? { phone: addrPhone.trim() } : {}),
+        defaultAddress: {
+          address: addrLine.trim(),
+          city: addrCity.trim(),
+          state: addrState.trim(),
+          pincode: addrPincode.trim(),
+          ...(addrLandmark.trim() ? { landmark: addrLandmark.trim() } : {})
+        }
+      });
+      if (updated) {
+        showToast('Delivery address saved to your profile!');
+        setIsEditingAddress(false);
+      } else {
+        showToast('Could not save address. Please try again.');
+      }
+    } finally {
+      setSavingAddress(false);
+    }
+  };
 
   // Load Google Client ID config + official Google Identity Services SDK
   useEffect(() => {
@@ -464,6 +515,97 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({ onViewOrderD
                     <span className="material-symbols-outlined text-[14px]">logout</span>
                     <span>Sign Out</span>
                   </button>
+                </div>
+
+                {/* Saved Delivery Address Card */}
+                <div className="bg-white border border-[#D8D1C7] p-3.5 rounded-none space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#1F1D1B]">
+                      Saved Delivery Address
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingAddress((prev) => !prev)}
+                      className="text-xs font-semibold text-[#9C6B3F] hover:text-[#1F1D1B] underline cursor-pointer"
+                    >
+                      {isEditingAddress ? 'Cancel' : customer.defaultAddress ? 'Edit Address' : '+ Add Address'}
+                    </button>
+                  </div>
+
+                  {isEditingAddress ? (
+                    <form onSubmit={handleSaveProfileAddress} className="space-y-2 pt-1">
+                      <input
+                        type="text"
+                        value={addrLine}
+                        onChange={(e) => setAddrLine(e.target.value)}
+                        placeholder="Street Address, House / Flat No."
+                        required
+                        className="w-full px-3 py-2 bg-white border border-[#D8D1C7] text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                      />
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={addrCity}
+                          onChange={(e) => setAddrCity(e.target.value)}
+                          placeholder="City"
+                          required
+                          className="w-full px-3 py-2 bg-white border border-[#D8D1C7] text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                        />
+                        <input
+                          type="text"
+                          value={addrState}
+                          onChange={(e) => setAddrState(e.target.value)}
+                          placeholder="State"
+                          required
+                          className="w-full px-3 py-2 bg-white border border-[#D8D1C7] text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={addrPincode}
+                          onChange={(e) => setAddrPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                          placeholder="6-Digit PIN Code"
+                          required
+                          className="w-full px-3 py-2 bg-white border border-[#D8D1C7] text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                        />
+                        <input
+                          type="tel"
+                          value={addrPhone}
+                          onChange={(e) => setAddrPhone(e.target.value)}
+                          placeholder="Phone Number"
+                          className="w-full px-3 py-2 bg-white border border-[#D8D1C7] text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        value={addrLandmark}
+                        onChange={(e) => setAddrLandmark(e.target.value)}
+                        placeholder="Landmark (Optional)"
+                        className="w-full px-3 py-2 bg-white border border-[#D8D1C7] text-xs text-[#1F1D1B] outline-none focus:border-[#1F1D1B]"
+                      />
+                      <button
+                        type="submit"
+                        disabled={savingAddress}
+                        className="w-full bg-[#1F1D1B] hover:bg-[#383430] text-[#FAF8F5] py-2 text-xs uppercase tracking-widest font-semibold disabled:opacity-50 cursor-pointer"
+                      >
+                        {savingAddress ? 'Saving Address...' : 'Save Address to Profile'}
+                      </button>
+                    </form>
+                  ) : customer.defaultAddress ? (
+                    <div className="text-xs text-[#5E5852] leading-relaxed">
+                      <p className="text-[#1F1D1B] font-medium">{customer.defaultAddress.address}</p>
+                      {customer.defaultAddress.landmark && <p>Near {customer.defaultAddress.landmark}</p>}
+                      <p>
+                        {customer.defaultAddress.city}, {customer.defaultAddress.state} — {customer.defaultAddress.pincode}
+                      </p>
+                      {customer.phone && <p className="mt-0.5">Phone: {customer.phone}</p>}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-[#5E5852]">
+                      No delivery address saved yet. Add one here or at checkout for faster orders.
+                    </p>
+                  )}
                 </div>
 
                 {/* Orders List */}

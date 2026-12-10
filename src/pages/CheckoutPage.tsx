@@ -181,7 +181,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             ? 'RuPay'
             : customer.savedPaymentPreference?.cardLabel;
 
-      void updateCustomerPreferences({
+      await updateCustomerPreferences({
         name: fullName,
         phone,
         defaultAddress: {
@@ -232,7 +232,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             }
           : undefined,
         couponCode: coupon?.code,
-        customerId: customer?.id
+        customerId: customer?.id,
+        saveAddress: saveDetailsForFuture
       };
 
       const res = await fetch('/api/payment/create-order', {

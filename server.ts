@@ -1415,7 +1415,7 @@ async function saveCustomerProfileToSupabase(customer: Customer): Promise<void> 
   try {
     const supabaseAdmin = createSupabaseAdmin();
     if (!supabaseAdmin || !customer.email) return;
-    await supabaseAdmin
+    const { error } = await supabaseAdmin
       .from('customer_profiles')
       .upsert(
         {
@@ -1435,9 +1435,62 @@ async function saveCustomerProfileToSupabase(customer: Customer): Promise<void> 
         },
         { onConflict: 'email' }
       );
+    if (error) {
+      console.warn('saveCustomerProfileToSupabase error:', error.message);
+    }
   } catch (err) {
     console.warn('saveCustomerProfileToSupabase warning:', err);
   }
+}
+
+async function saveAddressToCustomerEmail(
+  email: string,
+  fullName: string,
+  phone: string,
+  rawAddr: any
+): Promise<void> {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const cleanAddr = sanitizeAddress(rawAddr);
+  if (!cleanEmail || !cleanAddr) return;
+
+  let existing = Array.from(customersStore.values()).find(
+    (c) => c.email?.toLowerCase() === cleanEmail
+  );
+  if (!existing) {
+    existing = {
+      id: `cust-${crypto.createHash('sha256').update(cleanEmail).digest('hex').slice(0, 16)}`,
+      name: (fullName || '').trim() || cleanEmail.split('@')[0],
+      email: cleanEmail,
+      phone: (phone || '').trim() || undefined,
+      authProvider: 'email',
+      createdAt: new Date().toISOString(),
+      lastLogin: new Date().toISOString(),
+      wishlist: [],
+      cart: [],
+      recentlyViewed: [],
+      savedAddresses: []
+    };
+    await hydrateCustomerFromSupabase(existing);
+    customersStore.set(existing.id, existing);
+  }
+
+  if (phone && phone.trim()) {
+    existing.phone = phone.trim().slice(0, 25);
+  }
+  if (fullName && fullName.trim() && (!existing.name || existing.name === existing.email.split('@')[0])) {
+    existing.name = fullName.trim().slice(0, 120);
+  }
+  existing.defaultAddress = cleanAddr;
+  const prevList = Array.isArray(existing.savedAddresses) ? existing.savedAddresses : [];
+  existing.savedAddresses = [
+    cleanAddr,
+    ...prevList.filter(
+      (a) => a.address.toLowerCase() !== cleanAddr.address.toLowerCase() || a.pincode !== cleanAddr.pincode
+    )
+  ].slice(0, 5);
+
+  await saveCustomerProfileToSupabase(existing);
+  syncCustomersToFile();
 }
 
 // Pending OTP store for COD verification
@@ -2086,7 +2139,7 @@ app.post('/api/coupons/validate', (req: Request, res: Response) => {
 // ==========================================
 
 // 5. Initialize Order & Checkout Session
-app.post('/api/payment/create-order', (req: Request, res: Response) => {
+app.post('/api/payment/create-order', async (req: Request, res: Response) => {
   if (siteSettings.orderingEnabled === false) {
     return res.status(403).json({
       error:
@@ -2095,7 +2148,7 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
     });
   }
 
-  const { customer, items, shippingSpeed, isGift, giftDetails, couponCode } = req.body;
+  const { customer, items, shippingSpeed, isGift, giftDetails, couponCode, saveAddress } = req.body;
 
   if (!Array.isArray(items) || items.length === 0 || items.length > 20) {
     return res.status(400).json({ error: 'Cannot create order: Bag is empty.' });
@@ -2163,6 +2216,16 @@ app.post('/api/payment/create-order', (req: Request, res: Response) => {
   }
 
   const appliedCoupon = couponCode ? findApplicableCoupon(couponCode, subtotal) : undefined;
+
+  if (saveAddress !== false) {
+    await saveAddressToCustomerEmail(customer.email, customer.fullName, customer.phone, {
+      address: customer.address,
+      city: customer.city,
+      state: customer.state,
+      pincode: customer.pincode,
+      landmark: customer.landmark
+    });
+  }
   if (couponCode && !appliedCoupon) {
     return res.status(400).json({ error: 'The promotional code is invalid or does not meet its minimum order value.' });
   }
