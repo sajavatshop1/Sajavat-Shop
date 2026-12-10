@@ -158,7 +158,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
       {/* ── Main Sticky Header ── */}
       <header
-        className={`sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#E5DDD0] transition-all duration-300 ${
+        className={`sticky top-0 z-40 backdrop-blur-md border-b transition-all duration-300 ${
+          isNightMode
+            ? 'bg-[#11100F]/95 border-[#332E29] text-[#F4F1EC]'
+            : 'bg-[#FFFDF9]/95 border-[#E5DDD0] text-[#1F1D1B]'
+        } ${
           scrolled ? 'shadow-[0_2px_20px_-4px_rgba(110,27,42,0.08)]' : ''
         }`}
       >
@@ -170,7 +174,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
           {/* Mobile hamburger */}
           <button
             type="button"
-            className="md:hidden tap-target p-2 text-[#1F1D1B] hover:text-[#1F1D1B] transition-colors"
+            className={`md:hidden tap-target p-2 transition-colors ${
+              isNightMode ? 'text-[#F4F1EC] hover:text-[#D8B992]' : 'text-[#1F1D1B] hover:text-[#1F1D1B]'
+            }`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
@@ -199,12 +205,18 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
           </button>
 
           {/* ── Center Navigation ── */}
-          <nav className="hidden md:flex items-center space-x-7 text-xs font-medium tracking-[0.14em] uppercase text-[#1F1D1B]">
+          <nav
+            className={`hidden md:flex items-center space-x-7 text-xs font-medium tracking-[0.14em] uppercase ${
+              isNightMode ? 'text-[#F4F1EC]' : 'text-[#1F1D1B]'
+            }`}
+          >
             <button
               type="button"
               onClick={() => setCurrentView('home')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'home' ? 'text-[#1F1D1B] font-semibold' : 'hover:text-[#1F1D1B]'
+                currentView === 'home'
+                  ? isNightMode ? 'text-[#F4F1EC] font-semibold' : 'text-[#1F1D1B] font-semibold'
+                  : isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
               }`}
             >
               Home
@@ -220,7 +232,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                 type="button"
                 onClick={() => { setCurrentView('shop'); setShopMenuOpen(false); }}
                 className={`flex items-center gap-0.5 transition-colors duration-200 ${
-                  currentView === 'shop' ? 'text-[#1F1D1B] font-semibold' : 'hover:text-[#1F1D1B]'
+                  currentView === 'shop'
+                    ? isNightMode ? 'text-[#F4F1EC] font-semibold' : 'text-[#1F1D1B] font-semibold'
+                    : isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
                 }`}
               >
                 Shop &amp; Collections
@@ -305,7 +319,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               onClick={() => setCurrentView('our-story')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'about' || currentView === 'our-story' ? 'text-[#1F1D1B] font-semibold' : 'hover:text-[#1F1D1B]'
+                currentView === 'about' || currentView === 'our-story'
+                  ? isNightMode ? 'text-[#F4F1EC] font-semibold' : 'text-[#1F1D1B] font-semibold'
+                  : isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
               }`}
             >
               Our Story
@@ -315,7 +331,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               onClick={() => setCurrentView('journal')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'journal' ? 'text-[#1F1D1B] font-semibold' : 'hover:text-[#1F1D1B]'
+                currentView === 'journal'
+                  ? isNightMode ? 'text-[#F4F1EC] font-semibold' : 'text-[#1F1D1B] font-semibold'
+                  : isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
               }`}
             >
               The Journal
@@ -325,7 +343,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               onClick={() => setCurrentView('contact')}
               className={`relative pb-0.5 transition-colors duration-200 underline-draw ${
-                currentView === 'contact' || currentView === 'customer-care' ? 'text-[#1F1D1B] font-semibold' : 'hover:text-[#1F1D1B]'
+                currentView === 'contact' || currentView === 'customer-care'
+                  ? isNightMode ? 'text-[#F4F1EC] font-semibold' : 'text-[#1F1D1B] font-semibold'
+                  : isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
               }`}
             >
               Contact
@@ -333,7 +353,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
           </nav>
 
           {/* Right Utility Icons */}
-          <div className="flex items-center space-x-2 sm:space-x-3 text-[#1F1D1B]">
+          <div className={`flex items-center space-x-2 sm:space-x-3 ${isNightMode ? 'text-[#F4F1EC]' : 'text-[#1F1D1B]'}`}>
             <button
               type="button"
               aria-label={isNightMode ? 'Switch to day mode' : 'Switch to night mode'}
@@ -350,7 +370,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               aria-label="Search Catalogue"
               onClick={() => setIsSearchOpen(true)}
-              className="tap-target hover:text-[#1F1D1B] transition-colors p-1.5 flex items-center btn-press"
+              className={`tap-target transition-colors p-1.5 flex items-center btn-press ${
+                isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
+              }`}
             >
               <span className="material-symbols-outlined text-[22px]">search</span>
             </button>
@@ -359,7 +381,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               aria-label="Wishlist"
               onClick={() => setIsWishlistOpen(true)}
-              className="tap-target relative hover:text-[#1F1D1B] transition-colors p-1.5 flex items-center btn-press"
+              className={`tap-target relative transition-colors p-1.5 flex items-center btn-press ${
+                isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
+              }`}
             >
               <span className="material-symbols-outlined text-[22px]">favorite</span>
               {wishlist.length > 0 && (
@@ -373,7 +397,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               aria-label={customer ? `Patron Account: ${customer.name}` : 'Sign in with Google'}
               onClick={() => setIsOrderLookupOpen(true)}
-              className="tap-target hover:text-[#1F1D1B] transition-colors p-1.5 hidden sm:flex items-center gap-1.5 btn-press"
+              className={`tap-target transition-colors p-1.5 hidden sm:flex items-center gap-1.5 btn-press ${
+                isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
+              }`}
               title={customer ? `Signed in as ${customer.name}` : 'Patron Account & Google Sign-In'}
             >
               <div className="relative flex items-center">
@@ -387,11 +413,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
                   <span className="material-symbols-outlined text-[22px]">person</span>
                 )}
                 {customer && (
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
+                  <span className={`absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ${isNightMode ? 'ring-[#11100F]' : 'ring-white'}`} />
                 )}
               </div>
               {customer && (
-                <span className="text-[11px] font-medium text-[#1F1D1B] max-w-[70px] truncate hidden md:inline">
+                <span className={`text-[11px] font-medium max-w-[70px] truncate hidden md:inline ${isNightMode ? 'text-[#F4F1EC]' : 'text-[#1F1D1B]'}`}>
                   {customer.name.split(' ')[0]}
                 </span>
               )}
@@ -402,11 +428,17 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
               type="button"
               aria-label="Shopping Bag"
               onClick={() => setIsCartOpen(true)}
-              className="tap-target relative hover:text-[#1F1D1B] transition-colors p-1.5 flex items-center btn-press"
+              className={`tap-target relative transition-colors p-1.5 flex items-center btn-press ${
+                isNightMode ? 'hover:text-[#D8B992]' : 'hover:text-[#1F1D1B]'
+              }`}
             >
               <span className="material-symbols-outlined text-[22px]">shopping_bag</span>
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-[#1F1D1B] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold animate-scaleIn">
+                <span
+                  className={`absolute -top-0.5 -right-0.5 text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold animate-scaleIn ${
+                    isNightMode ? 'bg-[#C29B70] text-[#11100F]' : 'bg-[#1F1D1B] text-white'
+                  }`}
+                >
                   {itemCount}
                 </span>
               )}
