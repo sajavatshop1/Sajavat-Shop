@@ -1473,6 +1473,14 @@ function syncReviewsToFile(): void {
   saveJson('reviews.json', reviewsRecord);
 }
 
+async function syncReviewsToFileAsync(): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
+  const reviewsRecord: Record<string, Review[]> = {};
+  for (const [pId, rList] of reviewsStore.entries()) {
+    reviewsRecord[pId] = rList;
+  }
+  return await saveJsonAsync('reviews.json', reviewsRecord);
+}
+
 // Helper to seed initial verified reviews
 const seedInitialReviews = (pId: string, customReviews: Review[]) => {
   reviewsStore.set(pId, customReviews);
@@ -1683,6 +1691,35 @@ async function hydrateFromSupabase(): Promise<void> {
       fullSeoData = { ...fullSeoData, ...(seoRow.data as Record<string, any>) };
     } else if (!seoRow && createSupabaseAdmin()) {
       await persistToSupabase('seo.json', fullSeoData);
+    }
+
+    const { data: revRows, error: revErr } = await supabase
+      .from('reviews')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (!revErr && Array.isArray(revRows) && revRows.length > 0) {
+      reviewsStore.clear();
+      for (const r of revRows as any[]) {
+        const mapped: Review = {
+          id: r.id,
+          productId: r.product_id,
+          author: r.author,
+          city: r.city || '',
+          rating: Number(r.rating) || 5,
+          title: r.title || '',
+          comment: r.comment,
+          date: r.date_label || 'Verified Review',
+          verifiedPurchase: Boolean(r.verified_purchase),
+          finishPurchased: r.finish_purchased || undefined,
+          helpfulCount: Number(r.helpful_count) || 0,
+          recommend: r.recommend !== false,
+          status: 'approved'
+        };
+        const list = reviewsStore.get(mapped.productId) || [];
+        list.push(mapped);
+        reviewsStore.set(mapped.productId, list);
+      }
+      console.log(`[Supabase] Hydrated ${revRows.length} reviews from Postgres.`);
     }
   } catch (err) {
     console.warn('[Supabase] Hydration skipped (using local JSON fallback):', (err as Error).message);
@@ -3043,9 +3080,41 @@ function calculateReviewSummary(revs: Review[]) {
 }
 
 // 13. Get Customer Reviews for a Product
-app.get('/api/reviews/:productId', (req: Request, res: Response) => {
+app.get('/api/reviews/:productId', async (req: Request, res: Response) => {
   const { productId } = req.params;
-  const revs = reviewsStore.get(productId) || [];
+  let revs = reviewsStore.get(productId) || [];
+
+  const status = getSupabaseStatus();
+  if (revs.length === 0 && status.configured) {
+    try {
+      const supabase = createSupabaseAdmin() || createSupabasePublic();
+      const { data: revRows, error } = await supabase
+        .from('reviews')
+        .select('*')
+        .eq('product_id', productId)
+        .order('created_at', { ascending: false });
+      if (!error && Array.isArray(revRows) && revRows.length > 0) {
+        revs = revRows.map((r: any) => ({
+          id: r.id,
+          productId: r.product_id,
+          author: r.author,
+          city: r.city || '',
+          rating: Number(r.rating) || 5,
+          title: r.title || '',
+          comment: r.comment,
+          date: r.date_label || 'Verified Review',
+          verifiedPurchase: Boolean(r.verified_purchase),
+          finishPurchased: r.finish_purchased || undefined,
+          helpfulCount: Number(r.helpful_count) || 0,
+          recommend: r.recommend !== false,
+          status: 'approved' as const
+        }));
+        reviewsStore.set(productId, revs);
+      }
+    } catch {
+      // fallback to in-memory store
+    }
+  }
 
   const summary = calculateReviewSummary(revs);
   res.json({
@@ -3055,7 +3124,7 @@ app.get('/api/reviews/:productId', (req: Request, res: Response) => {
 });
 
 // 14. Submit Patron Review & Update Product Stats
-app.post('/api/reviews', (req: Request, res: Response) => {
+app.post('/api/reviews', async (req: Request, res: Response) => {
   const { productId, author, city, rating, title, comment, finishPurchased, recommend } = req.body;
 
   if (!productId) {
@@ -3086,7 +3155,7 @@ app.post('/api/reviews', (req: Request, res: Response) => {
   const existingReviews = reviewsStore.get(productId) || [];
   const updatedReviews = [newReview, ...existingReviews];
   reviewsStore.set(productId, updatedReviews);
-  syncReviewsToFile();
+  const persistRes = await syncReviewsToFileAsync();
 
   const summary = calculateReviewSummary(updatedReviews);
 
@@ -3095,13 +3164,14 @@ app.post('/api/reviews', (req: Request, res: Response) => {
   if (targetProduct) {
     targetProduct.rating = summary.averageRating;
     targetProduct.reviewsCount = summary.totalReviews;
-    saveJson('products.json', products);
+    await saveJsonAsync('products.json', products);
   }
 
   res.json({
     success: true,
     review: newReview,
     summary,
+    persisted: persistRes.ok,
     message: 'Thank you! Your verified review and rating have been shared with the Sajavat Atelier.'
   });
 });
@@ -4306,7 +4376,41 @@ app.delete(['/api/cms/journal/:id', '/api/journal/:id'], authenticateAdmin, asyn
 // ==========================================
 
 // Get All Reviews Across Products
-app.get('/api/cms/reviews', authenticateAdmin, (_req: AuthRequest, res: Response) => {
+app.get('/api/cms/reviews', authenticateAdmin, async (_req: AuthRequest, res: Response) => {
+  if (reviewsStore.size === 0 && getSupabaseStatus().configured) {
+    try {
+      const supabase = createSupabaseAdmin() || createSupabasePublic();
+      const { data: revRows, error } = await supabase
+        .from('reviews')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (!error && Array.isArray(revRows) && revRows.length > 0) {
+        for (const r of revRows as any[]) {
+          const mapped: Review = {
+            id: r.id,
+            productId: r.product_id,
+            author: r.author,
+            city: r.city || '',
+            rating: Number(r.rating) || 5,
+            title: r.title || '',
+            comment: r.comment,
+            date: r.date_label || 'Verified Review',
+            verifiedPurchase: Boolean(r.verified_purchase),
+            finishPurchased: r.finish_purchased || undefined,
+            helpfulCount: Number(r.helpful_count) || 0,
+            recommend: r.recommend !== false,
+            status: 'approved'
+          };
+          const list = reviewsStore.get(mapped.productId) || [];
+          list.push(mapped);
+          reviewsStore.set(mapped.productId, list);
+        }
+      }
+    } catch {
+      // ignore fallback errors
+    }
+  }
+
   const flattenedReviews: (Review & { productName: string })[] = [];
 
   for (const [productId, rList] of reviewsStore.entries()) {
@@ -4372,7 +4476,7 @@ app.all('/api/cms/reviews/:id/status', authenticateAdmin, (req: AuthRequest, res
 });
 
 // Delete Review
-app.delete('/api/cms/reviews/:id', authenticateAdmin, (req: AuthRequest, res: Response) => {
+app.delete('/api/cms/reviews/:id', authenticateAdmin, async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   let deleted = false;
 
@@ -4390,7 +4494,11 @@ app.delete('/api/cms/reviews/:id', authenticateAdmin, (req: AuthRequest, res: Re
     return res.status(404).json({ error: 'Review not found.' });
   }
 
-  syncReviewsToFile();
+  const admin = createSupabaseAdmin();
+  if (admin) {
+    await admin.from('reviews').delete().eq('id', id);
+  }
+  await syncReviewsToFileAsync();
   res.json({ success: true, message: 'Review deleted.' });
 });
 

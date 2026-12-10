@@ -211,40 +211,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         })
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showToast(data?.error || 'Could not publish review. Please try again.');
+        return;
+      }
       if (data.review) {
         setReviews(prev => [data.review, ...prev]);
         if (data.summary) {
           setSummary(data.summary);
         }
-      } else {
-        // Fallback local update
-        const newRev: Review = {
-          id: `rev-${Date.now()}`,
-          productId: product.id,
-          author: reviewAuthor.trim() || 'Festive Patron',
-          city: reviewCity.trim() || 'Verified Buyer',
-          rating: reviewRating,
-          title: reviewTitle.trim() || (reviewRating === 5 ? 'Exceptional Heirloom Craftsmanship' : 'Delightful Celebration Addition'),
-          comment: reviewText.trim(),
-          date: 'Just now',
-          verifiedPurchase: true,
-          finishPurchased: reviewFinish,
-          helpfulCount: 0,
-          recommend: reviewRecommend
-        };
-        setReviews(prev => [newRev, ...prev]);
-        setSummary(prev => {
-          const newDist = { ...prev.distribution };
-          const bucket = reviewRating as 1 | 2 | 3 | 4 | 5;
-          newDist[bucket] = (newDist[bucket] || 0) + 1;
-          const newTot = prev.totalReviews + 1;
-          return {
-            averageRating: parseFloat((((prev.averageRating * prev.totalReviews) + reviewRating) / newTot).toFixed(1)),
-            totalReviews: newTot,
-            distribution: newDist
-          };
-        });
       }
 
       showToast(data.message || 'Thank you! Your verified review and rating have been published.');
@@ -257,9 +233,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       setReviewRating(5);
       setSelectedStarFilter(null);
     } catch {
-      showToast('Thank you! Your verified review has been published.');
-      setReviewModalOpen(false);
-      setIsWritingInline(false);
+      showToast('Network error while publishing review. Please try again.');
     } finally {
       setIsSubmittingReview(false);
     }
