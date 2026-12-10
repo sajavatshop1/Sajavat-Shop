@@ -58,6 +58,7 @@ function getFallbackProductSlug(product: Product): string {
 }
 
 function AppContent() {
+  const { syncCartProducts } = useCart();
   const [products, setProducts] = useState<Product[]>(getStoredProducts);
   const [journalArticles, setJournalArticles] = useState<JournalArticle[]>([]);
   const [productSlugs, setProductSlugs] = useState<Record<string, string>>(() =>
@@ -226,6 +227,11 @@ function AppContent() {
     refreshJournal();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // <-- [] = run once on mount only
+
+  // Keep cart item prices, stock, and metadata synced with the latest live catalogue
+  useEffect(() => {
+    syncCartProducts(products);
+  }, [products, syncCartProducts]);
 
   // ─── Effect 2: Hash-based routing + keyboard shortcut ────────────────────────
   // Re-registers when products/journalArticles load so deep-linked URLs resolve.
