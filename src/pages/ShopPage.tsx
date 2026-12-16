@@ -544,7 +544,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       </button>
 
                       {/* Quick Add Button — slides up */}
-                      <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                      <div className="absolute inset-x-3 bottom-3 z-20 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                         <button
                           type="button"
                           onClick={() => addToCart(p, 1)}

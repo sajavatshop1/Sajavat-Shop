@@ -541,7 +541,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </button>
 
                   {/* Quick Add Button (Desktop slide up + Mobile visible) */}
-                  <div className="absolute inset-x-2 bottom-2 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 md:translate-y-2 md:group-hover:translate-y-0">
+                  <div className="absolute inset-x-2 bottom-2 z-20 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 md:translate-y-2 md:group-hover:translate-y-0">
                     <button
                       type="button"
                       onClick={() => addToCart(p, 1)}
