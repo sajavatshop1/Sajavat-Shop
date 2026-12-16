@@ -669,4 +669,109 @@ export interface PageSpeedReport {
   error?: string;
 }
 
+// --- Dynamic Festive Theme Management System ---
+export type FestivePresetLevel = 'minimal' | 'balanced' | 'festive';
+
+export type FestiveParticleType =
+  | 'none'
+  | 'snowfall'
+  | 'golden_sparkles'
+  | 'petals_yellow'
+  | 'petals_marigold'
+  | 'gulal_edges'
+  | 'confetti_gold'
+  | 'embers'
+  | 'stars'
+  | 'coins';
+
+export type FestiveElementKind =
+  | 'diya'
+  | 'fairy_lights'
+  | 'toran'
+  | 'rangoli'
+  | 'bonfire'
+  | 'wheat_dhol'
+  | 'kites'
+  | 'tricolour_ribbon'
+  | 'chakra'
+  | 'veena_floral'
+  | 'trishul_bell'
+  | 'kalash'
+  | 'lotus_saffron'
+  | 'crescent_lantern'
+  | 'rakhi_thread'
+  | 'peacock_flute'
+  | 'modak_lotus'
+  | 'dandiya_pots'
+  | 'bow_arrow'
+  | 'chalni_moon'
+  | 'sun_basket'
+  | 'santa_hat_bell'
+  | 'pine_holly'
+  | 'sparkle_crest'
+  | 'custom_image';
+
+export interface FestivePlacementSettings {
+  header: boolean;
+  navbar: boolean;
+  hero: boolean;
+  banners: boolean;
+  productImages: boolean;
+  productListings: boolean;
+  productDetails: boolean;
+  sectionCorners: boolean;
+  footer: boolean;
+  backgroundOverlay: boolean;
+}
+
+export interface FestiveElementConfig {
+  id: string;
+  label: string;
+  kind: FestiveElementKind;
+  enabled: boolean;
+  position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'top-strip' | 'center';
+  customImageUrl?: string;
+}
+
+export interface FestiveThemeConfig {
+  tagline: string;
+  accentColor: string;
+  secondaryColor: string;
+  preset: FestivePresetLevel;
+  animationsEnabled: boolean;
+  particleType: FestiveParticleType;
+  particleDensity: number; // 1 to 100
+  animationSpeed: number; // 0.5 to 2.0
+  decorationSize: number; // 0.6 to 1.5
+  opacity: number; // 0.2 to 1.0
+  intensity: number; // 1 to 100
+  mobileReducedMotion: boolean;
+  mobileParticleScale: number; // 0.2 to 1.0
+  mobileHideCorners: boolean;
+  elements: FestiveElementConfig[];
+  placements: FestivePlacementSettings;
+  customLogoUrl?: string;
+  customBannerUrl?: string;
+}
+
+export interface FestiveThemeRecord {
+  id: string;
+  name: string;
+  slug: string;
+  isCustom: boolean;
+  isActive: boolean;
+  manualOverride: boolean;
+  status: 'active' | 'scheduled' | 'inactive' | 'draft';
+  priority: number;
+  recurrenceType: 'fixed' | 'lunar' | 'none';
+  startDate?: string | null;
+  endDate?: string | null;
+  config: FestiveThemeConfig;
+  draftConfig?: FestiveThemeConfig | null;
+  previousConfig?: FestiveThemeConfig | null;
+  publishedAt?: string | null;
+  updatedAt?: string;
+}
+
+
 

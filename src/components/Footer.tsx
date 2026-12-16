@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { FestivePlacementLayer } from './festive/FestiveOverlayEngine';
 
 interface FooterProps {
   setCurrentView: (view: string) => void;
@@ -39,7 +40,8 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onSelectCategory
   };
 
   return (
-    <footer className="w-full bg-[#FAF8F5] text-[#1F1D1B] border-t border-[#D8D1C7]">
+    <footer className="relative w-full bg-[#FAF8F5] text-[#1F1D1B] border-t border-[#D8D1C7]">
+      <FestivePlacementLayer placement="footer" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8 sm:pb-10">
         {/* ── 1. Minimalist Newsletter Strip ("Be In The Know" — Good Earth Style) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-8 sm:pb-12 border-b border-[#D8D1C7] items-end">

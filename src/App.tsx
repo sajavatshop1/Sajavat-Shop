@@ -15,6 +15,7 @@ import { OrderLookupModal } from './components/OrderLookupModal';
 import { Toast } from './components/Toast';
 import { SeoHead } from './components/SeoHead';
 import { PromotionsProvider, PromoBannerSlot } from './components/PromotionsEngine';
+import { FestiveProvider, FestivePlacementLayer } from './components/festive/FestiveOverlayEngine';
 import { trackAnalyticsEvent } from './utils/analytics';
 
 // Eagerly loaded Homepage for fastest LCP; secondary/admin routes code-split via React.lazy
@@ -676,6 +677,7 @@ function AppContent() {
   };
 
   return (
+    <FestiveProvider currentView={currentView}>
     <PromotionsProvider
       currentView={currentView}
       selectedCategory={selectedCategory}
@@ -683,6 +685,7 @@ function AppContent() {
       onNavigateUrl={handlePromoUrlNavigation}
     >
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1F1D1B]" data-storefront="true">
+      <FestivePlacementLayer placement="backgroundOverlay" />
       {/* Scroll Progress Indicator */}
       <div id="scroll-progress" aria-hidden="true" />
       {/* Real-Time Dynamic SEO Head (Title, Meta Description, Canonical, OG, Twitter, Schema) */}
@@ -897,6 +900,7 @@ function AppContent() {
       <Toast />
     </div>
     </PromotionsProvider>
+    </FestiveProvider>
   );
 }
 

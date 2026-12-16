@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
 import { SiteSettings } from '../types';
+import { FestivePlacementLayer, useFestiveTheme } from './festive/FestiveOverlayEngine';
 
 interface HeaderProps {
   currentView: string;
@@ -117,7 +118,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
     setMobileMenuOpen(false);
   };
 
-  const logoUrl = (!siteSettings?.logoUrl || siteSettings.logoUrl === '/Sajavat.svg') ? '/logo.png' : siteSettings.logoUrl;
+  const { festiveLogoUrl } = useFestiveTheme();
+  const baseLogoUrl = (!siteSettings?.logoUrl || siteSettings.logoUrl === '/Sajavat.svg') ? '/logo.png' : siteSettings.logoUrl;
+  const logoUrl = festiveLogoUrl || baseLogoUrl;
 
   return (
     <>
@@ -158,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
 
       {/* ── Main Sticky Header ── */}
       <header
-        className={`sticky top-0 z-40 backdrop-blur-md border-b transition-all duration-300 ${
+        className={`relative sticky top-0 z-40 backdrop-blur-md border-b transition-all duration-300 ${
           isNightMode
             ? 'bg-[#11100F]/95 border-[#332E29] text-[#F4F1EC]'
             : 'bg-[#FFFDF9]/95 border-[#E5DDD0] text-[#1F1D1B]'
@@ -166,6 +169,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
           scrolled ? 'shadow-[0_2px_20px_-4px_rgba(110,27,42,0.08)]' : ''
         }`}
       >
+        <FestivePlacementLayer placement="header" />
+        <FestivePlacementLayer placement="navbar" />
         <div
           className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-all duration-300 ${
             scrolled ? 'h-16' : 'h-20'

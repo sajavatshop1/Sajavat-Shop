@@ -11,6 +11,7 @@ import {
 } from './utils/supabase/server.js';
 import { createPromotionsRouter } from './server/promotionsRoutes.js';
 import { createAnalyticsRouter } from './server/analyticsRoutes.js';
+import { createFestiveRouter } from './server/festiveRoutes.js';
 
 dotenv.config();
 
@@ -5299,6 +5300,7 @@ app.delete(
 
 // Mount Promotions & Analytics Routers
 app.use(createPromotionsRouter({ authenticateAdmin }));
+app.use(createFestiveRouter({ authenticateAdmin }));
 app.use(
   createAnalyticsRouter({
     authenticateAdmin,

@@ -3,6 +3,7 @@ import { Product, JournalArticle, SiteSettings, HeroSlide } from '../types';
 import { useCart } from '../context/CartContext';
 import { useScrollReveal, useScrollRevealAll } from '../hooks/useScrollReveal';
 import { FanHoverGallery } from '../components/FanHoverGallery';
+import { FestivePlacementLayer } from '../components/festive/FestiveOverlayEngine';
 
 interface HomePageProps {
   products: Product[];
@@ -228,6 +229,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       >
         {/* Background Slides (Image with Ken Burns slow-zoom OR Video) */}
         <div className="absolute inset-0 z-0">
+          <FestivePlacementLayer placement="hero" />
+          <FestivePlacementLayer placement="sectionCorners" />
           {heroSlides.map((slide, idx) => {
             const isActive = idx === activeSlide % heroSlides.length;
             return (
@@ -508,6 +511,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     alt={p.name}
                     onClick={() => onSelectProduct(p)}
                   />
+                  <FestivePlacementLayer placement="productImages" />
 
                   {/* Discount / Bestseller Badge */}
                   <div className="absolute top-2 left-2 z-20 flex flex-col gap-1 pointer-events-none">

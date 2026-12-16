@@ -3,6 +3,7 @@ import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { useScrollRevealAll } from '../hooks/useScrollReveal';
 import { FanHoverGallery } from '../components/FanHoverGallery';
+import { FestivePlacementLayer } from '../components/festive/FestiveOverlayEngine';
 
 interface ShopPageProps {
   products: Product[];
@@ -511,6 +512,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         eager={idx < 6}
                         onClick={() => onSelectProduct(p)}
                       />
+                      <FestivePlacementLayer placement="productImages" />
+                      <FestivePlacementLayer placement="productListings" />
 
                       {/* Badges */}
                       <div className="absolute top-2 left-2 z-20 flex flex-col gap-1 pointer-events-none">

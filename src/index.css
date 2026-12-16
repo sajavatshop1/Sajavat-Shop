@@ -457,3 +457,26 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+@keyframes sajavatFestiveFall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(18px, 420px, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="sajavatFestiveFall"] {
+    animation: none !important;
+  }
+}

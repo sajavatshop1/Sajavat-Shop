@@ -59,6 +59,7 @@ import { CmsAnalyticsSection } from '../components/cms/CmsAnalyticsSection';
 import { CmsBrandingBannerStudio } from '../components/cms/CmsBrandingBannerStudio';
 import { ImageUploadField, ProductGalleryUploader } from '../components/cms/ImageUploadField';
 import { CmsProductEditor } from '../components/cms/CmsProductEditor';
+import { CmsFestiveThemesSection } from '../components/cms/CmsFestiveThemesSection';
 import { INITIAL_PRODUCTS, INITIAL_JOURNAL_ARTICLES } from '../data/mockData';
 
 // Robust JSON fetcher that safely detects HTML responses from static hosts (Vercel, Netlify, etc.)
@@ -221,6 +222,7 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
     | 'seo'
     | 'promotions'
     | 'analytics'
+    | 'festive-themes'
     | 'staff'
     | 'credentials';
   const [activeTab, setActiveTab] = useState<CmsTab>(() => {
@@ -2061,6 +2063,24 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
                   GA4
                 </span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('festive-themes')}
+                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  activeTab === 'festive-themes'
+                    ? 'bg-[#991B1B] text-white shadow-sm border border-[#D4AF37]'
+                    : 'text-stone-700 hover:bg-stone-100 hover:text-stone-900'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <Sparkles className={`w-4 h-4 ${activeTab === 'festive-themes' ? 'text-[#D4AF37]' : 'text-stone-500'}`} />
+                  <span>Festive Themes</span>
+                </div>
+                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-bold">
+                  24
+                </span>
+              </button>
             </div>
 
             <div className="pt-2 border-t border-stone-200 mt-2">
@@ -3504,6 +3524,11 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
           {/* ================= TAB: WEBSITE ANALYTICS & PERFORMANCE ================= */}
           {activeTab === 'analytics' && authToken && (
             <CmsAnalyticsSection authToken={authToken} />
+          )}
+
+          {/* ================= TAB: FESTIVE THEMES ================= */}
+          {activeTab === 'festive-themes' && authToken && (
+            <CmsFestiveThemesSection authToken={authToken} />
           )}
 
           {/* ================= TAB 7: CONCIERGE INQUIRIES ================= */}
