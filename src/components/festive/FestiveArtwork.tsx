@@ -11,13 +11,13 @@ interface FestiveSvgProps {
 }
 
 /**
- * Bespoke minimal vector SVG illustrations for Sajavat's 24 festivals.
- * Designed to complement Sajavat's warm luxury aesthetic without emojis or clip-art.
+ * Luxury editorial SVG filigree & ambient motifs crafted for Sajavat Atelier.
+ * Uses fine brass/champagne-gold line work, soft metallic gradients, and subtle glows.
  */
 export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
   kind,
   accentColor = '#D4AF37',
-  secondaryColor = '#800020',
+  secondaryColor = '#6E1B2A',
   customImageUrl,
   animated = true,
   className = 'w-14 h-14'
@@ -36,71 +36,88 @@ export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
   switch (kind) {
     case 'diya':
       return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 72 72" fill="none" className={className} aria-hidden="true">
+          <defs>
+            <radialGradient id="diyaGlow" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stopColor="#FEF3C7" stopOpacity="0.95" />
+              <stop offset="45%" stopColor="#F59E0B" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="brassBowl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#E8C97A" />
+              <stop offset="50%" stopColor="#B68D40" />
+              <stop offset="100%" stopColor="#7A5B21" />
+            </linearGradient>
+          </defs>
+          <circle cx="36" cy="24" r="20" fill="url(#diyaGlow)" className={animated ? 'animate-pulse' : ''} />
           <path
-            d="M32 10C35.5 16 38 20.5 38 24.5C38 28 35.3 30.5 32 30.5C28.7 30.5 26 28 26 24.5C26 20.5 28.5 16 32 10Z"
-            fill="#F59E0B"
-            className={animated ? 'animate-pulse' : ''}
+            d="M36 13C39.2 18.5 40.8 22.4 40.8 25.5C40.8 28.4 38.6 30.6 36 30.6C33.4 30.6 31.2 28.4 31.2 25.5C31.2 22.4 32.8 18.5 36 13Z"
+            fill="#FBBF24"
           />
           <path
-            d="M32 16C34 19.5 35 22 35 24.2C35 26.2 33.7 27.6 32 27.6C30.3 27.6 29 26.2 29 24.2C29 22 30 19.5 32 16Z"
-            fill="#FEF3C7"
+            d="M36 18.5C37.6 21.4 38.3 23.4 38.3 25.2C38.3 26.8 37.3 28 36 28C34.7 28 33.7 26.8 33.7 25.2C33.7 23.4 34.4 21.4 36 18.5Z"
+            fill="#FFFBEB"
           />
           <path
-            d="M12 36C12 46.5 20.8 53 32 53C43.2 53 52 46.5 52 36H12Z"
-            fill={secondaryColor}
-            stroke={accentColor}
-            strokeWidth="2"
+            d="M14 37C15.5 47.5 24.5 54 36 54C47.5 54 56.5 47.5 58 37C50 40.5 22 40.5 14 37Z"
+            fill="url(#brassBowl)"
+            stroke="#F3E3B3"
+            strokeWidth="0.9"
           />
-          <ellipse cx="32" cy="36" rx="20" ry="4" fill={accentColor} fillOpacity="0.85" />
+          <path d="M26 54.5H46" stroke="#B68D40" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       );
 
     case 'fairy_lights':
       return (
-        <svg viewBox="0 0 320 34" fill="none" className="w-full h-8" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox="0 0 400 32" fill="none" className="w-full h-8" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="microBokeh" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFFBEB" stopOpacity="1" />
+              <stop offset="35%" stopColor="#FDE68A" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+            </radialGradient>
+          </defs>
           <path
-            d="M0 6 Q40 22 80 8 T160 8 T240 8 T320 6"
-            stroke={accentColor}
-            strokeWidth="1.2"
-            strokeOpacity="0.65"
+            d="M0 3 Q50 18 100 5 T200 5 T300 5 T400 3"
+            stroke="#B68D40"
+            strokeWidth="0.8"
+            strokeOpacity="0.45"
             fill="none"
           />
-          {[28, 66, 106, 146, 186, 226, 266, 302].map((cx, i) => (
-            <g key={cx}>
-              <circle
-                cx={cx}
-                cy={i % 2 === 0 ? 14 : 11}
-                r="5"
-                fill={i % 2 === 0 ? '#FDE68A' : accentColor}
-                fillOpacity="0.28"
-              />
-              <circle
-                cx={cx}
-                cy={i % 2 === 0 ? 14 : 11}
-                r="2.4"
-                fill={i % 2 === 0 ? '#FEF3C7' : '#FBBF24'}
-                className={animated ? 'animate-pulse' : ''}
-              />
-            </g>
-          ))}
+          {[28, 72, 118, 166, 214, 262, 310, 358].map((cx, i) => {
+            const cy = i % 2 === 0 ? 11 : 8;
+            return (
+              <g key={cx}>
+                <circle cx={cx} cy={cy} r="7" fill="url(#microBokeh)" />
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r="1.6"
+                  fill="#FFFBEB"
+                  className={animated ? 'animate-pulse' : ''}
+                />
+              </g>
+            );
+          })}
         </svg>
       );
 
     case 'toran':
       return (
-        <svg viewBox="0 0 320 38" fill="none" className="w-full h-9" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 4 Q40 20 80 4 Q120 20 160 4 Q200 20 240 4 Q280 20 320 4" stroke="#166534" strokeWidth="1.8" fill="none" />
-          {[20, 40, 60, 100, 120, 140, 180, 200, 220, 260, 280, 300].map((cx, i) => (
-            <circle
-              key={cx}
-              cx={cx}
-              cy={i % 3 === 1 ? 14 : 10}
-              r="4.2"
-              fill={i % 2 === 0 ? '#F59E0B' : '#EA580C'}
-              stroke="#FDE68A"
-              strokeWidth="0.8"
-            />
+        <svg viewBox="0 0 400 30" fill="none" className="w-full h-7" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M0 2 Q50 17 100 2 Q150 17 200 2 Q250 17 300 2 Q350 17 400 2"
+            stroke="#B68D40"
+            strokeWidth="1"
+            strokeOpacity="0.6"
+            fill="none"
+          />
+          {[25, 50, 75, 125, 150, 175, 225, 250, 275, 325, 350, 375].map((cx, i) => (
+            <g key={cx} transform={`translate(${cx}, ${i % 3 === 1 ? 10 : 7})`}>
+              <circle r="3.4" fill="#D97706" fillOpacity="0.85" stroke="#FDE68A" strokeWidth="0.6" />
+              <circle r="1.3" fill="#FEF3C7" />
+            </g>
           ))}
         </svg>
       );
@@ -108,137 +125,142 @@ export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
     case 'santa_hat_bell':
       return (
         <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <path d="M16 32C18 18 28 11 40 14C37 22 39 29 46 32H16Z" fill="#991B1B" />
-          <circle cx="44" cy="15" r="4.5" fill="#FFFFFF" stroke="#E5E7EB" />
-          <rect x="13" y="30" width="36" height="6.5" rx="3.2" fill="#FFFFFF" stroke="#E5E7EB" />
-          <path d="M38 40C38 35 42 32 46 32C50 32 54 35 54 40V49H38V40Z" fill={accentColor} />
-          <circle cx="46" cy="51.5" r="2.2" fill="#800020" />
+          <defs>
+            <linearGradient id="goldBell" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F3E3B3" />
+              <stop offset="55%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#8A6621" />
+            </linearGradient>
+          </defs>
+          <path d="M32 10V15" stroke="#B68D40" strokeWidth="1.4" strokeLinecap="round" />
+          <path
+            d="M22 28C22 20.5 26.5 16 32 16C37.5 16 42 20.5 42 28L46 42H18L22 28Z"
+            fill="url(#goldBell)"
+            stroke="#F3E3B3"
+            strokeWidth="0.9"
+          />
+          <ellipse cx="32" cy="42" rx="14" ry="2.6" fill="#9A7225" />
+          <circle cx="32" cy="46.5" r="2.5" fill="#F3E3B3" />
+          <path d="M23 16C20 13 15 14 14 17C17 18 20 19 23 16Z" stroke="#166534" strokeWidth="1.2" fill="#166534" fillOpacity="0.35" />
+          <circle cx="24" cy="17" r="1.8" fill="#991B1B" />
         </svg>
       );
 
     case 'pine_holly':
       return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <path d="M10 50C14 34 26 24 44 20C36 32 28 42 10 50Z" fill="#166534" fillOpacity="0.88" />
-          <path d="M16 52C24 40 38 34 54 34C44 44 32 50 16 52Z" fill="#15803D" fillOpacity="0.82" />
-          <circle cx="24" cy="40" r="3" fill="#991B1B" />
-          <circle cx="30" cy="44" r="2.8" fill="#B91C1C" />
-          <circle cx="28" cy="37" r="2.5" fill="#991B1B" />
+        <svg viewBox="0 0 72 72" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M10 58C18 42 30 30 50 22M18 52L14 42M26 44L23 33M35 36L34 26M22 48L33 47M30 40L41 40"
+            stroke="#166534"
+            strokeOpacity="0.7"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+          <circle cx="20" cy="48" r="2.4" fill="#800020" />
+          <circle cx="25" cy="51" r="2" fill="#991B1B" />
+          <circle cx="24" cy="45" r="1.8" fill="#D4AF37" />
         </svg>
       );
 
     case 'crescent_lantern':
       return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 64 72" fill="none" className={className} aria-hidden="true">
+          <line x1="36" y1="4" x2="36" y2="18" stroke="#B68D40" strokeWidth="1" strokeDasharray="2 2" />
           <path
-            d="M42 12C33 14 27 22 27 31C27 40 33 48 42 50C31 51 21 43 21 31C21 19 31 11 42 12Z"
-            fill={accentColor}
+            d="M36 18L43 24V42L36 48L29 42V24L36 18Z"
+            stroke="#D4AF37"
+            strokeWidth="1.2"
+            fill="#6E1B2A"
+            fillOpacity="0.18"
           />
-          <line x1="48" y1="6" x2="48" y2="22" stroke={accentColor} strokeWidth="1.5" />
-          <path d="M42 22H54L56 36H40L42 22Z" fill={secondaryColor} stroke={accentColor} strokeWidth="1.5" />
-          <circle cx="48" cy="29" r="3" fill="#FEF3C7" className={animated ? 'animate-pulse' : ''} />
+          <circle cx="36" cy="33" r="4" fill="#FDE68A" fillOpacity="0.85" className={animated ? 'animate-pulse' : ''} />
+          <path
+            d="M24 14C19 16 16 21 16 27C16 33 19 38 24 40C17 40 12 34 12 27C12 20 17 14 24 14Z"
+            fill="#D4AF37"
+            fillOpacity="0.9"
+          />
+        </svg>
+      );
+
+    case 'tricolour_ribbon':
+      return (
+        <svg viewBox="0 0 400 6" fill="none" className="w-full h-1.5" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="triGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FF9933" stopOpacity="0.75" />
+              <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#138808" stopOpacity="0.75" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="3" fill="url(#triGrad)" />
         </svg>
       );
 
     case 'kites':
       return (
         <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <polygon points="32,8 50,26 32,46 14,26" fill={accentColor} fillOpacity="0.9" stroke="#FFFFFF" strokeWidth="1.2" />
-          <polygon points="32,8 50,26 32,26" fill={secondaryColor} fillOpacity="0.85" />
-          <path d="M32 46 Q36 52 28 58" stroke={accentColor} strokeWidth="1.5" fill="none" />
-        </svg>
-      );
-
-    case 'tricolour_ribbon':
-      return (
-        <svg viewBox="0 0 320 12" fill="none" className="w-full h-2.5" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="0" y="0" width="320" height="4" fill="#FF9933" />
-          <rect x="0" y="4" width="320" height="4" fill="#FFFFFF" />
-          <rect x="0" y="8" width="320" height="4" fill="#138808" />
-        </svg>
-      );
-
-    case 'chakra':
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <circle cx="32" cy="32" r="20" stroke="#1E3A8A" strokeWidth="2.5" />
-          <circle cx="32" cy="32" r="4" fill="#1E3A8A" />
-          {[0, 30, 60, 90, 120, 150].map((deg) => (
-            <line
-              key={deg}
-              x1="32"
-              y1="12"
-              x2="32"
-              y2="52"
-              stroke="#1E3A8A"
-              strokeWidth="1.2"
-              transform={`rotate(${deg} 32 32)`}
-            />
-          ))}
+          <polygon points="32,10 48,26 32,44 16,26" stroke="#D4AF37" strokeWidth="1.3" fill={accentColor} fillOpacity="0.22" />
+          <line x1="32" y1="10" x2="32" y2="44" stroke="#D4AF37" strokeWidth="0.9" />
+          <path d="M16 26 Q32 18 48 26" stroke="#D4AF37" strokeWidth="0.9" fill="none" />
+          <path d="M32 44 C35 50 28 54 31 60" stroke="#B68D40" strokeWidth="1" fill="none" />
         </svg>
       );
 
     case 'kalash':
+    case 'modak_lotus':
+    case 'lotus_saffron':
       return (
         <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <path d="M22 22C18 14 24 8 32 10C40 8 46 14 42 22" fill="#15803D" />
-          <circle cx="32" cy="18" r="6" fill="#92400E" />
-          <path d="M22 24H42L46 38C46 47 40 54 32 54C24 54 18 47 18 38L22 24Z" fill={accentColor} stroke={secondaryColor} strokeWidth="1.5" />
+          <path
+            d="M32 14C37 22 39 30 32 40C25 30 27 22 32 14Z"
+            stroke="#D4AF37"
+            strokeWidth="1.2"
+            fill={accentColor}
+            fillOpacity="0.25"
+          />
+          <path
+            d="M18 24C25 25 29 33 28 42C21 39 17 31 18 24Z"
+            stroke="#D4AF37"
+            strokeWidth="1.1"
+            fill={secondaryColor}
+            fillOpacity="0.2"
+          />
+          <path
+            d="M46 24C39 25 35 33 36 42C43 39 47 31 46 24Z"
+            stroke="#D4AF37"
+            strokeWidth="1.1"
+            fill={secondaryColor}
+            fillOpacity="0.2"
+          />
+          <path d="M22 46H42" stroke="#B68D40" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
       );
 
     case 'peacock_flute':
       return (
         <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <ellipse cx="36" cy="24" rx="12" ry="16" transform="rotate(20 36 24)" fill="#0F766E" />
-          <ellipse cx="36" cy="24" rx="7" ry="10" transform="rotate(20 36 24)" fill="#1D4ED8" />
-          <circle cx="36" cy="24" r="3.5" fill={accentColor} />
-          <rect x="10" y="42" width="44" height="5" rx="2.5" transform="rotate(-18 32 44)" fill={accentColor} stroke="#78350F" />
+          <ellipse cx="38" cy="22" rx="10" ry="14" transform="rotate(22 38 22)" stroke="#0F766E" strokeWidth="1.2" fill="#0F766E" fillOpacity="0.18" />
+          <circle cx="38" cy="22" r="3" fill="#D4AF37" />
+          <line x1="12" y1="48" x2="52" y2="32" stroke="#D4AF37" strokeWidth="3" strokeLinecap="round" />
+          {[22, 28, 34, 40].map((x, i) => (
+            <circle key={x} cx={x} cy={44 - i * 2.4} r="1" fill="#6E1B2A" />
+          ))}
         </svg>
       );
 
-    case 'modak_lotus':
-    case 'lotus_saffron':
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <path d="M32 14C38 22 40 32 32 42C24 32 26 22 32 14Z" fill={accentColor} />
-          <path d="M18 24C26 26 30 34 28 44C20 40 16 32 18 24Z" fill={secondaryColor} fillOpacity="0.85" />
-          <path d="M46 24C38 26 34 34 36 44C44 40 48 32 46 24Z" fill={secondaryColor} fillOpacity="0.85" />
-        </svg>
-      );
-
-    case 'bonfire':
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <path d="M32 10C40 22 46 30 42 40C39 46 25 46 22 40C18 30 24 22 32 10Z" fill="#EA580C" className={animated ? 'animate-pulse' : ''} />
-          <path d="M32 20C36 27 38 33 36 39C34 42 30 42 28 39C26 33 28 27 32 20Z" fill="#FDE047" />
-          <rect x="14" y="46" width="36" height="5" rx="2.5" transform="rotate(10 32 48)" fill="#78350F" />
-          <rect x="14" y="46" width="36" height="5" rx="2.5" transform="rotate(-10 32 48)" fill="#92400E" />
-        </svg>
-      );
-
-    case 'wheat_dhol':
-    case 'rakhi_thread':
-    case 'trishul_bell':
-    case 'veena_floral':
-    case 'dandiya_pots':
-    case 'bow_arrow':
-    case 'chalni_moon':
-    case 'sun_basket':
-    case 'rangoli':
-    case 'sparkle_crest':
     default:
       return (
         <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <circle cx="32" cy="32" r="20" stroke={accentColor} strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle cx="32" cy="32" r="22" stroke="#D4AF37" strokeOpacity="0.45" strokeWidth="0.9" strokeDasharray="2 3" />
+          <circle cx="32" cy="32" r="14" stroke="#B68D40" strokeOpacity="0.55" strokeWidth="0.9" />
           <path
-            d="M32 10L36 26L52 30L36 34L32 50L28 34L12 30L28 26L32 10Z"
+            d="M32 14L35 29L50 32L35 35L32 50L29 35L14 32L29 29L32 14Z"
+            stroke="#D4AF37"
+            strokeWidth="1.1"
             fill={accentColor}
-            fillOpacity="0.9"
-            stroke={secondaryColor}
-            strokeWidth="1.2"
+            fillOpacity="0.22"
           />
-          <circle cx="32" cy="30" r="4" fill="#FEF3C7" />
+          <circle cx="32" cy="32" r="2.5" fill="#FEF3C7" />
         </svg>
       );
   }

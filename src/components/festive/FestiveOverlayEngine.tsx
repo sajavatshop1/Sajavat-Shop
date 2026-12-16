@@ -214,37 +214,37 @@ export const FestivePlacementLayer: React.FC<FestivePlacementLayerProps> = ({
         </>
       )}
 
-      {/* Falling / Floating Lightweight CSS Particles */}
+      {/* Falling / Floating Lightweight Bokeh & Petal Particles */}
       {showParticles &&
         cfg.particleType !== 'gulal_edges' &&
         particles.map((pt) => {
-          const color =
-            cfg.particleType === 'snowfall'
-              ? '#FFFFFF'
-              : cfg.particleType === 'petals_yellow'
-                ? '#FACC15'
-                : cfg.particleType === 'petals_marigold'
-                  ? '#F97316'
-                  : cfg.particleType === 'embers'
-                    ? '#FB923C'
-                    : cfg.accentColor || '#D4AF37';
-
+          const isSnow = cfg.particleType === 'snowfall';
           const isPetal = cfg.particleType === 'petals_yellow' || cfg.particleType === 'petals_marigold';
+          const color = isSnow
+            ? 'rgba(255,255,255,0.85)'
+            : cfg.particleType === 'petals_yellow'
+              ? 'rgba(250,204,21,0.75)'
+              : cfg.particleType === 'petals_marigold'
+                ? 'rgba(249,115,22,0.75)'
+                : 'rgba(212,175,55,0.75)';
+
           return (
             <span
               key={pt.id}
               className="absolute top-[-12px]"
               style={{
                 left: `${pt.leftPct}%`,
-                width: `${pt.sizePx}px`,
-                height: isPetal ? `${Math.round(pt.sizePx * 0.7)}px` : `${pt.sizePx}px`,
-                borderRadius: isPetal ? '70% 30% 70% 30%' : '9999px',
-                backgroundColor: color,
-                boxShadow: cfg.particleType === 'snowfall' ? '0 0 6px rgba(255,255,255,0.7)' : undefined,
+                width: `${isSnow ? Math.max(4, pt.sizePx * 0.7) : pt.sizePx}px`,
+                height: isPetal ? `${Math.round(pt.sizePx * 0.6)}px` : `${isSnow ? Math.max(4, pt.sizePx * 0.7) : pt.sizePx}px`,
+                borderRadius: isPetal ? '80% 20% 80% 20%' : '9999px',
+                background: isPetal
+                  ? color
+                  : `radial-gradient(circle, ${color} 0%, transparent 72%)`,
+                filter: isSnow ? 'blur(0.4px)' : undefined,
                 animationName: animated ? 'sajavatFestiveFall' : 'none',
                 animationDuration: `${pt.durationSec}s`,
                 animationDelay: `${pt.delaySec}s`,
-                animationTimingFunction: 'linear',
+                animationTimingFunction: 'ease-in-out',
                 animationIterationCount: 'infinite'
               }}
             />
