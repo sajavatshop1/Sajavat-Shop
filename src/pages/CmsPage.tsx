@@ -58,6 +58,7 @@ import { CmsPromotionsSection } from '../components/cms/CmsPromotionsSection';
 import { CmsAnalyticsSection } from '../components/cms/CmsAnalyticsSection';
 import { CmsBrandingBannerStudio } from '../components/cms/CmsBrandingBannerStudio';
 import { ImageUploadField, ProductGalleryUploader } from '../components/cms/ImageUploadField';
+import { CmsProductEditor } from '../components/cms/CmsProductEditor';
 import { INITIAL_PRODUCTS, INITIAL_JOURNAL_ARTICLES } from '../data/mockData';
 
 // Robust JSON fetcher that safely detects HTML responses from static hosts (Vercel, Netlify, etc.)
@@ -2355,7 +2356,42 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
           )}
 
           {/* ================= TAB 2: PRODUCTS & STOCK ================= */}
-          {activeTab === 'products' && (
+          {activeTab === 'products' && (isNewProductModalOpen || editingProduct) ? (
+            <CmsProductEditor
+              product={editingProduct}
+              authToken={authToken || ''}
+              onBack={() => {
+                setIsNewProductModalOpen(false);
+                setEditingProduct(null);
+              }}
+              onSaved={(saved, isNew) => {
+                if (isNew) {
+                  setProductsList((prev) => [saved, ...prev]);
+                  setIsNewProductModalOpen(false);
+                  setEditingProduct(saved);
+                  showNotification(`Product "${saved.name}" created.`);
+                } else {
+                  setProductsList((prev) => prev.map((p) => (p.id === saved.id ? saved : p)));
+                  setEditingProduct(saved);
+                  showNotification(`Product "${saved.name}" updated.`);
+                }
+                onProductsUpdated?.();
+              }}
+              onDuplicated={(dup) => {
+                setProductsList((prev) => [dup, ...prev]);
+                setEditingProduct(dup);
+                showNotification(`Duplicated as "${dup.name}".`);
+                onProductsUpdated?.();
+              }}
+              onDeleted={(deletedId) => {
+                setProductsList((prev) => prev.filter((p) => p.id !== deletedId));
+                setEditingProduct(null);
+                setIsNewProductModalOpen(false);
+                showNotification('Product deleted.');
+                onProductsUpdated?.();
+              }}
+            />
+          ) : activeTab === 'products' && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -3856,438 +3892,6 @@ export function CmsPage({ setCurrentView, onProductsUpdated }: CmsPageProps) {
           )}
         </main>
       </div>
-
-      {/* ========================================================= */}
-      {/* MODAL 1: ADD NEW PRODUCT MODAL (LIGHT & USER FRIENDLY)     */}
-      {/* ========================================================= */}
-      {isNewProductModalOpen && (
-        <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#E8DEC8] rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
-            <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-stone-200 p-5 flex items-center justify-between z-10">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#991B1B] text-[#D4AF37] flex items-center justify-center">
-                  <Plus className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg text-stone-900 font-medium">Add New Piece to Boutique</h3>
-                  <p className="text-xs text-stone-500">Heirloom specifications, imagery & foundry pricing</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsNewProductModalOpen(false)}
-                className="p-2 rounded-xl text-stone-400 hover:text-stone-900 hover:bg-stone-100 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleCreateProduct} className="p-6 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Product Title *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={newProd.name}
-                    onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-                    placeholder="Enter product name"
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    SKU (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={newProd.sku}
-                    onChange={(e) => setNewProd({ ...newProd, sku: e.target.value })}
-                    placeholder="Auto-generated if left blank"
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 font-mono focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Category *
-                  </label>
-                  <select
-                    value={
-                      [
-                        'diyas-candle-holders',
-                        'candles-fragrance',
-                        'festive-decorations',
-                        'home-accents',
-                        'table-decor',
-                        'gifts-hampers'
-                      ].includes(newProd.category || '')
-                        ? newProd.category
-                        : '__other__'
-                    }
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === '__other__') {
-                        setNewProd({
-                          ...newProd,
-                          category: 'home-accents' as any,
-                          categoryLabel: ''
-                        });
-                        return;
-                      }
-                      const labels: Record<string, string> = {
-                        'diyas-candle-holders': 'Diyas & Candle Holders',
-                        'candles-fragrance': 'Candles & Fragrance',
-                        'festive-decorations': 'Festive Decorations',
-                        'home-accents': 'Home Accents',
-                        'table-decor': 'Table Décor',
-                        'gifts-hampers': 'Gifts & Hampers'
-                      };
-                      setNewProd({
-                        ...newProd,
-                        category: val as any,
-                        categoryLabel: labels[val] || val
-                      });
-                    }}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  >
-                    <option value="diyas-candle-holders">Diyas &amp; Candle Holders</option>
-                    <option value="candles-fragrance">Candles &amp; Fragrance</option>
-                    <option value="festive-decorations">Festive Decorations</option>
-                    <option value="home-accents">Home Accents</option>
-                    <option value="table-decor">Table Décor</option>
-                    <option value="gifts-hampers">Gifts &amp; Hampers</option>
-                    <option value="__other__">Other (Specify)</option>
-                  </select>
-                  {![
-                    'Diyas & Candle Holders',
-                    'Candles & Fragrance',
-                    'Festive Decorations',
-                    'Home Accents',
-                    'Table Décor',
-                    'Gifts & Hampers'
-                  ].includes(newProd.categoryLabel || '') && (
-                    <input
-                      type="text"
-                      required
-                      value={newProd.categoryLabel || ''}
-                      onChange={(e) => setNewProd({ ...newProd, categoryLabel: e.target.value })}
-                      placeholder="Enter custom category label..."
-                      className="mt-2 w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                    />
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Inventory Stock Quantity *
-                  </label>
-                  <input
-                    type="number"
-                    required
-                    min={0}
-                    value={newProd.stock}
-                    onChange={(e) => setNewProd({ ...newProd, stock: Number(e.target.value) })}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Retail Price (₹) *
-                  </label>
-                  <input
-                    type="number"
-                    required
-                    min={0}
-                    value={newProd.price}
-                    onChange={(e) => setNewProd({ ...newProd, price: Number(e.target.value) })}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Original Strike Price (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={newProd.originalPrice || ''}
-                    onChange={(e) => setNewProd({ ...newProd, originalPrice: Number(e.target.value) })}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Material / Alloy Composition
-                  </label>
-                  <SelectWithOther
-                    value={newProd.material || ''}
-                    options={MATERIAL_OPTIONS}
-                    onChange={(val) => setNewProd({ ...newProd, material: val })}
-                    placeholder="Specify custom material..."
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Craft Guild / Heritage
-                  </label>
-                  <SelectWithOther
-                    value={newProd.craftHeritage || ''}
-                    options={CRAFT_HERITAGE_OPTIONS}
-                    onChange={(val) => setNewProd({ ...newProd, craftHeritage: val })}
-                    placeholder="Specify custom craft heritage..."
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                  Curatorial Description
-                </label>
-                <textarea
-                  rows={3}
-                  required
-                  value={newProd.description}
-                  onChange={(e) => setNewProd({ ...newProd, description: e.target.value })}
-                  placeholder="Describe the artisan lineage, wax casting process, and festive purpose..."
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                />
-              </div>
-
-              {/* Product Gallery Multi-Image Uploader (4 Positions + Primary Selection) */}
-              <ProductGalleryUploader
-                images={(newProd.images as any) || { main: '' }}
-                authToken={authToken || ''}
-                onChange={(next) => setNewProd({ ...newProd, images: next })}
-              />
-
-              <div className="flex items-center gap-6">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={newProd.featured}
-                    onChange={(e) => setNewProd({ ...newProd, featured: e.target.checked })}
-                    className="rounded text-[#991B1B] focus:ring-[#D4AF37]"
-                  />
-                  <span className="text-xs text-stone-700 font-bold">Feature on Homepage</span>
-                </label>
-
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={newProd.bestseller}
-                    onChange={(e) => setNewProd({ ...newProd, bestseller: e.target.checked })}
-                    className="rounded text-[#991B1B] focus:ring-[#D4AF37]"
-                  />
-                  <span className="text-xs text-stone-700 font-bold">Mark as Festive Bestseller</span>
-                </label>
-              </div>
-
-              <div className="flex justify-end gap-3 pt-3 border-t border-stone-200">
-                <button
-                  type="button"
-                  onClick={() => setIsNewProductModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold uppercase tracking-wider cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold uppercase tracking-wider rounded-xl border border-[#D4AF37]/60 shadow-sm cursor-pointer"
-                >
-                  Save Piece to Store
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================= */}
-      {/* MODAL 2: EDIT PRODUCT MODAL (LIGHT & USER FRIENDLY)       */}
-      {/* ========================================================= */}
-      {editingProduct && (
-        <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-[#E8DEC8] rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
-            <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-stone-200 p-5 flex items-center justify-between z-10">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#991B1B] text-[#D4AF37] flex items-center justify-center">
-                  <Edit3 className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg text-stone-900 font-medium">Edit Product: {editingProduct.name}</h3>
-                  
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setEditingProduct(null)}
-                className="p-2 rounded-xl text-stone-400 hover:text-stone-900 hover:bg-stone-100 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveProductEdit} className="p-6 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Product Title
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={editingProduct.name}
-                    onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Stock Available
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={editingProduct.stock}
-                    onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, stock: Number(e.target.value) })
-                    }
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Current Price (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={editingProduct.price}
-                    onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, price: Number(e.target.value) })
-                    }
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Original Price (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={editingProduct.originalPrice || ''}
-                    onChange={(e) =>
-                      setEditingProduct({
-                        ...editingProduct,
-                        originalPrice: e.target.value ? Number(e.target.value) : undefined
-                      })
-                    }
-                    className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Material / Composition
-                  </label>
-                  <SelectWithOther
-                    value={editingProduct.material || ''}
-                    options={MATERIAL_OPTIONS}
-                    onChange={(val) => setEditingProduct({ ...editingProduct, material: val })}
-                    placeholder="Specify custom material..."
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                    Craft Guild / Heritage
-                  </label>
-                  <SelectWithOther
-                    value={editingProduct.craftHeritage || ''}
-                    options={CRAFT_HERITAGE_OPTIONS}
-                    onChange={(val) => setEditingProduct({ ...editingProduct, craftHeritage: val })}
-                    placeholder="Specify custom craft heritage..."
-                  />
-                </div>
-
-                <ProductGalleryUploader
-                  images={editingProduct.images}
-                  authToken={authToken || ''}
-                  onChange={(next) => setEditingProduct({ ...editingProduct, images: next })}
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs uppercase tracking-wider text-stone-700 font-bold mb-1.5">
-                  Curatorial Description
-                </label>
-                <textarea
-                  rows={3}
-                  value={editingProduct.description}
-                  onChange={(e) =>
-                    setEditingProduct({ ...editingProduct, description: e.target.value })
-                  }
-                  className="w-full bg-stone-50 border border-stone-300 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-[#991B1B]"
-                />
-              </div>
-
-              <div className="flex items-center gap-6">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={editingProduct.featured}
-                    onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, featured: e.target.checked })
-                    }
-                    className="rounded text-[#991B1B] focus:ring-[#D4AF37]"
-                  />
-                  <span className="text-xs text-stone-700 font-bold">Featured on Home</span>
-                </label>
-
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={editingProduct.bestseller}
-                    onChange={(e) =>
-                      setEditingProduct({ ...editingProduct, bestseller: e.target.checked })
-                    }
-                    className="rounded text-[#991B1B] focus:ring-[#D4AF37]"
-                  />
-                  <span className="text-xs text-stone-700 font-bold">Festive Bestseller</span>
-                </label>
-              </div>
-
-              <div className="flex justify-end gap-3 pt-3 border-t border-stone-200">
-                <button
-                  type="button"
-                  onClick={() => setEditingProduct(null)}
-                  className="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold uppercase tracking-wider cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 bg-[#991B1B] hover:bg-[#7F1D1D] text-white text-xs font-semibold uppercase tracking-wider rounded-xl border border-[#D4AF37]/60 shadow-sm cursor-pointer"
-                >
-                  Save Modifications
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* ========================================================= */}
       {/* MODAL 3: QUICK IMAGE CHANGER MODAL (LIGHT & USER FRIENDLY)*/}

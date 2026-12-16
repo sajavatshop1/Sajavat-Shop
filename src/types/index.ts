@@ -32,6 +32,17 @@ export interface Product {
     inTheBox: string;
   };
   pairings?: string[];
+  status?: 'active' | 'draft';
+  visible?: boolean;
+  costPrice?: number;
+  lowStockThreshold?: number;
+  newArrival?: boolean;
+  slug?: string;
+  seo?: {
+    title?: string;
+    description?: string;
+    slug?: string;
+  };
 }
 
 export interface JournalArticleFaq {

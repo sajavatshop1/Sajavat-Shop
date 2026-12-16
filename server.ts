@@ -77,8 +77,21 @@ function toSupabaseProductRow(p: any) {
     specifications: p.specifications || [],
     pairings: p.pairings || [],
     finishes: p.finishes || [],
+    status: p.status === 'draft' ? 'draft' : 'active',
+    visible: p.visible !== false && p.status !== 'draft',
+    cost_price: p.costPrice !== undefined && p.costPrice !== null && p.costPrice !== '' ? Number(p.costPrice) : null,
+    low_stock_threshold: p.lowStockThreshold !== undefined ? Math.max(0, Number(p.lowStockThreshold) || 0) : 5,
+    new_arrival: Boolean(p.newArrival),
+    slug: p.slug || p.seo?.slug || p.id,
+    seo: p.seo || null,
     updated_at: new Date().toISOString()
   };
+}
+
+function sanitizePublicProduct(p: any) {
+  if (!p || typeof p !== 'object') return p;
+  const { costPrice: _cost, cost_price: _costSnake, ...safe } = p;
+  return safe;
 }
 
 function toSupabaseArticleRow(a: any) {
@@ -465,6 +478,17 @@ export interface Product {
     inTheBox: string;
   };
   pairings?: string[]; // IDs of complementary products
+  status?: 'active' | 'draft';
+  visible?: boolean;
+  costPrice?: number;
+  lowStockThreshold?: number;
+  newArrival?: boolean;
+  slug?: string;
+  seo?: {
+    title?: string;
+    description?: string;
+    slug?: string;
+  };
 }
 
 export interface JournalArticle {
@@ -1673,6 +1697,13 @@ async function hydrateFromSupabase(): Promise<void> {
           images: row.images || {},
           description: row.description,
           specifications: row.specifications || {},
+          status: (row.status === 'draft' ? 'draft' : 'active') as 'active' | 'draft',
+          visible: row.visible !== false && row.status !== 'draft',
+          costPrice: row.cost_price != null ? Number(row.cost_price) : undefined,
+          lowStockThreshold: row.low_stock_threshold != null ? Number(row.low_stock_threshold) : 5,
+          newArrival: Boolean(row.new_arrival),
+          slug: row.slug || row.id,
+          seo: row.seo || undefined,
           pairings: row.pairings || [],
           finishes: row.finishes || []
         }))
@@ -1841,7 +1872,14 @@ async function refreshProductsFromSupabase(): Promise<void> {
           description: p.description || '',
           specifications: p.specifications || [],
           pairings: p.pairings || [],
-          finishes: p.finishes || []
+          finishes: p.finishes || [],
+          status: (p.status === 'draft' ? 'draft' : 'active') as 'active' | 'draft',
+          visible: p.visible !== false && p.status !== 'draft',
+          costPrice: p.cost_price != null ? Number(p.cost_price) : undefined,
+          lowStockThreshold: p.low_stock_threshold != null ? Number(p.low_stock_threshold) : 5,
+          newArrival: Boolean(p.new_arrival),
+          slug: p.slug || p.id,
+          seo: p.seo || undefined
         }))
       );
     }
@@ -1895,7 +1933,7 @@ app.get('/api/products', async (req: Request, res: Response) => {
   await refreshProductsFromSupabase();
   const { category, minPrice, maxPrice, material, inStock, search, sort } = req.query;
 
-  let result = [...products];
+  let result = products.filter((p: any) => p.status !== 'draft' && p.visible !== false);
 
   if (category && category !== 'all') {
     result = result.filter(p => p.category === category);
@@ -1943,24 +1981,25 @@ app.get('/api/products', async (req: Request, res: Response) => {
 
   res.json({
     total: result.length,
-    products: result
+    products: result.map(sanitizePublicProduct)
   });
 });
 
 app.get('/api/products/:id', async (req: Request, res: Response) => {
   await refreshProductsFromSupabase();
-  const product = products.find(p => p.id === req.params.id);
+  const product = products.find((p: any) => (p.id === req.params.id || p.slug === req.params.id) && p.status !== 'draft' && p.visible !== false);
   if (!product) {
     return res.status(404).json({ error: 'Product not found in Sajavat atelier archives.' });
   }
 
   // Fetch paired products
   const pairedProducts = (product.pairings || [])
-    .map(pairId => products.find(p => p.id === pairId))
-    .filter(Boolean);
+    .map(pairId => products.find((p: any) => p.id === pairId && p.status !== 'draft' && p.visible !== false))
+    .filter(Boolean)
+    .map(sanitizePublicProduct);
 
   res.json({
-    product,
+    product: sanitizePublicProduct(product),
     pairedProducts
   });
 });
@@ -4109,6 +4148,8 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
     reviewsCount: 1,
     images: {
       main: images?.main || 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=800&q=80',
+      waterView: images?.waterView || images?.main,
+      engraving: images?.engraving,
       lifestyle: images?.lifestyle,
       giftBox: images?.giftBox
     },
@@ -4118,7 +4159,14 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
       dimensionsWeight: specifications?.dimensionsWeight || '1.2 kg • Standard Dimensions',
       ritualCare: specifications?.ritualCare || 'Wipe with soft muslin; polish gently with brass paste.',
       inTheBox: specifications?.inTheBox || '1x Heirloom Piece in Velvet Sajavat Box'
-    }
+    },
+    status: req.body.status === 'draft' ? 'draft' : 'active',
+    visible: req.body.visible !== false && req.body.status !== 'draft',
+    costPrice: req.body.costPrice !== undefined && req.body.costPrice !== '' ? Math.max(0, Number(req.body.costPrice)) : undefined,
+    lowStockThreshold: req.body.lowStockThreshold !== undefined ? Math.max(0, Number(req.body.lowStockThreshold)) : 5,
+    newArrival: Boolean(req.body.newArrival),
+    slug: req.body.slug ? String(req.body.slug).trim() : generatedId,
+    seo: req.body.seo || undefined
   };
 
   products.unshift(newProduct);
@@ -4172,6 +4220,40 @@ app.put(['/api/cms/products/:id', '/api/products/:id'], authenticateAdmin, requi
     message: 'Product updated.',
     product: products[index],
     ...products[index]
+  });
+});
+
+// Duplicate Existing Product (saves as draft copy)
+app.post('/api/cms/products/:id/duplicate', authenticateAdmin, requireSuperAdmin, async (req: AuthRequest, res: Response) => {
+  await refreshProductsFromSupabase();
+  const src = products.find((p) => p.id === req.params.id);
+  if (!src) {
+    return res.status(404).json({ error: 'Product not found.' });
+  }
+
+  const copyId = `${src.id}-copy-${Date.now().toString().slice(-4)}`;
+  const copyProduct: Product = {
+    ...src,
+    id: copyId,
+    name: `${src.name} (Copy)`,
+    sku: `${src.sku}-COPY`,
+    status: 'draft',
+    visible: false,
+    featured: false,
+    slug: copyId
+  };
+
+  products.unshift(copyProduct);
+  saveLocalJsonOnly('products.json', products);
+  const persistRes = await persistSingleProductToSupabase(copyProduct);
+  if (process.env.VERCEL && !persistRes.ok) {
+    return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to duplicate product in Supabase.' });
+  }
+
+  res.status(201).json({
+    success: true,
+    message: `Duplicated "${src.name}" as draft.`,
+    product: copyProduct
   });
 });
 
