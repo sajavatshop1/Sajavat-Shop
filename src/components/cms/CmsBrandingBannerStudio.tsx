@@ -359,6 +359,19 @@ export const CmsBrandingBannerStudio: React.FC<CmsBrandingBannerStudioProps> = (
     }
   };
 
+  const handleLogoChange = async (url: string) => {
+    if (!siteSettings || !onSaveSiteSettings) return;
+    try {
+      await onSaveSiteSettings({
+        ...siteSettings,
+        logoUrl: url || '/logo.png'
+      });
+      showNotice('success', url ? 'Website logo updated live!' : 'Reset to default Sajavat logo.');
+    } catch (err: any) {
+      showNotice('error', err?.message || 'Failed to update logo.');
+    }
+  };
+
   const activePreviewList = positions.filter((p) => p.imageUrl && p.visible);
   const primaryPreview = activePreviewList[0] || positions[0];
 
@@ -420,6 +433,17 @@ export const CmsBrandingBannerStudio: React.FC<CmsBrandingBannerStudioProps> = (
           {notice.text}
         </div>
       )}
+
+      {/* Website Logo Upload Card */}
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E5DDD0] shadow-sm">
+        <ImageUploadField
+          label="Website Logo"
+          value={siteSettings?.logoUrl || '/logo.png'}
+          authToken={authToken}
+          helperText="Displayed in the site header. Recommended: PNG or WebP with transparent background."
+          onChange={handleLogoChange}
+        />
+      </div>
 
       {/* Main Split: 4 Banner Positions (Left) + Compact Website Preview (Right) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
