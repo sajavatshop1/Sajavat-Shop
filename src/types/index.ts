@@ -273,6 +273,7 @@ export interface SiteSettings {
   heroSecondaryBtnText: string;
   heroAudienceNote: string;
   logoUrl: string;
+  logoHeightPx?: number;
   contactEmail: string;
   contactPhone: string;
   contactAddress: string;

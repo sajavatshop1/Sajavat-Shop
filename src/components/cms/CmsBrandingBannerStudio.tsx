@@ -359,16 +359,44 @@ export const CmsBrandingBannerStudio: React.FC<CmsBrandingBannerStudioProps> = (
     }
   };
 
+  const [logoHeight, setLogoHeight] = useState<number>(() =>
+    Math.max(28, Math.min(110, Number(siteSettings?.logoHeightPx || 56)))
+  );
+  const [savingLogoSize, setSavingLogoSize] = useState(false);
+
+  useEffect(() => {
+    if (siteSettings?.logoHeightPx) {
+      setLogoHeight(Math.max(28, Math.min(110, Number(siteSettings.logoHeightPx))));
+    }
+  }, [siteSettings?.logoHeightPx]);
+
   const handleLogoChange = async (url: string) => {
     if (!siteSettings || !onSaveSiteSettings) return;
     try {
       await onSaveSiteSettings({
         ...siteSettings,
-        logoUrl: url || '/logo.png'
+        logoUrl: url || '/logo.png',
+        logoHeightPx: logoHeight
       });
       showNotice('success', url ? 'Website logo updated live!' : 'Reset to default Sajavat logo.');
     } catch (err: any) {
       showNotice('error', err?.message || 'Failed to update logo.');
+    }
+  };
+
+  const handleSaveLogoSize = async (nextHeight = logoHeight) => {
+    if (!siteSettings || !onSaveSiteSettings) return;
+    setSavingLogoSize(true);
+    try {
+      await onSaveSiteSettings({
+        ...siteSettings,
+        logoHeightPx: nextHeight
+      });
+      showNotice('success', `Logo height set to ${nextHeight}px on the live website!`);
+    } catch (err: any) {
+      showNotice('error', err?.message || 'Failed to save logo size.');
+    } finally {
+      setSavingLogoSize(false);
     }
   };
 
@@ -434,15 +462,93 @@ export const CmsBrandingBannerStudio: React.FC<CmsBrandingBannerStudioProps> = (
         </div>
       )}
 
-      {/* Website Logo Upload Card */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E5DDD0] shadow-sm">
-        <ImageUploadField
-          label="Website Logo"
-          value={siteSettings?.logoUrl || '/logo.png'}
-          authToken={authToken}
-          helperText="Displayed in the site header. Recommended: PNG or WebP with transparent background."
-          onChange={handleLogoChange}
-        />
+      {/* Website Logo Upload, Size Adjuster & Live Header Preview */}
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E5DDD0] shadow-sm space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-6 space-y-4">
+            <ImageUploadField
+              label="Website Logo"
+              value={siteSettings?.logoUrl || '/logo.png'}
+              authToken={authToken}
+              helperText="Displayed in the site header. Recommended: PNG or WebP with transparent background."
+              onChange={handleLogoChange}
+            />
+
+            <div className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-2.5 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-[#1A1614]">Logo Size (Height)</span>
+                <span className="font-mono font-bold text-[#800020]">{logoHeight} px</span>
+              </div>
+              <input
+                type="range"
+                min={28}
+                max={110}
+                value={logoHeight}
+                onChange={(e) => setLogoHeight(Number(e.target.value))}
+                className="w-full accent-[#800020] cursor-pointer"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex items-center gap-1.5">
+                  {[
+                    { label: 'Compact', px: 40 },
+                    { label: 'Default', px: 56 },
+                    { label: 'Large', px: 76 },
+                    { label: 'XL', px: 96 }
+                  ].map((preset) => (
+                    <button
+                      key={preset.px}
+                      type="button"
+                      onClick={() => setLogoHeight(preset.px)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border cursor-pointer ${
+                        logoHeight === preset.px
+                          ? 'bg-[#800020] text-white border-[#800020]'
+                          : 'bg-white text-[#5E5852] border-[#E5DDD0] hover:border-[#800020]'
+                      }`}
+                    >
+                      {preset.label} ({preset.px}px)
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  disabled={savingLogoSize}
+                  onClick={() => handleSaveLogoSize(logoHeight)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#800020] hover:bg-[#66001A] text-white text-[11px] font-semibold cursor-pointer disabled:opacity-50"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  <span>{savingLogoSize ? 'Saving...' : 'Apply Size'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Live Header Logo Preview */}
+          <div className="lg:col-span-6 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#1A1614]">Live Header Preview</span>
+              <span className="text-[11px] text-[#5E5852]">Actual header proportion ({logoHeight}px)</span>
+            </div>
+            <div className="rounded-xl border border-[#E5DDD0] overflow-hidden bg-[#FFF9F2] shadow-xs">
+              <div className="h-5 bg-[#6E1B2A] flex items-center justify-center text-[9px] tracking-widest uppercase text-white/90">
+                Complimentary Insured Shipping Over ₹2,999
+              </div>
+              <div className="px-4 py-3 flex items-center justify-between gap-4 bg-[#FAF8F5]">
+                <img
+                  src={siteSettings?.logoUrl || '/logo.png'}
+                  alt="Header Logo Preview"
+                  style={{ height: `${logoHeight}px` }}
+                  className="object-contain w-auto max-w-[260px] transition-all"
+                />
+                <div className="hidden sm:flex items-center gap-4 text-[10px] uppercase tracking-widest text-[#1F1D1B]/70 font-medium">
+                  <span>Home</span>
+                  <span>Shop</span>
+                  <span>Journal</span>
+                  <span>Contact</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Main Split: 4 Banner Positions (Left) + Compact Website Preview (Right) */}

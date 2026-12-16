@@ -196,11 +196,14 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onS
             <img
               src={logoUrl}
               alt="Sajavat — Decore For Every Celebration"
-              className={`object-contain w-auto transition-all duration-300 ${
-                scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-14'
-              }`}
-              width="140"
-              height="56"
+              style={{
+                height: `${
+                  scrolled
+                    ? Math.round(Math.max(28, Math.min(110, Number(siteSettings?.logoHeightPx || 56))) * 0.85)
+                    : Math.max(28, Math.min(110, Number(siteSettings?.logoHeightPx || 56)))
+                }px`
+              }}
+              className="object-contain w-auto max-w-[220px] sm:max-w-[320px] transition-all duration-300"
             />
           </button>
 
