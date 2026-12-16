@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Product, JournalArticle, SiteSettings, HeroSlide } from '../types';
 import { useCart } from '../context/CartContext';
 import { useScrollReveal, useScrollRevealAll } from '../hooks/useScrollReveal';
+import { FanHoverGallery } from '../components/FanHoverGallery';
 
 interface HomePageProps {
   products: Product[];
@@ -500,33 +501,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={p.id}
                 className="reveal group flex flex-col bg-white rounded-sm border border-[#D8D1C7] card-lift overflow-hidden"
               >
-                {/* Product Image Box with Secondary Lifestyle Crossfade */}
-                <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden img-zoom">
-                  <img
+                {/* Product Image Box with Fan-Hover Multi-Image Gallery */}
+                <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden">
+                  <FanHoverGallery
+                    images={[p.images.main, p.images.engraving, p.images.lifestyle, p.images.giftBox]}
                     alt={p.name}
-                    src={p.images.main}
-                    loading="lazy"
-                    decoding="async"
                     onClick={() => onSelectProduct(p)}
-                    className="primary-img w-full h-full object-cover cursor-pointer"
-                    width="400"
-                    height="500"
                   />
-                  {p.images.lifestyle && p.images.lifestyle !== p.images.main && (
-                    <img
-                      alt={`${p.name} lifestyle view`}
-                      src={p.images.lifestyle}
-                      loading="lazy"
-                      decoding="async"
-                      onClick={() => onSelectProduct(p)}
-                      className="secondary-img absolute inset-0 w-full h-full object-cover opacity-0 cursor-pointer pointer-events-none"
-                      width="400"
-                      height="500"
-                    />
-                  )}
 
                   {/* Discount / Bestseller Badge */}
-                  <div className="absolute top-2 left-2 flex flex-col gap-1">
+                  <div className="absolute top-2 left-2 z-20 flex flex-col gap-1 pointer-events-none">
                     {p.originalPrice && p.originalPrice > p.price && (
                       <span className="bg-[#1F1D1B] text-[#FAF8F5] text-[10px] font-bold px-2 py-0.5 rounded-xs tracking-wider uppercase ">
                         {Math.round((1 - p.price / p.originalPrice) * 100)}% OFF
@@ -544,7 +528,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     type="button"
                     aria-label="Save to Wishlist"
                     onClick={() => toggleWishlist(p.id)}
-                    className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-[#5E5852] hover:text-[#1F1D1B] transition-colors  btn-press"
+                    className="absolute top-2 right-2 z-20 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-[#5E5852] hover:text-[#1F1D1B] transition-colors  btn-press"
                   >
                     <span
                       className={`material-symbols-outlined text-[17px] ${

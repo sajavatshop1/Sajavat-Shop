@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { useScrollRevealAll } from '../hooks/useScrollReveal';
+import { FanHoverGallery } from '../components/FanHoverGallery';
 
 interface ShopPageProps {
   products: Product[];
@@ -503,32 +504,16 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   .map((p, idx) => (
                   <article key={p.id} className="group flex flex-col card-lift reveal">
 
-                    <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden rounded-sm img-zoom">
-                      <img
+                    <div className="relative w-full aspect-[4/5] bg-[#EFEBE4] overflow-hidden rounded-sm">
+                      <FanHoverGallery
+                        images={[p.images.main, p.images.engraving, p.images.lifestyle, p.images.giftBox]}
                         alt={p.name}
-                        src={p.images.main}
-                        loading={idx < 6 ? 'eager' : 'lazy'}
-                        decoding="async"
+                        eager={idx < 6}
                         onClick={() => onSelectProduct(p)}
-                        className="primary-img w-full h-full object-cover cursor-pointer"
-                        width="400"
-                        height="500"
                       />
-                      {p.images.lifestyle && p.images.lifestyle !== p.images.main && (
-                        <img
-                          alt={`${p.name} lifestyle view`}
-                          src={p.images.lifestyle}
-                          loading="lazy"
-                          decoding="async"
-                          onClick={() => onSelectProduct(p)}
-                          className="secondary-img absolute inset-0 w-full h-full object-cover opacity-0 cursor-pointer pointer-events-none"
-                          width="400"
-                          height="500"
-                        />
-                      )}
 
                       {/* Badges */}
-                      <div className="absolute top-2 left-2 flex flex-col gap-1">
+                      <div className="absolute top-2 left-2 z-20 flex flex-col gap-1 pointer-events-none">
                         {p.bestseller && (
                           <span className="bg-[#1F1D1B] text-[#FAF8F5] text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5">
                             Bestseller
@@ -546,7 +531,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         type="button"
                         aria-label="Add to Wishlist"
                         onClick={() => toggleWishlist(p.id)}
-                        className="absolute top-2 right-2 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-white text-[#5E5852] hover:text-[#1F1D1B] flex items-center justify-center transition-all   btn-press"
+                        className="absolute top-2 right-2 z-20 w-9 h-9 rounded-full bg-[#FFFFFF]/90 hover:bg-white text-[#5E5852] hover:text-[#1F1D1B] flex items-center justify-center transition-all   btn-press"
                       >
                         <span
                           className={`material-symbols-outlined text-[18px] transition-all ${
