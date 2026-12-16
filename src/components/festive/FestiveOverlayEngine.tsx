@@ -169,8 +169,8 @@ export const FestivePlacementLayer: React.FC<FestivePlacementLayerProps> = ({
           </div>
         ))}
 
-      {/* Corner Motifs (Ornate Diyas, Pine/Holly, Brass Bells, Kalash, Lanterns, Kites) */}
-      {!['header', 'navbar'].includes(placement) &&
+      {/* Corner Motifs (only on Hero, Banners, Section Corners, Footer — never overlapping product card badges/wishlist) */}
+      {!['header', 'navbar', 'productImages', 'productListings'].includes(placement) &&
         cornerElements.map((el) => {
           const posClass =
             el.position === 'top-left'

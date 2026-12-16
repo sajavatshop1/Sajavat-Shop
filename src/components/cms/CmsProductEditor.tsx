@@ -547,7 +547,10 @@ export const CmsProductEditor: React.FC<CmsProductEditorProps> = ({
                   ref={descRef}
                   contentEditable
                   suppressContentEditableWarning
-                  onInput={(e) => setForm((prev) => ({ ...prev, description: e.currentTarget.innerHTML }))}
+                  onInput={(e) => {
+                    const html = e.currentTarget.innerHTML;
+                    setForm((prev) => ({ ...prev, description: html }));
+                  }}
                   className="min-h-[110px] p-3 text-sm text-stone-900 focus:outline-none prose prose-sm max-w-none"
                 />
               </div>
