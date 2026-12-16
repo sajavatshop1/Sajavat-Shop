@@ -463,20 +463,49 @@
     transform: translate3d(0, -10%, 0) rotate(0deg);
     opacity: 0;
   }
-  15% {
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(22px, 210px, 0) rotate(140deg);
+  }
+  88% {
     opacity: 0.9;
   }
-  85% {
-    opacity: 0.85;
-  }
   100% {
-    transform: translate3d(18px, 420px, 0) rotate(180deg);
+    transform: translate3d(-12px, 440px, 0) rotate(280deg);
     opacity: 0;
   }
 }
 
+@keyframes sajavatSway {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes sajavatFlameFlicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    opacity: 0.95;
+  }
+  35% {
+    transform: scale(1.06, 0.96) skewX(2deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.96, 1.05) skewX(-2deg);
+    opacity: 0.88;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [style*="sajavatFestiveFall"] {
+  [style*="sajavatFestiveFall"],
+  [style*="sajavatSway"],
+  [style*="sajavatFlameFlicker"] {
     animation: none !important;
   }
 }

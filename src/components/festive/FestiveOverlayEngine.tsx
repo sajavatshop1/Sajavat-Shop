@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { FestivePlacementSettings, FestiveThemeConfig, FestiveThemeRecord } from '../../types';
-import { FestiveSvgMotif } from './FestiveArtwork';
+import { FestiveSvgMotif, SnowflakeSvg } from './FestiveArtwork';
 
 interface FestiveContextValue {
   activeTheme: FestiveThemeRecord | null;
@@ -154,12 +154,13 @@ export const FestivePlacementLayer: React.FC<FestivePlacementLayerProps> = ({
       } ${className}`}
       style={{ opacity }}
     >
-      {/* Top Strip Decorations (Fairy Lights, Marigold Toran, Tricolour Ribbon) */}
+      {/* Top Strip Decorations (Lush Garland, Fairy Lights, Marigold Toran, Tricolour Ribbon) */}
       {showTopStrip &&
         topStripElements.map((el) => (
           <div key={el.id} className="absolute top-0 inset-x-0">
             <FestiveSvgMotif
               kind={el.kind}
+              themeId={theme?.id}
               accentColor={cfg.accentColor}
               secondaryColor={cfg.secondaryColor}
               customImageUrl={el.customImageUrl}
@@ -168,18 +169,18 @@ export const FestivePlacementLayer: React.FC<FestivePlacementLayerProps> = ({
           </div>
         ))}
 
-      {/* Corner Motifs (Diyas, Pine/Holly, Santa Bell, Kalash, Crescent, Kites, etc.) */}
+      {/* Corner Motifs (Ornate Diyas, Pine/Holly, Brass Bells, Kalash, Lanterns, Kites) */}
       {!['header', 'navbar'].includes(placement) &&
         cornerElements.map((el) => {
           const posClass =
             el.position === 'top-left'
-              ? 'top-2 left-2'
+              ? 'top-2 left-2 sm:top-3 sm:left-3'
               : el.position === 'top-right'
-                ? 'top-2 right-2'
+                ? 'top-2 right-2 sm:top-3 sm:right-3'
                 : el.position === 'bottom-left'
-                  ? 'bottom-2 left-2'
+                  ? 'bottom-2 left-2 sm:bottom-3 sm:left-3'
                   : el.position === 'bottom-right'
-                    ? 'bottom-2 right-2'
+                    ? 'bottom-2 right-2 sm:bottom-3 sm:right-3'
                     : 'top-2 right-2';
 
           return (
@@ -190,64 +191,80 @@ export const FestivePlacementLayer: React.FC<FestivePlacementLayerProps> = ({
             >
               <FestiveSvgMotif
                 kind={el.kind}
+                themeId={theme?.id}
                 accentColor={cfg.accentColor}
                 secondaryColor={cfg.secondaryColor}
                 customImageUrl={el.customImageUrl}
                 animated={animated}
-                className={placement === 'productImages' ? 'w-9 h-9 sm:w-11 sm:h-11' : 'w-11 h-11 sm:w-14 sm:h-14'}
+                className={
+                  placement === 'productImages'
+                    ? 'w-11 h-11 sm:w-14 sm:h-14 drop-shadow-md'
+                    : 'w-16 h-16 sm:w-24 sm:h-24 drop-shadow-lg'
+                }
               />
             </div>
           );
         })}
 
-      {/* Holi Soft Edge Gulal Accents (Edges only, never over product center) */}
+      {/* Holi Soft Watercolour Gulal Edge Blooms (Edges only, never over product center) */}
       {showParticles && cfg.particleType === 'gulal_edges' && (
         <>
           <div
-            className="absolute -top-10 -left-10 w-36 h-36 rounded-full blur-2xl"
-            style={{ backgroundColor: cfg.accentColor, opacity: 0.16 }}
+            className="absolute -top-12 -left-12 w-48 h-48 rounded-full blur-3xl"
+            style={{ backgroundColor: cfg.accentColor, opacity: 0.28 }}
           />
           <div
-            className="absolute -bottom-10 -right-10 w-36 h-36 rounded-full blur-2xl"
-            style={{ backgroundColor: cfg.secondaryColor, opacity: 0.16 }}
+            className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full blur-3xl"
+            style={{ backgroundColor: cfg.secondaryColor, opacity: 0.28 }}
+          />
+          <div
+            className="absolute top-1/3 -right-14 w-36 h-36 rounded-full blur-3xl"
+            style={{ backgroundColor: '#0EA5E9', opacity: 0.2 }}
           />
         </>
       )}
 
-      {/* Falling / Floating Lightweight Bokeh & Petal Particles */}
+      {/* Falling / Floating Crystalline Snowflakes, Petals & Golden Sparkles */}
       {showParticles &&
         cfg.particleType !== 'gulal_edges' &&
         particles.map((pt) => {
           const isSnow = cfg.particleType === 'snowfall';
           const isPetal = cfg.particleType === 'petals_yellow' || cfg.particleType === 'petals_marigold';
-          const color = isSnow
-            ? 'rgba(255,255,255,0.85)'
-            : cfg.particleType === 'petals_yellow'
-              ? 'rgba(250,204,21,0.75)'
-              : cfg.particleType === 'petals_marigold'
-                ? 'rgba(249,115,22,0.75)'
-                : 'rgba(212,175,55,0.75)';
+          const color = cfg.particleType === 'petals_yellow'
+            ? 'rgba(250,204,21,0.85)'
+            : cfg.particleType === 'petals_marigold'
+              ? 'rgba(249,115,22,0.85)'
+              : 'rgba(212,175,55,0.85)';
 
           return (
             <span
               key={pt.id}
-              className="absolute top-[-12px]"
+              className="absolute top-[-16px]"
               style={{
                 left: `${pt.leftPct}%`,
-                width: `${isSnow ? Math.max(4, pt.sizePx * 0.7) : pt.sizePx}px`,
-                height: isPetal ? `${Math.round(pt.sizePx * 0.6)}px` : `${isSnow ? Math.max(4, pt.sizePx * 0.7) : pt.sizePx}px`,
-                borderRadius: isPetal ? '80% 20% 80% 20%' : '9999px',
-                background: isPetal
-                  ? color
-                  : `radial-gradient(circle, ${color} 0%, transparent 72%)`,
-                filter: isSnow ? 'blur(0.4px)' : undefined,
                 animationName: animated ? 'sajavatFestiveFall' : 'none',
                 animationDuration: `${pt.durationSec}s`,
                 animationDelay: `${pt.delaySec}s`,
                 animationTimingFunction: 'ease-in-out',
                 animationIterationCount: 'infinite'
               }}
-            />
+            >
+              {isSnow ? (
+                <SnowflakeSvg sizePx={Math.max(11, Math.round(pt.sizePx * 1.4))} opacity={0.85} />
+              ) : (
+                <span
+                  className="block"
+                  style={{
+                    width: `${pt.sizePx}px`,
+                    height: isPetal ? `${Math.round(pt.sizePx * 0.6)}px` : `${pt.sizePx}px`,
+                    borderRadius: isPetal ? '80% 20% 80% 20%' : '9999px',
+                    background: isPetal
+                      ? color
+                      : `radial-gradient(circle, ${color} 0%, transparent 72%)`
+                  }}
+                />
+              )}
+            </span>
           );
         })}
     </div>

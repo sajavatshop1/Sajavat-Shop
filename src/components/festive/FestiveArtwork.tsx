@@ -8,11 +8,13 @@ interface FestiveSvgProps {
   customImageUrl?: string;
   animated?: boolean;
   className?: string;
+  themeId?: string;
 }
 
 /**
- * Luxury editorial SVG filigree & ambient motifs crafted for Sajavat Atelier.
- * Uses fine brass/champagne-gold line work, soft metallic gradients, and subtle glows.
+ * Rich, multi-layered boutique SVG decorations for Sajavat Atelier.
+ * Combines metallic brass gradients, glowing ambient halos, botanical garlands,
+ * hanging ornaments, and intricate cultural silhouettes.
  */
 export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
   kind,
@@ -20,7 +22,8 @@ export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
   secondaryColor = '#6E1B2A',
   customImageUrl,
   animated = true,
-  className = 'w-14 h-14'
+  className = 'w-20 h-20',
+  themeId = ''
 }) => {
   if (kind === 'custom_image' && customImageUrl) {
     return (
@@ -33,70 +36,126 @@ export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
     );
   }
 
+  const isChristmas = themeId.includes('christmas');
+
   switch (kind) {
     case 'diya':
       return (
-        <svg viewBox="0 0 72 72" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" className={className} aria-hidden="true">
           <defs>
-            <radialGradient id="diyaGlow" cx="50%" cy="40%" r="50%">
-              <stop offset="0%" stopColor="#FEF3C7" stopOpacity="0.95" />
-              <stop offset="45%" stopColor="#F59E0B" stopOpacity="0.45" />
+            <radialGradient id="sajavatDiyaAura" cx="50%" cy="38%" r="50%">
+              <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.98" />
+              <stop offset="30%" stopColor="#FBBF24" stopOpacity="0.65" />
+              <stop offset="65%" stopColor="#F59E0B" stopOpacity="0.22" />
               <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
             </radialGradient>
-            <linearGradient id="brassBowl" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#E8C97A" />
-              <stop offset="50%" stopColor="#B68D40" />
-              <stop offset="100%" stopColor="#7A5B21" />
+            <linearGradient id="sajavatBrassDiya" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F6E2A8" />
+              <stop offset="45%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#7C5818" />
             </linearGradient>
           </defs>
-          <circle cx="36" cy="24" r="20" fill="url(#diyaGlow)" className={animated ? 'animate-pulse' : ''} />
+          {/* Ambient golden aura */}
+          <circle cx="48" cy="34" r="32" fill="url(#sajavatDiyaAura)" />
+          {/* Flickering flame */}
+          <g
+            style={{
+              transformOrigin: '48px 46px',
+              animation: animated ? 'sajavatFlameFlicker 2.4s ease-in-out infinite' : 'none'
+            }}
+          >
+            <path
+              d="M48 14C53.5 23 56.5 29.5 56.5 34.8C56.5 39.8 52.8 43.5 48 43.5C43.2 43.5 39.5 39.8 39.5 34.8C39.5 29.5 42.5 23 48 14Z"
+              fill="#F59E0B"
+            />
+            <path
+              d="M48 21.5C51.2 26.8 52.8 30.8 52.8 34.2C52.8 37.3 50.7 39.6 48 39.6C45.3 39.6 43.2 37.3 43.2 34.2C43.2 30.8 44.8 26.8 48 21.5Z"
+              fill="#FEF3C7"
+            />
+            <circle cx="48" cy="35" r="2.2" fill="#FFFFFF" />
+          </g>
+          {/* Engraved brass diya vessel */}
           <path
-            d="M36 13C39.2 18.5 40.8 22.4 40.8 25.5C40.8 28.4 38.6 30.6 36 30.6C33.4 30.6 31.2 28.4 31.2 25.5C31.2 22.4 32.8 18.5 36 13Z"
-            fill="#FBBF24"
+            d="M15 50C17.5 66 30.5 75 48 75C65.5 75 78.5 66 81 50C68 55.5 28 55.5 15 50Z"
+            fill="url(#sajavatBrassDiya)"
+            stroke="#FFF2C6"
+            strokeWidth="1.2"
           />
-          <path
-            d="M36 18.5C37.6 21.4 38.3 23.4 38.3 25.2C38.3 26.8 37.3 28 36 28C34.7 28 33.7 26.8 33.7 25.2C33.7 23.4 34.4 21.4 36 18.5Z"
-            fill="#FFFBEB"
-          />
-          <path
-            d="M14 37C15.5 47.5 24.5 54 36 54C47.5 54 56.5 47.5 58 37C50 40.5 22 40.5 14 37Z"
-            fill="url(#brassBowl)"
-            stroke="#F3E3B3"
-            strokeWidth="0.9"
-          />
-          <path d="M26 54.5H46" stroke="#B68D40" strokeWidth="1.6" strokeLinecap="round" />
+          <ellipse cx="48" cy="50" rx="33" ry="6.5" fill="#9A6F22" stroke="#F6E2A8" strokeWidth="1" />
+          <ellipse cx="48" cy="50" rx="26" ry="3.8" fill="#5C3B0E" />
+          {/* Pedestal base */}
+          <path d="M35 75H61L64 81H32L35 75Z" fill="url(#sajavatBrassDiya)" stroke="#F6E2A8" strokeWidth="0.9" />
         </svg>
       );
 
     case 'fairy_lights':
+      if (isChristmas) {
+        return (
+          <svg viewBox="0 0 600 64" fill="none" className="w-full h-12 sm:h-14" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="xmasWarmBulb" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#FFFBEB" stopOpacity="1" />
+                <stop offset="40%" stopColor="#FCD34D" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="xmasBaubleRed" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stopColor="#EF4444" />
+                <stop offset="55%" stopColor="#991B1B" />
+                <stop offset="100%" stopColor="#450A0A" />
+              </radialGradient>
+              <radialGradient id="xmasBaubleGold" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stopColor="#FEF3C7" />
+                <stop offset="55%" stopColor="#D4AF37" />
+                <stop offset="100%" stopColor="#78350F" />
+              </radialGradient>
+            </defs>
+            {/* Lush evergreen garland swags */}
+            <path d="M0 8 Q75 34 150 10 Q225 34 300 10 Q375 34 450 10 Q525 34 600 8" stroke="#14532D" strokeWidth="11" strokeLinecap="round" fill="none" opacity="0.88" />
+            <path d="M0 8 Q75 34 150 10 Q225 34 300 10 Q375 34 450 10 Q525 34 600 8" stroke="#166534" strokeWidth="6" strokeDasharray="3 5" strokeLinecap="round" fill="none" />
+            <path d="M0 10 Q75 36 150 12 Q225 36 300 12 Q375 36 450 12 Q525 36 600 10" stroke="#D4AF37" strokeWidth="1.2" strokeOpacity="0.7" fill="none" />
+            {/* Warm glowing bulbs */}
+            {[45, 105, 195, 255, 345, 405, 495, 555].map((cx, i) => (
+              <g key={cx}>
+                <circle cx={cx} cy={i % 2 === 0 ? 22 : 18} r="11" fill="url(#xmasWarmBulb)" />
+                <circle cx={cx} cy={i % 2 === 0 ? 22 : 18} r="2.8" fill="#FFFBEB" className={animated ? 'animate-pulse' : ''} />
+              </g>
+            ))}
+            {/* Hanging Christmas Baubles */}
+            {[75, 225, 375, 525].map((cx, i) => (
+              <g
+                key={`b-${cx}`}
+                style={{
+                  transformOrigin: `${cx}px 22px`,
+                  animation: animated ? `sajavatSway ${3.2 + (i % 2) * 0.6}s ease-in-out infinite` : 'none'
+                }}
+              >
+                <line x1={cx} y1="22" x2={cx} y2="33" stroke="#D4AF37" strokeWidth="1.2" />
+                <rect x={cx - 3} y="32" width="6" height="3.5" rx="1" fill="#D4AF37" />
+                <circle cx={cx} cy="44" r="9.5" fill={i % 2 === 0 ? 'url(#xmasBaubleRed)' : 'url(#xmasBaubleGold)'} stroke="#FDE68A" strokeWidth="0.7" />
+                <ellipse cx={cx - 3} cy="40.5" rx="2.2" ry="1.3" transform={`rotate(-30 ${cx - 3} 40.5)`} fill="#FFFFFF" fillOpacity="0.55" />
+              </g>
+            ))}
+          </svg>
+        );
+      }
+
       return (
-        <svg viewBox="0 0 400 32" fill="none" className="w-full h-8" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox="0 0 600 48" fill="none" className="w-full h-10 sm:h-12" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <radialGradient id="microBokeh" cx="50%" cy="50%" r="50%">
+            <radialGradient id="diwaliWarmGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#FFFBEB" stopOpacity="1" />
-              <stop offset="35%" stopColor="#FDE68A" stopOpacity="0.65" />
+              <stop offset="35%" stopColor="#FBBF24" stopOpacity="0.75" />
               <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <path
-            d="M0 3 Q50 18 100 5 T200 5 T300 5 T400 3"
-            stroke="#B68D40"
-            strokeWidth="0.8"
-            strokeOpacity="0.45"
-            fill="none"
-          />
-          {[28, 72, 118, 166, 214, 262, 310, 358].map((cx, i) => {
-            const cy = i % 2 === 0 ? 11 : 8;
+          <path d="M0 4 Q75 26 150 6 T300 6 T450 6 T600 4" stroke="#B68D40" strokeWidth="1.4" strokeOpacity="0.75" fill="none" />
+          {[35, 85, 135, 185, 235, 285, 335, 385, 435, 485, 535, 575].map((cx, i) => {
+            const cy = i % 2 === 0 ? 17 : 12;
             return (
               <g key={cx}>
-                <circle cx={cx} cy={cy} r="7" fill="url(#microBokeh)" />
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r="1.6"
-                  fill="#FFFBEB"
-                  className={animated ? 'animate-pulse' : ''}
-                />
+                <line x1={cx} y1={cy - 4} x2={cx} y2={cy + 3} stroke="#B68D40" strokeWidth="1" />
+                <circle cx={cx} cy={cy + 6} r="13" fill="url(#diwaliWarmGlow)" />
+                <circle cx={cx} cy={cy + 6} r="3.2" fill="#FFFBEB" className={animated ? 'animate-pulse' : ''} />
               </g>
             );
           })}
@@ -105,18 +164,31 @@ export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
 
     case 'toran':
       return (
-        <svg viewBox="0 0 400 30" fill="none" className="w-full h-7" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            d="M0 2 Q50 17 100 2 Q150 17 200 2 Q250 17 300 2 Q350 17 400 2"
-            stroke="#B68D40"
-            strokeWidth="1"
-            strokeOpacity="0.6"
-            fill="none"
-          />
-          {[25, 50, 75, 125, 150, 175, 225, 250, 275, 325, 350, 375].map((cx, i) => (
-            <g key={cx} transform={`translate(${cx}, ${i % 3 === 1 ? 10 : 7})`}>
-              <circle r="3.4" fill="#D97706" fillOpacity="0.85" stroke="#FDE68A" strokeWidth="0.6" />
-              <circle r="1.3" fill="#FEF3C7" />
+        <svg viewBox="0 0 600 54" fill="none" className="w-full h-11 sm:h-13" preserveAspectRatio="none" aria-hidden="true">
+          {/* Mango leaf & marigold scalloped toran */}
+          <path d="M0 3 Q75 28 150 4 Q225 28 300 4 Q375 28 450 4 Q525 28 600 3" stroke="#15803D" strokeWidth="3.5" fill="none" />
+          {[30, 60, 90, 120, 180, 210, 240, 270, 330, 360, 390, 420, 480, 510, 540, 570].map((cx, i) => {
+            const cy = i % 4 === 1 || i % 4 === 2 ? 15 : 10;
+            return (
+              <g key={cx} transform={`translate(${cx}, ${cy})`}>
+                <path d="M-4 2 C-5 9 -2 13 0 15 C2 13 5 9 4 2 Z" fill="#166534" fillOpacity="0.85" />
+                <circle r="6" fill={i % 2 === 0 ? '#F59E0B' : '#EA580C'} stroke="#FEF3C7" strokeWidth="0.9" />
+                <circle r="2.5" fill="#FEF08A" />
+              </g>
+            );
+          })}
+          {/* Hanging brass bells at swag peaks */}
+          {[75, 225, 375, 525].map((cx, i) => (
+            <g
+              key={`bell-${cx}`}
+              style={{
+                transformOrigin: `${cx}px 18px`,
+                animation: animated ? `sajavatSway ${3 + (i % 2) * 0.5}s ease-in-out infinite` : 'none'
+              }}
+            >
+              <line x1={cx} y1="18" x2={cx} y2="30" stroke="#D4AF37" strokeWidth="1.3" />
+              <path d={`M${cx - 5} 30 H${cx + 5} L${cx + 7} 40 H${cx - 7} Z`} fill="#D4AF37" stroke="#FEF3C7" strokeWidth="0.7" />
+              <circle cx={cx} cy="42" r="2" fill="#800020" />
             </g>
           ))}
         </svg>
@@ -124,85 +196,152 @@ export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
 
     case 'santa_hat_bell':
       return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none" className={className} aria-hidden="true">
           <defs>
-            <linearGradient id="goldBell" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#F3E3B3" />
-              <stop offset="55%" stopColor="#D4AF37" />
-              <stop offset="100%" stopColor="#8A6621" />
+            <linearGradient id="xmasGoldBell" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFFBEB" />
+              <stop offset="40%" stopColor="#D4AF37" />
+              <stop offset="100%" stopColor="#855E14" />
             </linearGradient>
           </defs>
-          <path d="M32 10V15" stroke="#B68D40" strokeWidth="1.4" strokeLinecap="round" />
-          <path
-            d="M22 28C22 20.5 26.5 16 32 16C37.5 16 42 20.5 42 28L46 42H18L22 28Z"
-            fill="url(#goldBell)"
-            stroke="#F3E3B3"
-            strokeWidth="0.9"
-          />
-          <ellipse cx="32" cy="42" rx="14" ry="2.6" fill="#9A7225" />
-          <circle cx="32" cy="46.5" r="2.5" fill="#F3E3B3" />
-          <path d="M23 16C20 13 15 14 14 17C17 18 20 19 23 16Z" stroke="#166534" strokeWidth="1.2" fill="#166534" fillOpacity="0.35" />
-          <circle cx="24" cy="17" r="1.8" fill="#991B1B" />
+          <g
+            style={{
+              transformOrigin: '48px 14px',
+              animation: animated ? 'sajavatSway 3.6s ease-in-out infinite' : 'none'
+            }}
+          >
+            {/* Velvet crimson ribbon bow */}
+            <path d="M48 22 C36 10 24 14 28 24 C32 28 42 26 48 22 Z" fill="#991B1B" stroke="#FCA5A5" strokeWidth="0.7" />
+            <path d="M48 22 C60 10 72 14 68 24 C64 28 54 26 48 22 Z" fill="#991B1B" stroke="#FCA5A5" strokeWidth="0.7" />
+            <circle cx="48" cy="22" r="4" fill="#7F1D1D" stroke="#D4AF37" strokeWidth="1" />
+            {/* Engraved brass sleigh bell */}
+            <path
+              d="M32 42 C32 30 39 24 48 24 C57 24 64 30 64 42 L72 64 H24 L32 42 Z"
+              fill="url(#xmasGoldBell)"
+              stroke="#FFFBEB"
+              strokeWidth="1.1"
+            />
+            <ellipse cx="48" cy="64" rx="24" ry="4.5" fill="#9A6F22" />
+            <circle cx="48" cy="70" r="4.2" fill="#FDE68A" stroke="#78350F" strokeWidth="0.8" />
+            {/* Holly sprig */}
+            <path d="M24 30 C16 26 14 34 20 38 C26 36 28 32 24 30 Z" fill="#166534" />
+            <circle cx="28" cy="30" r="2.6" fill="#B91C1C" />
+            <circle cx="25" cy="34" r="2.2" fill="#991B1B" />
+          </g>
         </svg>
       );
 
     case 'pine_holly':
       return (
-        <svg viewBox="0 0 72 72" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M10 58C18 42 30 30 50 22M18 52L14 42M26 44L23 33M35 36L34 26M22 48L33 47M30 40L41 40"
-            stroke="#166534"
-            strokeOpacity="0.7"
-            strokeWidth="1.3"
-            strokeLinecap="round"
-          />
-          <circle cx="20" cy="48" r="2.4" fill="#800020" />
-          <circle cx="25" cy="51" r="2" fill="#991B1B" />
-          <circle cx="24" cy="45" r="1.8" fill="#D4AF37" />
+        <svg viewBox="0 0 96 96" fill="none" className={className} aria-hidden="true">
+          <path d="M8 86 C22 60 44 40 76 26" stroke="#14532D" strokeWidth="4" strokeLinecap="round" />
+          <path d="M16 78 L10 62 M24 70 L20 52 M34 60 L32 42 M46 50 L46 32 M58 40 L60 24" stroke="#166534" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M20 74 L38 74 M30 64 L48 63 M42 53 L60 51 M54 42 L70 39" stroke="#15803D" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Frosted highlights */}
+          <path d="M26 68 L23 56 M48 48 L48 35" stroke="#DCFCE7" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+          {/* Glossy holly berries & gold bauble */}
+          <circle cx="26" cy="70" r="4.5" fill="#991B1B" stroke="#FCA5A5" strokeWidth="0.6" />
+          <circle cx="34" cy="74" r="4" fill="#B91C1C" />
+          <circle cx="32" cy="65" r="3.5" fill="#7F1D1D" />
+          <circle cx="48" cy="54" r="6" fill="#D4AF37" stroke="#FFFBEB" strokeWidth="0.9" />
         </svg>
       );
 
     case 'crescent_lantern':
       return (
-        <svg viewBox="0 0 64 72" fill="none" className={className} aria-hidden="true">
-          <line x1="36" y1="4" x2="36" y2="18" stroke="#B68D40" strokeWidth="1" strokeDasharray="2 2" />
+        <svg viewBox="0 0 96 108" fill="none" className={className} aria-hidden="true">
+          <defs>
+            <radialGradient id="lanternGlow" cx="50%" cy="55%" r="45%">
+              <stop offset="0%" stopColor="#FEF3C7" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <g
+            style={{
+              transformOrigin: '54px 4px',
+              animation: animated ? 'sajavatSway 4s ease-in-out infinite' : 'none'
+            }}
+          >
+            <line x1="54" y1="2" x2="54" y2="22" stroke="#D4AF37" strokeWidth="1.5" strokeDasharray="2 2" />
+            <circle cx="54" cy="54" r="26" fill="url(#lanternGlow)" />
+            <path d="M54 22 L65 32 V66 L54 78 L43 66 V32 L54 22 Z" fill="#6E1B2A" fillOpacity="0.75" stroke="#D4AF37" strokeWidth="1.8" />
+            <path d="M47 36 H61 M47 62 H61" stroke="#D4AF37" strokeWidth="1.2" />
+            <circle cx="54" cy="49" r="5.5" fill="#FEF3C7" className={animated ? 'animate-pulse' : ''} />
+            <path d="M54 78 L54 88" stroke="#D4AF37" strokeWidth="1.5" />
+            <circle cx="54" cy="90" r="2.5" fill="#D4AF37" />
+          </g>
+          {/* Crescent Moon */}
           <path
-            d="M36 18L43 24V42L36 48L29 42V24L36 18Z"
-            stroke="#D4AF37"
-            strokeWidth="1.2"
-            fill="#6E1B2A"
-            fillOpacity="0.18"
-          />
-          <circle cx="36" cy="33" r="4" fill="#FDE68A" fillOpacity="0.85" className={animated ? 'animate-pulse' : ''} />
-          <path
-            d="M24 14C19 16 16 21 16 27C16 33 19 38 24 40C17 40 12 34 12 27C12 20 17 14 24 14Z"
+            d="M30 16 C21 19 16 27 16 36 C16 46 22 54 31 57 C20 57 11 48 11 36 C11 24 20 15 30 16 Z"
             fill="#D4AF37"
-            fillOpacity="0.9"
+            stroke="#FEF3C7"
+            strokeWidth="0.7"
           />
+        </svg>
+      );
+
+    case 'rangoli':
+      return (
+        <svg viewBox="0 0 96 96" fill="none" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="36" stroke="#D4AF37" strokeWidth="1.2" strokeDasharray="4 3" />
+          <circle cx="48" cy="48" r="24" stroke="#800020" strokeWidth="1.5" fill="#D4AF37" fillOpacity="0.1" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+            <path
+              key={deg}
+              d="M48 16 C53 26 53 34 48 42 C43 34 43 26 48 16 Z"
+              fill={deg % 90 === 0 ? '#D4AF37' : '#800020'}
+              fillOpacity="0.75"
+              stroke="#FEF3C7"
+              strokeWidth="0.6"
+              transform={`rotate(${deg} 48 48)`}
+            />
+          ))}
+          <circle cx="48" cy="48" r="7" fill="#D4AF37" stroke="#FFFBEB" strokeWidth="1" />
         </svg>
       );
 
     case 'tricolour_ribbon':
       return (
-        <svg viewBox="0 0 400 6" fill="none" className="w-full h-1.5" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="triGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#FF9933" stopOpacity="0.75" />
-              <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#138808" stopOpacity="0.75" />
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="400" height="3" fill="url(#triGrad)" />
+        <svg viewBox="0 0 600 14" fill="none" className="w-full h-3" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="600" height="4" fill="#FF9933" fillOpacity="0.9" />
+          <rect x="0" y="4" width="600" height="4" fill="#FFFFFF" fillOpacity="0.95" />
+          <rect x="0" y="8" width="600" height="4" fill="#138808" fillOpacity="0.9" />
+          <line x1="0" y1="12.5" x2="600" y2="12.5" stroke="#D4AF37" strokeWidth="1" />
         </svg>
       );
 
     case 'kites':
       return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <polygon points="32,10 48,26 32,44 16,26" stroke="#D4AF37" strokeWidth="1.3" fill={accentColor} fillOpacity="0.22" />
-          <line x1="32" y1="10" x2="32" y2="44" stroke="#D4AF37" strokeWidth="0.9" />
-          <path d="M16 26 Q32 18 48 26" stroke="#D4AF37" strokeWidth="0.9" fill="none" />
-          <path d="M32 44 C35 50 28 54 31 60" stroke="#B68D40" strokeWidth="1" fill="none" />
+        <svg viewBox="0 0 88 88" fill="none" className={className} aria-hidden="true">
+          <g
+            style={{
+              transformOrigin: '44px 44px',
+              animation: animated ? 'sajavatSway 3.5s ease-in-out infinite' : 'none'
+            }}
+          >
+            <polygon points="44,10 70,34 44,62 18,34" fill={accentColor} stroke="#FEF3C7" strokeWidth="1.4" />
+            <polygon points="44,10 70,34 44,34" fill={secondaryColor} fillOpacity="0.85" />
+            <line x1="44" y1="10" x2="44" y2="62" stroke="#FEF3C7" strokeWidth="1.1" />
+            <path d="M18 34 Q44 22 70 34" stroke="#FEF3C7" strokeWidth="1.1" fill="none" />
+            <polygon points="44,62 50,70 38,70" fill={accentColor} />
+            <path d="M44 70 C50 78 36 82 42 88" stroke="#D4AF37" strokeWidth="1.3" fill="none" />
+          </g>
+        </svg>
+      );
+
+    case 'peacock_flute':
+      return (
+        <svg viewBox="0 0 96 96" fill="none" className={className} aria-hidden="true">
+          <ellipse cx="58" cy="30" rx="16" ry="22" transform="rotate(24 58 30)" fill="#0F766E" stroke="#D4AF37" strokeWidth="1.2" />
+          <ellipse cx="58" cy="30" rx="10" ry="14" transform="rotate(24 58 30)" fill="#1D4ED8" />
+          <circle cx="58" cy="30" r="5" fill="#D4AF37" />
+          <circle cx="58" cy="30" r="2.4" fill="#1E1B4B" />
+          <line x1="14" y1="74" x2="82" y2="48" stroke="#D4AF37" strokeWidth="5.5" strokeLinecap="round" />
+          <line x1="14" y1="74" x2="82" y2="48" stroke="#FEF3C7" strokeWidth="1.2" strokeLinecap="round" />
+          {[32, 42, 52, 62].map((x, i) => (
+            <circle key={x} cx={x} cy={67 - i * 3.8} r="1.8" fill="#6E1B2A" />
+          ))}
         </svg>
       );
 
@@ -210,58 +349,39 @@ export const FestiveSvgMotif: React.FC<FestiveSvgProps> = ({
     case 'modak_lotus':
     case 'lotus_saffron':
       return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M32 14C37 22 39 30 32 40C25 30 27 22 32 14Z"
-            stroke="#D4AF37"
-            strokeWidth="1.2"
-            fill={accentColor}
-            fillOpacity="0.25"
-          />
-          <path
-            d="M18 24C25 25 29 33 28 42C21 39 17 31 18 24Z"
-            stroke="#D4AF37"
-            strokeWidth="1.1"
-            fill={secondaryColor}
-            fillOpacity="0.2"
-          />
-          <path
-            d="M46 24C39 25 35 33 36 42C43 39 47 31 46 24Z"
-            stroke="#D4AF37"
-            strokeWidth="1.1"
-            fill={secondaryColor}
-            fillOpacity="0.2"
-          />
-          <path d="M22 46H42" stroke="#B68D40" strokeWidth="1.2" strokeLinecap="round" />
-        </svg>
-      );
-
-    case 'peacock_flute':
-      return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <ellipse cx="38" cy="22" rx="10" ry="14" transform="rotate(22 38 22)" stroke="#0F766E" strokeWidth="1.2" fill="#0F766E" fillOpacity="0.18" />
-          <circle cx="38" cy="22" r="3" fill="#D4AF37" />
-          <line x1="12" y1="48" x2="52" y2="32" stroke="#D4AF37" strokeWidth="3" strokeLinecap="round" />
-          {[22, 28, 34, 40].map((x, i) => (
-            <circle key={x} cx={x} cy={44 - i * 2.4} r="1" fill="#6E1B2A" />
-          ))}
+        <svg viewBox="0 0 88 88" fill="none" className={className} aria-hidden="true">
+          <path d="M44 16 C52 28 54 40 44 54 C34 40 36 28 44 16 Z" fill={accentColor} stroke="#FEF3C7" strokeWidth="1.2" />
+          <path d="M24 30 C35 32 40 42 38 56 C28 52 22 40 24 30 Z" fill={secondaryColor} fillOpacity="0.88" stroke="#D4AF37" strokeWidth="1" />
+          <path d="M64 30 C53 32 48 42 50 56 C60 52 66 40 64 30 Z" fill={secondaryColor} fillOpacity="0.88" stroke="#D4AF37" strokeWidth="1" />
+          <path d="M24 62 Q44 68 64 62" stroke="#D4AF37" strokeWidth="2" strokeLinecap="round" />
         </svg>
       );
 
     default:
       return (
-        <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
-          <circle cx="32" cy="32" r="22" stroke="#D4AF37" strokeOpacity="0.45" strokeWidth="0.9" strokeDasharray="2 3" />
-          <circle cx="32" cy="32" r="14" stroke="#B68D40" strokeOpacity="0.55" strokeWidth="0.9" />
+        <svg viewBox="0 0 88 88" fill="none" className={className} aria-hidden="true">
+          <circle cx="44" cy="44" r="30" stroke="#D4AF37" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="3 3" />
+          <circle cx="44" cy="44" r="20" stroke={secondaryColor} strokeOpacity="0.45" strokeWidth="1" />
           <path
-            d="M32 14L35 29L50 32L35 35L32 50L29 35L14 32L29 29L32 14Z"
-            stroke="#D4AF37"
-            strokeWidth="1.1"
+            d="M44 14 L49 39 L74 44 L49 49 L44 74 L39 49 L14 44 L39 39 Z"
             fill={accentColor}
-            fillOpacity="0.22"
+            fillOpacity="0.85"
+            stroke="#FEF3C7"
+            strokeWidth="1"
           />
-          <circle cx="32" cy="32" r="2.5" fill="#FEF3C7" />
+          <circle cx="44" cy="44" r="4" fill="#FFFBEB" />
         </svg>
       );
   }
 };
+
+export const SnowflakeSvg: React.FC<{ sizePx: number; opacity?: number }> = ({ sizePx, opacity = 0.9 }) => (
+  <svg width={sizePx} height={sizePx} viewBox="0 0 24 24" fill="none" style={{ opacity }} aria-hidden="true">
+    <path
+      d="M12 2V22M3.34 7L20.66 17M20.66 7L3.34 17M9.5 4.5L12 7L14.5 4.5M9.5 19.5L12 17L14.5 19.5M4.5 9.5L7 12L4.5 14.5M19.5 9.5L17 12L19.5 14.5"
+      stroke="#FFFFFF"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+    />
+  </svg>
+);
