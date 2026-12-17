@@ -4127,7 +4127,13 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
     return res.status(400).json({ error: 'Product name, price, and category are required.' });
   }
 
-  const generatedId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `prod-${Date.now()}`;
+  let generatedId =
+    (req.body.slug ? String(req.body.slug).trim() : '') ||
+    name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') ||
+    `prod-${Date.now()}`;
+  if (products.some((p) => p.id === generatedId)) {
+    generatedId = `${generatedId}-${Date.now().toString().slice(-4)}`;
+  }
   const generatedSku = sku ? String(sku).trim() : `SJ-ATELIER-${Math.floor(100 + Math.random() * 900)}`;
 
   const newProduct: Product = {
@@ -4173,7 +4179,7 @@ app.post(['/api/cms/products', '/api/products'], authenticateAdmin, requireSuper
   products.unshift(newProduct);
   saveLocalJsonOnly('products.json', products);
   const persistRes = await persistSingleProductToSupabase(newProduct);
-  if (process.env.VERCEL && !persistRes.ok) {
+  if ((process.env.VERCEL && !persistRes.ok) || (!persistRes.skipped && !persistRes.ok)) {
     return res.status(persistRes.skipped ? 503 : 500).json({ error: persistRes.error || 'Failed to save product to Supabase.' });
   }
   res.status(201).json({

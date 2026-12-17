@@ -938,7 +938,7 @@ export const CmsProductEditor: React.FC<CmsProductEditorProps> = ({
               <div className="flex items-center gap-3">
                 {form.id && (
                   <a
-                    href={`/product/${form.id}`}
+                    href={`/products/${effectiveSlug}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-medium text-[#800020] hover:underline"

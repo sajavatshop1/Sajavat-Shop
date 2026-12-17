@@ -186,6 +186,31 @@ function AppContent() {
         if (Array.isArray(productList)) {
           setProducts(productList);
           localStorage.setItem('sajavat_local_products', JSON.stringify(productList));
+
+          const pathname = window.location.pathname || '';
+          const prodPrefix = pathname.startsWith('/products/')
+            ? '/products/'
+            : pathname.startsWith('/product/')
+              ? '/product/'
+              : null;
+          if (prodPrefix) {
+            const slugOrId = decodeURIComponent(pathname.slice(prodPrefix.length).split('?')[0]).toLowerCase();
+            const matched = productList.find(
+              (p: Product) =>
+                p.id.toLowerCase() === slugOrId ||
+                p.sku.toLowerCase() === slugOrId ||
+                p.slug?.toLowerCase() === slugOrId ||
+                p.seo?.slug?.toLowerCase() === slugOrId ||
+                productSlugs[p.id]?.toLowerCase() === slugOrId ||
+                getFallbackProductSlug(p) === slugOrId
+            );
+            if (matched) {
+              setSelectedProduct(matched);
+              setCurrentView('product-detail');
+              return;
+            }
+          }
+
           setSelectedProduct((prev) =>
             prev ? productList.find((p: Product) => p.id === prev.id) || productList[0] : productList[0]
           );
@@ -249,6 +274,8 @@ function AppContent() {
           (product) =>
             product.id.toLowerCase() === identifier ||
             product.sku.toLowerCase() === identifier ||
+            product.slug?.toLowerCase() === identifier ||
+            product.seo?.slug?.toLowerCase() === identifier ||
             productSlugs[product.id]?.toLowerCase() === identifier ||
             getFallbackProductSlug(product) === identifier
         );
@@ -273,14 +300,24 @@ function AppContent() {
       }
 
       // ── Pathname-based routing (SEO-friendly, crawlable) ──
-      if (p.startsWith('/products/')) {
-        const slugOrId = p.replace('/products/', '').split('?')[0];
+      if (p.startsWith('/products/') || p.startsWith('/product/')) {
+        const slugOrId = p.replace(/^\/products?\//, '').split('?')[0];
         const match = findProduct(slugOrId);
         if (match) {
           setSelectedProduct(match);
           setCurrentView('product-detail');
           return;
         }
+        // Fallback: fetch directly from backend in case product was just created
+        fetch(`/api/products/${encodeURIComponent(slugOrId)}`, { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d?.product) {
+              setSelectedProduct(d.product);
+              setCurrentView('product-detail');
+            }
+          })
+          .catch(() => {});
       }
 
       if (p.startsWith('/journal/')) {
